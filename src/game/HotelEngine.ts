@@ -10,10 +10,12 @@ import {
   DOORS,
   EXTRA_ZONES,
   PLAYER_SPAWN,
+  PLAYER_RADIUS,
   ROOM_BATHROOMS,
   ROOM_ZONES,
   TRASH_BIN_POS,
   WALL_SEGMENTS,
+  computeDoorObstacle,
   getRoomAt,
   isRoomId,
   resolvePlayerCollision,
@@ -25,15 +27,21 @@ import {
   buildArmchair,
   buildCeilingLight,
   buildCoffeeTable,
+  createContactShadow,
   buildDeliveryBox,
+  buildGuest,
   buildPlant,
   buildPropModel,
   buildReceptionCounter,
   buildSofa,
   buildTrashBin,
+  disposeMergedPropCache,
+  disposeSharedModelAssets,
+  getInvisibleMaterial,
 } from './models';
 import {
   ROOM_IDS,
+  advanceDay,
   auditRoom,
   cleanMessSpot,
   maybeSpawnBooking,
@@ -147,14 +155,36 @@ export class HotelEngine {
   private propsGroup = new THREE.Group();
   private messGroup = new THREE.Group();
   private boxesGroup = new THREE.Group();
+  private guestsGroup = new THREE.Group();
   private interactables: THREE.Object3D[] = [];
   private doors: DoorRuntime[] = [];
   private propMeshes = new Map<string, THREE.Object3D>();
   private boxMeshes = new Map<string, THREE.Object3D>();
   private messMeshes = new Map<string, THREE.Object3D>();
   private dynamicObstacles: BoxObstacle[] = [];
+  private doorObstacleScratch: BoxObstacle[] = [];
   private pcHitMesh!: THREE.Mesh;
   private trashHitMesh!: THREE.Mesh;
+  private messMatCache = new Map<string, THREE.MeshBasicMaterial>();
+
+  // Guest entities (F-01): walk in on check-in, idle in the room, walk out on check-out
+  private guests: Array<{
+    group: THREE.Group;
+    path: Array<[number, number]>;
+    idx: number;
+    x: number;
+    z: number;
+    phase: 'in' | 'out';
+    roomId: RoomId;
+    walk: number;
+  }> = [];
+  private prevBookingStatus = new Map<string, string>();
+  private prevRoomGuest = new Map<RoomId, string | null>();
+  private dayAccum = 0;
+
+  // Dev inspection modes (F-12), toggled only through the __hotel3d API
+  private devNoclip = false;
+  private devFreeze = false;
 
   // Pooled burst particles (unboxing / cleaning feedback)
   private particleMesh: THREE.InstancedMesh;
@@ -277,6 +307,11 @@ export class HotelEngine {
     this.scene.add(this.propsGroup);
     this.scene.add(this.messGroup);
     this.scene.add(this.boxesGroup);
+    this.scene.add(this.guestsGroup);
+
+    // Seed guest-transition watchers so the initial state spawns nobody
+    this.state.bookings.forEach((b) => this.prevBookingStatus.set(b.id, b.status));
+    ROOM_IDS.forEach((rid) => this.prevRoomGuest.set(rid, this.state.rooms[rid].currentGuestId));
 
     this.buildLighting();
     this.buildArchitecture();
@@ -290,6 +325,167 @@ export class HotelEngine {
     this.bindEvents();
     this.resizeObserver = new ResizeObserver(() => this.handleResize());
     this.resizeObserver.observe(container);
+
+    // F-12: dev-only telemetry so automated agents/CI can verify runtime state
+    // and drive deterministic inspection (teleport/noclip/freeze/doors/spawn/
+    // inspect/stats) without keyboard navigation. Stripped from prod builds.
+    // Full usage guide: docs/DEVELOPMENT_TRACKER.md section H.1.
+    if (import.meta.env.DEV) {
+      const engine = this;
+      (window as unknown as { __hotel3d: object }).__hotel3d = {
+        // ---- read-only state ----
+        pose: () => ({ x: engine.playerX, z: engine.playerZ, yaw: engine.yaw, pitch: engine.pitch }),
+        doors: () => engine.doors.map((d) => ({ id: d.def.id, open: d.open, angle: d.currentAngle })),
+        room: (rid: RoomId) => engine.state.rooms[rid],
+        rooms: () => engine.state.rooms,
+        guests: () => engine.guests.map((g) => ({ roomId: g.roomId, phase: g.phase, x: g.x, z: g.z, idx: g.idx })),
+        guestCount: () => engine.guests.length,
+        props: (rid?: RoomId) =>
+          (rid ? engine.state.props.filter((p) => p.roomId === rid) : engine.state.props).map((p) => ({
+            id: p.id, kind: p.kind, label: p.label, roomId: p.roomId, x: p.x, z: p.z, broken: p.broken,
+          })),
+        prompt: () => engine.currentPrompt,
+        promptKey: () => engine.currentPromptKey,
+        dbg: () => ({
+          ss: engine.screenState,
+          paused: engine.paused,
+          inter: engine.interactables.length,
+          cam: engine.camera.position.toArray().map((v) => Number(v.toFixed(2))),
+          camRotY: Number(engine.camera.rotation.y.toFixed(3)),
+          rayFar: engine.raycaster.far,
+        }),
+        // renderer + scene diagnostics
+        stats: () => ({
+          calls: engine.renderer.info.render.calls,
+          triangles: engine.renderer.info.render.triangles,
+          geometries: engine.renderer.info.memory.geometries,
+          textures: engine.renderer.info.memory.textures,
+          programs: engine.renderer.info.programs ? engine.renderer.info.programs.length : 0,
+        }),
+        // serialised scene tree (depth-limited): name, kind, world pos, tri count
+        sceneTree: (maxDepth = 3) => {
+          const triOf = (o: THREE.Object3D): number => {
+            const m = o as THREE.Mesh;
+            if (!m.isMesh || !m.geometry) return 0;
+            return m.geometry.index ? m.geometry.index.count / 3 : (m.geometry.attributes.position?.count ?? 0) / 3;
+          };
+          const walk = (o: THREE.Object3D, depth: number): object => ({
+            name: o.name || o.type,
+            tris: triOf(o),
+            pos: [Number(o.position.x.toFixed(2)), Number(o.position.y.toFixed(2)), Number(o.position.z.toFixed(2))],
+            children: depth < maxDepth ? o.children.filter((c) => !(c as THREE.Mesh).isMesh === false || c.children.length > 0).map((c) => walk(c, depth + 1)) : undefined,
+          });
+          return walk(engine.scene, 0);
+        },
+        // inspect one object by scene name or interactable targetId
+        inspect: (ref: string) => {
+          let found: THREE.Object3D | null = null;
+          engine.scene.traverse((o) => {
+            if (found) return;
+            if (o.name === ref || (o.userData && o.userData.targetId === ref)) found = o;
+          });
+          if (!found) return null;
+          const o = found as THREE.Object3D;
+          const box = new THREE.Box3().setFromObject(o);
+          let tris = 0;
+          let meshCount = 0;
+          const mats = new Set<string>();
+          o.traverse((c) => {
+            const m = c as THREE.Mesh;
+            if (m.isMesh && m.geometry) {
+              meshCount += 1;
+              tris += m.geometry.index ? m.geometry.index.count / 3 : (m.geometry.attributes.position?.count ?? 0) / 3;
+              const mm = m.material as THREE.Material | THREE.Material[];
+              (Array.isArray(mm) ? mm : [mm]).forEach((mat) => {
+                const std = mat as THREE.MeshStandardMaterial;
+                const hex = std.color ? std.color.getHexString() : 'none';
+                mats.add(std.type + ':' + hex);
+              });
+            }
+          });
+          const size = box.getSize(new THREE.Vector3());
+          return {
+            name: o.name || o.type,
+            position: o.position.toArray(),
+            worldBox: {
+              min: box.min.toArray().map((v) => Number(v.toFixed(2))),
+              max: box.max.toArray().map((v) => Number(v.toFixed(2))),
+            },
+            size: size.toArray().map((v) => Number(v.toFixed(2))),
+            meshes: meshCount,
+            triangles: Math.round(tris),
+            materials: [...mats],
+            userData: o.userData ?? {},
+          };
+        },
+        // ---- controls ----
+        teleport: (x: number, z: number, yaw?: number, pitch?: number) => {
+          engine.playerX = x;
+          engine.playerZ = z;
+          if (yaw !== undefined) engine.yaw = yaw;
+          if (pitch !== undefined) engine.pitch = pitch;
+          engine.camera.position.set(engine.playerX, EYE_HEIGHT, engine.playerZ);
+          return { x: engine.playerX, z: engine.playerZ, yaw: engine.yaw };
+        },
+        look: (yaw: number, pitch?: number) => {
+          engine.yaw = yaw;
+          if (pitch !== undefined) engine.pitch = pitch;
+        },
+        noclip: (on: boolean) => {
+          engine.devNoclip = on;
+          return engine.devNoclip;
+        },
+        freeze: (on: boolean) => {
+          engine.devFreeze = on;
+          return engine.devFreeze;
+        },
+        door: (id: string, open: boolean) => {
+          const d = engine.doors.find((dd) => dd.def.id === id);
+          if (!d) return null;
+          d.open = open;
+          d.targetAngle = open ? d.def.swingDir * (Math.PI / 2 - 0.14) : 0;
+          return { id: d.def.id, open: d.open, targetAngle: d.targetAngle };
+        },
+        // mutate a room's state (e.g. {lightBroken: true}) and rebuild the world
+        setRoom: (rid: RoomId, patch: Partial<GameState['rooms'][RoomId]>) => {
+          const nextRooms = { ...engine.state.rooms };
+          nextRooms[rid] = { ...nextRooms[rid], ...patch };
+          engine.state = { ...engine.state, rooms: nextRooms };
+          syncRoomStatus(engine.state, rid);
+          engine.syncWorldFromState();
+          engine.callbacks.onStateChange(engine.state);
+          return engine.state.rooms[rid];
+        },
+        // spawn a prop of any catalog kind at world coords (asset showroom tool)
+        spawnProp: (kind: PlacedProp['kind'], x: number, z: number, rotY = 0, opts: { broken?: boolean; dirty?: boolean; label?: string } = {}) => {
+          const zone = getRoomAt(x, z);
+          const prop: PlacedProp = {
+            id: nextUid('p'),
+            kind,
+            label: opts.label ?? String(kind),
+            roomId: zone,
+            x, y: 0, z,
+            rotY,
+            broken: !!opts.broken,
+            dirty: !!opts.dirty,
+            qualityPoints: 0,
+            movable: true,
+            removable: true,
+          };
+          engine.state = { ...engine.state, props: [...engine.state.props, prop] };
+          engine.syncWorldFromState();
+          engine.callbacks.onStateChange(engine.state);
+          return prop.id;
+        },
+        removeProp: (id: string) => {
+          const before = engine.state.props.length;
+          engine.state = { ...engine.state, props: engine.state.props.filter((p) => p.id !== id) };
+          engine.syncWorldFromState();
+          engine.callbacks.onStateChange(engine.state);
+          return before - engine.state.props.length;
+        },
+      };
+    }
 
     this.lastTime = performance.now();
     this.tick();
@@ -338,6 +534,7 @@ export class HotelEngine {
 
   public applyExternalState(nextState: GameState): void {
     this.state = nextState;
+    this.detectGuestTransitions();
     this.syncWorldFromState();
   }
 
@@ -589,6 +786,7 @@ export class HotelEngine {
       const z = ROOM_ZONES[rid];
       const roomState = this.state.rooms[rid];
       const isBilik1 = rid === 'bilik_1';
+      const bathTopH = H - 2.15; // header height above bathroom doorways
 
       let floorMesh: THREE.Mesh;
       if (isBilik1) {
@@ -686,7 +884,6 @@ export class HotelEngine {
       // Bilik 1 extra architectural finish: skirting boards, door frame architraves & light switch
       if (isBilik1) {
         const skirtMat = new THREE.MeshStandardMaterial({ color: 0x6d4c33, roughness: 0.62, metalness: 0.02 });
-        const frameMat = new THREE.MeshStandardMaterial({ color: 0x5d3f29, roughness: 0.58, metalness: 0.02 });
         const addSkirt = (sx: number, sz: number, cx: number, cz: number) => {
           const sk = new THREE.Mesh(new RoundedBoxGeometry(sx, 0.12, sz, 2, 0.01), skirtMat);
           sk.position.set(cx, 0.06, cz);
@@ -701,17 +898,8 @@ export class HotelEngine {
         addSkirt(0.032, b.z2 - b.z1 - 0.02, b.x1 - 0.125, (b.z1 + b.z2) / 2 + 0.05); // bath west face
         addSkirt(0.39, 0.032, -5.305, b.z2 + 0.125); // bath south-right face
 
-        // Bathroom doorway overhead transom header (closes open gap above brown frame!)
-        const bathTopH = H - 2.15;
-        const bathLintelMat = (sharedWallMat as THREE.MeshStandardMaterial).clone();
-        this.bilik1WallMats.push({ mat: bathLintelMat, w: b.doorWidth + 0.04, h: bathTopH });
-        const bathLintel = new THREE.Mesh(
-          new THREE.BoxGeometry(b.doorWidth + 0.04, bathTopH, BUILDING.wallThickness),
-          bathLintelMat
-        );
-        bathLintel.position.set(b.doorX, 2.15 + bathTopH / 2, b.z2);
-        this.scene.add(bathLintel);
-
+        // Bathroom doorway overhead transom header is built universally for all
+        // rooms below (bath transom pass); Bilik 1 keeps its painted liner panel.
         // Wrap bedroom-facing bathroom partition walls in Poly Haven beige wall liner
         const addBathPanel = (px: number, pz: number, w: number, h: number, py: number, rotY: number) => {
           const pMat = (sharedWallMat as THREE.MeshStandardMaterial).clone();
@@ -728,19 +916,7 @@ export class HotelEngine {
         addBathPanel(-5.305, b.z2 + 0.122, 0.39, panelH, 0.10 + panelH / 2, 0); // bath south-right strip
         addBathPanel(b.doorX, b.z2 + 0.122, b.doorWidth + 0.04, bathTopH, 2.15 + bathTopH / 2, 0); // above bath door
 
-        // Door frame architrave around Bilik 1 main doorway & bathroom doorway
-        const addArchitrave = (dx: number, dz: number, dw: number, dh = 2.15) => {
-          const jambGeo = new RoundedBoxGeometry(0.085, dh, 0.27, 2, 0.012);
-          const jL = new THREE.Mesh(jambGeo, frameMat);
-          jL.position.set(dx - dw / 2 - 0.02, dh / 2, dz);
-          const jR = new THREE.Mesh(jambGeo, frameMat);
-          jR.position.set(dx + dw / 2 + 0.02, dh / 2, dz);
-          const header = new THREE.Mesh(new RoundedBoxGeometry(dw + 0.19, 0.095, 0.28, 2, 0.012), frameMat);
-          header.position.set(dx, dh + 0.02, dz);
-          this.scene.add(jL, jR, header);
-        };
-        addArchitrave(-6.35, -6.0, 1.15);
-        addArchitrave(b.doorX, b.z2, b.doorWidth);
+        // (Architraves removed — every doorway now gets universal casings.)
 
         // Wall light switch beside Bilik 1 door (inside room, right side of door)
         const swPlate = new THREE.Mesh(
@@ -769,13 +945,14 @@ export class HotelEngine {
       this.scene.add(lHit);
       this.interactables.push(lHit);
 
-      // Aircond mount on NORTH wall (shift clear of Bilik 5 & 6 doorways!)
+      // Aircond mount on NORTH wall, tucked to the west corner so it clears the
+      // new windows (which sit centred at z.x1 + 2.05) and room doorways
       const acGroup = new THREE.Group();
       if (rid === 'bilik_5' || rid === 'bilik_6') {
         acGroup.position.set(z.x1 + 0.62, 2.38, z.z1 + 0.23);
         acGroup.scale.set(0.82, 0.92, 0.92);
       } else {
-        acGroup.position.set(z.x1 + 1.05, 2.38, z.z1 + 0.23);
+        acGroup.position.set(z.x1 + 0.7, 2.38, z.z1 + 0.23);
       }
       this.scene.add(acGroup);
       this.roomAircondGroup.set(rid, acGroup);
@@ -854,6 +1031,7 @@ export class HotelEngine {
 
     // Shared materials for hinged doors
     const doorWoodMat = new THREE.MeshLambertMaterial({ color: 0x7c5333 });
+    const doorWoodDarkMat = new THREE.MeshLambertMaterial({ color: 0x5e3f26 });
     const brassMat = new THREE.MeshLambertMaterial({ color: 0xd4a656 });
 
     // Overhead transom beams over doorways + hinged wooden doors
@@ -863,39 +1041,96 @@ export class HotelEngine {
       const dep = d.orientation === 'v' ? d.width + 0.08 : BUILDING.wallThickness + 0.04;
       addBoxGeo(wallGeos, w, topH, dep, d.x, 2.15 + topH / 2, d.z);
 
-      // Doorway jambs + wooden hinged door (skip sealed glass entrance)
       if (d.isEntrance) return;
+
+      // DOOR-2: architectural casing on BOTH wall faces of every hinged doorway
+      // (jambs + head), so leaves read as installed in a framed opening instead
+      // of floating in a bare wall slot.
+      const casingT = 0.05;
+      const casingHalfDepth = BUILDING.wallThickness / 2 + casingT / 2 + 0.002;
+      const openW = d.width + 0.02;
+      if (d.orientation === 'h') {
+        [-1, 1].forEach((sx) => {
+          [-1, 1].forEach((fz) => {
+            addBoxGeo(trimGeos, 0.09, 2.26, casingT, d.x + sx * (openW / 2 + 0.055), 1.13, d.z + fz * casingHalfDepth);
+          });
+          addBoxGeo(trimGeos, openW + 0.28, 0.09, casingT, d.x, 2.245, d.z + sx * casingHalfDepth);
+        });
+      } else {
+        [-1, 1].forEach((sz) => {
+          [-1, 1].forEach((fx) => {
+            addBoxGeo(trimGeos, casingT, 2.26, 0.09, d.x + fx * casingHalfDepth, 1.13, d.z + sz * (openW / 2 + 0.055));
+          });
+          addBoxGeo(trimGeos, casingT, 0.09, openW + 0.28, d.x + sz * casingHalfDepth, 2.245, d.z);
+        });
+      }
+
+      // Hinged leaf: reseated symmetrically in the opening (2 cm total daylight),
+      // raised to 2.12 to kill the old 5 cm top slit, with a lever handle on
+      // both faces. Pivot sits at the hinge edge of the leaf.
       const pivot = new THREE.Group();
-      const hingeX = d.orientation === 'h' ? d.x + d.hingeSide * (d.width / 2) : d.x;
-      const hingeZ = d.orientation === 'v' ? d.z + d.hingeSide * (d.width / 2) : d.z;
+      const hingeSetback = d.width / 2 - 0.01;
+      const hingeX = d.orientation === 'h' ? d.x + d.hingeSide * hingeSetback : d.x;
+      const hingeZ = d.orientation === 'v' ? d.z + d.hingeSide * hingeSetback : d.z;
       pivot.position.set(hingeX, 0, hingeZ);
 
-      const leafW = d.orientation === 'h' ? d.width - 0.06 : 0.055;
-      const leafD = d.orientation === 'v' ? d.width - 0.06 : 0.055;
-      const leaf = new THREE.Mesh(new THREE.BoxGeometry(leafW, 2.1, leafD), doorWoodMat);
-      const offsetX = d.orientation === 'h' ? -d.hingeSide * (d.width / 2 - 0.03) : 0;
-      const offsetZ = d.orientation === 'v' ? -d.hingeSide * (d.width / 2 - 0.03) : 0;
-      leaf.position.set(offsetX, 1.05, offsetZ);
+      const leafW = d.width - 0.02;
+      const leafH = 2.12;
+      const leafGeo = new THREE.BoxGeometry(
+        d.orientation === 'h' ? leafW : 0.055,
+        leafH,
+        d.orientation === 'v' ? leafW : 0.055
+      );
+      const leaf = new THREE.Mesh(leafGeo, doorWoodMat);
+      const offsetX = d.orientation === 'h' ? -d.hingeSide * (leafW / 2) : 0;
+      const offsetZ = d.orientation === 'v' ? -d.hingeSide * (leafW / 2) : 0;
+      leaf.position.set(offsetX, leafH / 2, offsetZ);
       pivot.add(leaf);
 
-      // Brass door handle
-      const handle = new THREE.Mesh(new THREE.SphereGeometry(0.038, 8, 6), brassMat);
-      handle.position.set(
-        d.orientation === 'h' ? -d.hingeSide * (d.width - 0.22) : 0.06,
-        1.02,
-        d.orientation === 'v' ? -d.hingeSide * (d.width - 0.22) : 0.06
-      );
-      pivot.add(handle);
+      // Panel detail: two recessed field panels on the leaf face
+      const panelMat = doorWoodDarkMat;
+      [-0.45, 0.45].forEach((py) => {
+        const panel = new THREE.Mesh(
+          new THREE.BoxGeometry(
+            d.orientation === 'h' ? leafW - 0.24 : 0.02,
+            0.62,
+            d.orientation === 'h' ? 0.02 : leafW - 0.24
+          ),
+          panelMat
+        );
+        panel.position.set(offsetX, py, offsetZ + (d.orientation === 'h' ? 0.031 : 0));
+        if (d.orientation === 'v') panel.position.x = offsetX + 0.031;
+        pivot.add(panel);
+      });
 
+      // Lever handle + rosette on both faces, near the latch edge
+      const latchOff = d.hingeSide * (leafW / 2 - 0.09);
+      [-1, 1].forEach((face) => {
+        const rosette = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.012, 10), brassMat);
+        const lever = new THREE.Mesh(new THREE.BoxGeometry(0.105, 0.02, 0.02), brassMat);
+        if (d.orientation === 'h') {
+          rosette.rotation.x = Math.PI / 2;
+          rosette.position.set(offsetX + latchOff, 1.02, offsetZ + face * 0.036);
+          lever.position.set(offsetX + latchOff - 0.038, 1.02, offsetZ + face * 0.05);
+        } else {
+          rosette.rotation.z = Math.PI / 2;
+          rosette.position.set(offsetX + face * 0.036, 1.02, offsetZ + latchOff);
+          lever.rotation.y = Math.PI / 2;
+          lever.position.set(offsetX + face * 0.05, 1.02, offsetZ + latchOff - 0.038);
+        }
+        pivot.add(rosette, lever);
+      });
+
+      // Hit proxy now matches the LEAF (not the opening) — fixes B7 proxy-steal
       const hitMesh = new THREE.Mesh(
         new THREE.BoxGeometry(
-          d.orientation === 'h' ? d.width : 0.22,
-          2.1,
-          d.orientation === 'v' ? d.width : 0.22
+          d.orientation === 'h' ? leafW : 0.12,
+          leafH,
+          d.orientation === 'v' ? leafW : 0.12
         ),
-        invisibleMat
+        getInvisibleMaterial()
       );
-      hitMesh.position.set(offsetX, 1.05, offsetZ);
+      hitMesh.position.set(offsetX, leafH / 2, offsetZ);
       hitMesh.userData = { targetType: 'door', targetId: d.id, label: d.label ? `Pintu ${d.label}` : 'Pintu' };
       pivot.add(hitMesh);
       this.interactables.push(hitMesh);
@@ -940,8 +1175,96 @@ export class HotelEngine {
       }
     });
 
+    // Bathroom doorway casings + transom beams for ALL rooms (B4: these doorways
+    // used to be bare full-height holes outside Bilik 1)
+    Object.values(ROOM_BATHROOMS).forEach((b) => {
+      const openW = b.doorWidth + 0.02;
+      [-1, 1].forEach((sx) => {
+        [-1, 1].forEach((fz) => {
+          addBoxGeo(trimGeos, 0.08, 2.26, 0.05, b.doorX + sx * (openW / 2 + 0.045), 1.13, b.z2 + fz * (BUILDING.wallThickness / 2 + 0.027));
+        });
+        addBoxGeo(trimGeos, openW + 0.24, 0.09, 0.05, b.doorX, 2.245, b.z2 + sx * (BUILDING.wallThickness / 2 + 0.027));
+      });
+      addBoxGeo(wallGeos, b.doorWidth + 0.06, H - 2.15, BUILDING.wallThickness, b.doorX, 2.15 + (H - 2.15) / 2, b.z2);
+    });
+
     // Overhead archway beam above Lobby -> Upper Laluan opening
     addBoxGeo(trimGeos, 2.68, H - 2.75, BUILDING.wallThickness + 0.04, -2.8, 2.75 + (H - 2.75) / 2, -3.6);
+
+    // B2: mullioned windows with fake daylight on exterior walls — the hotel had
+    // NO windows anywhere. Frames merge into the static trim; sky/curtains/light
+    // pools are individual translucent planes (20 extra draw calls total).
+    const windowSpecs: Array<{ a: number; b: number; w: number; axis: 'x' | 'z'; face: 1 | -1 }> = [
+      { a: ROOM_ZONES.bilik_1.x1 + 2.05, b: -12, w: 1.4, axis: 'x', face: 1 },
+      { a: ROOM_ZONES.bilik_2.x1 + 2.05, b: -12, w: 1.4, axis: 'x', face: 1 },
+      { a: ROOM_ZONES.bilik_3.x1 + 2.05, b: -12, w: 1.4, axis: 'x', face: 1 },
+      { a: ROOM_ZONES.bilik_4.x1 + 2.05, b: -12, w: 1.4, axis: 'x', face: 1 },
+      { a: 10, b: ROOM_ZONES.bilik_6.z1 + 3.4, w: 1.4, axis: 'z', face: -1 },
+    ];
+    const winH = 1.5;
+    const winCy = 2.0;
+    const skyMat = new THREE.MeshBasicMaterial({ map: this.tex.windowSky });
+    const curtainMat = new THREE.MeshLambertMaterial({
+      color: 0xf1eadd,
+      transparent: true,
+      opacity: 0.42,
+      side: THREE.DoubleSide,
+    });
+    const poolMat = new THREE.MeshBasicMaterial({
+      map: this.tex.lampGlow,
+      transparent: true,
+      opacity: 0.3,
+      depthWrite: false,
+    });
+    windowSpecs.forEach(({ a, b, w, axis, face }) => {
+      const frameDepth = 0.14;
+      const halfDepth = frameDepth / 2;
+      if (axis === 'x') {
+        const wallFace = b + face * (BUILDING.wallThickness / 2); // interior wall surface
+        addBoxGeo(trimGeos, w + 0.24, 0.08, frameDepth, a, winCy - winH / 2 - 0.04, wallFace + face * halfDepth);
+        addBoxGeo(trimGeos, w + 0.24, 0.08, frameDepth, a, winCy + winH / 2 + 0.04, wallFace + face * halfDepth);
+        [-1, 1].forEach((sx) => {
+          addBoxGeo(trimGeos, 0.08, winH + 0.08, frameDepth, a + sx * (w / 2 + 0.04), winCy, wallFace + face * halfDepth);
+        });
+        addBoxGeo(trimGeos, 0.045, winH, frameDepth, a, winCy, wallFace + face * halfDepth);
+        addBoxGeo(trimGeos, w, 0.045, frameDepth, a, winCy, wallFace + face * halfDepth);
+        const sky = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.08, winH - 0.06), skyMat);
+        sky.position.set(a, winCy, wallFace + face * 0.03);
+        this.scene.add(sky);
+        [-1, 1].forEach((sx) => {
+          const curtain = new THREE.Mesh(new THREE.PlaneGeometry(0.55, winH + 0.55), curtainMat);
+          curtain.position.set(a + sx * (w / 2 + 0.17), winCy + 0.14, wallFace + face * 0.075);
+          this.scene.add(curtain);
+        });
+        const pool = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.7, 1.7), poolMat);
+        pool.rotation.x = -Math.PI / 2;
+        pool.position.set(a, 0.024, b + face * 1.05);
+        this.scene.add(pool);
+      } else {
+        const wallFace = a + face * (BUILDING.wallThickness / 2); // x=10 east wall
+        addBoxGeo(trimGeos, frameDepth, 0.08, w + 0.24, wallFace + face * halfDepth, winCy - winH / 2 - 0.04, b);
+        addBoxGeo(trimGeos, frameDepth, 0.08, w + 0.24, wallFace + face * halfDepth, winCy + winH / 2 + 0.04, b);
+        [-1, 1].forEach((sz) => {
+          addBoxGeo(trimGeos, frameDepth, winH + 0.08, 0.08, wallFace + face * halfDepth, winCy, b + sz * (w / 2 + 0.04));
+        });
+        addBoxGeo(trimGeos, frameDepth, winH, 0.045, wallFace + face * halfDepth, winCy, b);
+        addBoxGeo(trimGeos, frameDepth, 0.045, w, wallFace + face * halfDepth, winCy, b);
+        const sky = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.08, winH - 0.06), skyMat);
+        sky.position.set(wallFace + face * 0.03, winCy, b);
+        sky.rotation.y = -Math.PI / 2;
+        this.scene.add(sky);
+        [-1, 1].forEach((sz) => {
+          const curtain = new THREE.Mesh(new THREE.PlaneGeometry(0.55, winH + 0.55), curtainMat);
+          curtain.position.set(wallFace + face * 0.075, winCy + 0.14, b + sz * (w / 2 + 0.17));
+          curtain.rotation.y = Math.PI / 2;
+          this.scene.add(curtain);
+        });
+        const pool = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.7, 1.7), poolMat);
+        pool.rotation.x = -Math.PI / 2;
+        pool.position.set(a + face * 1.05, 0.024, b);
+        this.scene.add(pool);
+      }
+    });
 
     // Finalize merged static walls & trim meshes
     if (wallGeos.length > 0) {
@@ -1056,7 +1379,8 @@ export class HotelEngine {
     this.scene.add(lobbyPlant1);
 
     const lobbyPlant2 = buildPlant(1.0, this.tex.blobShadow);
-    lobbyPlant2.position.set(-0.9, 0, 8.45);
+    // C-1 fix: mesh follows the moved collision box (obstacle is now x -1.7..-1.0)
+    lobbyPlant2.position.set(-1.35, 0, 8.45);
     this.scene.add(lobbyPlant2);
 
     // Wall painting on east wall of lobby (red thin rectangle on blueprint!)
@@ -1203,17 +1527,23 @@ export class HotelEngine {
 
       // Generous raycast proxy box attached to interactables
       const hitSize = prop.kind.startsWith('bed_')
-        ? [1.55, 0.85, 2.0]
+        ? [1.7, 0.95, 2.1]
         : prop.kind === 'wardrobe'
         ? [1.2, 1.9, 0.65]
         : prop.kind === 'mirror'
-        ? [0.85, 1.0, 0.35]
+        ? [0.85, 1.05, 0.4]
+        : prop.kind === 'tv_unit'
+        ? [1.6, 1.6, 0.8]
+        : prop.kind === 'desk'
+        ? [1.3, 0.85, 0.75]
+        : prop.kind === 'wall_clock' || prop.kind === 'painting'
+        ? [1.0, 0.8, 0.3]
         : [0.85, 0.9, 0.85];
       const hit = new THREE.Mesh(
         new THREE.BoxGeometry(hitSize[0], hitSize[1], hitSize[2]),
-        new THREE.MeshBasicMaterial({ visible: false })
+        getInvisibleMaterial()
       );
-      hit.position.set(prop.x, prop.y + (prop.kind === 'mirror' || prop.kind === 'painting' ? 0 : hitSize[1] / 2), prop.z);
+      hit.position.set(prop.x, prop.y + (prop.kind === 'mirror' || prop.kind === 'painting' || prop.kind === 'wall_clock' ? 0 : hitSize[1] / 2), prop.z);
       hit.rotation.y = prop.rotY;
       hit.userData = {
         targetType: 'prop',
@@ -1229,9 +1559,9 @@ export class HotelEngine {
       this.interactables.push(hit);
       this.propMeshes.set(prop.id, hit);
 
-      if (prop.kind === 'bed_queen' || prop.kind === 'bed_single' || prop.kind === 'wardrobe') {
-        const hw = prop.kind === 'bed_queen' ? 0.78 : 0.52;
-        const hd = prop.kind === 'wardrobe' ? 0.28 : 0.95;
+      if (prop.kind === 'bed_queen' || prop.kind === 'bed_single' || prop.kind === 'bed_bunk' || prop.kind === 'wardrobe') {
+        const hw = prop.kind === 'bed_queen' ? 0.85 : prop.kind === 'bed_single' ? 0.58 : prop.kind === 'bed_bunk' ? 0.56 : 0.62;
+        const hd = prop.kind === 'wardrobe' ? 0.28 : 0.98;
         this.dynamicObstacles.push({
           id: prop.id,
           x1: prop.x - hw,
@@ -1252,32 +1582,28 @@ export class HotelEngine {
 
     this.state.messSpots.forEach((mess) => {
       const isBedMess = mess.type === 'unmade_bed' || mess.type === 'dirty_sheet';
+      const opacity = isBedMess ? (mess.type === 'dirty_sheet' ? 0.8 : 0.45) : 0.9;
+      // Cached per opacity tier so rebuilds never allocate new materials (D3)
+      let mat = this.messMatCache.get(`dirt${opacity}`);
+      if (!mat) {
+        mat = new THREE.MeshBasicMaterial({
+          map: this.tex.dirtDecal,
+          transparent: true,
+          opacity,
+          depthWrite: false,
+        });
+        this.messMatCache.set(`dirt${opacity}`, mat);
+      }
       const mesh = isBedMess
-        ? new THREE.Mesh(
-            new THREE.PlaneGeometry(1.1, 1.3),
-            new THREE.MeshBasicMaterial({
-              map: this.tex.dirtDecal,
-              transparent: true,
-              opacity: mess.type === 'dirty_sheet' ? 0.8 : 0.45,
-              depthWrite: false,
-            })
-          )
-        : new THREE.Mesh(
-            new THREE.PlaneGeometry(1.15, 1.15),
-            new THREE.MeshBasicMaterial({
-              map: this.tex.dirtDecal,
-              transparent: true,
-              opacity: 0.9,
-              depthWrite: false,
-            })
-          );
+        ? new THREE.Mesh(new THREE.PlaneGeometry(1.1, 1.3), mat)
+        : new THREE.Mesh(new THREE.PlaneGeometry(1.15, 1.15), mat);
       mesh.rotation.x = -Math.PI / 2;
       mesh.position.set(mess.x, isBedMess ? 0.58 : 0.032, mess.z);
       this.messGroup.add(mesh);
 
       const hit = new THREE.Mesh(
         new THREE.BoxGeometry(1.1, isBedMess ? 0.6 : 0.45, 1.1),
-        new THREE.MeshBasicMaterial({ visible: false })
+        getInvisibleMaterial()
       );
       hit.position.set(mess.x, isBedMess ? 0.6 : 0.25, mess.z);
       hit.userData = { targetType: 'mess', targetId: mess.id, roomId: mess.roomId, label: mess.label };
@@ -1302,7 +1628,7 @@ export class HotelEngine {
 
       const hit = new THREE.Mesh(
         new THREE.BoxGeometry(0.95, 0.85, 0.95),
-        new THREE.MeshBasicMaterial({ visible: false })
+        getInvisibleMaterial()
       );
       hit.position.set(box.x, 0.42, box.z);
       hit.userData = { targetType: 'box', targetId: box.id, label: `Kotak: ${box.label}` };
@@ -1545,6 +1871,123 @@ export class HotelEngine {
         return;
       }
 
+      // 5) C2: textiles apply ONTO the bed instead of spawning anonymous boxes
+      if ((box.kind === 'bedsheet' || box.kind === 'pillow_set' || box.kind === 'blanket') && isRoomId(currentZone)) {
+        const bed = this.state.props.find(
+          (p) =>
+            p.roomId === currentZone &&
+            (p.kind === 'bed_single' || p.kind === 'bed_queen' || p.kind === 'bed_bunk') &&
+            !p.broken
+        );
+        if (bed) {
+          bed.freshLinen = true;
+          bed.unmade = false;
+          bed.dirty = false;
+          bed.qualityPoints += box.qualityPoints;
+          const inv = [...this.state.inventory] as GameState['inventory'];
+          inv[slot.index] = { index: slot.index, kind: 'empty', label: 'Kosong' };
+          this.state = { ...this.state, props: [...this.state.props], inventory: inv, activeSlot: 0 };
+          syncRoomStatus(this.state, currentZone);
+          soundEngine.install();
+          this.spawnBurst(bed.x, 0.7, bed.z, 10);
+          this.syncWorldFromState();
+          this.callbacks.onToast({ id: nextUid('t'), text: `${box.label} dipasang pada ${bed.label}!`, tone: 'good' });
+          this.callbacks.onStateChange(this.state);
+          return;
+        }
+        // No usable bed in this room: falls through — visible folded textile on floor
+      }
+
+      // 6) Towel set: stock the bathroom shelf next to the sink (visible towel stack)
+      if (box.kind === 'towel_set' && isRoomId(currentZone)) {
+        const sink = this.state.props.find((p) => p.roomId === currentZone && p.kind === 'sink' && !p.broken);
+        const towelProp: PlacedProp = {
+          id: nextUid('p'),
+          kind: 'towel_stack',
+          label: 'Set Tuala',
+          roomId: currentZone,
+          x: sink ? sink.x + 0.12 : this.playerX,
+          y: sink ? 0.78 : 0,
+          z: sink ? sink.z + 0.14 : this.playerZ,
+          rotY: sink ? sink.rotY : 0,
+          broken: false,
+          dirty: false,
+          qualityPoints: box.qualityPoints,
+          inBathroom: !!sink,
+          movable: false,
+          removable: false,
+        };
+        const inv = [...this.state.inventory] as GameState['inventory'];
+        inv[slot.index] = { index: slot.index, kind: 'empty', label: 'Kosong' };
+        this.state = { ...this.state, props: [...this.state.props, towelProp], inventory: inv, activeSlot: 0 };
+        if (isRoomId(currentZone)) syncRoomStatus(this.state, currentZone);
+        soundEngine.install();
+        this.spawnBurst(towelProp.x, 0.9, towelProp.z, 8);
+        this.syncWorldFromState();
+        this.callbacks.onToast({ id: nextUid('t'), text: `Tuala bersih disediakan!`, tone: 'good' });
+        this.callbacks.onStateChange(this.state);
+        return;
+      }
+
+      // 7) Wall switch plate beside the room door (visible electrical finish)
+      if (box.kind === 'wall_switch' && isRoomId(currentZone)) {
+        const d = DOORS.find((dd) => dd.roomId === currentZone);
+        const z = ROOM_ZONES[currentZone];
+        const switchProp: PlacedProp = {
+          id: nextUid('p'),
+          kind: 'wall_switch',
+          label: 'Suis Dinding',
+          roomId: currentZone,
+          x: d ? d.x + 0.72 : z.x1 + 0.3,
+          y: 1.28,
+          z: d ? d.z - d.swingDir * 0.145 : z.z1 + 0.15,
+          rotY: 0,
+          broken: false,
+          dirty: false,
+          qualityPoints: box.qualityPoints,
+          movable: false,
+          removable: false,
+        };
+        const inv = [...this.state.inventory] as GameState['inventory'];
+        inv[slot.index] = { index: slot.index, kind: 'empty', label: 'Kosong' };
+        this.state = { ...this.state, props: [...this.state.props, switchProp], inventory: inv, activeSlot: 0 };
+        if (isRoomId(currentZone)) syncRoomStatus(this.state, currentZone);
+        soundEngine.install();
+        this.syncWorldFromState();
+        this.callbacks.onToast({ id: nextUid('t'), text: `Suis dinding dipasang.`, tone: 'good' });
+        this.callbacks.onStateChange(this.state);
+        return;
+      }
+
+      // 8) Smoke alarm on the ceiling centre of the room
+      if (box.kind === 'smoke_alarm' && isRoomId(currentZone)) {
+        const z = ROOM_ZONES[currentZone];
+        const alarmProp: PlacedProp = {
+          id: nextUid('p'),
+          kind: 'smoke_alarm',
+          label: 'Penggera Asap',
+          roomId: currentZone,
+          x: (z.x1 + z.x2) / 2,
+          y: BUILDING.wallHeight - 0.15,
+          z: (z.z1 + z.z2) / 2,
+          rotY: 0,
+          broken: false,
+          dirty: false,
+          qualityPoints: box.qualityPoints,
+          movable: false,
+          removable: false,
+        };
+        const inv = [...this.state.inventory] as GameState['inventory'];
+        inv[slot.index] = { index: slot.index, kind: 'empty', label: 'Kosong' };
+        this.state = { ...this.state, props: [...this.state.props, alarmProp], inventory: inv, activeSlot: 0 };
+        if (isRoomId(currentZone)) syncRoomStatus(this.state, currentZone);
+        soundEngine.install();
+        this.syncWorldFromState();
+        this.callbacks.onToast({ id: nextUid('t'), text: `Penggera asap dipasang di siling.`, tone: 'good' });
+        this.callbacks.onStateChange(this.state);
+        return;
+      }
+
       // General unboxing on floor right in front of player!
       this.raycaster.setFromCamera(_centerNdc, this.camera);
       let px = this.playerX - Math.sin(this.yaw) * 1.5;
@@ -1641,7 +2084,8 @@ export class HotelEngine {
       if (door) {
         door.open = !door.open;
         door.targetAngle = door.open ? door.def.swingDir * (Math.PI / 2 - 0.14) : 0;
-        soundEngine.boxPickup();
+        if (door.open) soundEngine.doorOpen();
+        else soundEngine.doorClose();
       }
       return;
     }
@@ -1819,6 +2263,134 @@ export class HotelEngine {
     this.callbacks.onPlayerPose({ x: this.playerX, z: this.playerZ, yaw: this.yaw });
   }
 
+  // ==========================================================================
+  // Guest entities (audit C3 / F-01): a stylised visitor walks in from the
+  // entrance on check-in, idles inside the room during the stay, and walks
+  // back out on check-out. No pathfinding — fixed safe waypoints.
+  // ==========================================================================
+
+  private guestPathFor(roomId: RoomId, dir: 'in' | 'out'): Array<[number, number]> {
+    const d = DOORS.find((dd) => dd.roomId === roomId);
+    const z = ROOM_ZONES[roomId];
+    if (!d) return [[-7.2, 11.4], [-5.1, 4.2]];
+    const hallZ = d.z + (d.swingDir === 1 ? 1.05 : -1.05);
+    const inZ = d.z - (d.swingDir === 1 ? 1.05 : -1.05);
+    const idle: [number, number] =
+      roomId === 'bilik_5' || roomId === 'bilik_6'
+        ? [z.x1 + 2.6, z.z1 + 2.4]
+        : [z.x1 + 2.6, z.z1 + 4.2];
+    const lobbyIn: Array<[number, number]> = [
+      [-7.2, 11.4],
+      [-7.2, 8.2],
+      [-5.1, 4.2],
+      [-3.8, 0.2],
+      [-2.8, -3.5],
+    ];
+    const lobbyOut: Array<[number, number]> = [
+      [-2.8, -3.5],
+      [-3.8, 0.2],
+      [-5.1, 4.2],
+      [-7.2, 8.2],
+      [-7.2, 11.4],
+    ];
+    if (dir === 'in') return [...lobbyIn, [d.x, hallZ], [d.x, inZ], idle];
+    return [idle, [d.x, inZ], [d.x, hallZ], ...lobbyOut];
+  }
+
+  private detectGuestTransitions(): void {
+    const nextStatus = new Map<string, string>();
+    this.state.bookings.forEach((b) => nextStatus.set(b.id, b.status));
+    // Fresh check-in seen through React state → walk the guest in
+    this.state.bookings.forEach((b) => {
+      if (b.status === 'checked_in' && this.prevBookingStatus.get(b.id) !== 'checked_in') {
+        this.spawnGuestWalkIn(b.roomId, b.id);
+      }
+    });
+    // Check-out seen through React state → walk the guest out
+    ROOM_IDS.forEach((rid) => {
+      const now = this.state.rooms[rid].currentGuestId;
+      const prev = this.prevRoomGuest.get(rid) ?? null;
+      if (prev && !now) this.spawnGuestWalkOut(rid);
+      this.prevRoomGuest.set(rid, now);
+    });
+    this.prevBookingStatus = nextStatus;
+  }
+
+  private spawnGuestWalkIn(roomId: RoomId, bookingId: string): void {
+    if (this.guests.some((g) => g.roomId === roomId && g.phase === 'in')) return;
+    const path = this.guestPathFor(roomId, 'in');
+    const group = buildGuest(Math.abs(bookingId.length * 13 + bookingId.charCodeAt(2)) | 0);
+    group.add(createContactShadow(0.34, this.tex.blobShadow));
+    group.position.set(path[0][0], 0, path[0][1]);
+    this.guestsGroup.add(group);
+    this.guests.push({
+      group,
+      path,
+      idx: 1,
+      x: path[0][0],
+      z: path[0][1],
+      phase: 'in',
+      roomId,
+      walk: 0,
+    });
+  }
+
+  private spawnGuestWalkOut(roomId: RoomId): void {
+    this.prevRoomGuest.set(roomId, null);
+    const existing = this.guests.find((g) => g.roomId === roomId && g.phase === 'in');
+    if (existing) {
+      // Convert the in-walking guest to a leaver starting from where they are
+      existing.phase = 'out';
+      existing.path = [[existing.x, existing.z], ...this.guestPathFor(roomId, 'out').slice(1)];
+      existing.idx = 1;
+      return;
+    }
+    const path = this.guestPathFor(roomId, 'out');
+    const group = buildGuest(3);
+    group.add(createContactShadow(0.34, this.tex.blobShadow));
+    group.position.set(path[0][0], 0, path[0][1]);
+    this.guestsGroup.add(group);
+    this.guests.push({
+      group,
+      path,
+      idx: 1,
+      x: path[0][0],
+      z: path[0][1],
+      phase: 'out',
+      roomId,
+      walk: 0,
+    });
+  }
+
+  private updateGuests(dt: number): void {
+    const speed = 2.0;
+    for (let i = this.guests.length - 1; i >= 0; i--) {
+      const g = this.guests[i];
+      if (g.idx >= g.path.length) {
+        if (g.phase === 'in') {
+          // Arrived: idle in the room until check-out converts them
+          continue;
+        }
+        this.guestsGroup.remove(g.group);
+        this.guests.splice(i, 1);
+        continue;
+      }
+      const [tx, tz] = g.path[g.idx];
+      const dx = tx - g.x;
+      const dz = tz - g.z;
+      const dist = Math.hypot(dx, dz);
+      if (dist < 0.14) {
+        g.idx += 1;
+        continue;
+      }
+      g.x += (dx / dist) * speed * dt;
+      g.z += (dz / dist) * speed * dt;
+      g.walk += dt * speed;
+      g.group.rotation.y = Math.atan2(dx, dz);
+      g.group.position.set(g.x, Math.abs(Math.sin(g.walk * 4.4)) * 0.035, g.z);
+    }
+  }
+
   private bindEvents(): void {
     const dom = this.renderer.domElement;
 
@@ -1952,35 +2524,15 @@ export class HotelEngine {
     this.renderer.setSize(w, h);
   }
 
-  private afterDraw(cb: () => void): void {
-    const gl = this.renderer.getContext() as WebGL2RenderingContext;
-    if (!gl || !gl.fenceSync) {
-      this.frameId = window.setTimeout(cb, 80);
-      return;
-    }
-    const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-    gl.flush();
-    const poll = () => {
-      if (this.disposed) {
-        if (sync) gl.deleteSync(sync);
-        return;
-      }
-      const status = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
-      if (status === gl.UNSIGNALED) {
-        this.frameId = window.setTimeout(poll, 6);
-      } else {
-        if (sync) gl.deleteSync(sync);
-        this.frameId = window.setTimeout(cb, 80);
-      }
-    };
-    this.frameId = window.setTimeout(poll, 6);
-  }
-
   private updateSimulation(dt: number): void {
-    // Animate hinged doors smoothly
+    // Animate hinged doors smoothly + derive this frame's closed-door colliders
+    // (DOOR-1: closed leaves now join the collision world; open leaves vanish)
+    this.doorObstacleScratch.length = 0;
     for (const d of this.doors) {
       d.currentAngle = THREE.MathUtils.damp(d.currentAngle, d.targetAngle, 7.5, dt);
       d.pivot.rotation.y = d.currentAngle;
+      const ob = computeDoorObstacle(d.def, d.currentAngle);
+      if (ob) this.doorObstacleScratch.push(ob);
     }
 
     // Update particle pool
@@ -2037,6 +2589,10 @@ export class HotelEngine {
 
     moveF += this.touchMove.y;
     moveR += this.touchMove.x;
+    if (this.devFreeze) {
+      moveF = 0;
+      moveR = 0;
+    }
 
     const len = Math.hypot(moveF, moveR);
     if (len > 1) {
@@ -2049,7 +2605,19 @@ export class HotelEngine {
       _right.crossVectors(_forward, _up).normalize();
       const dx = (_forward.x * moveF + _right.x * moveR) * WALK_SPEED * dt;
       const dz = (_forward.z * moveF + _right.z * moveR) * WALK_SPEED * dt;
-      const resolved = resolvePlayerCollision(this.playerX + dx, this.playerZ + dz, 0.34, this.dynamicObstacles);
+      if (this.devNoclip) {
+        // Dev inspection mode: bypass collision entirely (visual sweep tool)
+        this.playerX += dx;
+        this.playerZ += dz;
+        this.walkDistance += Math.hypot(dx, dz);
+      } else {
+      const resolved = resolvePlayerCollision(
+        this.playerX + dx,
+        this.playerZ + dz,
+        PLAYER_RADIUS,
+        this.dynamicObstacles,
+        this.doorObstacleScratch
+      );
       const stepDist = Math.hypot(resolved.x - this.playerX, resolved.z - this.playerZ);
       this.playerX = resolved.x;
       this.playerZ = resolved.z;
@@ -2059,11 +2627,27 @@ export class HotelEngine {
         const z = getRoomAt(this.playerX, this.playerZ);
         soundEngine.footstep(z === 'lobi' || z === 'laluan_atas' || z === 'laluan_bawah');
       }
+      }
     }
 
     const bobY = len > 0.05 ? Math.sin(this.walkDistance * 3.4) * 0.032 : 0;
     this.camera.position.set(this.playerX, EYE_HEIGHT + bobY, this.playerZ);
     this.camera.rotation.set(this.pitch, this.yaw, 0, 'YXZ');
+
+    // Guest entities walk their check-in / check-out paths (F-01)
+    this.updateGuests(dt);
+
+    // C4: ambient room-tone bed follows the player's zone
+    const ambZone = getRoomAt(this.playerX, this.playerZ);
+    const ambKind =
+      ambZone === 'lobi'
+        ? 'lobby'
+        : isRoomId(ambZone)
+        ? 'room'
+        : ambZone === 'bilik_air_lobi' || ambZone === 'stor' || ambZone === 'tempat_kotak'
+        ? 'room'
+        : 'corridor';
+    soundEngine.setAmbience(ambKind);
 
     // Raycast interaction prompt (throttled ~15Hz for efficiency)
     const now = performance.now();
@@ -2119,6 +2703,7 @@ export class HotelEngine {
         if (bk.remainingSeconds <= 0) {
           const out = performCheckOut(this.state, rid);
           soundEngine.bell();
+          this.spawnGuestWalkOut(rid);
           this.callbacks.onToast({
             id: nextUid('t'),
             text: out.message,
@@ -2144,6 +2729,21 @@ export class HotelEngine {
         }
       }
 
+      // C5: day cycle — every 90 s of play advances the hotel day and charges
+      // utilities for each operational room (advanceDay in rules.ts).
+      this.dayAccum += elapsed;
+      if (this.dayAccum >= 90) {
+        this.dayAccum = 0;
+        const res = advanceDay(this.state);
+        soundEngine.cash();
+        this.callbacks.onToast({
+          id: nextUid('t'),
+          text: `Hari ${res.day}: utiliti & penyelenggaraan -RM ${res.upkeep}`,
+          tone: res.upkeep > 0 ? 'warn' : 'info',
+        });
+        changed = true;
+      }
+
       if (changed) {
         this.state = { ...this.state };
         this.callbacks.onStateChange(this.state);
@@ -2156,16 +2756,10 @@ export class HotelEngine {
   private tick = (): void => {
     if (this.disposed) return;
 
-    if (this.isSoftwareGl) {
-      const now = performance.now();
-      const dt = Math.min(0.05, Math.max(0.001, (now - this.lastTime) / 1000));
-      this.lastTime = now;
-      this.updateSimulation(dt);
-      this.renderer.render(this.scene, this.camera);
-      this.afterDraw(this.tick);
-      return;
-    }
-
+    // D2 fix: the old software-GL path gated frames on fenceSync + a fixed 80 ms
+    // timer, which collapsed to ~12.5 FPS (or worse) when the fence only
+    // signalled on compositor activity. Both paths now use the same rAF +
+    // accumulated-time loop; SwiftShader simply runs it slower.
     this.frameId = requestAnimationFrame(this.tick);
     const now = performance.now();
     // Section 10: Cap frame rate at 60 FPS for steady mobile thermals & smoothness
@@ -2185,10 +2779,13 @@ export class HotelEngine {
     window.clearTimeout(this.frameId);
     this.unbindEvents();
     this.resizeObserver.disconnect();
+    soundEngine.stopAmbience();
     this.tex.dispose();
     this.bilik1ClonedTex.forEach((t) => t.dispose());
     this.bilik1PBR?.dispose();
     this.envRT?.dispose();
+    disposeSharedModelAssets();
+    disposeMergedPropCache();
     this.renderer.dispose();
     if (this.renderer.domElement.parentNode === this.container) {
       this.container.removeChild(this.renderer.domElement);
