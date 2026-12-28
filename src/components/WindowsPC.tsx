@@ -23,6 +23,7 @@ import {
 } from '../game/rules';
 import { soundEngine } from '../game/audio';
 import type { GameState, RoomId, ShopCategory } from '../game/types';
+import { ModelPreview3D } from './ModelPreview3D';
 
 type WinApp = 'harga' | 'gambar' | 'booking' | 'beli';
 
@@ -32,8 +33,15 @@ interface WindowsPCProps {
   onExitPC: () => void;
 }
 
+const APP_ICON_SRC: Record<WinApp, string> = {
+  harga: '/assets/os-icons/harga.png',
+  gambar: '/assets/os-icons/gambar.png',
+  booking: '/assets/os-icons/booking.png',
+  beli: '/assets/os-icons/beli.png',
+};
+
 export function WindowsPC({ state, onUpdateState, onExitPC }: WindowsPCProps) {
-  const [activeApp, setActiveApp] = useState<WinApp>('harga');
+  const [activeApp, setActiveApp] = useState<WinApp | null>('harga');
   const [startOpen, setStartOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState<ShopCategory>('katil');
   const [selectedRoomForPhoto, setSelectedRoomForPhoto] = useState<RoomId>('bilik_1');
@@ -174,13 +182,24 @@ export function WindowsPC({ state, onUpdateState, onExitPC }: WindowsPCProps) {
     beli: { title: 'Kedai Online', icon: ShoppingCart },
   };
 
-  const CurrentIcon = appMeta[activeApp].icon;
+  const handleCloseWindow = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setActiveApp(null);
+  };
+
+  const handleOpenApp = (app: WinApp) => {
+    setActiveApp(app);
+    setStartOpen(false);
+  };
 
   return (
     <div
-      className="fixed inset-0 z-40 flex flex-col overflow-hidden pointer-events-auto"
+      className="fixed inset-0 z-40 flex flex-col overflow-hidden pointer-events-auto select-none"
       style={{
-        background: 'linear-gradient(135deg, #0b4f8c 0%, #116ec2 48%, #0a3c6b 100%)',
+        background: 'radial-gradient(circle at 20% 15%, #243447 0%, #16202e 55%, #0f172a 100%)',
+      }}
+      onClick={() => {
+        if (startOpen) setStartOpen(false);
       }}
     >
       {/* Desktop Workspace */}
@@ -189,59 +208,68 @@ export function WindowsPC({ state, onUpdateState, onExitPC }: WindowsPCProps) {
         <div className="flex sm:flex-col gap-2 sm:w-24 shrink-0 overflow-x-auto">
           {(
             [
-              { id: 'harga', label: 'Harga & Bilik', icon: SlidersHorizontal },
-              { id: 'gambar', label: 'Gambar Bilik', icon: Camera },
-              { id: 'booking', label: 'Booking', icon: CalendarCheck },
-              { id: 'beli', label: 'Beli Barang', icon: ShoppingCart },
+              { id: 'harga', label: 'Harga & Bilik' },
+              { id: 'gambar', label: 'Gambar Bilik' },
+              { id: 'booking', label: 'Booking' },
+              { id: 'beli', label: 'Beli Barang' },
             ] as const
           ).map((sc) => {
-            const Icon = sc.icon;
             const active = activeApp === sc.id;
             return (
               <button
                 key={sc.id}
                 type="button"
-                onClick={() => {
-                  setActiveApp(sc.id);
-                  setStartOpen(false);
+                onClick={(e) => {
+                  e.stopPropagation();
+                  handleOpenApp(sc.id);
                 }}
-                className={`flex flex-col items-center justify-center gap-1 p-2 rounded text-white text-[11px] font-medium shrink-0 cursor-pointer transition-colors ${
-                  active ? 'bg-white/25 border border-white/40' : 'hover:bg-white/15 border border-transparent'
+                className={`flex flex-col items-center justify-center gap-1.5 p-2 rounded-md text-slate-100 text-[11px] font-medium shrink-0 cursor-pointer transition-colors ${
+                  active ? 'bg-cyan-500/20 border border-cyan-400/50' : 'hover:bg-white/10 border border-transparent'
                 }`}
               >
-                <div className="w-9 h-9 rounded bg-white/90 text-[#0f6cbd] flex items-center justify-center shadow">
-                  <Icon className="w-5 h-5" />
-                </div>
+                <img
+                  src={APP_ICON_SRC[sc.id]}
+                  alt={sc.label}
+                  className="w-10 h-10 rounded-lg object-cover shadow-md"
+                />
                 <span className="leading-tight text-center drop-shadow whitespace-nowrap">{sc.label}</span>
               </button>
             );
           })}
         </div>
 
-        {/* Active Windows 10 Application Window */}
-        <div className="flex-1 flex flex-col min-h-0 bg-white text-slate-900 shadow-2xl border border-slate-400 overflow-hidden">
-          {/* Win10 Titlebar */}
-          <div className="h-9 bg-[#0f6cbd] text-white flex items-center justify-between px-3 shrink-0">
+        {/* Active Desktop Application Window (null = desktop only) */}
+        {activeApp !== null && (
+        <div
+          className="flex-1 flex flex-col min-h-0 bg-[#f8fafc] text-slate-900 shadow-2xl border border-slate-500/60 rounded-t-md overflow-hidden"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {/* Desktop OS Titlebar */}
+          <div className="h-10 bg-[#1e293b] text-slate-100 flex items-center justify-between px-3 shrink-0 border-b border-slate-700">
             <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold">
-              <CurrentIcon className="w-4 h-4" />
+              <img
+                src={APP_ICON_SRC[activeApp]}
+                alt={appMeta[activeApp].title}
+                className="w-5 h-5 rounded object-cover"
+              />
               <span>{appMeta[activeApp].title}</span>
-              <span className="text-sky-200 font-normal">·</span>
-              <span className="font-mono-num text-emerald-200 font-semibold">
+              <span className="text-slate-500 font-normal">·</span>
+              <span className="font-mono-num text-emerald-300 font-semibold">
                 RM {state.money}
               </span>
-              <span className="text-sky-200 font-normal">·</span>
-              <span className="font-mono-num text-amber-200">
+              <span className="text-slate-500 font-normal">·</span>
+              <span className="font-mono-num text-amber-300">
                 ★ {state.averageRating.toFixed(1)}
               </span>
             </div>
             <button
               type="button"
-              onClick={onExitPC}
-              aria-label="Tutup PC"
-              className="h-9 px-3 -mr-3 hover:bg-red-600 text-white flex items-center gap-1 text-xs font-medium transition-colors cursor-pointer"
+              onClick={handleCloseWindow}
+              aria-label="Tutup Tetingkap"
+              title="Tutup Tetingkap"
+              className="h-10 px-3.5 -mr-3 hover:bg-red-600 text-slate-200 hover:text-white flex items-center justify-center transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
-              <span className="hidden sm:inline">Keluar</span>
             </button>
           </div>
 
@@ -607,34 +635,37 @@ export function WindowsPC({ state, onUpdateState, onExitPC }: WindowsPCProps) {
                     return (
                       <div
                         key={item.id}
-                        className="bg-white border border-slate-200 p-3.5 flex flex-col gap-2"
+                        className="bg-white border border-slate-200 overflow-hidden flex flex-col"
                       >
-                        <div className="flex items-start justify-between gap-2">
-                          <div>
-                            <h3 className="font-bold text-sm text-slate-900">
-                              {item.name}
-                            </h3>
-                            <div className="text-[11px] text-slate-500">
-                              Saiz kotak: {item.boxSize === 'large' ? 'Besar' : item.boxSize === 'medium' ? 'Sederhana' : 'Kecil'} · +{item.qualityPoints} Point Kualiti
+                        <ModelPreview3D itemId={item.id} />
+                        <div className="p-3.5 flex flex-col gap-2 flex-1">
+                          <div className="flex items-start justify-between gap-2">
+                            <div>
+                              <h3 className="font-bold text-sm text-slate-900">
+                                {item.name}
+                              </h3>
+                              <div className="text-[11px] text-slate-500">
+                                Saiz kotak: {item.boxSize === 'large' ? 'Besar' : item.boxSize === 'medium' ? 'Sederhana' : 'Kecil'} · +{item.qualityPoints} Point Kualiti
+                              </div>
+                            </div>
+                            <div className="font-mono-num text-sm font-bold text-emerald-700 whitespace-nowrap">
+                              RM {item.price}
                             </div>
                           </div>
-                          <div className="font-mono-num text-sm font-bold text-emerald-700 whitespace-nowrap">
-                            RM {item.price}
-                          </div>
+                          <p className="text-xs text-slate-600">{item.description}</p>
+                          <button
+                            type="button"
+                            onClick={() => handleBuyItem(item.id)}
+                            disabled={!canAfford}
+                            className={`mt-auto w-full py-2 text-xs font-semibold transition-colors cursor-pointer ${
+                              canAfford
+                                ? 'bg-[#0e7490] hover:bg-[#0c627a] text-white'
+                                : 'bg-slate-200 text-slate-500 cursor-not-allowed'
+                            }`}
+                          >
+                            {canAfford ? `Beli (RM ${item.price})` : 'Duit Tidak Cukup'}
+                          </button>
                         </div>
-                        <p className="text-xs text-slate-600">{item.description}</p>
-                        <button
-                          type="button"
-                          onClick={() => handleBuyItem(item.id)}
-                          disabled={!canAfford}
-                          className={`mt-auto w-full py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                            canAfford
-                              ? 'bg-[#0f6cbd] hover:bg-[#0c5aa0] text-white'
-                              : 'bg-slate-200 text-slate-500 cursor-not-allowed'
-                          }`}
-                        >
-                          {canAfford ? `Beli (RM ${item.price})` : 'Duit Tidak Cukup'}
-                        </button>
                       </div>
                     );
                   })}
@@ -643,76 +674,71 @@ export function WindowsPC({ state, onUpdateState, onExitPC }: WindowsPCProps) {
             )}
           </div>
         </div>
+        )}
       </div>
 
       {/* Start Menu popup */}
       {startOpen && (
         <div
-          className="fixed bottom-11 left-0 w-64 bg-[#1f2937] text-white border-t border-r border-slate-600 shadow-2xl p-3 space-y-1 z-50"
+          className="fixed bottom-11 left-0 w-64 bg-[#1e293b] text-slate-100 border-t border-r border-slate-600 shadow-2xl p-3 space-y-1 z-50"
+          onClick={(e) => e.stopPropagation()}
         >
           <div className="text-xs font-semibold text-slate-300 px-2 pb-1.5 border-b border-slate-700">
             Hotel Pengurus OS
           </div>
-          {(Object.keys(appMeta) as WinApp[]).map((k) => {
-            const Icon = appMeta[k].icon;
-            return (
-              <button
-                key={k}
-                type="button"
-                onClick={() => {
-                  setActiveApp(k);
-                  setStartOpen(false);
-                }}
-                className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs hover:bg-white/10 text-left cursor-pointer"
-              >
-                <Icon className="w-4 h-4 text-sky-300" />
-                <span>{appMeta[k].title}</span>
-              </button>
-            );
-          })}
+          {(Object.keys(appMeta) as WinApp[]).map((k) => (
+            <button
+              key={k}
+              type="button"
+              onClick={() => handleOpenApp(k)}
+              className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs hover:bg-white/10 text-left cursor-pointer rounded"
+            >
+              <img src={APP_ICON_SRC[k]} alt={appMeta[k].title} className="w-5 h-5 rounded object-cover" />
+              <span>{appMeta[k].title}</span>
+            </button>
+          ))}
           <button
             type="button"
             onClick={onExitPC}
-            className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs hover:bg-red-600/80 text-left mt-2 border-t border-slate-700 cursor-pointer"
+            className="w-full flex items-center gap-2.5 px-2.5 py-2 text-xs hover:bg-red-600/80 text-left mt-2 border-t border-slate-700 cursor-pointer rounded"
           >
-            <Power className="w-4 h-4" />
+            <img src="/assets/os-icons/power.png" alt="Power" className="w-5 h-5 rounded object-cover" />
             <span>Kembali ke Paparan 3D</span>
           </button>
         </div>
       )}
 
-      {/* Windows 10 Taskbar */}
-      <div className="h-11 bg-[#111827] text-white flex items-center justify-between px-1 shrink-0 border-t border-slate-700">
+      {/* Desktop OS Taskbar */}
+      <div
+        className="h-11 bg-[#0f172a] text-slate-100 flex items-center justify-between px-1 shrink-0 border-t border-slate-700"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="flex items-center gap-1">
           <button
             type="button"
             aria-label="Menu Mula"
             onClick={() => setStartOpen((v) => !v)}
-            className="h-9 w-11 flex items-center justify-center hover:bg-white/15 cursor-pointer"
+            className="h-9 w-11 flex items-center justify-center hover:bg-white/15 cursor-pointer rounded"
           >
-            <svg viewBox="0 0 24 24" className="w-5 h-5 fill-sky-400" aria-hidden="true">
+            <svg viewBox="0 0 24 24" className="w-5 h-5 fill-cyan-400" aria-hidden="true">
               <path d="M2 4.5 10.5 3.3v8H2v-6.8zm9.6-1.4L22 1.6v9.7H11.6V3.1zM2 12.6h8.5v8L2 19.4v-6.8zm9.6 0H22v9.7l-10.4-1.5v-8.2z" />
             </svg>
           </button>
 
           {(Object.keys(appMeta) as WinApp[]).map((k) => {
-            const Icon = appMeta[k].icon;
             const active = activeApp === k;
             return (
               <button
                 key={k}
                 type="button"
-                onClick={() => {
-                  setActiveApp(k);
-                  setStartOpen(false);
-                }}
-                className={`h-9 px-2.5 flex items-center gap-1.5 text-xs border-b-2 cursor-pointer ${
+                onClick={() => handleOpenApp(k)}
+                className={`h-9 px-2.5 flex items-center gap-1.5 text-xs border-b-2 cursor-pointer transition-colors ${
                   active
-                    ? 'bg-white/15 border-sky-400 text-white'
+                    ? 'bg-white/15 border-cyan-400 text-white'
                     : 'border-transparent text-slate-300 hover:bg-white/10'
                 }`}
               >
-                <Icon className="w-4 h-4" />
+                <img src={APP_ICON_SRC[k]} alt={appMeta[k].title} className="w-5 h-5 rounded object-cover" />
                 <span className="hidden md:inline whitespace-nowrap">{appMeta[k].title}</span>
               </button>
             );
