@@ -14,6 +14,8 @@ on:
       - '.github/workflows/hotel3d-visual-qa.yml'
       - 'tests/visual-qa/**'
       - 'src/game/qaTargets.ts'
+      - 'src/game/HotelEngine.ts'
+      - 'public/assets/models/**'
       - 'tools/asset-foundry/visual_qa/**'
 
 permissions:

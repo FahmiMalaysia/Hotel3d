@@ -93,38 +93,53 @@ def build_model(registry: MaterialRegistry) -> trimesh.Scene:
         leg = loft(leg_rings, cap_ends=True, uv_scale=2.0)
         _add(scene, f"leg_{tag}", apply_transform(leg, position=(sx, 0.0, 0.0)), m_trousers)
 
-    # 3. Pelvis & lofted tailored blazer torso
+    # 3. Pelvis, leather belt & lofted tailored blazer torso
+    m_belt = registry.register(
+        "leather_belt", preset="leather", base_color=(32, 24, 18, 255), roughness=0.35, metallic=0.08
+    )
+    m_brass = registry.register(
+        "brass_buckle", preset="metal", base_color=(196, 162, 88, 255), roughness=0.28, metallic=0.85
+    )
+
     pelvis = loft(
         [
-            _oval_ring(0.165, 0.105, 0.845),
-            _oval_ring(0.172, 0.112, 0.945),
-            _oval_ring(0.158, 0.102, 1.030),
+            _oval_ring(0.162, 0.102, 0.845),
+            _oval_ring(0.164, 0.104, 0.945),
+            _oval_ring(0.156, 0.098, 1.020),
         ],
         cap_ends=True,
     )
     _add(scene, "pelvis_trousers", pelvis, m_trousers)
 
+    # Belt & buckle covering torso-to-pelvis seam cleanly
+    belt = loft([_oval_ring(0.162, 0.104, 0.985), _oval_ring(0.162, 0.104, 1.025)], cap_ends=True)
+    _add(scene, "waist_belt", belt, m_belt)
+    buckle = beveled_box([0.044, 0.036, 0.016], bevel=0.004, segments=1)
+    _add(scene, "belt_buckle", apply_transform(buckle, position=(0.0, 1.005, 0.108)), m_brass)
+
     torso = loft(
         [
-            _oval_ring(0.165, 0.106, 0.960),
-            _oval_ring(0.155, 0.102, 1.090),  # waist
-            _oval_ring(0.186, 0.122, 1.255),  # ribcage
-            _oval_ring(0.205, 0.118, 1.385),  # chest / shoulders
-            _oval_ring(0.115, 0.085, 1.440),  # clavicle base
+            _oval_ring(0.160, 0.104, 0.995),
+            _oval_ring(0.155, 0.102, 1.095),  # waist
+            _oval_ring(0.186, 0.120, 1.255),  # ribcage
+            _oval_ring(0.214, 0.118, 1.388),  # tailored shoulders
+            _oval_ring(0.118, 0.086, 1.442),  # clavicle base
         ],
         cap_ends=True,
         uv_scale=1.6,
     )
     _add(scene, "blazer_torso", torso, m_blazer)
 
-    # White shirt V-front & burgundy tie (pulled forward cleanly in front of blazer chest)
-    shirt = sculpted_cushion([0.108, 0.24, 0.032], segments=(12, 8), roundness=0.25)
-    _add(scene, "shirt_front", apply_transform(shirt, position=(0.0, 1.31, 0.116)), m_shirt)
+    # White shirt V-front & burgundy tie with knot
+    shirt = sculpted_cushion([0.088, 0.22, 0.026], segments=(12, 8), roundness=0.22)
+    _add(scene, "shirt_front", apply_transform(shirt, position=(0.0, 1.32, 0.115)), m_shirt)
+    tie_knot = sculpted_cushion([0.028, 0.026, 0.018], segments=(8, 6), roundness=0.4)
+    _add(scene, "tie_knot", apply_transform(tie_knot, position=(0.0, 1.415, 0.128)), m_tie)
     tie = loft(
         [
-            _oval_ring(0.022, 0.008, 1.15, z_off=0.136, segs=10),
-            _oval_ring(0.016, 0.008, 1.32, z_off=0.136, segs=10),
-            _oval_ring(0.020, 0.012, 1.40, z_off=0.126, segs=10),
+            _oval_ring(0.020, 0.007, 1.16, z_off=0.132, segs=10),
+            _oval_ring(0.014, 0.007, 1.33, z_off=0.132, segs=10),
+            _oval_ring(0.012, 0.009, 1.405, z_off=0.128, segs=10),
         ],
         cap_ends=True,
     )
@@ -160,47 +175,61 @@ def build_model(registry: MaterialRegistry) -> trimesh.Scene:
     )
     _add(scene, "head_skull", head, m_skin)
 
-    # Brow ridge
-    brow = sculpted_cushion([0.118, 0.022, 0.032], segments=(12, 6), roundness=0.45)
-    _add(scene, "brow_ridge", apply_transform(brow, position=(0.0, 1.652, 0.082)), m_skin)
+    # Separate dark sculpted eyebrows (replacing flat skin brow bar)
+    for sx, tag in [(-0.029, "l"), (0.029, "r")]:
+        eb = sweep_tube(
+            [
+                [sx - 0.016, 1.653, 0.084],
+                [sx, 1.658, 0.089],
+                [sx + 0.016, 1.654, 0.084],
+            ],
+            radius=[0.0042, 0.0052, 0.0038],
+            segments=8,
+        )
+        _add(scene, f"eyebrow_{tag}", eb, m_hair)
 
-    # Eyes (eyeballs + dark irises + contoured eyelids)
-    for sx, tag in [(-0.031, "l"), (0.031, "r")]:
-        eye = sculpted_cushion([0.024, 0.022, 0.022], segments=(12, 8), roundness=0.85)
+    # Eyes (closer, natural iris size & upper eyelids)
+    for sx, tag in [(-0.028, "l"), (0.028, "r")]:
+        eye = sculpted_cushion([0.024, 0.020, 0.020], segments=(12, 8), roundness=0.85)
         _add(scene, f"eyeball_{tag}", apply_transform(eye, position=(sx, 1.632, 0.082)), m_eye_white)
-        iris = sculpted_cushion([0.011, 0.011, 0.008], segments=(10, 6), roundness=0.85)
-        _add(scene, f"iris_{tag}", apply_transform(iris, position=(sx, 1.632, 0.093)), m_eye_iris)
-        lid = sculpted_cushion([0.028, 0.008, 0.016], segments=(10, 6), roundness=0.5)
-        _add(scene, f"eyelid_upper_{tag}", apply_transform(lid, position=(sx, 1.643, 0.085)), m_skin)
+        iris = sculpted_cushion([0.013, 0.013, 0.008], segments=(10, 6), roundness=0.85)
+        _add(scene, f"iris_{tag}", apply_transform(iris, position=(sx, 1.632, 0.092)), m_eye_iris)
+        lid = sculpted_cushion([0.027, 0.007, 0.015], segments=(10, 6), roundness=0.5)
+        _add(scene, f"eyelid_upper_{tag}", apply_transform(lid, position=(sx, 1.642, 0.085)), m_skin)
 
-    # Nose (bridge, tip, left/right wings)
-    nose_bridge = sweep_tube([[0.0, 1.644, 0.088], [0.0, 1.615, 0.104], [0.0, 1.596, 0.112]], radius=[0.009, 0.010, 0.013], segments=10)
+    # Nose (softer, natural bridge & tip)
+    nose_bridge = sweep_tube([[0.0, 1.642, 0.087], [0.0, 1.616, 0.100], [0.0, 1.599, 0.106]], radius=[0.008, 0.009, 0.011], segments=10)
     _add(scene, "nose_bridge_tip", nose_bridge, m_skin)
-    for sx, tag in [(-0.012, "l"), (0.012, "r")]:
-        wing = sculpted_cushion([0.013, 0.012, 0.016], segments=(8, 6), roundness=0.6)
-        _add(scene, f"nose_wing_{tag}", apply_transform(wing, position=(sx, 1.594, 0.100)), m_skin)
+    for sx, tag in [(-0.010, "l"), (0.010, "r")]:
+        wing = sculpted_cushion([0.011, 0.010, 0.013], segments=(8, 6), roundness=0.6)
+        _add(scene, f"nose_wing_{tag}", apply_transform(wing, position=(sx, 1.597, 0.097)), m_skin)
 
-    # Upper & lower lips + chin
-    u_lip = sculpted_cushion([0.048, 0.012, 0.016], segments=(12, 6), roundness=0.55)
-    _add(scene, "lip_upper", apply_transform(u_lip, position=(0.0, 1.572, 0.090)), m_lip)
-    l_lip = sculpted_cushion([0.044, 0.012, 0.016], segments=(12, 6), roundness=0.55)
-    _add(scene, "lip_lower", apply_transform(l_lip, position=(0.0, 1.559, 0.088)), m_lip)
+    # Soft natural lips (closer together, gentle curve)
+    u_lip = sculpted_cushion([0.040, 0.009, 0.014], segments=(12, 6), roundness=0.65)
+    _add(scene, "lip_upper", apply_transform(u_lip, position=(0.0, 1.572, 0.089)), m_lip)
+    l_lip = sculpted_cushion([0.036, 0.009, 0.014], segments=(12, 6), roundness=0.65)
+    _add(scene, "lip_lower", apply_transform(l_lip, position=(0.0, 1.564, 0.088)), m_lip)
 
     # Ears
     for sx, tag in [(-0.086, "l"), (0.086, "r")]:
-        ear = sculpted_cushion([0.018, 0.056, 0.032], segments=(10, 8), roundness=0.45)
+        ear = sculpted_cushion([0.016, 0.052, 0.028], segments=(10, 8), roundness=0.5)
         _add(scene, f"ear_{tag}", apply_transform(ear, position=(sx, 1.622, 0.002)), m_skin)
 
-    # Layered short hair volume (smoother rounded crown)
-    hair_top = sculpted_cushion([0.172, 0.088, 0.198], segments=(18, 12), roundness=0.72)
-    _add(scene, "hair_crown", apply_transform(hair_top, position=(0.0, 1.720, -0.008)), m_hair)
-    hair_back = sculpted_cushion([0.168, 0.125, 0.088], segments=(14, 10), roundness=0.58)
-    _add(scene, "hair_back", apply_transform(hair_back, position=(0.0, 1.648, -0.068)), m_hair)
+    # Natural fitted short hair volume (lower crown + temples + fringe)
+    hair_top = sculpted_cushion([0.178, 0.092, 0.204], segments=(20, 14), roundness=0.78)
+    _add(scene, "hair_crown", apply_transform(hair_top, position=(0.0, 1.702, -0.006)), m_hair)
+    hair_fringe = sculpted_cushion([0.148, 0.034, 0.052], segments=(14, 8), roundness=0.65)
+    _add(scene, "hair_fringe", apply_transform(hair_fringe, position=(0.0, 1.688, 0.072)), m_hair)
+    hair_back = sculpted_cushion([0.172, 0.132, 0.092], segments=(16, 12), roundness=0.62)
+    _add(scene, "hair_back", apply_transform(hair_back, position=(0.0, 1.640, -0.068)), m_hair)
+    for sx, tag in [(-0.079, "l"), (0.079, "r")]:
+        side_hair = sculpted_cushion([0.022, 0.078, 0.068], segments=(10, 8), roundness=0.55)
+        _add(scene, f"hair_side_{tag}", apply_transform(side_hair, position=(sx, 1.662, 0.018)), m_hair)
 
-    # 6. Arms, rounded shoulder caps & Articulated 5-Finger Hands (A-pose)
+    # 6. Arms, tucked tailored blazer shoulders & Articulated 5-Finger Hands (A-pose)
     for side, tag in [(-1.0, "l"), (1.0, "r")]:
-        sh_cap = sculpted_cushion([0.115, 0.115, 0.115], segments=(12, 8), roundness=0.82)
-        _add(scene, f"shoulder_cap_{tag}", apply_transform(sh_cap, position=(side * 0.192, 1.372, 0.0)), m_blazer)
+        sh_cap = sculpted_cushion([0.092, 0.078, 0.102], segments=(14, 10), roundness=0.78)
+        _add(scene, f"shoulder_cap_{tag}", apply_transform(sh_cap, position=(side * 0.188, 1.376, 0.0)), m_blazer)
         arm_pts = [
             [side * 0.196, 1.370, 0.0],
             [side * 0.242, 1.240, -0.010],

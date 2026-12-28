@@ -2383,7 +2383,7 @@ export class HotelEngine {
       case 'counter_pc':
         return this.counterPcGroup;
       case 'aircond':
-        return this.roomAircondGroup.get(1) ?? null;
+        return this.roomAircondGroup.values().next().value ?? null;
       case 'shower': {
         let found: THREE.Object3D | null = null;
         this.scene.traverse((obj) => {

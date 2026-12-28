@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "hashAlgorithm": "sha256",
   "assetCount": 20,
-  "totalBytes": 11000511,
+  "totalBytes": 11028131,
   "assets": {
     "models/aircond.glb": {
       "path": "models/aircond.glb",
@@ -56,8 +56,8 @@
     "models/human_character.glb": {
       "path": "models/human_character.glb",
       "url": "/assets/models/human_character.glb",
-      "sizeBytes": 141020,
-      "sha256": "69e8df0cea8685dddd6d2ea079d423a9f432870f74b35480e314545464b7972c",
+      "sizeBytes": 168640,
+      "sha256": "ebd9fd03bce9f1878576be0c6144de4cd1437177a582a6610b46bd551da7504e",
       "mimeType": "model/gltf-binary"
     },
     "models/mirror.glb": {
