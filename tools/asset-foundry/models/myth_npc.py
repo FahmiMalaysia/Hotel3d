@@ -47,7 +47,7 @@ HORN = (0.74, 0.63, 0.44)
 HORN_TIP = (0.52, 0.42, 0.28)
 MOSS = (0.24, 0.42, 0.20)
 MOSS_DARK = (0.15, 0.28, 0.12)
-EYE_WHITE = (0.85, 0.86, 0.80)
+EYE_WHITE = (0.95, 0.96, 0.92)
 IRIS = (0.90, 0.44, 0.04)
 IRIS_RIM = (0.40, 0.19, 0.03)
 PUPIL = (0.02, 0.015, 0.015)
@@ -69,8 +69,8 @@ def srgb_to_linear(c: Sequence[float]) -> np.ndarray:
 # The game renders with ACES filmic tone mapping, which lifts and desaturates
 # mid-tones. Swatches are therefore pre-compensated so the creature keeps its
 # saturation in-engine instead of turning into a pastel blob.
-GAME_SATURATION = 1.44
-GAME_EXPOSURE = 0.78
+GAME_SATURATION = 1.70
+GAME_EXPOSURE = 0.52
 
 
 def pal(c: Sequence[float]) -> np.ndarray:
