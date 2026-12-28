@@ -4,11 +4,11 @@
   "glb": "tools/asset-foundry/out/foundry_v2/sink.glb",
   "qa": {
     "meshCount": 19,
-    "totalVertices": 1702,
-    "totalTriangles": 3260,
+    "totalVertices": 1836,
+    "totalTriangles": 3528,
     "dimensionsM": [
       0.66,
-      0.9545,
+      1.008,
       0.5214
     ],
     "boundingBoxMin": [
@@ -18,7 +18,7 @@
     ],
     "boundingBoxMax": [
       0.33,
-      0.9545,
+      1.008,
       0.2714
     ],
     "groundedAtY0": true,
@@ -37,8 +37,8 @@
       "brushed_chrome",
       "drain_interior"
     ],
-    "glbSizeBytes": 233832,
-    "glbSizeKB": 228.35,
+    "glbSizeBytes": 239744,
+    "glbSizeKB": 234.12,
     "parts": [
       {
         "name": "vanity_cabinet",
@@ -180,38 +180,38 @@
       },
       {
         "name": "ceramic_basin",
-        "vertices": 290,
-        "triangles": 576,
+        "vertices": 330,
+        "triangles": 656,
         "material": "porcelain_basin",
         "hasUV": true,
         "duplicateVerts": 5,
         "dimensionsM": [
-          0.444,
-          0.1581,
-          0.444
+          0.396,
+          0.1575,
+          0.396
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.003366,
+        "signedVolume": 0.002739,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
-        "frontFacingPct": 55.06,
-        "inwardFacingPct": 44.94,
+        "frontFacingPct": 54.99,
+        "inwardFacingPct": 45.01,
         "orientationStatus": "ok",
         "doubleSided": false
       },
       {
         "name": "basin_floor",
-        "vertices": 52,
-        "triangles": 96,
+        "vertices": 60,
+        "triangles": 112,
         "material": "porcelain_basin",
         "hasUV": true,
         "duplicateVerts": 2,
         "dimensionsM": [
-          0.23,
+          0.22,
           0.012,
-          0.23
+          0.22
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -226,15 +226,15 @@
       },
       {
         "name": "drain_flange",
-        "vertices": 128,
-        "triangles": 240,
+        "vertices": 140,
+        "triangles": 264,
         "material": "brushed_chrome",
         "hasUV": true,
         "duplicateVerts": 7,
         "dimensionsM": [
           0.06,
           0.006,
-          0.06
+          0.0594
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -242,22 +242,22 @@
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 14,
-        "frontFacingPct": 73.35,
-        "inwardFacingPct": 26.65,
+        "frontFacingPct": 73.36,
+        "inwardFacingPct": 26.64,
         "orientationStatus": "ok",
         "doubleSided": false
       },
       {
         "name": "drain_opening",
-        "vertices": 36,
-        "triangles": 64,
+        "vertices": 40,
+        "triangles": 72,
         "material": "drain_interior",
         "hasUV": true,
         "duplicateVerts": 2,
         "dimensionsM": [
           0.04,
           0.004,
-          0.04
+          0.0394
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -278,9 +278,9 @@
         "hasUV": true,
         "duplicateVerts": 7,
         "dimensionsM": [
-          0.028,
-          0.028,
-          0.0095
+          0.026,
+          0.0259,
+          0.0099
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -288,22 +288,22 @@
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 14,
-        "frontFacingPct": 73.29,
-        "inwardFacingPct": 26.71,
+        "frontFacingPct": 72.32,
+        "inwardFacingPct": 27.68,
         "orientationStatus": "ok",
         "doubleSided": false
       },
       {
         "name": "faucet_body",
-        "vertices": 78,
-        "triangles": 144,
+        "vertices": 86,
+        "triangles": 160,
         "material": "brushed_chrome",
         "hasUV": true,
         "duplicateVerts": 4,
         "dimensionsM": [
           0.052,
-          0.075,
-          0.0512
+          0.095,
+          0.052
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -318,24 +318,24 @@
       },
       {
         "name": "faucet_spout",
-        "vertices": 212,
-        "triangles": 420,
+        "vertices": 274,
+        "triangles": 544,
         "material": "brushed_chrome",
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.0195,
-          0.1545,
-          0.155
+          0.02,
+          0.186,
+          0.185
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 9.3e-05,
+        "signedVolume": 0.000113,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
-        "frontFacingPct": 61.44,
-        "inwardFacingPct": 38.56,
+        "frontFacingPct": 53.87,
+        "inwardFacingPct": 46.13,
         "orientationStatus": "ok",
         "doubleSided": false
       },

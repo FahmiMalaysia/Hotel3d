@@ -74,44 +74,44 @@ def build_model(registry: MaterialRegistry) -> trimesh.Scene:
     counter = beveled_box([0.66, 0.045, 0.50], bevel=0.010, segments=2, uv_scale=1.5)
     _add(scene, "countertop_slab", apply_transform(counter, position=(0.0, 0.71, 0.0)), m_ceramic)
 
-    # 2. Solidified porcelain vessel basin (true exterior & interior faces)
+    # 2. Solidified porcelain vessel basin (shifted forward to z=0.04 so rear faucet clears rim cleanly!)
     basin_profile = [
-        (0.11, 0.0),
-        (0.15, 0.02),
-        (0.195, 0.065),
-        (0.215, 0.12),
-        (0.222, 0.155),
+        (0.105, 0.0),
+        (0.140, 0.02),
+        (0.178, 0.065),
+        (0.192, 0.12),
+        (0.198, 0.155),
     ]
-    basin_shell = lathe(basin_profile, segments=28, uv_scale=2.0, cap_ends=False)
-    basin = solidify_shell(basin_shell, thickness=0.016, radial_axis="y", uv_scale=2.0)
-    _add(scene, "ceramic_basin", apply_transform(basin, position=(0.0, 0.73, 0.02)), m_ceramic)
+    basin_shell = lathe(basin_profile, segments=32, uv_scale=2.0, cap_ends=False)
+    basin = solidify_shell(basin_shell, thickness=0.015, radial_axis="y", uv_scale=2.0)
+    _add(scene, "ceramic_basin", apply_transform(basin, position=(0.0, 0.73, 0.04)), m_ceramic)
 
     # Basin flat inner bottom disc
-    basin_floor = revolved_solid([(0.115, 0.0), (0.115, 0.012)], segments=24)
-    _add(scene, "basin_floor", apply_transform(basin_floor, position=(0.0, 0.732, 0.02)), m_ceramic)
+    basin_floor = revolved_solid([(0.110, 0.0), (0.110, 0.012)], segments=28)
+    _add(scene, "basin_floor", apply_transform(basin_floor, position=(0.0, 0.732, 0.04)), m_ceramic)
 
     # 3. Drain flange ring + dark recessed drain + overflow bezel
-    d_ring = drain_ring(outer_radius=0.030, inner_radius=0.020, height=0.006, segments=20)
-    _add(scene, "drain_flange", apply_transform(d_ring, position=(0.0, 0.744, 0.02)), m_chrome)
-    d_hole = revolved_solid([(0.020, 0.0), (0.020, 0.004)], segments=16)
-    _add(scene, "drain_opening", apply_transform(d_hole, position=(0.0, 0.743, 0.02)), m_dark_drain)
+    d_ring = drain_ring(outer_radius=0.030, inner_radius=0.020, height=0.006, segments=22)
+    _add(scene, "drain_flange", apply_transform(d_ring, position=(0.0, 0.744, 0.04)), m_chrome)
+    d_hole = revolved_solid([(0.020, 0.0), (0.020, 0.004)], segments=18)
+    _add(scene, "drain_opening", apply_transform(d_hole, position=(0.0, 0.743, 0.04)), m_dark_drain)
 
-    overflow = drain_ring(outer_radius=0.014, inner_radius=0.009, height=0.004, segments=16)
-    overflow = apply_transform(overflow, position=(0.0, 0.845, -0.175), rotation_deg=(78.0, 0.0, 0.0))
+    overflow = drain_ring(outer_radius=0.013, inner_radius=0.0085, height=0.004, segments=16)
+    overflow = apply_transform(overflow, position=(0.0, 0.842, -0.128), rotation_deg=(76.0, 0.0, 0.0))
     _add(scene, "overflow_bezel", overflow, m_chrome)
 
-    # 4. Faucet assembly: base collar, curved gooseneck spout, hot & cold lever handles
-    f_base = revolved_solid([(0.026, 0.0), (0.026, 0.014), (0.019, 0.022), (0.018, 0.075)], segments=18)
-    _add(scene, "faucet_body", apply_transform(f_base, position=(0.0, 0.732, -0.185)), m_chrome)
+    # 4. Faucet assembly mounted on countertop BEHIND basin rim (rim rear = 0.04 - 0.198 = -0.158, faucet at -0.198!)
+    f_base = revolved_solid([(0.026, 0.0), (0.026, 0.014), (0.019, 0.022), (0.018, 0.095)], segments=20)
+    _add(scene, "faucet_body", apply_transform(f_base, position=(0.0, 0.732, -0.198)), m_chrome)
 
-    spout = curved_spout(height=0.14, reach=0.135, radius=0.010, segments=14, arc_steps=12)
-    _add(scene, "faucet_spout", apply_transform(spout, position=(0.0, 0.80, -0.185)), m_chrome)
+    spout = curved_spout(height=0.17, reach=0.165, radius=0.010, segments=16, arc_steps=14)
+    _add(scene, "faucet_spout", apply_transform(spout, position=(0.0, 0.822, -0.198)), m_chrome)
 
-    # Hot & cold lever handles
+    # Hot & cold lever handles clearly behind basin rim
     lever_l = lever_handle(length=0.062, thickness=0.008, width=0.014)
-    _add(scene, "faucet_handle_hot", apply_transform(lever_l, position=(-0.09, 0.732, -0.185), rotation_deg=(0.0, -25.0, 0.0)), m_chrome)
+    _add(scene, "faucet_handle_hot", apply_transform(lever_l, position=(-0.095, 0.732, -0.198), rotation_deg=(0.0, -25.0, 0.0)), m_chrome)
     lever_r = lever_handle(length=0.062, thickness=0.008, width=0.014)
-    _add(scene, "faucet_handle_cold", apply_transform(lever_r, position=(0.09, 0.732, -0.185), rotation_deg=(0.0, 25.0, 0.0)), m_chrome)
+    _add(scene, "faucet_handle_cold", apply_transform(lever_r, position=(0.095, 0.732, -0.198), rotation_deg=(0.0, 25.0, 0.0)), m_chrome)
 
     # 5. Mounting brackets & under-basin P-trap pipe
     br_l = bracket(width=0.036, height=0.08, depth=0.09, thickness=0.008)

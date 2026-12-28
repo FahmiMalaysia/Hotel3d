@@ -8,25 +8,25 @@
     "totalTriangles": 3024,
     "dimensionsM": [
       0.466,
-      0.8779,
-      0.4847
+      0.8798,
+      0.4711
     ],
     "boundingBoxMin": [
       -0.233,
-      -0.0,
-      -0.2554
+      0.0,
+      -0.2431
     ],
     "boundingBoxMax": [
       0.233,
-      0.8779,
-      0.2293
+      0.8798,
+      0.228
     ],
     "groundedAtY0": true,
     "allPartsHaveUV": true,
     "nonManifoldEdges": 0,
     "openBoundaryEdges": 192,
     "degenerateTriangles": 0,
-    "duplicateVerts": 134,
+    "duplicateVerts": 136,
     "invertedParts": [],
     "hasInvertedFaces": false,
     "doubleSidedParts": [],
@@ -35,8 +35,8 @@
       "aged_brass",
       "upholstery_fabric"
     ],
-    "glbSizeBytes": 568048,
-    "glbSizeKB": 554.73,
+    "glbSizeBytes": 565912,
+    "glbSizeKB": 552.65,
     "parts": [
       {
         "name": "leg_fl_wood",
@@ -46,9 +46,9 @@
         "hasUV": true,
         "duplicateVerts": 2,
         "dimensionsM": [
-          0.042,
-          0.3662,
-          0.0508
+          0.04,
+          0.36,
+          0.04
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -69,9 +69,9 @@
         "hasUV": true,
         "duplicateVerts": 4,
         "dimensionsM": [
-          0.0281,
-          0.0581,
-          0.0292
+          0.0279,
+          0.057,
+          0.0279
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -92,9 +92,9 @@
         "hasUV": true,
         "duplicateVerts": 2,
         "dimensionsM": [
-          0.042,
-          0.3662,
-          0.0508
+          0.04,
+          0.36,
+          0.04
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -115,9 +115,9 @@
         "hasUV": true,
         "duplicateVerts": 4,
         "dimensionsM": [
-          0.0281,
-          0.0581,
-          0.0292
+          0.0279,
+          0.057,
+          0.0279
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -138,9 +138,9 @@
         "hasUV": true,
         "duplicateVerts": 2,
         "dimensionsM": [
-          0.042,
-          0.3665,
-          0.0603
+          0.04,
+          0.36,
+          0.04
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -161,9 +161,9 @@
         "hasUV": true,
         "duplicateVerts": 4,
         "dimensionsM": [
-          0.0281,
-          0.0586,
-          0.0305
+          0.0279,
+          0.057,
+          0.0279
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -184,9 +184,9 @@
         "hasUV": true,
         "duplicateVerts": 2,
         "dimensionsM": [
-          0.042,
-          0.3665,
-          0.0603
+          0.04,
+          0.36,
+          0.04
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -207,9 +207,9 @@
         "hasUV": true,
         "duplicateVerts": 4,
         "dimensionsM": [
-          0.0281,
-          0.0586,
-          0.0305
+          0.0279,
+          0.057,
+          0.0279
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -278,11 +278,11 @@
         "dimensionsM": [
           0.026,
           0.045,
-          0.36
+          0.37
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000408,
+        "signedVolume": 0.000419,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -301,11 +301,11 @@
         "dimensionsM": [
           0.026,
           0.045,
-          0.36
+          0.37
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000408,
+        "signedVolume": 0.000419,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -324,11 +324,11 @@
         "dimensionsM": [
           0.018,
           0.022,
-          0.36
+          0.37
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000135,
+        "signedVolume": 0.000139,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -347,11 +347,11 @@
         "dimensionsM": [
           0.018,
           0.022,
-          0.36
+          0.37
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000135,
+        "signedVolume": 0.000139,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -368,13 +368,13 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.03,
-          0.4583,
-          0.094
+          0.032,
+          0.455,
+          0.0723
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000407,
+        "signedVolume": 0.000448,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -391,13 +391,13 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.03,
-          0.4583,
-          0.094
+          0.032,
+          0.455,
+          0.0723
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000407,
+        "signedVolume": 0.000448,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -414,13 +414,13 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.42,
-          0.0441,
-          0.0373
+          0.422,
+          0.0436,
+          0.0381
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000562,
+        "signedVolume": 0.0006,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -435,11 +435,11 @@
         "triangles": 320,
         "material": "upholstery_fabric",
         "hasUV": true,
-        "duplicateVerts": 39,
+        "duplicateVerts": 41,
         "dimensionsM": [
-          0.36,
-          0.3072,
-          0.0869
+          0.365,
+          0.3138,
+          0.075
         ],
         "watertight": false,
         "windingConsistent": true,

@@ -87,21 +87,34 @@ def build_model(registry: MaterialRegistry) -> trimesh.Scene:
         m_chrome,
     )
 
-    # 5. Flexible curved hose + handheld wand
+    # 5. Flexible curved hose + proper riser clamp bracket + rounded handheld shower wand
+    wand_holder = beveled_box([0.13, 0.026, 0.042], bevel=0.006, segments=2)
+    _add(scene, "wand_holder_bracket", apply_transform(wand_holder, position=(0.06, 1.32, -0.265)), m_chrome)
+
+    wand_handle = revolved_solid(
+        [
+            (0.010, 0.0),
+            (0.012, 0.025),
+            (0.015, 0.125),
+            (0.014, 0.155),
+        ],
+        segments=18,
+    )
+    _add(scene, "hand_wand", apply_transform(wand_handle, position=(0.12, 1.24, -0.245), rotation_deg=(12.0, 0.0, 0.0)), m_chrome)
+
+    wand_head = revolved_solid([(0.015, 0.0), (0.042, 0.012), (0.046, 0.022), (0.042, 0.028)], segments=20)
+    _add(scene, "hand_wand_head", apply_transform(wand_head, position=(0.12, 1.39, -0.215), rotation_deg=(78.0, 0.0, 0.0)), m_chrome)
+    wand_nozzle = revolved_solid([(0.036, 0.0), (0.036, 0.006)], segments=18)
+    _add(scene, "hand_wand_nozzle", apply_transform(wand_nozzle, position=(0.12, 1.39, -0.200), rotation_deg=(78.0, 0.0, 0.0)), m_nozzle)
+
     hose_pts = [
         [0.08, 1.02, -0.27],
-        [0.12, 0.80, -0.24],
-        [0.16, 0.68, -0.20],
-        [0.18, 0.88, -0.22],
-        [0.14, 1.24, -0.25],
+        [0.11, 0.82, -0.24],
+        [0.14, 0.72, -0.21],
+        [0.15, 0.92, -0.23],
+        [0.12, 1.24, -0.245],
     ]
-    _add(scene, "hand_hose", sweep_tube(hose_pts, radius=0.007, segments=10, cap_ends=True), m_chrome)
-    _add(
-        scene,
-        "hand_wand",
-        apply_transform(beveled_box([0.042, 0.21, 0.026], bevel=0.010, segments=2), position=(0.14, 1.33, -0.24), rotation_deg=(-12.0, 0.0, 0.0)),
-        m_chrome,
-    )
+    _add(scene, "hand_hose", sweep_tube(hose_pts, radius=0.007, segments=12, cap_ends=True), m_chrome)
 
     # 6. Frameless tempered glass splash panel
     _add(
