@@ -4,8 +4,8 @@
   "glb": "/home/user/Hotel3d/tools/asset-foundry/out/hotel_bed_reference_test/hotel_bed_ref.glb",
   "mesh": {
     "meshCount": 32,
-    "totalVertices": 3861,
-    "totalTriangles": 7288,
+    "totalVertices": 4007,
+    "totalTriangles": 7384,
     "dimensionsM": [
       1.786,
       1.35,
@@ -23,8 +23,8 @@
     ],
     "groundedAtY0": true,
     "allPartsHaveUV": true,
-    "nonManifoldEdges": 76,
-    "duplicateVerts": 38,
+    "nonManifoldEdges": 0,
+    "duplicateVerts": 140,
     "materials": [
       "walnut_wood",
       "brass_ferrule",
@@ -33,8 +33,8 @@
       "mattress_ticking",
       "linen_bedding"
     ],
-    "glbSizeBytes": 1073952,
-    "glbSizeKB": 1048.78,
+    "glbSizeBytes": 1076868,
+    "glbSizeKB": 1051.63,
     "parts": [
       {
         "name": "leg_fl_wood",
@@ -488,32 +488,32 @@
       },
       {
         "name": "pillow_left",
-        "vertices": 200,
-        "triangles": 432,
+        "vertices": 273,
+        "triangles": 480,
         "material": "linen_bedding",
         "hasUV": true,
         "watertight": false,
-        "nonManifoldEdges": 38,
-        "duplicateVerts": 0,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 51,
         "dimensionsM": [
           0.6391,
-          0.2091,
-          0.4203
+          0.2407,
+          0.4256
         ]
       },
       {
         "name": "pillow_right",
-        "vertices": 200,
-        "triangles": 432,
+        "vertices": 273,
+        "triangles": 480,
         "material": "linen_bedding",
         "hasUV": true,
         "watertight": false,
-        "nonManifoldEdges": 38,
-        "duplicateVerts": 0,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 51,
         "dimensionsM": [
           0.6391,
-          0.2091,
-          0.4203
+          0.2407,
+          0.4256
         ]
       }
     ]

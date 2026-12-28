@@ -239,7 +239,6 @@ def sculpted_cushion(
             faces.append([a, c, d_i])
 
     m = trimesh.Trimesh(vertices=np.array(verts), faces=np.array(faces), process=False)
-    m.merge_vertices()
     m.fix_normals()
     m.visual = trimesh.visual.TextureVisuals(uv=compute_box_uvs(m, uv_scale))
     return m
