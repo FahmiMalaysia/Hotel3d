@@ -202,19 +202,27 @@ export function createInitialGameState(): GameState {
   const props: PlacedProp[] = [];
   const messSpots: MessSpot[] = [];
 
-  // Bilik 1: Lengkap & Bersih (Aircond aktif!)
+  // Bilik 1: Lengkap & Bersih (Aircond aktif!) + storytelling kit (audit B6/G4)
   const b1 = ROOM_ZONES.bilik_1;
   props.push(
-    { id: 'p_b1_bed', kind: 'bed_queen', label: 'Katil Queen', roomId: 'bilik_1', x: b1.x1 + 1.08, y: 0, z: b1.z1 + 1.55, rotY: 0, broken: false, dirty: false, qualityPoints: 34, bedCapacity: 2, bedSizeLabel: 'Queen', movable: true, removable: false },
+    { id: 'p_b1_bed', kind: 'bed_queen', label: 'Katil Queen', roomId: 'bilik_1', x: b1.x1 + 1.08, y: 0, z: b1.z1 + 1.55, rotY: 0, broken: false, dirty: false, unmade: false, freshLinen: true, qualityPoints: 34, bedCapacity: 2, bedSizeLabel: 'Queen', movable: true, removable: false },
     { id: 'p_b1_bedside', kind: 'bedside_table', label: 'Meja Sisi', roomId: 'bilik_1', x: b1.x1 + 2.25, y: 0, z: b1.z1 + 0.55, rotY: 0, broken: false, dirty: false, qualityPoints: 7, movable: true, removable: false },
     { id: 'p_b1_lamp', kind: 'table_lamp', label: 'Lampu Meja', roomId: 'bilik_1', x: b1.x1 + 2.25, y: 0.55, z: b1.z1 + 0.55, rotY: 0, broken: false, dirty: false, qualityPoints: 9, movable: true, removable: false },
     { id: 'p_b1_desk', kind: 'desk', label: 'Meja Bilik', roomId: 'bilik_1', x: b1.x2 - 0.85, y: 0, z: b1.z2 - 1.75, rotY: -Math.PI / 2, broken: false, dirty: false, qualityPoints: 15, movable: true, removable: false },
     { id: 'p_b1_chair', kind: 'chair', label: 'Kerusi', roomId: 'bilik_1', x: b1.x2 - 1.65, y: 0, z: b1.z2 - 1.75, rotY: Math.PI / 2, broken: false, dirty: false, qualityPoints: 8, movable: true, removable: false },
     { id: 'p_b1_art', kind: 'painting', label: 'Gambar Dinding', roomId: 'bilik_1', x: b1.x1 + 0.14, y: 1.7, z: b1.z1 + 3.8, rotY: Math.PI / 2, broken: false, dirty: false, qualityPoints: 10, movable: false, removable: false },
+    { id: 'p_b1_art2', kind: 'painting', label: 'Gambar Sepanjang Dinding', roomId: 'bilik_1', x: b1.x2 - 0.14, y: 1.62, z: b1.z1 + 4.6, rotY: -Math.PI / 2, broken: false, dirty: false, qualityPoints: 6, movable: false, removable: false },
+    { id: 'p_b1_tvunit', kind: 'tv_unit', label: 'Rak TV', roomId: 'bilik_1', x: b1.x1 + 2.3, y: 0, z: b1.z2 - 0.45, rotY: 0, broken: false, dirty: false, qualityPoints: 14, movable: false, removable: false },
+    { id: 'p_b1_clock', kind: 'wall_clock', label: 'Jam Dinding', roomId: 'bilik_1', x: b1.x1 + 2.3, y: 2.05, z: b1.z2 - 0.16, rotY: 0, broken: false, dirty: false, qualityPoints: 4, movable: false, removable: false },
+    { id: 'p_b1_slippers', kind: 'slippers', label: 'Sandar Tetamu', roomId: 'bilik_1', x: b1.x1 + 1.85, y: 0, z: b1.z1 + 1.9, rotY: 0.3, broken: false, dirty: false, qualityPoints: 2, movable: true, removable: false },
+    { id: 'p_b1_rug', kind: 'rug', label: 'Karpet Bilik', roomId: 'bilik_1', x: b1.x1 + 2.5, y: 0, z: b1.z1 + 3.4, rotY: 0, broken: false, dirty: false, qualityPoints: 6, movable: false, removable: false },
+    { id: 'p_b1_alarm', kind: 'smoke_alarm', label: 'Penggera Asap', roomId: 'bilik_1', x: b1.x1 + 2.5, y: 3.05, z: b1.z1 + 3.0, rotY: 0, broken: false, dirty: false, qualityPoints: 3, movable: false, removable: false },
     { id: 'p_b1_sink', kind: 'sink', label: 'Sinki', roomId: 'bilik_1', x: b1.x2 - 0.45, y: 0, z: b1.z1 + 1.45, rotY: -Math.PI / 2, broken: false, dirty: false, qualityPoints: 12, inBathroom: true, fixedAnchor: 'sink', movable: false, removable: false },
     { id: 'p_b1_mirror', kind: 'mirror', label: 'Cermin', roomId: 'bilik_1', x: b1.x2 - 0.15, y: 1.42, z: b1.z1 + 1.45, rotY: -Math.PI / 2, broken: false, dirty: false, qualityPoints: 9, inBathroom: true, fixedAnchor: 'mirror', movable: false, removable: false },
     { id: 'p_b1_toilet', kind: 'toilet', label: 'Tandas', roomId: 'bilik_1', x: b1.x2 - 0.55, y: 0, z: b1.z1 + 0.52, rotY: 0, broken: false, dirty: false, qualityPoints: 14, inBathroom: true, fixedAnchor: 'toilet', movable: false, removable: false },
-    { id: 'p_b1_shower', kind: 'shower', label: 'Pancuran', roomId: 'bilik_1', x: b1.x2 - 1.42, y: 0, z: b1.z1 + 0.55, rotY: 0, broken: false, dirty: false, qualityPoints: 13, inBathroom: true, fixedAnchor: 'shower', movable: false, removable: false }
+    { id: 'p_b1_shower', kind: 'shower', label: 'Pancuran', roomId: 'bilik_1', x: b1.x2 - 1.42, y: 0, z: b1.z1 + 0.55, rotY: 0, broken: false, dirty: false, qualityPoints: 13, inBathroom: true, fixedAnchor: 'shower', movable: false, removable: false },
+    { id: 'p_b1_bathmat', kind: 'bath_mat', label: 'Perkarpet Bilik Air', roomId: 'bilik_1', x: b1.x2 - 1.1, y: 0, z: b1.z1 + 2.3, rotY: 0, broken: false, dirty: false, qualityPoints: 3, inBathroom: true, movable: false, removable: false },
+    { id: 'p_b1_towels', kind: 'towel_stack', label: 'Set Tuala', roomId: 'bilik_1', x: b1.x2 - 0.6, y: 0.77, z: b1.z1 + 1.15, rotY: -Math.PI / 2, broken: false, dirty: false, qualityPoints: 5, inBathroom: true, movable: false, removable: false }
   );
 
   // Bilik 2, 3, 5: Rosak tetapi ada barang (kotor/rosak, tidak boleh guna)
@@ -460,11 +468,11 @@ export function calculateBookingChance(
   const ratio = price / fair;
 
   let chance = 0.65;
-  if (ratio <= 0.85) chance += 0.25;
+  if (ratio <= 0.85) chance += 0.15; // F1: deep discounts no longer dominate
   else if (ratio <= 1.05) chance += 0.1;
-  else if (ratio <= 1.25) chance -= (ratio - 1.05) * 1.4;
-  else if (ratio <= 1.55) chance -= 0.28 + (ratio - 1.25) * 1.6;
-  else chance = 0.05;
+  else if (ratio <= 1.25) chance -= (ratio - 1.05) * 1.5;
+  else if (ratio <= 1.55) chance -= 0.3 + (ratio - 1.25) * 1.7;
+  else chance = 0.04;
 
   // Point Kualiti speeds up / increases bookings even at higher prices
   chance += Math.min(0.22, audit.qualityPoints / 550);
@@ -758,8 +766,9 @@ export function maybeSpawnBooking(state: GameState, rng: () => number = Math.ran
   return null;
 }
 
-// Submit a captured room photo to register/update a room (silent inspection per section 4.2!)
-// Intentionally allows assigning any photo to any room (known v1 issue per section 4.3).
+// Submit a captured room photo to register/update a room (section 4.2)
+// C6 fix: the photo must actually have been captured in this room's zone — a
+// lobby snapshot can no longer be registered as "Bilik 1".
 export function submitRoomPhoto(
   state: GameState,
   roomId: RoomId,
@@ -767,6 +776,12 @@ export function submitRoomPhoto(
 ): { ok: boolean; message: string } {
   const photo = state.photos.find((p) => p.id === photoId);
   if (!photo) return { ok: false, message: 'Gambar tidak dijumpai.' };
+  if (photo.capturedInRoomId !== roomId) {
+    return {
+      ok: false,
+      message: 'Gambar ini tidak diambil di bilik tersebut. Ambil gambar di dalam bilik dahulu.',
+    };
+  }
   const room = state.rooms[roomId];
   room.submittedPhotoId = photo.id;
   room.submittedAudit = { ...photo.snapshotAudit };
@@ -784,6 +799,23 @@ export function submitRoomPhoto(
     ok: true,
     message: `Gambar berjaya didaftarkan untuk ${room.name}.`,
   };
+}
+
+// C5: advance the hotel day — utilities & upkeep charge per operational room.
+// Gives the day loop economic weight (rooms only earn while they cost nothing? no longer).
+export function advanceDay(state: GameState): { day: number; upkeep: number } {
+  state.day += 1;
+  let upkeep = 0;
+  for (const rid of ROOM_IDS) {
+    const r = state.rooms[rid];
+    if (r.status === 'aktif') {
+      if (r.hasCeilingBulb && !r.lightBroken) upkeep += 10;
+      if (r.hasAircond && r.aircondWorking) upkeep += 15;
+    }
+  }
+  state.money = Math.max(0, state.money - upkeep);
+  state.recentLogs.unshift(`Hari ${state.day}: utiliti & penyelenggaraan -RM ${upkeep}.`);
+  return { day: state.day, upkeep };
 }
 
 // Helper to clean a mess spot (costs RM 0 per section 9.3!)
