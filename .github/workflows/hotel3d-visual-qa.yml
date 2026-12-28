@@ -42,8 +42,8 @@ jobs:
 
       - name: Install Playwright Chromium
         run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
+          bun add -d playwright
+          bunx playwright install --with-deps chromium
 
       - name: Capture real WebGL screenshots
         env:
