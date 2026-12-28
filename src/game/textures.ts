@@ -467,6 +467,57 @@ export interface Bilik1PBRBundle {
 
 const POLY_HAVEN_LOCAL_BASE = '/assets/textures/';
 
+/**
+ * B1 fix: neutralise the repaintable wall albedo so the paint colour stays dominant.
+ *
+ * The Poly Haven `beige_wall_001_diff.jpg` is a strongly warm tan map
+ * (mean RGB ≈ 0.62 / 0.55 / 0.47). MeshStandardMaterial renders albedo as
+ * `material.color × map`, so every paint swatch (e.g. pale sage #dce8df)
+ * was multiplied down to muddy olive/khaki (#887f68) and all paint options
+ * collapsed into nearly the same warm brown.
+ *
+ * Fix: convert the map in place to a neutral luminance-detail map normalised
+ * to mean 1.0. Hue now comes entirely from `material.color` (the paint),
+ * while the map keeps its subtle surface variation and the plaster micro
+ * detail continues to come from the untouched normal map. One-time CPU cost
+ * at load (1024² pixel pass); no extra textures, materials or per-frame work.
+ */
+function neutralizeWallAlbedoInPlace(tex: THREE.Texture): void {
+  try {
+    const img = tex.image as HTMLImageElement | undefined;
+    if (!img || !img.width || !img.height) return;
+    const c = document.createElement('canvas');
+    c.width = img.width;
+    c.height = img.height;
+    const ctx = c.getContext('2d');
+    if (!ctx) return;
+    ctx.drawImage(img, 0, 0);
+    const imageData = ctx.getImageData(0, 0, c.width, c.height);
+    const px = imageData.data;
+    // Rec. 709 luminance in sRGB space; the map stays flagged as sRGB colour data.
+    let lumSum = 0;
+    for (let i = 0; i < px.length; i += 4) {
+      lumSum += 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2];
+    }
+    const meanLum = lumSum / (px.length / 4);
+    if (meanLum <= 0) return;
+    for (let i = 0; i < px.length; i += 4) {
+      const lum = 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2];
+      const v = Math.min(255, Math.max(0, (lum / meanLum) * 255));
+      px[i] = v;
+      px[i + 1] = v;
+      px[i + 2] = v;
+    }
+    ctx.putImageData(imageData, 0, 0);
+    // Swap the upload source in place: same texture object, same sampler
+    // settings (colorSpace/wrap/mipmaps/aniso), only one GPU upload total.
+    tex.image = c;
+    tex.needsUpdate = true;
+  } catch {
+    // Graceful degradation: keep the original map if canvas processing fails.
+  }
+}
+
 export async function loadBilik1PBRTextures(maxAniso: number): Promise<Bilik1PBRBundle> {
   const loader = new THREE.TextureLoader();
   const aniso = Math.max(1, Math.min(maxAniso, 4));
@@ -506,6 +557,11 @@ export async function loadBilik1PBRTextures(maxAniso: number): Promise<Bilik1PBR
     loadOne('beige_wall_001_nor_gl.jpg', false),
   ]);
 
+  // B1: neutralise the repaintable wall albedo before it reaches any material,
+  // so the selected paint colour is the dominant wall colour (see helper above).
+  // Floor maps and the wall normal map are intentionally left untouched.
+  if (wallMap) neutralizeWallAlbedoInPlace(wallMap);
+
   return {
     floorMap,
     floorNormal,
@@ -518,4 +574,3 @@ export async function loadBilik1PBRTextures(maxAniso: number): Promise<Bilik1PBR
     },
   };
 }
-
