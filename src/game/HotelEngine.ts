@@ -126,6 +126,9 @@ export class HotelEngine {
   // Asset Foundry GLB templates (replaces old procedural Room 1 furniture)
   private customBedTemplate: THREE.Group | null = null;
   private glbTemplates = new Map<string, THREE.Group>();
+  private lobbySofaGroup = new THREE.Group();
+  private counterPcGroup = new THREE.Group();
+  private counterLegacyPc: THREE.Object3D | null = null;
 
   // Inputs
   private keys = new Set<string>();
@@ -1032,6 +1035,13 @@ export class HotelEngine {
     this.scene.add(counter.group);
     this.pcHitMesh = counter.pcHitMesh;
     this.interactables.push(counter.pcHitMesh);
+    // Keep reference to legacy procedural pcGroup so we can hide it when counter_pc.glb loads
+    if (counter.pcHitMesh.parent && counter.pcHitMesh.parent !== counter.group) {
+      this.counterLegacyPc = counter.pcHitMesh.parent;
+    }
+    this.counterPcGroup.position.set(0.0, 1.04, -0.05);
+    this.counterPcGroup.rotation.y = Math.PI; // screen faces staff/behind counter just like original
+    counter.group.add(this.counterPcGroup);
 
     const counterSign = new THREE.Mesh(
       new THREE.PlaneGeometry(1.85, 0.56),
@@ -1086,9 +1096,9 @@ export class HotelEngine {
     lobbyRug.position.set(-3.15, 0.012, 7.15);
     this.scene.add(lobbyRug);
 
-    const sofa = buildSofa(this.tex.blobShadow);
-    sofa.position.set(-3.15, 0, 6.15);
-    this.scene.add(sofa);
+    this.lobbySofaGroup.position.set(-3.15, 0, 6.15);
+    this.lobbySofaGroup.add(buildSofa(this.tex.blobShadow));
+    this.scene.add(this.lobbySofaGroup);
 
     const coffeeTable = buildCoffeeTable(this.tex.blobShadow);
     coffeeTable.position.set(-3.15, 0, 8.15);
@@ -1188,6 +1198,28 @@ export class HotelEngine {
   }
 
   private syncWorldFromState(): void {
+    // 0. Replace legacy lobby sofa, counter PC, and room aircond placeholders with GLB models once loaded
+    const sofaTpl = this.glbTemplates.get('sofa');
+    if (sofaTpl && !this.lobbySofaGroup.userData.glbApplied) {
+      while (this.lobbySofaGroup.children.length > 0) this.lobbySofaGroup.remove(this.lobbySofaGroup.children[0]);
+      const sofaClone = sofaTpl.clone(true);
+      this.lobbySofaGroup.add(sofaClone);
+      this.lobbySofaGroup.userData.glbApplied = true;
+    }
+
+    const pcTpl = this.glbTemplates.get('counter_pc');
+    if (pcTpl && !this.counterPcGroup.userData.glbApplied) {
+      if (this.counterLegacyPc) {
+        this.counterLegacyPc.children.forEach((child) => {
+          if (child !== this.pcHitMesh) child.visible = false;
+        });
+      }
+      while (this.counterPcGroup.children.length > 0) this.counterPcGroup.remove(this.counterPcGroup.children[0]);
+      const pcClone = pcTpl.clone(true);
+      this.counterPcGroup.add(pcClone);
+      this.counterPcGroup.userData.glbApplied = true;
+    }
+
     // 1. Update room wall colors, aircond units, emissive ceiling lights & warm/dim status tinting
     const dimTint = new THREE.Color(0x888f99);
     ROOM_IDS.forEach((rid) => {
@@ -1210,7 +1242,12 @@ export class HotelEngine {
       const acGroup = this.roomAircondGroup.get(rid);
       if (acGroup) {
         while (acGroup.children.length > 0) acGroup.remove(acGroup.children[0]);
-        acGroup.add(buildAircond(r.hasAircond && r.aircondWorking));
+        const acTpl = this.glbTemplates.get('aircond');
+        if (acTpl) {
+          acGroup.add(acTpl.clone(true));
+        } else {
+          acGroup.add(buildAircond(r.hasAircond && r.aircondWorking));
+        }
       }
 
       const lGroup = this.roomCeilingLightGroup.get(rid);
