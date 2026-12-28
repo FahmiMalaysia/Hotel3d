@@ -60,3 +60,35 @@ Open `tools/asset-foundry/viewer.html` in a browser (supports drag/file upload o
   - `headboard_fabric_albedo_512.jpg` (`512×501`): `71.11 KB`
   - `mattress_ticking_albedo_512.jpg` (`512×505`): `30.53 KB`
   - `linen_bedding_albedo_512.jpg` (`512×500`): `24.55 KB`
+
+
+## Skinned / Animated Characters — `myth_npc` (Bunian Kecil)
+
+The game's mythological NPC is **not** a low-poly primitive assembly. It is one
+continuous organic surface with a real skeleton and baked animation clips.
+
+| Stage | Script | What it does |
+|-------|--------|--------------|
+| Model | `models/myth_npc.py` | Describes the creature as signed-distance primitives that are **smooth-unioned**, polygonises with marching cubes, Laplacian + Humphrey smoothing, then paints every feature (iris/pupil/catch-lights, lids, blush, brows, smile, horn tips, moss hair, leaf tunic, belt buckle, tail leaf) into a dense vertex-colour buffer with soft anti-aliased masks. |
+| Rig | `models/myth_npc.py` | 23 bones; each SDF primitive carries a bone name, so skin weights fall out of the same distance field and are then smoothed over the mesh. |
+| Animation | `models/myth_npc.py` | Four baked clips at 30 fps: `idle`, `walk`, `wave`, `enter` (duck-and-push through a doorway). |
+| Export | `gltf_skin.py` | Minimal glTF 2.0 writer with skinning + animation support (trimesh cannot do either). Emits `JOINTS_0`/`WEIGHTS_0`, inverse bind matrices, and one sampler set per bone per clip. |
+| Verify | `verify_npc_glb.mjs` | Loads the GLB with the real three.js GLTFLoader, asserts skeleton/skin/clip integrity, clones via `SkeletonUtils`, and proves the walk clip actually moves the arm and leg bones. |
+
+```bash
+python3 tools/asset-foundry/models/myth_npc.py            # full quality (~15 s)
+python3 tools/asset-foundry/models/myth_npc.py --fast     # coarse shape check
+node tools/asset-foundry/verify_npc_glb.mjs public/assets/models/myth_npc.glb
+```
+
+**Gotcha that cost an hour:** glTF matrices are *column-major*. Writing the
+inverse bind matrices row-major leaves the bind pose warped (the mesh inflates
+~20 % and floats above the floor) even though every accessor looks valid.
+
+**In-engine readability:** the game uses ACES filmic tone mapping, which lifts
+and desaturates mid-tones. Swatches go through `pal()` (saturation ×1.32,
+exposure ×0.90) before linearisation so the creature does not render pastel.
+
+Visual QA target `myth_npc` captures `wide` / `medium` / `close` / `gameplay`
+views plus a clip strip (`myth_npc__clip_{idle,walk,wave,enter}__{medium,close}`)
+and fails the run if the clip clock or the skeleton ever stops moving.
