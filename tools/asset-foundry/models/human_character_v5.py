@@ -287,10 +287,10 @@ def build(scene: trimesh.Scene, groups, joints, body_posed, height):
     # (same surface, so it can never z-fight or poke through the blazer)
     def chest_zone(c):
         return (
-            (c[:, 1] > pelvis_y + 0.115)
-            & (c[:, 1] < shoulder_y + 0.055)
-            & (np.abs(c[:, 0]) < 0.115)
-            & (c[:, 2] > -0.010)
+            (c[:, 1] > pelvis_y + 0.020)
+            & (c[:, 1] < shoulder_y + 0.100)
+            & (np.abs(c[:, 0]) < 0.135)
+            & (c[:, 2] > -0.060)
         )
 
     shirt_faces = chest_zone(face_centroids(body))

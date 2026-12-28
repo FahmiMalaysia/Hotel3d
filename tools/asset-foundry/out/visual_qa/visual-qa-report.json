@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-28T13:31:32.584Z",
+  "timestamp": "2026-12-28T13:34:46.082Z",
   "requestedTargets": [
     "human_character",
     "sofa",
@@ -21,9 +21,9 @@
           "status": "passed",
           "requestedTarget": "human_character",
           "requestedView": "wide",
-          "url": "http://127.0.0.1:40515/?qa=1&target=human_character&view=wide",
+          "url": "http://127.0.0.1:43983/?qa=1&target=human_character&view=wide",
           "screenshot": "screenshots/human_character__wide.png",
-          "bytes": 190384,
+          "bytes": 190474,
           "qa": {
             "initialized": true,
             "webglReady": true,
@@ -70,9 +70,9 @@
           "status": "passed",
           "requestedTarget": "human_character",
           "requestedView": "medium",
-          "url": "http://127.0.0.1:40515/?qa=1&target=human_character&view=medium",
+          "url": "http://127.0.0.1:43983/?qa=1&target=human_character&view=medium",
           "screenshot": "screenshots/human_character__medium.png",
-          "bytes": 156273,
+          "bytes": 157429,
           "qa": {
             "initialized": true,
             "webglReady": true,
@@ -119,9 +119,9 @@
           "status": "passed",
           "requestedTarget": "human_character",
           "requestedView": "close",
-          "url": "http://127.0.0.1:40515/?qa=1&target=human_character&view=close",
+          "url": "http://127.0.0.1:43983/?qa=1&target=human_character&view=close",
           "screenshot": "screenshots/human_character__close.png",
-          "bytes": 112664,
+          "bytes": 116259,
           "qa": {
             "initialized": true,
             "webglReady": true,
@@ -173,9 +173,9 @@
           "status": "passed",
           "requestedTarget": "sofa",
           "requestedView": "wide",
-          "url": "http://127.0.0.1:40515/?qa=1&target=sofa&view=wide",
+          "url": "http://127.0.0.1:43983/?qa=1&target=sofa&view=wide",
           "screenshot": "screenshots/sofa__wide.png",
-          "bytes": 186793,
+          "bytes": 187120,
           "qa": {
             "initialized": true,
             "webglReady": true,
@@ -222,9 +222,9 @@
           "status": "passed",
           "requestedTarget": "sofa",
           "requestedView": "medium",
-          "url": "http://127.0.0.1:40515/?qa=1&target=sofa&view=medium",
+          "url": "http://127.0.0.1:43983/?qa=1&target=sofa&view=medium",
           "screenshot": "screenshots/sofa__medium.png",
-          "bytes": 97314,
+          "bytes": 97422,
           "qa": {
             "initialized": true,
             "webglReady": true,
@@ -271,9 +271,9 @@
           "status": "passed",
           "requestedTarget": "sofa",
           "requestedView": "close",
-          "url": "http://127.0.0.1:40515/?qa=1&target=sofa&view=close",
+          "url": "http://127.0.0.1:43983/?qa=1&target=sofa&view=close",
           "screenshot": "screenshots/sofa__close.png",
-          "bytes": 41183,
+          "bytes": 41286,
           "qa": {
             "initialized": true,
             "webglReady": true,
@@ -325,9 +325,9 @@
           "status": "passed",
           "requestedTarget": "counter_pc",
           "requestedView": "wide",
-          "url": "http://127.0.0.1:40515/?qa=1&target=counter_pc&view=wide",
+          "url": "http://127.0.0.1:43983/?qa=1&target=counter_pc&view=wide",
           "screenshot": "screenshots/counter_pc__wide.png",
-          "bytes": 83010,
+          "bytes": 83034,
           "qa": {
             "initialized": true,
             "webglReady": true,
@@ -374,7 +374,7 @@
           "status": "passed",
           "requestedTarget": "counter_pc",
           "requestedView": "medium",
-          "url": "http://127.0.0.1:40515/?qa=1&target=counter_pc&view=medium",
+          "url": "http://127.0.0.1:43983/?qa=1&target=counter_pc&view=medium",
           "screenshot": "screenshots/counter_pc__medium.png",
           "bytes": 79133,
           "qa": {
@@ -423,7 +423,7 @@
           "status": "passed",
           "requestedTarget": "counter_pc",
           "requestedView": "close",
-          "url": "http://127.0.0.1:40515/?qa=1&target=counter_pc&view=close",
+          "url": "http://127.0.0.1:43983/?qa=1&target=counter_pc&view=close",
           "screenshot": "screenshots/counter_pc__close.png",
           "bytes": 103943,
           "qa": {
@@ -477,7 +477,7 @@
           "status": "passed",
           "requestedTarget": "shower",
           "requestedView": "wide",
-          "url": "http://127.0.0.1:40515/?qa=1&target=shower&view=wide",
+          "url": "http://127.0.0.1:43983/?qa=1&target=shower&view=wide",
           "screenshot": "screenshots/shower__wide.png",
           "bytes": 26874,
           "qa": {
@@ -526,7 +526,7 @@
           "status": "passed",
           "requestedTarget": "shower",
           "requestedView": "medium",
-          "url": "http://127.0.0.1:40515/?qa=1&target=shower&view=medium",
+          "url": "http://127.0.0.1:43983/?qa=1&target=shower&view=medium",
           "screenshot": "screenshots/shower__medium.png",
           "bytes": 242321,
           "qa": {
@@ -575,7 +575,7 @@
           "status": "passed",
           "requestedTarget": "shower",
           "requestedView": "close",
-          "url": "http://127.0.0.1:40515/?qa=1&target=shower&view=close",
+          "url": "http://127.0.0.1:43983/?qa=1&target=shower&view=close",
           "screenshot": "screenshots/shower__close.png",
           "bytes": 243882,
           "qa": {
@@ -629,7 +629,7 @@
           "status": "passed",
           "requestedTarget": "aircond",
           "requestedView": "wide",
-          "url": "http://127.0.0.1:40515/?qa=1&target=aircond&view=wide",
+          "url": "http://127.0.0.1:43983/?qa=1&target=aircond&view=wide",
           "screenshot": "screenshots/aircond__wide.png",
           "bytes": 467160,
           "qa": {
@@ -678,7 +678,7 @@
           "status": "passed",
           "requestedTarget": "aircond",
           "requestedView": "medium",
-          "url": "http://127.0.0.1:40515/?qa=1&target=aircond&view=medium",
+          "url": "http://127.0.0.1:43983/?qa=1&target=aircond&view=medium",
           "screenshot": "screenshots/aircond__medium.png",
           "bytes": 457132,
           "qa": {
@@ -727,7 +727,7 @@
           "status": "passed",
           "requestedTarget": "aircond",
           "requestedView": "close",
-          "url": "http://127.0.0.1:40515/?qa=1&target=aircond&view=close",
+          "url": "http://127.0.0.1:43983/?qa=1&target=aircond&view=close",
           "screenshot": "screenshots/aircond__close.png",
           "bytes": 265276,
           "qa": {
