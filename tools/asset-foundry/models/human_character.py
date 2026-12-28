@@ -215,21 +215,21 @@ def build_model(registry: MaterialRegistry) -> trimesh.Scene:
         ear = sculpted_cushion([0.016, 0.052, 0.028], segments=(10, 8), roundness=0.5)
         _add(scene, f"ear_{tag}", apply_transform(ear, position=(sx, 1.622, 0.002)), m_skin)
 
-    # Natural fitted short hair volume (lower crown + temples + fringe)
-    hair_top = sculpted_cushion([0.178, 0.092, 0.204], segments=(20, 14), roundness=0.78)
-    _add(scene, "hair_crown", apply_transform(hair_top, position=(0.0, 1.702, -0.006)), m_hair)
-    hair_fringe = sculpted_cushion([0.148, 0.034, 0.052], segments=(14, 8), roundness=0.65)
-    _add(scene, "hair_fringe", apply_transform(hair_fringe, position=(0.0, 1.688, 0.072)), m_hair)
-    hair_back = sculpted_cushion([0.172, 0.132, 0.092], segments=(16, 12), roundness=0.62)
-    _add(scene, "hair_back", apply_transform(hair_back, position=(0.0, 1.640, -0.068)), m_hair)
-    for sx, tag in [(-0.079, "l"), (0.079, "r")]:
-        side_hair = sculpted_cushion([0.022, 0.078, 0.068], segments=(10, 8), roundness=0.55)
-        _add(scene, f"hair_side_{tag}", apply_transform(side_hair, position=(sx, 1.662, 0.018)), m_hair)
+    # Natural fitted short hair volume (full coverage — zero bald crown poke-through)
+    hair_top = sculpted_cushion([0.186, 0.122, 0.214], segments=(24, 16), roundness=0.82)
+    _add(scene, "hair_crown", apply_transform(hair_top, position=(0.0, 1.724, -0.008)), m_hair)
+    hair_fringe = sculpted_cushion([0.156, 0.042, 0.058], segments=(16, 10), roundness=0.70)
+    _add(scene, "hair_fringe", apply_transform(hair_fringe, position=(0.0, 1.694, 0.074)), m_hair)
+    hair_back = sculpted_cushion([0.178, 0.145, 0.098], segments=(18, 12), roundness=0.68)
+    _add(scene, "hair_back", apply_transform(hair_back, position=(0.0, 1.646, -0.070)), m_hair)
+    for sx, tag in [(-0.080, "l"), (0.080, "r")]:
+        side_hair = sculpted_cushion([0.024, 0.088, 0.076], segments=(12, 8), roundness=0.62)
+        _add(scene, f"hair_side_{tag}", apply_transform(side_hair, position=(sx, 1.664, 0.016)), m_hair)
 
-    # 6. Arms, tucked tailored blazer shoulders & Articulated 5-Finger Hands (A-pose)
+    # 6. Arms, smoothly tucked tailored blazer shoulders & Articulated 5-Finger Hands (A-pose)
     for side, tag in [(-1.0, "l"), (1.0, "r")]:
-        sh_cap = sculpted_cushion([0.092, 0.078, 0.102], segments=(14, 10), roundness=0.78)
-        _add(scene, f"shoulder_cap_{tag}", apply_transform(sh_cap, position=(side * 0.188, 1.376, 0.0)), m_blazer)
+        sh_cap = sculpted_cushion([0.082, 0.068, 0.092], segments=(16, 12), roundness=0.85)
+        _add(scene, f"shoulder_cap_{tag}", apply_transform(sh_cap, position=(side * 0.178, 1.374, 0.0)), m_blazer)
         arm_pts = [
             [side * 0.196, 1.370, 0.0],
             [side * 0.242, 1.240, -0.010],

@@ -2467,7 +2467,11 @@ export class HotelEngine {
     const allGlbsDone = this.qaGlbLoaded + this.qaGlbFailed.length >= this.qaGlbTotal;
     const targetFailed = requiredGlb ? this.qaGlbFailed.includes(requiredGlb) : false;
     const targetFound = Boolean(obj);
-    const targetApplied = Boolean(this.qaLastCameraPos && this.qaLastCameraLookAt);
+    const targetApplied = Boolean(
+      this.qaLastCameraPos &&
+        this.qaLastCameraLookAt &&
+        (targetId !== 'human_character' || this.humanDummyGroup.userData.glbApplied)
+    );
 
     let status: QAStatusSnapshot['status'] = 'loading';
     let error: string | null = null;
