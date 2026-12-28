@@ -42,11 +42,15 @@ export interface TextureBundle {
   wallPlasterBump: THREE.CanvasTexture;
   cardboard: THREE.CanvasTexture;
   pcScreen: THREE.CanvasTexture;
+  tvScreen: THREE.CanvasTexture;
   mirrorClean: THREE.CanvasTexture;
   mirrorCracked: THREE.CanvasTexture;
   dirtDecal: THREE.CanvasTexture;
   paintingModern: THREE.CanvasTexture;
   paintingNature: THREE.CanvasTexture;
+  paintingAbstract: THREE.CanvasTexture;
+  clockFace: THREE.CanvasTexture;
+  windowSky: THREE.CanvasTexture;
   frostedGlass: THREE.CanvasTexture;
   blobShadow: THREE.CanvasTexture;
   lampGlow: THREE.CanvasTexture;
@@ -394,6 +398,104 @@ export function createTextureBundle(maxAniso: number): TextureBundle {
   lampGlow.wrapS = THREE.ClampToEdgeWrapping;
   lampGlow.wrapT = THREE.ClampToEdgeWrapping;
 
+  // 15b. TV standby screen (dark, faint hotel-info glow)
+  const [tvc, tvctx] = makeCanvas(256, 144);
+  tvctx.fillStyle = '#0b0d10';
+  tvctx.fillRect(0, 0, 256, 144);
+  const tvg = tvctx.createRadialGradient(128, 72, 8, 128, 72, 120);
+  tvg.addColorStop(0, 'rgba(64,88,110,0.55)');
+  tvg.addColorStop(1, 'rgba(11,13,16,0)');
+  tvctx.fillStyle = tvg;
+  tvctx.fillRect(0, 0, 256, 144);
+  tvctx.fillStyle = '#e6e0d2';
+  tvctx.font = 'bold 20px sans-serif';
+  tvctx.textAlign = 'center';
+  tvctx.fillText('HOTEL SENJA', 128, 62);
+  tvctx.font = '600 13px sans-serif';
+  tvctx.fillStyle = '#9aa7b4';
+  tvctx.fillText('Selamat datang — Hiburan & Maklumat', 128, 86);
+  const tvScreen = track(finishTexture(tvc, true, 1, 1, maxAniso));
+
+  // 15c. Third artwork — warm boutique abstract arches (kills the reused-canvas feel)
+  const [p3c, p3ctx] = makeCanvas(256, 180);
+  p3ctx.fillStyle = '#f0e8d9';
+  p3ctx.fillRect(0, 0, 256, 180);
+  for (let i = 4; i >= 0; i--) {
+    const shade = i % 2 === 0 ? '#c88c5c' : '#7d9c88';
+    p3ctx.fillStyle = shade;
+    p3ctx.beginPath();
+    p3ctx.arc(70 + i * 14, 150, 66 - i * 11, Math.PI, 0);
+    p3ctx.closePath();
+    p3ctx.fill();
+  }
+  p3ctx.fillStyle = '#d9b15e';
+  p3ctx.beginPath();
+  p3ctx.arc(196, 62, 26, 0, Math.PI * 2);
+  p3ctx.fill();
+  p3ctx.fillStyle = '#3c352e';
+  p3ctx.fillRect(0, 150, 256, 6);
+  const paintingAbstract = track(finishTexture(p3c, true, 1, 1, maxAniso));
+
+  // 15d. Wall clock face (hands drawn at 10:10 — the classic showroom time)
+  const [ckc, ckctx] = makeCanvas(128, 128);
+  ckctx.fillStyle = '#f7f3ea';
+  ckctx.beginPath();
+  ckctx.arc(64, 64, 62, 0, Math.PI * 2);
+  ckctx.fill();
+  ckctx.strokeStyle = '#3c352e';
+  ckctx.lineWidth = 2;
+  for (let i = 0; i < 12; i++) {
+    const a = (i / 12) * Math.PI * 2;
+    const big = i % 3 === 0;
+    const r1 = big ? 50 : 54;
+    ckctx.beginPath();
+    ckctx.moveTo(64 + Math.cos(a) * r1, 64 + Math.sin(a) * r1);
+    ckctx.lineTo(64 + Math.cos(a) * 58, 64 + Math.sin(a) * 58);
+    ckctx.stroke();
+  }
+  // Hands at 10:10 (canvas y is down: up = (0,-1))
+  // Hour hand: 60° counter-clockwise from 12
+  ckctx.lineWidth = 5;
+  ckctx.beginPath();
+  ckctx.moveTo(64, 64);
+  ckctx.lineTo(64 - 0.866 * 28, 64 - 0.5 * 28);
+  ckctx.stroke();
+  // Minute hand: 60° clockwise from 12
+  ckctx.lineWidth = 3;
+  ckctx.beginPath();
+  ckctx.moveTo(64, 64);
+  ckctx.lineTo(64 + 0.866 * 44, 64 - 0.5 * 44);
+  ckctx.stroke();
+  ckctx.fillStyle = '#b3412f';
+  ckctx.beginPath();
+  ckctx.arc(64, 64, 4, 0, Math.PI * 2);
+  ckctx.fill();
+  const clockFace = track(finishTexture(ckc, true, 1, 1, 1));
+
+  // 15e. Window sky gradient (fake daylight view through mullioned windows)
+  const [skc, skctx] = makeCanvas(128, 192);
+  const skg = skctx.createLinearGradient(0, 0, 0, 192);
+  skg.addColorStop(0, '#cfe6f5');
+  skg.addColorStop(0.45, '#e8f1ea');
+  skg.addColorStop(0.75, '#f7ecd4');
+  skg.addColorStop(1, '#e6d7b8');
+  skctx.fillStyle = skg;
+  skctx.fillRect(0, 0, 128, 192);
+  // Warm morning sun glow
+  const sung = skctx.createRadialGradient(88, 58, 4, 88, 58, 60);
+  sung.addColorStop(0, 'rgba(255,244,214,0.9)');
+  sung.addColorStop(1, 'rgba(255,244,214,0)');
+  skctx.fillStyle = sung;
+  skctx.fillRect(0, 0, 128, 192);
+  // Distant rooftop silhouette for depth
+  skctx.fillStyle = 'rgba(112,104,92,0.32)';
+  skctx.fillRect(0, 156, 44, 36);
+  skctx.fillRect(58, 164, 34, 28);
+  skctx.fillRect(104, 148, 24, 44);
+  const windowSky = track(finishTexture(skc, true, 1, 1, maxAniso));
+  windowSky.wrapS = THREE.ClampToEdgeWrapping;
+  windowSky.wrapT = THREE.ClampToEdgeWrapping;
+
   return {
     lobbyFloor,
     lobbyFloorBump,
@@ -407,11 +509,15 @@ export function createTextureBundle(maxAniso: number): TextureBundle {
     wallPlasterBump,
     cardboard,
     pcScreen,
+    tvScreen,
     mirrorClean,
     mirrorCracked,
     dirtDecal,
     paintingModern,
     paintingNature,
+    paintingAbstract,
+    clockFace,
+    windowSky,
     frostedGlass,
     blobShadow,
     lampGlow,

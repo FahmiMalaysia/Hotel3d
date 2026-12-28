@@ -53,6 +53,14 @@ export const BUILDING = {
   wallThickness: 0.22,
 };
 
+// Real player collision radius (used by resolvePlayerCollision AND the
+// reachability BFS — keeping them in sync removes the old test false-confidence).
+export const PLAYER_RADIUS = 0.34;
+
+// Doorway clearance: wall gaps are cut just 2 cm wider than the door leaf so a
+// closed leaf visually seats inside its opening (was 5 cm → 8.5 cm of daylight).
+export const DOOR_GAP_CLEARANCE = 0.02;
+
 // Exact proportions matching hotel_floor_plan_v3_192ca9e6.png
 export const ROOM_ZONES: Record<RoomId, RectZone> = {
   bilik_1: { id: 'bilik_1', label: 'Bilik 1', x1: -10, x2: -5, z1: -12, z2: -6 },
@@ -104,7 +112,10 @@ export const STATIC_OBSTACLES: BoxObstacle[] = [
   { id: 'armchair_2', x1: -2.15, x2: -1.15, z1: 4.0, z2: 5.05, height: 0.85 },
   // Potted plants in lobby
   { id: 'lobby_plant_1', x1: -9.45, x2: -8.55, z1: -3.15, z2: -2.25, height: 1.6 },
-  { id: 'lobby_plant_2', x1: -1.35, x2: -0.45, z1: 8.0, z2: 8.9, height: 1.5 },
+  // C-1 fix: moved west + shrunk. The old box (x -1.35..-0.45) left a 0.34 m slot
+  // to the x=0 wall — exactly the player diameter, so Tempat kotak / Stor /
+  // Bilik air Lobi were unreachable on foot. New box leaves a 0.89 m corridor.
+  { id: 'lobby_plant_2', x1: -1.7, x2: -1.0, z1: 8.05, z2: 8.85, height: 1.5 },
   // Trash bin in Stor (also used to throw away junk)
   { id: 'trash_bin', x1: 8.85, x2: 9.65, z1: 6.0, z2: 6.8, height: 0.85 },
 ];
@@ -162,6 +173,13 @@ export const DOORS: DoorDef[] = [
   { id: 'door_entrance', x: -7.2, z: 12.0, width: 1.8, orientation: 'h', hingeSide: -1, swingDir: -1, label: 'Pintu Masuk', isEntrance: true, startOpen: false },
 ];
 
+// Doorway cutout for a door: opening edges just DOOR_GAP_CLEARANCE beyond the leaf
+export function doorOpening(def: DoorDef): [number, number] {
+  const half = def.width / 2 + DOOR_GAP_CLEARANCE;
+  if (def.orientation === 'h') return [def.x - half, def.x + half];
+  return [def.z - half, def.z + half];
+}
+
 // Build wall segments with exact doorway cutouts
 export function buildWallSegments(): WallSegment[] {
   const t = BUILDING.wallThickness;
@@ -207,18 +225,19 @@ export function buildWallSegments(): WallSegment[] {
   addV('div_b3_b4', -12 + ht, -6 - ht, 5);
 
   // South wall of Bilik 1-4 (z = -6) with doorways onto Upper Laluan
+  // (gap widths derived from DOORS so leaf fit can never drift from the walls)
   addHWithGaps('south_b1_4', -10 + ht, 10 - ht, -6, [
-    [-6.95, -5.75], // Bilik 1
-    [-3.8, -2.6], // Bilik 2
-    [1.2, 2.4], // Bilik 3
-    [6.2, 7.4], // Bilik 4
+    doorOpening(DOORS[0]),
+    doorOpening(DOORS[1]),
+    doorOpening(DOORS[2]),
+    doorOpening(DOORS[3]),
   ]);
 
   // South wall of Upper Laluan (z = -3.6): wide open archway into Lobi + Bilik 5 & 6 doors
   addHWithGaps('south_laluan', -10 + ht, 10 - ht, -3.6, [
     [-4.1, -1.5], // Open passage Lobi <-> Upper Laluan (aligned with green path!)
-    [1.15, 2.35], // Bilik 5
-    [6.15, 7.35], // Bilik 6
+    doorOpening(DOORS[4]), // Bilik 5
+    doorOpening(DOORS[5]), // Bilik 6
   ]);
 
   // Vertical wall separating Lobi (left) from right wing (x = 0, z from -3.6 to 12)
@@ -232,15 +251,15 @@ export function buildWallSegments(): WallSegment[] {
   addH('south_b5_6', ht, 10 - ht, 2.2);
 
   // Vertical wall between Tempat kotak and Bilik air Lobi / Stor (x = 5, z from 2.2 to 7.6)
-  addVWithGaps('div_kotak_east', 2.2 + ht, 7.6 - ht, 5, [[3.3, 4.4]]);
+  addVWithGaps('div_kotak_east', 2.2 + ht, 7.6 - ht, 5, [doorOpening(DOORS[7])]);
 
   // Wall between Bilik air Lobi and Stor (z = 5.5, x from 5 to 10)
   addH('div_wc_stor', 5 + ht, 10 - ht, 5.5);
 
   // South wall of Tempat kotak & Stor (z = 7.6, x from 0 to 10)
   addHWithGaps('south_kotak_stor', ht, 10 - ht, 7.6, [
-    [1.85, 3.15], // Tempat kotak door
-    [6.6, 7.8], // Stor door
+    doorOpening(DOORS[6]), // Tempat kotak door
+    doorOpening(DOORS[8]), // Stor door
   ]);
 
   // Interior Bathroom partition walls for Bilik 1-6 (trimmed by ht to prevent Z-fighting!)
@@ -271,12 +290,13 @@ export function isRoomId(zone: ZoneId): zone is RoomId {
   return zone.startsWith('bilik_') && zone !== 'bilik_air_lobi';
 }
 
-// Resolve circle-vs-AABB collision so player never clips through walls or furniture
+// Resolve circle-vs-AABB collision so player never clips through walls or furniture.
+// Accepts any number of dynamic obstacle groups (props, per-frame door leaves…).
 export function resolvePlayerCollision(
   x: number,
   z: number,
-  radius = 0.34,
-  extraObstacles: BoxObstacle[] = []
+  radius = PLAYER_RADIUS,
+  ...obstacleGroups: BoxObstacle[][]
 ): { x: number; z: number } {
   let px = Math.max(BUILDING.xMin + radius + 0.14, Math.min(BUILDING.xMax - radius - 0.14, x));
   let pz = Math.max(BUILDING.zMin + radius + 0.14, Math.min(BUILDING.zMax - radius - 0.14, z));
@@ -311,19 +331,46 @@ export function resolvePlayerCollision(
   for (let pass = 0; pass < 2; pass++) {
     for (const w of WALL_SEGMENTS) resolveBox(w);
     for (const o of STATIC_OBSTACLES) resolveBox(o);
-    for (const o of extraObstacles) resolveBox(o);
+    for (const grp of obstacleGroups) {
+      for (const o of grp) resolveBox(o);
+    }
   }
 
   return { x: px, z: pz };
 }
 
+// Collision box for a mostly-closed door leaf (DOOR-1 fix). Returns null while the
+// leaf is swung open so the player can pass. The closed leaf spans from the hinge
+// pivot (set back 1 cm from the opening edge) across the leaf width toward the latch.
+export function computeDoorObstacle(def: DoorDef, angleRad: number): BoxObstacle | null {
+  if (def.isEntrance) return null; // sealed glass wall, no leaf
+  if (Math.abs(angleRad) > 0.5) return null; // open enough to walk through
+  const leafW = def.width - 0.02;
+  const hinge = def.width / 2 - 0.01;
+  const span = -def.hingeSide * leafW; // closed leaf extends away from the hinge
+  const halfT = 0.1; // leaf 0.055 + handle clearance
+  if (def.orientation === 'h') {
+    const hx = def.x + def.hingeSide * hinge;
+    const x1 = Math.min(hx, hx + span) - 0.04;
+    const x2 = Math.max(hx, hx + span) + 0.04;
+    return { id: `doorcol_${def.id}`, x1, x2, z1: def.z - halfT, z2: def.z + halfT };
+  }
+  const hz = def.z + def.hingeSide * hinge;
+  const z1 = Math.min(hz, hz + span) - 0.04;
+  const z2 = Math.max(hz, hz + span) + 0.04;
+  return { id: `doorcol_${def.id}`, x1: def.x - halfT, x2: def.x + halfT, z1, z2 };
+}
+
 // Grid BFS reachability test helper (used by unit tests to prove zero trapped rooms!)
+// The pad now matches the REAL player radius (C-3 fix): gaps the 0.68 m-wide player
+// cannot physically fit through are blocked in the BFS, so the test can no longer
+// pass while the on-foot route is impossible.
 export function isPointReachable(
   startX: number,
   startZ: number,
   targetX: number,
   targetZ: number,
-  cellSize = 0.5
+  cellSize = 0.25
 ): boolean {
   const cols = Math.floor((BUILDING.xMax - BUILDING.xMin) / cellSize);
   const rows = Math.floor((BUILDING.zMax - BUILDING.zMin) / cellSize);
@@ -334,7 +381,7 @@ export function isPointReachable(
   const blocked = (c: number, r: number) => {
     const wx = BUILDING.xMin + (c + 0.5) * cellSize;
     const wz = BUILDING.zMin + (r + 0.5) * cellSize;
-    const pad = 0.16;
+    const pad = PLAYER_RADIUS;
     for (const w of WALL_SEGMENTS) {
       if (wx >= w.x1 - pad && wx <= w.x2 + pad && wz >= w.z1 - pad && wz <= w.z2 + pad) return true;
     }
