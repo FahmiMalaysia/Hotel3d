@@ -1,0 +1,14 @@
+{
+  "name": "painting",
+  "ground_to_y0": false,
+  "materials": {
+    "walnut_wood": { "preset": "wood", "albedo": "../textures/walnut_wood_albedo.jpg", "max_dim": 512, "jpeg_quality": 80, "roughness": 0.45 },
+    "canvas_art": { "preset": "fabric", "albedo": "../textures/headboard_fabric_albedo.jpg", "baseColor": [216, 206, 188, 255], "max_dim": 512, "jpeg_quality": 78, "roughness": 0.90 }
+  },
+  "components": [
+    { "name": "frame_top", "op": "beveled_box", "material": "walnut_wood", "size": [0.92, 0.045, 0.04], "bevel": 0.008, "segments": 2, "position": [0.0, 0.31, 0.0] },
+    { "name": "frame_bottom", "op": "beveled_box", "material": "walnut_wood", "size": [0.92, 0.045, 0.04], "bevel": 0.008, "segments": 2, "position": [0.0, -0.31, 0.0] },
+    { "name": "frame_left", "op": "beveled_box", "material": "walnut_wood", "size": [0.045, 0.665, 0.04], "bevel": 0.008, "segments": 2, "position": [-0.4375, 0.0, 0.0], "mirror": ["x"] },
+    { "name": "canvas_panel", "op": "beveled_box", "material": "canvas_art", "size": [0.835, 0.58, 0.018], "bevel": 0.002, "segments": 1, "uv_scale": 1.0, "position": [0.0, 0.0, -0.005] }
+  ]
+}

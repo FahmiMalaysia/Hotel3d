@@ -1,0 +1,160 @@
+{
+  "asset": "shower",
+  "spec": "/home/user/Hotel3d/tools/asset-foundry/specs/shower.json",
+  "glb": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/shower/shower.glb",
+  "mesh": {
+    "meshCount": 7,
+    "totalVertices": 369,
+    "totalTriangles": 636,
+    "dimensionsM": [
+      0.92,
+      2.021,
+      0.92
+    ],
+    "boundingBoxMin": [
+      -0.46,
+      0.0,
+      -0.46
+    ],
+    "boundingBoxMax": [
+      0.46,
+      2.021,
+      0.46
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "duplicateVerts": 45,
+    "materials": [
+      "porcelain",
+      "glass",
+      "chrome"
+    ],
+    "glbSizeBytes": 17448,
+    "glbSizeKB": 17.04,
+    "parts": [
+      {
+        "name": "shower_tray",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "porcelain",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.92,
+          0.08,
+          0.92
+        ]
+      },
+      {
+        "name": "glass_panel_side",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "glass",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.016,
+          1.92,
+          0.88
+        ]
+      },
+      {
+        "name": "chrome_post",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "chrome",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.032,
+          1.96,
+          0.032
+        ]
+      },
+      {
+        "name": "riser_pipe",
+        "vertices": 30,
+        "triangles": 28,
+        "material": "chrome",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 2,
+        "dimensionsM": [
+          0.028,
+          1.07,
+          0.0273
+        ]
+      },
+      {
+        "name": "rain_head",
+        "vertices": 105,
+        "triangles": 160,
+        "material": "chrome",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 43,
+        "dimensionsM": [
+          0.224,
+          0.04,
+          0.224
+        ]
+      },
+      {
+        "name": "shower_arm",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "chrome",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.022,
+          0.022,
+          0.28
+        ]
+      },
+      {
+        "name": "mixer_valve",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "chrome",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.18,
+          0.07,
+          0.08
+        ]
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {
+    "perspective": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/shower/renders/perspective.png",
+    "front": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/shower/renders/front.png",
+    "side": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/shower/renders/side.png",
+    "rear": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/shower/renders/rear.png",
+    "wireframe": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/shower/renders/wireframe.png"
+  },
+  "status": "PASS"
+}

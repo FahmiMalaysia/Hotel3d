@@ -1,0 +1,171 @@
+{
+  "asset": "sink",
+  "spec": "/home/user/Hotel3d/tools/asset-foundry/specs/sink.json",
+  "glb": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/sink/sink.glb",
+  "mesh": {
+    "meshCount": 7,
+    "totalVertices": 491,
+    "totalTriangles": 864,
+    "dimensionsM": [
+      0.68,
+      0.93,
+      0.5
+    ],
+    "boundingBoxMin": [
+      -0.34,
+      0.0,
+      -0.25
+    ],
+    "boundingBoxMax": [
+      0.34,
+      0.93,
+      0.25
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "duplicateVerts": 9,
+    "materials": [
+      "walnut_wood",
+      "porcelain",
+      "chrome"
+    ],
+    "glbSizeBytes": 185380,
+    "glbSizeKB": 181.04,
+    "parts": [
+      {
+        "name": "vanity_base",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.64,
+          0.72,
+          0.46
+        ]
+      },
+      {
+        "name": "countertop",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "porcelain",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.68,
+          0.055,
+          0.5
+        ]
+      },
+      {
+        "name": "basin_rim",
+        "vertices": 125,
+        "triangles": 192,
+        "material": "porcelain",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.43,
+          0.07,
+          0.43
+        ]
+      },
+      {
+        "name": "faucet_stem",
+        "vertices": 68,
+        "triangles": 96,
+        "material": "chrome",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.052,
+          0.155,
+          0.052
+        ]
+      },
+      {
+        "name": "faucet_spout",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "chrome",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.022,
+          0.018,
+          0.13
+        ]
+      },
+      {
+        "name": "handle_left",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "chrome",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.04,
+          0.014,
+          0.05
+        ]
+      },
+      {
+        "name": "handle_left_mirror_x",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "chrome",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.04,
+          0.014,
+          0.05
+        ]
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 22890,
+    "totalKB": 22.35,
+    "withinBudget": true,
+    "uniqueTextureCount": 1,
+    "textures": [
+      {
+        "name": "walnut_wood_albedo_512.jpg",
+        "format": "JPEG",
+        "width": 512,
+        "height": 341,
+        "sizeBytes": 22890,
+        "sizeKB": 22.35,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/sink/textures/walnut_wood_albedo_512.jpg"
+      }
+    ]
+  },
+  "renders": {
+    "perspective": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/sink/renders/perspective.png",
+    "front": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/sink/renders/front.png",
+    "side": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/sink/renders/side.png",
+    "rear": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/sink/renders/rear.png",
+    "wireframe": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/sink/renders/wireframe.png"
+  },
+  "status": "PASS"
+}

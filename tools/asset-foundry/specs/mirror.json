@@ -1,0 +1,12 @@
+{
+  "name": "mirror",
+  "ground_to_y0": false,
+  "materials": {
+    "brass": { "preset": "metal", "baseColor": [198, 166, 98, 255], "roughness": 0.28, "metallic": 0.92 },
+    "mirror_glass": { "preset": "metal", "baseColor": [224, 232, 236, 255], "roughness": 0.04, "metallic": 0.98 }
+  },
+  "components": [
+    { "name": "frame_arch", "op": "curved_headboard", "material": "brass", "width": 0.68, "height": 0.78, "depth": 0.036, "arch_height": 0.12, "segments": 24, "position": [0.0, -0.42, 0.0] },
+    { "name": "glass_surface", "op": "curved_headboard", "material": "mirror_glass", "width": 0.62, "height": 0.72, "depth": 0.012, "arch_height": 0.105, "segments": 24, "position": [0.0, -0.39, 0.018] }
+  ]
+}

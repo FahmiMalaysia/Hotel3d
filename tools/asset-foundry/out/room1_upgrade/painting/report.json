@@ -1,0 +1,150 @@
+{
+  "asset": "painting",
+  "spec": "/home/user/Hotel3d/tools/asset-foundry/specs/painting.json",
+  "glb": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/painting/painting.glb",
+  "mesh": {
+    "meshCount": 5,
+    "totalVertices": 234,
+    "totalTriangles": 448,
+    "dimensionsM": [
+      0.92,
+      0.665,
+      0.04
+    ],
+    "boundingBoxMin": [
+      -0.46,
+      -0.3325,
+      -0.02
+    ],
+    "boundingBoxMax": [
+      0.46,
+      0.3325,
+      0.02
+    ],
+    "groundedAtY0": false,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "duplicateVerts": 0,
+    "materials": [
+      "walnut_wood",
+      "canvas_art"
+    ],
+    "glbSizeBytes": 519144,
+    "glbSizeKB": 506.98,
+    "parts": [
+      {
+        "name": "frame_top",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.92,
+          0.045,
+          0.04
+        ]
+      },
+      {
+        "name": "frame_bottom",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.92,
+          0.045,
+          0.04
+        ]
+      },
+      {
+        "name": "frame_left",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.045,
+          0.665,
+          0.04
+        ]
+      },
+      {
+        "name": "frame_left_mirror_x",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.045,
+          0.665,
+          0.04
+        ]
+      },
+      {
+        "name": "canvas_panel",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "canvas_art",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.835,
+          0.58,
+          0.018
+        ]
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 95704,
+    "totalKB": 93.46,
+    "withinBudget": true,
+    "uniqueTextureCount": 2,
+    "textures": [
+      {
+        "name": "walnut_wood_albedo_512.jpg",
+        "format": "JPEG",
+        "width": 512,
+        "height": 341,
+        "sizeBytes": 22890,
+        "sizeKB": 22.35,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/painting/textures/walnut_wood_albedo_512.jpg"
+      },
+      {
+        "name": "headboard_fabric_albedo_512.jpg",
+        "format": "JPEG",
+        "width": 512,
+        "height": 501,
+        "sizeBytes": 72814,
+        "sizeKB": 71.11,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/painting/textures/headboard_fabric_albedo_512.jpg"
+      }
+    ]
+  },
+  "renders": {
+    "perspective": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/painting/renders/perspective.png",
+    "front": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/painting/renders/front.png",
+    "side": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/painting/renders/side.png",
+    "rear": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/painting/renders/rear.png",
+    "wireframe": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/painting/renders/wireframe.png"
+  },
+  "status": "PASS"
+}

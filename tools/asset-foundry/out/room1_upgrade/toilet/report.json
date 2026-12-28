@@ -1,0 +1,129 @@
+{
+  "asset": "toilet",
+  "spec": "/home/user/Hotel3d/tools/asset-foundry/specs/toilet.json",
+  "glb": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/toilet/toilet.glb",
+  "mesh": {
+    "meshCount": 5,
+    "totalVertices": 540,
+    "totalTriangles": 924,
+    "dimensionsM": [
+      0.44,
+      0.792,
+      0.6179
+    ],
+    "boundingBoxMin": [
+      -0.22,
+      0.0,
+      -0.32
+    ],
+    "boundingBoxMax": [
+      0.22,
+      0.792,
+      0.2979
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "duplicateVerts": 101,
+    "materials": [
+      "porcelain",
+      "chrome"
+    ],
+    "glbSizeBytes": 26372,
+    "glbSizeKB": 25.75,
+    "parts": [
+      {
+        "name": "base_pedestal",
+        "vertices": 161,
+        "triangles": 264,
+        "material": "porcelain",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 28,
+        "dimensionsM": [
+          0.44,
+          0.41,
+          0.4355
+        ]
+      },
+      {
+        "name": "seat_lid",
+        "vertices": 171,
+        "triangles": 288,
+        "material": "porcelain",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 43,
+        "dimensionsM": [
+          0.38,
+          0.036,
+          0.4358
+        ]
+      },
+      {
+        "name": "cistern_tank",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "porcelain",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.38,
+          0.42,
+          0.18
+        ]
+      },
+      {
+        "name": "cistern_lid",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "porcelain",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.4,
+          0.04,
+          0.2
+        ]
+      },
+      {
+        "name": "flush_button",
+        "vertices": 60,
+        "triangles": 84,
+        "material": "chrome",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 30,
+        "dimensionsM": [
+          0.064,
+          0.012,
+          0.0624
+        ]
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {
+    "perspective": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/toilet/renders/perspective.png",
+    "front": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/toilet/renders/front.png",
+    "side": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/toilet/renders/side.png",
+    "rear": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/toilet/renders/rear.png",
+    "wireframe": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/toilet/renders/wireframe.png"
+  },
+  "status": "PASS"
+}

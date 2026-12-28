@@ -267,6 +267,11 @@ export class HotelEngine {
       table_lamp: '/assets/models/table_lamp.glb',
       desk: '/assets/models/desk.glb',
       chair: '/assets/models/chair.glb',
+      painting: '/assets/models/painting.glb',
+      sink: '/assets/models/sink.glb',
+      mirror: '/assets/models/mirror.glb',
+      toilet: '/assets/models/toilet.glb',
+      shower: '/assets/models/shower.glb',
     };
     Object.entries(glbMap).forEach(([kind, url]) => {
       gltfLoader.load(

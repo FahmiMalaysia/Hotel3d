@@ -1,0 +1,15 @@
+{
+  "name": "toilet",
+  "ground_to_y0": true,
+  "materials": {
+    "porcelain": { "preset": "porcelain", "baseColor": [248, 248, 245, 255], "roughness": 0.14, "metallic": 0.0 },
+    "chrome": { "preset": "metal", "baseColor": [210, 214, 218, 255], "roughness": 0.18, "metallic": 0.96 }
+  },
+  "components": [
+    { "name": "base_pedestal", "op": "lathe", "material": "porcelain", "segments": 22, "profile": [[0.0, 0.0], [0.16, 0.0], [0.14, 0.14], [0.18, 0.28], [0.22, 0.39], [0.20, 0.41], [0.13, 0.32]], "position": [0.0, 0.0, 0.08] },
+    { "name": "seat_lid", "op": "sculpted_cushion", "material": "porcelain", "size": [0.38, 0.036, 0.44], "segments": [18, 8], "roundness": 0.62, "pinch_seam": 0.0, "position": [0.0, 0.425, 0.08] },
+    { "name": "cistern_tank", "op": "beveled_box", "material": "porcelain", "size": [0.38, 0.42, 0.18], "bevel": 0.025, "segments": 3, "position": [0.0, 0.54, -0.22] },
+    { "name": "cistern_lid", "op": "beveled_box", "material": "porcelain", "size": [0.40, 0.04, 0.20], "bevel": 0.012, "segments": 2, "position": [0.0, 0.76, -0.22] },
+    { "name": "flush_button", "op": "lathe", "material": "chrome", "segments": 14, "profile": [[0.0, 0.78], [0.032, 0.78], [0.032, 0.792], [0.0, 0.792]], "position": [0.0, 0.0, -0.22] }
+  ]
+}

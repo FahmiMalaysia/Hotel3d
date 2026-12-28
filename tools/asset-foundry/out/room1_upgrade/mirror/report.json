@@ -1,0 +1,84 @@
+{
+  "asset": "mirror",
+  "spec": "/home/user/Hotel3d/tools/asset-foundry/specs/mirror.json",
+  "glb": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/mirror/mirror.glb",
+  "mesh": {
+    "meshCount": 2,
+    "totalVertices": 200,
+    "totalTriangles": 392,
+    "dimensionsM": [
+      0.68,
+      0.9,
+      0.042
+    ],
+    "boundingBoxMin": [
+      -0.34,
+      -0.42,
+      -0.018
+    ],
+    "boundingBoxMax": [
+      0.34,
+      0.48,
+      0.024
+    ],
+    "groundedAtY0": false,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "duplicateVerts": 0,
+    "materials": [
+      "brass",
+      "mirror_glass"
+    ],
+    "glbSizeBytes": 8436,
+    "glbSizeKB": 8.24,
+    "parts": [
+      {
+        "name": "frame_arch",
+        "vertices": 100,
+        "triangles": 196,
+        "material": "brass",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.68,
+          0.9,
+          0.036
+        ]
+      },
+      {
+        "name": "glass_surface",
+        "vertices": 100,
+        "triangles": 196,
+        "material": "mirror_glass",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.62,
+          0.825,
+          0.012
+        ]
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {
+    "perspective": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/mirror/renders/perspective.png",
+    "front": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/mirror/renders/front.png",
+    "side": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/mirror/renders/side.png",
+    "rear": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/mirror/renders/rear.png",
+    "wireframe": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/mirror/renders/wireframe.png"
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "sink",
+  "ground_to_y0": true,
+  "materials": {
+    "walnut_wood": { "preset": "wood", "albedo": "../textures/walnut_wood_albedo.jpg", "max_dim": 512, "jpeg_quality": 80, "roughness": 0.45 },
+    "porcelain": { "preset": "porcelain", "baseColor": [248, 248, 245, 255], "roughness": 0.14, "metallic": 0.0 },
+    "chrome": { "preset": "metal", "baseColor": [210, 214, 218, 255], "roughness": 0.18, "metallic": 0.96 }
+  },
+  "components": [
+    { "name": "vanity_base", "op": "beveled_box", "material": "walnut_wood", "size": [0.64, 0.72, 0.46], "bevel": 0.012, "segments": 2, "position": [0.0, 0.36, 0.0] },
+    { "name": "countertop", "op": "beveled_box", "material": "porcelain", "size": [0.68, 0.055, 0.50], "bevel": 0.012, "segments": 3, "position": [0.0, 0.748, 0.0] },
+    { "name": "basin_rim", "op": "lathe", "material": "porcelain", "segments": 24, "profile": [[0.14, 0.775], [0.21, 0.775], [0.215, 0.84], [0.195, 0.845], [0.15, 0.785]], "position": [0.0, 0.0, 0.02] },
+    { "name": "faucet_stem", "op": "lathe", "material": "chrome", "segments": 16, "profile": [[0.026, 0.775], [0.026, 0.79], [0.014, 0.795], [0.014, 0.93]], "position": [0.0, 0.0, -0.17] },
+    { "name": "faucet_spout", "op": "beveled_box", "material": "chrome", "size": [0.022, 0.018, 0.13], "bevel": 0.005, "segments": 2, "position": [0.0, 0.92, -0.11] },
+    { "name": "handle_left", "op": "beveled_box", "material": "chrome", "size": [0.04, 0.014, 0.05], "bevel": 0.004, "segments": 2, "position": [-0.07, 0.79, -0.17], "mirror": ["x"] }
+  ]
+}
