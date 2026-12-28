@@ -1,0 +1,78 @@
+{
+  "asset": "counter_pc",
+  "textureBudgetKB": 600,
+  "materials": {
+    "matte_charcoal": {
+      "preset": "paint",
+      "referenceRegion": "Monitor rear body, keyboard chassis, mouse shell",
+      "baseColor": [46, 48, 52, 255],
+      "roughness": 0.62,
+      "metallic": 0.12,
+      "textureFile": null,
+      "targetComponents": ["monitor_body", "vesa_mount_plate", "keyboard_chassis", "mouse_body"]
+    },
+    "bezel_black": {
+      "preset": "paint",
+      "referenceRegion": "Monitor bezels, rear vent strip, I/O recess, power button",
+      "baseColor": [24, 25, 28, 255],
+      "roughness": 0.42,
+      "metallic": 0.08,
+      "textureFile": null,
+      "targetComponents": ["monitor_bezel_top", "monitor_bezel_bot", "monitor_bezel_left", "monitor_bezel_right", "rear_vent_strip", "rear_io_bay", "power_button"]
+    },
+    "screen_display": {
+      "preset": "glass",
+      "referenceRegion": "Front glossy display panel with hotel check-in UI",
+      "baseColor": [255, 255, 255, 255],
+      "roughness": 0.10,
+      "metallic": 0.0,
+      "textureFile": "tools/asset-foundry/textures/counter_pc_screen.jpg",
+      "targetComponents": ["monitor_screen"]
+    },
+    "brushed_aluminum": {
+      "preset": "metal",
+      "referenceRegion": "L-shaped monitor stand base & neck, mouse scroll wheel",
+      "baseColor": [198, 202, 208, 255],
+      "roughness": 0.28,
+      "metallic": 0.90,
+      "textureFile": null,
+      "targetComponents": ["stand_base", "stand_neck", "mouse_scroll_wheel"]
+    },
+    "keycap_dark": {
+      "preset": "paint",
+      "referenceRegion": "Keyboard keycap groups",
+      "baseColor": [34, 36, 40, 255],
+      "roughness": 0.56,
+      "metallic": 0.05,
+      "textureFile": null,
+      "targetComponents": ["kb_keys_main", "kb_keys_nav", "kb_keys_numpad"]
+    },
+    "port_metal": {
+      "preset": "metal",
+      "referenceRegion": "Rear USB & Ethernet ports",
+      "baseColor": [140, 146, 154, 255],
+      "roughness": 0.30,
+      "metallic": 0.85,
+      "textureFile": null,
+      "targetComponents": ["io_port_usb_1", "io_port_usb_2", "io_port_usb_3", "io_port_eth"]
+    },
+    "rubber_black": {
+      "preset": "fabric",
+      "referenceRegion": "Power cable & anti-slip base pads",
+      "baseColor": [22, 22, 24, 255],
+      "roughness": 0.92,
+      "metallic": 0.0,
+      "textureFile": null,
+      "targetComponents": ["power_cable", "stand_pad_fl", "stand_pad_fr", "stand_pad_rl", "stand_pad_rr"]
+    },
+    "amber_led": {
+      "preset": "glass",
+      "referenceRegion": "Front bottom-right power indicator LED",
+      "baseColor": [245, 184, 72, 255],
+      "roughness": 0.15,
+      "metallic": 0.0,
+      "textureFile": null,
+      "targetComponents": ["power_led"]
+    }
+  }
+}

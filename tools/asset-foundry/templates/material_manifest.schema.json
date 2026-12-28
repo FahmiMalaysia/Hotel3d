@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hotel3D Material Manifest",
+  "type": "object",
+  "required": ["asset", "materials"],
+  "properties": {
+    "asset": { "type": "string" },
+    "textureBudgetKB": { "type": "number", "default": 600 },
+    "materials": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["preset", "baseColor", "roughness", "metallic"],
+        "properties": {
+          "preset": { "type": "string" },
+          "referenceRegion": { "type": "string" },
+          "baseColor": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+          "roughness": { "type": "number", "minimum": 0, "maximum": 1 },
+          "metallic": { "type": "number", "minimum": 0, "maximum": 1 },
+          "textureFile": { "type": ["string", "null"] },
+          "targetComponents": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

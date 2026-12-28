@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hotel3D Component Manifest",
+  "type": "object",
+  "required": ["asset", "components"],
+  "properties": {
+    "asset": { "type": "string" },
+    "referenceSheet": { "type": "string" },
+    "components": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "level", "material", "technique", "status"],
+        "properties": {
+          "name": { "type": "string" },
+          "level": { "type": "string", "enum": ["A", "B", "C"] },
+          "views": { "type": "array", "items": { "type": "string" } },
+          "approxPosition": { "type": "string" },
+          "relativeSize": { "type": "string" },
+          "shape": { "type": "string" },
+          "material": { "type": "string" },
+          "technique": { "type": "string" },
+          "status": { "type": "string", "enum": ["implemented", "verified", "not_implemented"] },
+          "notes": { "type": "string" }
+        }
+      }
+    }
+  }
+}

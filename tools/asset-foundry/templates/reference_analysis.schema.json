@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hotel3D Reference Analysis",
+  "type": "object",
+  "required": ["asset", "referenceSheet", "overallProportions", "levelA", "levelB", "levelC"],
+  "properties": {
+    "asset": { "type": "string" },
+    "referenceSheet": { "type": "string" },
+    "overallProportions": { "type": "string" },
+    "levelA": { "type": "array", "items": { "type": "string" } },
+    "levelB": { "type": "array", "items": { "type": "string" } },
+    "levelC": { "type": "array", "items": { "type": "string" } }
+  }
+}
