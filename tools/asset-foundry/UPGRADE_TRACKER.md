@@ -1,28 +1,23 @@
 # Hotel3D — Complete Asset Upgrade & Performance Tracker
 
-## Asset Inventory & Status
+## Asset Inventory & Separate Verification Statuses
 
-| Asset ID | Location | Old Source | New GLB Path | Verts / Tris | Textures (≤ 600 KB) | QA (Inverted / Degen / NM / DS) | Status |
-| :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: |
-| `hotel_bed_ref` | Rooms (bedrooms) | `hotel_bed_ref.glb` (v1, inverted pillows/mattress/legs) | `/assets/models/hotel_bed_ref.glb` | 4,023 / 7,576 | 148.55 KB | `0 / 0 / 0 / 0` | Complete (code-verified) |
-| `bedside_table` | Rooms (bedrooms) | procedural | `/assets/models/bedside_table.glb` | 810 / 1,296 | 21.84 KB | `0 / 0 / 0 / 0` | Complete |
-| `table_lamp` | Rooms (bedrooms) | `table_lamp.glb` (v1, open shells & 80 degen tris) | `/assets/models/table_lamp.glb` | 1,481 / 2,832 | 30.56 KB | `0 / 0 / 0 / 0` | Complete (full replacement) |
-| `desk` | Rooms (bedrooms) | procedural | `/assets/models/desk.glb` | 860 / 1,392 | 21.84 KB | `0 / 0 / 0 / 0` | Complete |
-| `chair` | Rooms (bedrooms) | `chair.glb` (v1, inverted cushions/legs) | `/assets/models/chair.glb` | 1,642 / 3,024 | 94.77 KB | `0 / 0 / 0 / 0` | Complete |
-| `painting` | Rooms (walls) | procedural | `/assets/models/painting.glb` | — | ≤ 600 KB | verified | Complete |
-| `sink` | Rooms (bathrooms) | `sink.glb` (v1, open basin/faucet) | `/assets/models/sink.glb` | 1,702 / 3,260 | 20.13 KB | `0 / 0 / 0 / 0` | Complete |
-| `mirror` | Rooms (bathrooms) | procedural | `/assets/models/mirror.glb` | — | ≤ 600 KB | verified | Complete |
-| `toilet` | Rooms (bathrooms) | procedural | `/assets/models/toilet.glb` | — | ≤ 600 KB | verified | Complete |
-| `shower` | Rooms (bathrooms) | `shower.glb` (v1, 17 KB basic) | `/assets/models/shower.glb` | 755 / 1,416 | 0 KB | `0 / 0 / 0 / 0` | Complete |
-| `counter_pc` | Reception counter | procedural box PC | `/assets/models/counter_pc.glb` | 1,221 / 2,236 | 24.71 KB | `0 / 0 / 0 / 0` | Complete (wired in `glbMap`) |
-| `sofa` | Lobby common area | procedural box `buildSofa()` | `/assets/models/sofa.glb` | 2,562 / 4,520 | 120.98 KB | `0 / 0 / 0 / 0` | Complete (wired in `glbMap`) |
-| `aircond` | All rooms (north wall) | procedural box `buildAircond()` | `/assets/models/aircond.glb` | 600 / 1,152 | 0 KB | `0 / 0 / 0 / 0` | Complete (wired in `glbMap`) |
+| Asset ID | Location | Model Generated | Technical QA Passed | Runtime Integration Verified | Actual In-Game Screenshot Captured | Visual QA Passed | Corrections Completed | Notes |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| `hotel_bed_ref` | Rooms (bedrooms) | Yes (`models/hotel_bed_ref.py`) | Yes (`0/0/0/0`, `148.55 KB` tex) | Yes (`glbMap`) | Pending (no browser in sandbox) | Pending | Yes (inverted normals fixed) | 32 meshes, 4,023 verts, 7,576 tris |
+| `bedside_table` | Rooms (bedrooms) | Yes (`specs/bedside_table.json`) | Yes | Yes (`glbMap`) | Pending | Pending | Yes (ref walnut tex) | 13 meshes, 810 verts, 1,296 tris |
+| `table_lamp` | Rooms (bedrooms) | Yes (`models/table_lamp.py`) | Yes (`0/0/0/0`, `30.56 KB` tex) | Yes (`glbMap`) | Pending | Pending | Yes (full replacement) | 12 meshes, 1,481 verts, 2,832 tris |
+| `desk` | Rooms (bedrooms) | Yes (`specs/desk.json`) | Yes | Yes (`glbMap`) | Pending | Pending | Yes (ref walnut tex) | 14 meshes, 860 verts, 1,392 tris |
+| `chair` | Rooms (bedrooms) | Yes (`models/chair.py`) | Yes (`0/0/0/0`, `94.77 KB` tex) | Yes (`glbMap`) | Pending | Pending | Yes (rebuilt + fixed normals) | 22 meshes, 1,642 verts, 3,024 tris |
+| `painting` | Rooms (walls) | Yes (`specs/painting.json`) | Yes | Yes (`glbMap`) | Pending | Pending | N/A | 5 meshes |
+| `sink` | Rooms (bathrooms) | Yes (`models/sink.py`) | Yes (`0/0/0/0`, `20.13 KB` tex) | Yes (`glbMap`) | Pending | Pending | Yes (rebuilt w/ faucet, drain, P-trap) | 19 meshes, 1,702 verts, 3,260 tris |
+| `mirror` | Rooms (bathrooms) | Yes (`specs/mirror.json`) | Yes | Yes (`glbMap`) | Pending | Pending | N/A | 2 meshes |
+| `toilet` | Rooms (bathrooms) | Yes (`specs/toilet.json`) | Yes | Yes (`glbMap`) | Pending | Pending | N/A | 5 meshes |
+| `shower` | Rooms (bathrooms) | Yes (`models/shower.py`) | Yes (`0/0/0/0`, `0 KB` tex) | Yes (`glbMap`) | Pending | Pending | Yes (rebuilt from 17 KB v1) | 12 meshes, 755 verts, 1,416 tris |
+| `counter_pc` | Reception counter | Yes (`models/counter_pc.py`, `967163a`) | Yes (`0/0/0/0`, `24.71 KB` tex) | Yes (`glbMap`, `56a08e5`) | Pending | Pending | Yes (28/28 manifest components) | 28 meshes, 1,221 verts, 2,236 tris |
+| `sofa` | Lobby common area | Yes (`models/sofa.py`) | Yes (`0/0/0/0`, `120.98 KB` tex) | Yes (`glbMap`, `56a08e5`) | Pending | Pending | Yes (rebuilt from `buildSofa()`) | 23 meshes, 2,562 verts, 4,520 tris |
+| `aircond` | All rooms (north wall) | Yes (`models/aircond.py`) | Yes (`0/0/0/0`, `0 KB` tex) | Yes (`glbMap`, `56a08e5`) | Pending | Pending | Yes (rebuilt from `buildAircond()`) | 10 meshes, 600 verts, 1,152 tris |
 
-## Excluded Store-Only Catalogue Items
-Items that exist only in `src/game/catalog.ts` and are not placed in the default hotel world were intentionally excluded from asset generation per scope rules. Their PC store preview areas remain cleanly empty (`ModelPreview3D.tsx`).
-
-## Phase 2 — Performance Audit Notes
-- **Texture budget**: Every upgraded GLB uses ≤ 150 KB combined unique compressed JPEG textures (strictly under the 600 KB budget).
-- **PC 3D previews (`ModelPreview3D.tsx`)**: Lazy-loaded via `IntersectionObserver`, single static render frame (no idle animation loop), and full `geometry`/`material`/`texture`/`renderer` disposal on unmount.
-- **Asset caching (`HotelEngine.ts`)**: `glbTemplates` caches each loaded GLB once and clones it (`glbTpl.clone(true)`) per instance, avoiding repeated network/decode stalls when entering rooms.
-- **Note on live browser screenshots**: Headless Chromium / `node_modules` are not installed in this sandbox; all geometry QA is verified via `foundry/inspector.py`, `foundry/tests/test_foundry.py`, and software-rendered backface-culled previews under `tools/asset-foundry/out/`.
+## Explicit Blockers (Honest Status)
+1. **No headless browser in sandbox**: `chromium`, `google-chrome`, and `playwright` are not installed in `/home/user/Hotel3d`, so real in-game WebGL screenshots and live `renderer.info` frame-time measurements cannot be captured inside this sandbox.
+2. **Software previews only**: Backface-culled renders exist under `tools/asset-foundry/out/` and are **not** substitutes for real in-game screenshots.
