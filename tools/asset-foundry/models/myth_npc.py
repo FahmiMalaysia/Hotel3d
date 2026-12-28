@@ -577,122 +577,147 @@ def quat_to_matrix(q: np.ndarray) -> np.ndarray:
 # --------------------------------------------------------------------------
 # colouring
 # --------------------------------------------------------------------------
+REGION_COLORS = {
+    "skin": SKIN,
+    "nose": SKIN,
+    "eye": EYE_WHITE,
+    "ear": SKIN,
+    "horn": HORN,
+    "hair": MOSS,
+    "tunic": TUNIC,
+    "leaf": LEAF,
+    "gem": GEM,
+}
+
+
+def sstep(edge0: float, edge1: float, x) -> np.ndarray:
+    """Smooth 0..1 ramp (works with edge0 > edge1 for a falling ramp)."""
+    t = np.clip((np.asarray(x, dtype=np.float64) - edge0) / (edge1 - edge0), 0.0, 1.0)
+    return t * t * (3.0 - 2.0 * t)
+
+
 def paint(verts: np.ndarray, faces: np.ndarray, prims: Sequence[Prim]) -> np.ndarray:
-    idx, dists = dominant_region(verts, prims)
-    regions = [p.region for p in prims]
-    col = np.zeros((len(verts), 3))
-    skin = srgb_to_linear(SKIN)
-    for i, region in enumerate(regions):
-        sel = idx == i
-        if not sel.any():
-            continue
-        base = {
-            "skin": skin,
-            "eye": srgb_to_linear(EYE_WHITE),
-            "ear": skin,
-            "horn": srgb_to_linear(HORN),
-            "hair": srgb_to_linear(MOSS),
-            "tunic": srgb_to_linear(TUNIC),
-            "leaf": srgb_to_linear(LEAF),
-            "gem": srgb_to_linear(GEM),
-            "nose": skin,
-        }[region]
-        col[sel] = base
+    """Paint the creature with soft, anti-aliased vertex colours.
+
+    Hard per-vertex region masks produced visibly jagged edges (the eye whites
+    and the hairline looked torn). Every boundary here is therefore blended with
+    a smoothstep / gaussian falloff spanning a few millimetres, and region
+    colours themselves are mixed by the signed-distance field, which gives the
+    painted look of a hand-airbrushed model instead of a voxel collage.
+    """
+    dists = np.stack([prim.fn(verts) for prim in prims], axis=1)
+    palette = np.stack([srgb_to_linear(REGION_COLORS[p.region]) for p in prims])
+
+    # region blending: near-equal SDF distance -> soft colour transition
+    sigma = 0.0085
+    w = np.exp(-((dists / sigma) ** 2))
+    w /= np.maximum(w.sum(axis=1, keepdims=True), 1e-12)
+    col = w @ palette
 
     v = verts
-    # subtle vertical gradient so the dense shading reads as sculpted skin
-    grad = np.clip((0.55 - v[:, 1]) / 0.55, 0.0, 1.0)[:, None]
-    skin_sel = np.isin(idx, [i for i, r in enumerate(regions) if r in ("skin", "nose")])
-    col[skin_sel] = col[skin_sel] * (1.0 - 0.16 * grad[skin_sel]) + srgb_to_linear(SKIN_DEEP) * 0.16 * grad[skin_sel]
+    skin = srgb_to_linear(SKIN)
+    skin_deep = srgb_to_linear(SKIN_DEEP)
 
-    # ---- eyes: white / iris ring / pupil / glint ------------------------
+    def blend(mask, target):
+        a = np.clip(mask, 0.0, 1.0)[:, None]
+        col[:] = col * (1.0 - a) + np.asarray(target, dtype=np.float64) * a
+
+    # ---- body shading gradient ------------------------------------------
+    grad = np.clip((0.56 - v[:, 1]) / 0.56, 0.0, 1.0) * 0.16
+    col[:] = col * (1.0 - grad[:, None]) + skin_deep * grad[:, None]
+
+    # ---- eyes: sclera / iris / rim / pupil / catch-lights ---------------
     for sx in (-1.0, 1.0):
-        centre = np.array([sx * EYE_C, EYE_Y, EYE_Z])
-        eye_sel = np.linalg.norm(v - centre, axis=1) < EYE_R + 0.006
-        if not eye_sel.any():
-            continue
-        local = v[eye_sel] - centre
-        radial = np.sqrt(local[:, 0] ** 2 + local[:, 1] ** 2)
-        front = local[:, 2] > 0.0
-        iris_sel = eye_sel.copy()
-        iris_sel[eye_sel] = front & (radial < 0.0345)
-        rim_sel = eye_sel.copy()
-        rim_sel[eye_sel] = front & (radial >= 0.0345) & (radial < 0.0392)
-        pupil_sel = eye_sel.copy()
-        pupil_sel[eye_sel] = front & (radial < 0.0182)
-        col[iris_sel] = srgb_to_linear(IRIS)
-        col[rim_sel] = srgb_to_linear(IRIS_RIM)
-        col[pupil_sel] = srgb_to_linear(PUPIL)
-        # catch-light offset up/outward
-        gc = centre + np.array([sx * 0.0100, 0.0140, 0.0470])
-        glint = np.linalg.norm(v - gc, axis=1) < 0.0102
-        col[glint] = srgb_to_linear(GLINT)
+        c = np.array([sx * EYE_C, EYE_Y, EYE_Z])
+        d = v - c
+        r_ball = np.linalg.norm(d, axis=1)
+        radial = np.hypot(d[:, 0], d[:, 1])
+        ball = sstep(EYE_R + 0.0065, EYE_R - 0.0010, r_ball)
+        front = sstep(-0.010, 0.002, d[:, 2]) * ball
 
-    # ---- eyelid shading (upper arc) -------------------------------------
+        blend(front, srgb_to_linear(EYE_WHITE))
+        # upper lid shadow, only on the very top of the eyeball
+        lid = front * sstep(0.0300, 0.0430, d[:, 1]) * 0.45
+        blend(lid, skin_deep)
+        blend(front * sstep(0.0328, 0.0288, radial), srgb_to_linear(IRIS))
+        band = front * (sstep(0.0366, 0.0328, radial) * sstep(0.0272, 0.0296, radial))
+        blend(band, srgb_to_linear(IRIS_RIM))
+        blend(front * sstep(0.0182, 0.0148, radial), srgb_to_linear(PUPIL))
+        # main catch-light (upper outer) + small secondary glint
+        gx = d[:, 0] - sx * 0.0115
+        gy = d[:, 1] - 0.0150
+        blend(front * np.exp(-((np.hypot(gx, gy) / 0.0092) ** 2)), srgb_to_linear(GLINT))
+        gx2 = d[:, 0] + sx * 0.0135
+        gy2 = d[:, 1] + 0.0105
+        blend(front * np.exp(-((np.hypot(gx2, gy2) / 0.0052) ** 2)) * 0.8, srgb_to_linear(GLINT))
+
+    # ---- mossy eyebrows --------------------------------------------------
     for sx in (-1.0, 1.0):
-        centre = np.array([sx * EYE_C, EYE_Y, EYE_Z])
-        d = v - centre
-        arc = (
-            (np.sqrt(d[:, 0] ** 2 + d[:, 1] ** 2) < EYE_R + 0.004)
-            & (d[:, 1] > 0.033)
-            & (d[:, 2] > 0.010)
-        )
-        col[arc] = col[arc] * 0.75 + srgb_to_linear(SKIN_DEEP) * 0.25
+        ex = (v[:, 0] - sx * 0.0790) / 0.0480
+        ey = (v[:, 1] - 0.7900 - 0.11 * (v[:, 0] - sx * 0.0790)) / 0.0135
+        brow = sstep(1.0, 0.55, ex * ex + ey * ey) * sstep(0.070, 0.095, v[:, 2])
+        blend(brow * 0.92, srgb_to_linear(MOSS_DARK))
 
-    # ---- mouth: small smile --------------------------------------------
-    mx = v[:, 0] - 0.0
-    my = v[:, 1] - MOUTH_Y
+    # ---- smile -----------------------------------------------------------
+    mx = v[:, 0]
+    my = v[:, 1] - (MOUTH_Y + 0.014 * (mx / 0.030) ** 2)
     mouth = (
-        (np.abs(mx) < 0.031)
-        & (v[:, 2] > 0.10)
-        & (np.abs(my - 0.016 * (mx / 0.031) ** 2) < 0.0062)
+        sstep(0.0080, 0.0030, np.abs(my))
+        * sstep(0.0345, 0.0250, np.abs(mx))
+        * sstep(0.095, 0.120, v[:, 2])
     )
-    col[mouth] = srgb_to_linear(MOUTH)
+    blend(mouth * 0.95, srgb_to_linear(MOUTH))
+    # tiny lower lip highlight
+    lipy = v[:, 1] - (MOUTH_Y - 0.0072 + 0.010 * (mx / 0.030) ** 2)
+    lip = (
+        sstep(0.0055, 0.0015, np.abs(lipy))
+        * sstep(0.0280, 0.0180, np.abs(mx))
+        * sstep(0.095, 0.115, v[:, 2])
+    )
+    blend(lip * 0.5, srgb_to_linear(EAR_INNER))
 
-    # ---- blush ---------------------------------------------------------
+    # ---- blush -----------------------------------------------------------
     for sx in (-1.0, 1.0):
-        dx = (v[:, 0] - sx * 0.101) / 0.029
-        dy = (v[:, 1] - 0.6570) / 0.019
-        blush = (dx * dx + dy * dy < 1.0) & (v[:, 2] > 0.070)
-        col[blush] = col[blush] * 0.35 + srgb_to_linear(BLUSH) * 0.65
+        dx = (v[:, 0] - sx * 0.1030) / 0.0330
+        dy = (v[:, 1] - 0.6560) / 0.0225
+        blush = sstep(1.0, 0.15, dx * dx + dy * dy) * sstep(0.060, 0.085, v[:, 2])
+        blend(blush * 0.55, srgb_to_linear(BLUSH))
 
-    # ---- mossy eyebrow wisps -------------------------------------------
-    for sx in (-1.0, 1.0):
-        ex = (v[:, 0] - sx * 0.0790) / 0.0475
-        ey = (v[:, 1] - 0.7890 - 0.10 * (v[:, 0] - sx * 0.0790)) / 0.0125
-        brow = (ex * ex + ey * ey < 1.0) & (v[:, 2] > 0.075)
-        col[brow] = col[brow] * 0.25 + srgb_to_linear(MOSS_DARK) * 0.75
+    # ---- inner ear warmth ------------------------------------------------
+    ear_warm = sstep(0.150, 0.185, np.abs(v[:, 0])) * sstep(-0.010, 0.030, v[:, 2])
+    ear_warm *= sstep(0.86, 0.74, v[:, 1])
+    blend(ear_warm * 0.55, srgb_to_linear(EAR_INNER))
 
-    # ---- inner ear warmth ----------------------------------------------
-    ear_sel = np.isin(idx, [i for i, r in enumerate(regions) if r == "ear"])
-    inner = ear_sel & (v[:, 2] > 0.0) & (np.abs(v[:, 0]) > 0.16)
-    col[inner] = col[inner] * 0.5 + srgb_to_linear(EAR_INNER) * 0.5
+    # ---- horn tips darken ------------------------------------------------
+    blend(sstep(0.880, 0.945, v[:, 1]) * 0.75, srgb_to_linear(HORN_TIP))
 
-    # ---- horn tips darken ----------------------------------------------
-    horn_sel = np.isin(idx, [i for i, r in enumerate(regions) if r == "horn"])
-    tip = horn_sel & (v[:, 1] > 0.885)
-    col[tip] = col[tip] * 0.45 + srgb_to_linear(HORN_TIP) * 0.55
+    # ---- hair depth ------------------------------------------------------
+    blend(sstep(0.815, 0.760, v[:, 1]) * 0.35, srgb_to_linear(MOSS_DARK))
 
-    # ---- hair depth ----------------------------------------------------
-    hair_sel = np.isin(idx, [i for i, r in enumerate(regions) if r == "hair"])
-    deep = hair_sel & (v[:, 1] < 0.80)
-    col[deep] = col[deep] * 0.55 + srgb_to_linear(MOSS_DARK) * 0.45
+    # ---- belt band, buckle and tunic hem ---------------------------------
+    belt = sstep(0.4200, 0.4270, v[:, 1]) * sstep(0.4530, 0.4460, v[:, 1])
+    blend(belt * 0.95, srgb_to_linear(BELT))
+    buckle = belt * sstep(0.0300, 0.0230, np.abs(v[:, 0])) * sstep(0.080, 0.095, v[:, 2])
+    blend(buckle * 0.95, srgb_to_linear(GEM) * np.array([1.0, 0.86, 0.30]))
+    hem = sstep(0.3480, 0.3320, v[:, 1])
+    blend(hem * 0.7, srgb_to_linear(TUNIC_DARK))
 
-    # ---- belt band + tunic hem ------------------------------------------
-    tunic_sel = np.isin(idx, [i for i, r in enumerate(regions) if r == "tunic"])
-    belt = tunic_sel & (v[:, 1] > 0.4230) & (v[:, 1] < 0.4480)
-    col[belt] = srgb_to_linear(BELT)
-    buckle = belt & (np.abs(v[:, 0]) < 0.026) & (v[:, 2] > 0.085)
-    col[buckle] = srgb_to_linear(GEM) * np.array([1.0, 0.85, 0.35])
-    hem = tunic_sel & (v[:, 1] < 0.3360)
-    col[hem] = srgb_to_linear(TUNIC_DARK)
+    # ---- soft cavity occlusion on the blended surface --------------------
+    cavity = np.maximum(0.0, dists.min(axis=1))
+    ao = np.clip(1.0 - 4.2 * cavity, 0.66, 1.0)[:, None]
+    col = col * ao
 
-    # ---- soft ambient occlusion in the creases --------------------------
-    # cheap curvature proxy: distance from the smooth union to the nearest
-    # primitive is a good cavity signal on a blended surface
-    cavity = np.maximum(0.0, np.min(dists, axis=1))
-    ao = np.clip(1.0 - 5.0 * cavity, 0.62, 1.0)[:, None]
-    col *= ao
+    # ---- one light smoothing pass over the mesh so no edge flickers ------
+    n = len(v)
+    e0 = np.concatenate([faces[:, 0], faces[:, 1], faces[:, 2]])
+    e1 = np.concatenate([faces[:, 1], faces[:, 2], faces[:, 0]])
+    deg = np.bincount(e0, minlength=n).astype(np.float64)
+    deg[deg == 0] = 1.0
+    acc = np.zeros_like(col)
+    np.add.at(acc, e0, col[e1])
+    np.add.at(acc, e1, col[e0])
+    acc /= deg[:, None]
+    col = 0.78 * col + 0.22 * acc
     return np.clip(col, 0.0, 1.0)
 
 

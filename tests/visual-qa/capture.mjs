@@ -64,6 +64,29 @@ const browser = await chromium.launch({
 const sampleNpc = (page) => page.evaluate(() => window.__HOTEL3D_QA__?.npc ?? null);
 
 /**
+ * Wait until the engine has rendered a few more simulation frames and only
+ * then sample. The first QA snapshot can be published from the GLB load
+ * callback (before any simulated frame), which would make an animation check
+ * compare against an untouched mixer.
+ */
+async function settledNpc(page, extraFrames = 3) {
+  for (let i = 0; i < 2; i += 1) {
+    const current = await sampleNpc(page);
+    await page
+      .waitForFunction(
+        ([startFrame]) => {
+          const q = window.__HOTEL3D_QA__;
+          return Boolean(q && q.npc && q.npc.debug && q.npc.debug.simFrames >= startFrame + 3);
+        },
+        [current?.debug?.simFrames ?? 0],
+        { timeout: 25000 }
+      )
+      .catch(() => {});
+  }
+  return sampleNpc(page);
+}
+
+/**
  * Proves the NPC is really animating: the clip clock must advance, the skeleton
  * must move, and the expected clip must be the one playing.
  */
@@ -79,14 +102,10 @@ function checkNpcAnimation(before, after, expectedClip = null) {
   }
   const dt = after.clipTime - before.clipTime;
   const advanced = dt > 0.05 || dt < -0.05; // negative => the loop wrapped
-  const travel =
-    before.bonePos && after.bonePos
-      ? Math.hypot(
-          after.bonePos[0] - before.bonePos[0],
-          after.bonePos[1] - before.bonePos[1],
-          after.bonePos[2] - before.bonePos[2]
-        )
-      : 0;
+  // compare in the NPC's local space so group movement can't fake a pass
+  const b0 = before.boneLocal || before.bonePos;
+  const b1 = after.boneLocal || after.bonePos;
+  const travel = b0 && b1 ? Math.hypot(b1[0] - b0[0], b1[1] - b0[1], b1[2] - b0[2]) : 0;
   if (!advanced) return fail(`clip clock did not advance (${before.clipTime.toFixed(3)} -> ${after.clipTime.toFixed(3)})`);
   if (travel < 0.0008) return fail(`skeleton frozen (bone moved ${(travel * 1000).toFixed(2)} mm)`);
   return {
@@ -190,20 +209,9 @@ try {
           viewResult.failureReason = `Target not resolved or camera not applied`;
         } else {
           if (target === 'myth_npc') {
-            const before = await sampleNpc(page);
-            // software-GL frames can be slow: wait for real simulation frames
-            // instead of a fixed delay so the animation check is meaningful
-            await page
-              .waitForFunction(
-                (startFrame) => {
-                  const q = window.__HOTEL3D_QA__;
-                  return Boolean(q && q.npc && q.npc.debug && q.npc.debug.simFrames >= startFrame + 3);
-                },
-                before?.debug?.simFrames ?? 0,
-                { timeout: 20000 }
-              )
-              .catch(() => {});
-            const after = await sampleNpc(page);
+            const before = await settledNpc(page);
+            await page.waitForTimeout(400);
+            const after = await settledNpc(page);
             const anim = checkNpcAnimation(before, after);
             viewResult.anim = anim;
             if (!anim.ok) viewResult.failureReason = `Animation check failed: ${anim.reason}`;
@@ -251,18 +259,9 @@ try {
             () => Boolean(window.__HOTEL3D_QA__ && window.__HOTEL3D_QA__.ready === true),
             { timeout: READY_TIMEOUT_MS }
           );
-          const before = await sampleNpc(page);
-          await page
-            .waitForFunction(
-              (startFrame) => {
-                const q = window.__HOTEL3D_QA__;
-                return Boolean(q && q.npc && q.npc.debug && q.npc.debug.simFrames >= startFrame + 3);
-              },
-              before?.debug?.simFrames ?? 0,
-              { timeout: 20000 }
-            )
-            .catch(() => {});
-          const after = await sampleNpc(page);
+          const before = await settledNpc(page);
+          await page.waitForTimeout(400);
+          const after = await settledNpc(page);
           entry.anim = checkNpcAnimation(before, after, clipName);
           if (entry.anim.ok) {
             await page.screenshot({ path: path.join(SHOT_DIR, filename) });

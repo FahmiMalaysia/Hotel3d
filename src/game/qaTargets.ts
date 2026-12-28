@@ -155,6 +155,7 @@ export interface QAStatusSnapshot {
     clipTime: number;
     clipNames: string[];
     bonePos: [number, number, number] | null;
+    boneLocal: [number, number, number] | null;
     boneCount: number;
     triangles: number;
     position: [number, number, number];

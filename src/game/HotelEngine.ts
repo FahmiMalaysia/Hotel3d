@@ -2517,7 +2517,7 @@ export class HotelEngine {
 
     const qaShowcase = this.qaConfig.enabled && this.qaConfig.target === 'myth_npc';
     if (qaShowcase) {
-      this.npcGroup.position.set(-4.35, 0, 1.85);
+      this.npcGroup.position.set(-3.55, 0, 2.05);
       this.npcYaw = 0;
       this.npcGroup.rotation.y = 0;
       const forced = this.qaConfig.npcClip;
@@ -2709,6 +2709,11 @@ export class HotelEngine {
         clipNames: [...this.npcActions.keys()],
         bonePos: this.npcHandBone
           ? (this.npcHandBone.getWorldPosition(new THREE.Vector3()).toArray() as [number, number, number])
+          : null,
+        boneLocal: this.npcHandBone
+          ? (this.npcGroup
+              .worldToLocal(this.npcHandBone.getWorldPosition(new THREE.Vector3()))
+              .toArray() as [number, number, number])
           : null,
         boneCount: this.npcBoneCount,
         triangles: this.npcTriangles,
