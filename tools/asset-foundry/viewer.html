@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Hotel3D Asset Foundry — Viewer</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #18181b; color: #f4f4f5; overflow: hidden; }
+    #ui {
+      position: fixed; top: 12px; left: 12px; z-index: 10;
+      background: rgba(24,24,27,0.88); border: 1px solid #3f3f46;
+      border-radius: 10px; padding: 12px 14px; width: 260px; font-size: 12px;
+      backdrop-filter: blur(8px);
+    }
+    h1 { font-size: 14px; margin-bottom: 8px; color: #34d399; }
+    .row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    button {
+      background: #27272a; color: #e4e4e7; border: 1px solid #3f3f46;
+      padding: 4px 8px; border-radius: 6px; cursor: pointer; font-size: 11px;
+    }
+    button:hover { background: #3f3f46; }
+    #stats { line-height: 1.5; color: #d4d4d8; border-top: 1px solid #3f3f46; padding-top: 8px; margin-top: 4px; }
+    #drop { margin-bottom: 8px; }
+    input[type="file"] { width: 100%; font-size: 11px; color: #a1a1aa; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="ui">
+    <h1>Hotel3D Asset Foundry</h1>
+    <div id="drop">
+      <input type="file" id="fileInput" accept=".glb,.gltf" />
+    </div>
+    <div class="row">
+      <button data-view="persp">Persp</button>
+      <button data-view="front">Front</button>
+      <button data-view="side">Side</button>
+      <button data-view="rear">Rear</button>
+      <button data-view="top">Top</button>
+    </div>
+    <div class="row">
+      <button id="btnWire">Wireframe</button>
+      <button id="btnNormal">Normals</button>
+      <button id="btnGrid">Grid</button>
+    </div>
+    <div id="stats">Load a .glb file or open with ?glb=/assets/models/hotel_bed.glb</div>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x27272a);
+    const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.05, 100);
+    camera.position.set(2.8, 1.9, 3.2);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(devicePixelRatio);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.target.set(0, 0.55, 0);
+
+    const hemi = new THREE.HemisphereLight(0xfffaf0, 0x3f3f46, 1.1);
+    scene.add(hemi);
+    const dir = new THREE.DirectionalLight(0xffffff, 1.6);
+    dir.position.set(4, 6, 4);
+    scene.add(dir);
+
+    const grid = new THREE.GridHelper(6, 12, 0x52525b, 0x3f3f46);
+    scene.add(grid);
+
+    const loader = new GLTFLoader();
+    let currentRoot = null;
+    let wireMode = false;
+    let normalMode = false;
+    const origMats = new WeakMap();
+    const normalMat = new THREE.MeshNormalMaterial();
+    const statsEl = document.getElementById('stats');
+
+    function loadUrl(url) {
+      loader.load(url, (gltf) => {
+        if (currentRoot) scene.remove(currentRoot);
+        currentRoot = gltf.scene;
+        scene.add(currentRoot);
+        let verts = 0, tris = 0, meshes = 0;
+        currentRoot.traverse((o) => {
+          if (o.isMesh) {
+            meshes++;
+            verts += o.geometry.attributes.position.count;
+            tris += o.geometry.index ? o.geometry.index.count / 3 : o.geometry.attributes.position.count / 3;
+            origMats.set(o, o.material);
+          }
+        });
+        const box = new THREE.Box3().setFromObject(currentRoot);
+        const size = new THREE.Vector3(), center = new THREE.Vector3();
+        box.getSize(size); box.getCenter(center);
+        controls.target.copy(center);
+        statsEl.innerHTML =
+          `Meshes: <b>${meshes}</b><br>` +
+          `Verts: <b>${verts.toLocaleString()}</b><br>` +
+          `Tris: <b>${Math.round(tris).toLocaleString()}</b><br>` +
+          `Dims: <b>${size.x.toFixed(2)} x ${size.y.toFixed(2)} x ${size.z.toFixed(2)} m</b>`;
+      });
+    }
+
+    const params = new URLSearchParams(location.search);
+    if (params.get('glb')) loadUrl(params.get('glb'));
+
+    document.getElementById('fileInput').addEventListener('change', (e) => {
+      const f = e.target.files?.[0];
+      if (f) loadUrl(URL.createObjectURL(f));
+    });
+
+    document.querySelectorAll('[data-view]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const t = controls.target;
+        const d = 3.4;
+        const v = btn.dataset.view;
+        if (v === 'persp') camera.position.set(t.x + d*0.7, t.y + d*0.5, t.z + d*0.8);
+        if (v === 'front') camera.position.set(t.x, t.y + 0.2, t.z + d);
+        if (v === 'rear') camera.position.set(t.x, t.y + 0.2, t.z - d);
+        if (v === 'side') camera.position.set(t.x + d, t.y + 0.2, t.z);
+        if (v === 'top') camera.position.set(t.x, t.y + d * 1.1, t.z + 0.01);
+        controls.update();
+      });
+    });
+
+    document.getElementById('btnWire').addEventListener('click', () => {
+      wireMode = !wireMode;
+      currentRoot?.traverse((o) => { if (o.isMesh && o.material) o.material.wireframe = wireMode; });
+    });
+    document.getElementById('btnNormal').addEventListener('click', () => {
+      normalMode = !normalMode;
+      currentRoot?.traverse((o) => { if (o.isMesh) o.material = normalMode ? normalMat : origMats.get(o); });
+    });
+    document.getElementById('btnGrid').addEventListener('click', () => { grid.visible = !grid.visible; });
+
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+    (function loop() {
+      requestAnimationFrame(loop);
+      controls.update();
+      renderer.render(scene, camera);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,579 @@
+{
+  "asset": "hotel_bed_ref",
+  "spec": "/home/user/Hotel3d/tools/asset-foundry/specs/hotel_bed_ref.json",
+  "glb": "/home/user/Hotel3d/tools/asset-foundry/out/hotel_bed_reference_test/hotel_bed_ref.glb",
+  "mesh": {
+    "meshCount": 32,
+    "totalVertices": 3861,
+    "totalTriangles": 7288,
+    "dimensionsM": [
+      1.786,
+      1.35,
+      2.1485
+    ],
+    "boundingBoxMin": [
+      -0.893,
+      0.0,
+      -1.0375
+    ],
+    "boundingBoxMax": [
+      0.893,
+      1.35,
+      1.111
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 76,
+    "duplicateVerts": 38,
+    "materials": [
+      "walnut_wood",
+      "brass_ferrule",
+      "slat_wood",
+      "headboard_fabric",
+      "mattress_ticking",
+      "linen_bedding"
+    ],
+    "glbSizeBytes": 1073952,
+    "glbSizeKB": 1048.78,
+    "parts": [
+      {
+        "name": "leg_fl_wood",
+        "vertices": 95,
+        "triangles": 144,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.08,
+          0.167,
+          0.0788
+        ]
+      },
+      {
+        "name": "leg_fl_wood_mirror_x",
+        "vertices": 95,
+        "triangles": 144,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.08,
+          0.167,
+          0.0788
+        ]
+      },
+      {
+        "name": "leg_fl_wood_mirror_z",
+        "vertices": 95,
+        "triangles": 144,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.08,
+          0.167,
+          0.0788
+        ]
+      },
+      {
+        "name": "leg_fl_wood_mirror_x_mirror_z",
+        "vertices": 95,
+        "triangles": 144,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.08,
+          0.167,
+          0.0788
+        ]
+      },
+      {
+        "name": "leg_fl_ferrule",
+        "vertices": 68,
+        "triangles": 96,
+        "material": "brass_ferrule",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.044,
+          0.052,
+          0.044
+        ]
+      },
+      {
+        "name": "leg_fl_ferrule_mirror_x",
+        "vertices": 68,
+        "triangles": 96,
+        "material": "brass_ferrule",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.044,
+          0.052,
+          0.044
+        ]
+      },
+      {
+        "name": "leg_fl_ferrule_mirror_z",
+        "vertices": 68,
+        "triangles": 96,
+        "material": "brass_ferrule",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.044,
+          0.052,
+          0.044
+        ]
+      },
+      {
+        "name": "leg_fl_ferrule_mirror_x_mirror_z",
+        "vertices": 68,
+        "triangles": 96,
+        "material": "brass_ferrule",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.044,
+          0.052,
+          0.044
+        ]
+      },
+      {
+        "name": "rail_side_left",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.055,
+          0.13,
+          2.04
+        ]
+      },
+      {
+        "name": "rail_side_left_mirror_x",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.055,
+          0.13,
+          2.04
+        ]
+      },
+      {
+        "name": "rail_foot",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.62,
+          0.13,
+          0.06
+        ]
+      },
+      {
+        "name": "rail_head",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.62,
+          0.13,
+          0.06
+        ]
+      },
+      {
+        "name": "center_support_beam",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.075,
+          0.09,
+          1.92
+        ]
+      },
+      {
+        "name": "slat_01",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "slat_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.5,
+          0.022,
+          0.085
+        ]
+      },
+      {
+        "name": "slat_02",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "slat_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.5,
+          0.022,
+          0.085
+        ]
+      },
+      {
+        "name": "slat_03",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "slat_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.5,
+          0.022,
+          0.085
+        ]
+      },
+      {
+        "name": "slat_04",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "slat_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.5,
+          0.022,
+          0.085
+        ]
+      },
+      {
+        "name": "slat_05",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "slat_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.5,
+          0.022,
+          0.085
+        ]
+      },
+      {
+        "name": "slat_06",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "slat_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.5,
+          0.022,
+          0.085
+        ]
+      },
+      {
+        "name": "slat_07",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "slat_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.5,
+          0.022,
+          0.085
+        ]
+      },
+      {
+        "name": "slat_08",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "slat_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.5,
+          0.022,
+          0.085
+        ]
+      },
+      {
+        "name": "slat_09",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "slat_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.5,
+          0.022,
+          0.085
+        ]
+      },
+      {
+        "name": "slat_10",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "slat_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.5,
+          0.022,
+          0.085
+        ]
+      },
+      {
+        "name": "slat_11",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "slat_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.5,
+          0.022,
+          0.085
+        ]
+      },
+      {
+        "name": "slat_12",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "slat_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.5,
+          0.022,
+          0.085
+        ]
+      },
+      {
+        "name": "headboard_wood_frame",
+        "vertices": 100,
+        "triangles": 196,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.66,
+          1.14,
+          0.075
+        ]
+      },
+      {
+        "name": "headboard_upholstery",
+        "vertices": 100,
+        "triangles": 196,
+        "material": "headboard_fabric",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.54,
+          1.025,
+          0.05
+        ]
+      },
+      {
+        "name": "mattress",
+        "vertices": 299,
+        "triangles": 528,
+        "material": "mattress_ticking",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 2,
+        "dimensionsM": [
+          1.52,
+          0.24,
+          1.936
+        ]
+      },
+      {
+        "name": "duvet",
+        "vertices": 966,
+        "triangles": 1928,
+        "material": "linen_bedding",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.786,
+          0.3036,
+          1.642
+        ]
+      },
+      {
+        "name": "duvet_cuff",
+        "vertices": 494,
+        "triangles": 984,
+        "material": "linen_bedding",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.754,
+          0.2289,
+          0.478
+        ]
+      },
+      {
+        "name": "pillow_left",
+        "vertices": 200,
+        "triangles": 432,
+        "material": "linen_bedding",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 38,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.6391,
+          0.2091,
+          0.4203
+        ]
+      },
+      {
+        "name": "pillow_right",
+        "vertices": 200,
+        "triangles": 432,
+        "material": "linen_bedding",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 38,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.6391,
+          0.2091,
+          0.4203
+        ]
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 152111,
+    "totalKB": 148.55,
+    "withinBudget": true,
+    "uniqueTextureCount": 4,
+    "textures": [
+      {
+        "name": "walnut_wood_albedo_512.jpg",
+        "format": "JPEG",
+        "width": 512,
+        "height": 341,
+        "sizeBytes": 22890,
+        "sizeKB": 22.35,
+        "shared": true,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/hotel_bed_reference_test/textures/walnut_wood_albedo_512.jpg"
+      },
+      {
+        "name": "headboard_fabric_albedo_512.jpg",
+        "format": "JPEG",
+        "width": 512,
+        "height": 501,
+        "sizeBytes": 72814,
+        "sizeKB": 71.11,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/hotel_bed_reference_test/textures/headboard_fabric_albedo_512.jpg"
+      },
+      {
+        "name": "mattress_ticking_albedo_512.jpg",
+        "format": "JPEG",
+        "width": 512,
+        "height": 505,
+        "sizeBytes": 31265,
+        "sizeKB": 30.53,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/hotel_bed_reference_test/textures/mattress_ticking_albedo_512.jpg"
+      },
+      {
+        "name": "linen_bedding_albedo_512.jpg",
+        "format": "JPEG",
+        "width": 512,
+        "height": 500,
+        "sizeBytes": 25142,
+        "sizeKB": 24.55,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/hotel_bed_reference_test/textures/linen_bedding_albedo_512.jpg"
+      }
+    ]
+  },
+  "renders": {
+    "perspective": "/home/user/Hotel3d/tools/asset-foundry/out/hotel_bed_reference_test/renders/perspective.png",
+    "front": "/home/user/Hotel3d/tools/asset-foundry/out/hotel_bed_reference_test/renders/front.png",
+    "side": "/home/user/Hotel3d/tools/asset-foundry/out/hotel_bed_reference_test/renders/side.png",
+    "rear": "/home/user/Hotel3d/tools/asset-foundry/out/hotel_bed_reference_test/renders/rear.png",
+    "wireframe": "/home/user/Hotel3d/tools/asset-foundry/out/hotel_bed_reference_test/renders/wireframe.png"
+  },
+  "status": "PASS"
+}

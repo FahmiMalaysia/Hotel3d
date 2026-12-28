@@ -1,0 +1,210 @@
+{
+  "name": "hotel_bed_ref",
+  "description": "Reference-driven Hotel3D Queen Bed matching the 6-view orthographic reference sheet (tools/asset-foundry/references/hotel_bed/six_view_sheet.png), including underside cross-slats, center beam, perimeter rails, folded duvet cuff, arched walnut headboard with taupe linen panel, and tapered legs with brass ferrules.",
+  "ground_to_y0": true,
+  "materials": {
+    "walnut_wood": {
+      "preset": "wood",
+      "albedo": "../textures/walnut_wood_albedo.jpg",
+      "max_dim": 512,
+      "jpeg_quality": 80,
+      "roughness": 0.45
+    },
+    "slat_wood": {
+      "preset": "wood",
+      "albedo": "../textures/walnut_wood_albedo.jpg",
+      "baseColor": [238, 212, 178, 255],
+      "max_dim": 512,
+      "jpeg_quality": 80,
+      "roughness": 0.72
+    },
+    "headboard_fabric": {
+      "preset": "fabric",
+      "albedo": "../textures/headboard_fabric_albedo.jpg",
+      "max_dim": 512,
+      "jpeg_quality": 78,
+      "roughness": 0.90
+    },
+    "mattress_ticking": {
+      "preset": "mattress",
+      "albedo": "../textures/mattress_ticking_albedo.jpg",
+      "max_dim": 512,
+      "jpeg_quality": 78,
+      "roughness": 0.86
+    },
+    "linen_bedding": {
+      "preset": "bedding",
+      "albedo": "../textures/linen_bedding_albedo.jpg",
+      "max_dim": 512,
+      "jpeg_quality": 78,
+      "roughness": 0.92
+    },
+    "brass_ferrule": {
+      "preset": "metal",
+      "baseColor": [198, 166, 98, 255],
+      "roughness": 0.28,
+      "metallic": 0.92
+    }
+  },
+  "components": [
+    {
+      "name": "leg_fl_wood",
+      "op": "lathe",
+      "material": "walnut_wood",
+      "segments": 18,
+      "profile": [[0.021, 0.048], [0.027, 0.065], [0.035, 0.145], [0.040, 0.205], [0.038, 0.215]],
+      "position": [-0.74, 0.0, 0.95],
+      "mirror": ["x", "z"]
+    },
+    {
+      "name": "leg_fl_ferrule",
+      "op": "lathe",
+      "material": "brass_ferrule",
+      "segments": 16,
+      "profile": [[0.017, 0.0], [0.019, 0.005], [0.022, 0.048], [0.021, 0.052]],
+      "position": [-0.74, 0.0, 0.95],
+      "mirror": ["x", "z"]
+    },
+
+    {
+      "name": "rail_side_left",
+      "op": "beveled_box",
+      "material": "walnut_wood",
+      "size": [0.055, 0.13, 2.04],
+      "bevel": 0.012,
+      "segments": 3,
+      "uv_scale": 0.9,
+      "position": [-0.78, 0.275, 0.0],
+      "mirror": ["x"]
+    },
+    {
+      "name": "rail_foot",
+      "op": "beveled_box",
+      "material": "walnut_wood",
+      "size": [1.62, 0.13, 0.06],
+      "bevel": 0.012,
+      "segments": 3,
+      "uv_scale": 0.9,
+      "position": [0.0, 0.275, 0.99]
+    },
+    {
+      "name": "rail_head",
+      "op": "beveled_box",
+      "material": "walnut_wood",
+      "size": [1.62, 0.13, 0.06],
+      "bevel": 0.012,
+      "segments": 3,
+      "uv_scale": 0.9,
+      "position": [0.0, 0.275, -0.99]
+    },
+    {
+      "name": "center_support_beam",
+      "op": "beveled_box",
+      "material": "walnut_wood",
+      "size": [0.075, 0.09, 1.92],
+      "bevel": 0.008,
+      "segments": 2,
+      "uv_scale": 0.9,
+      "position": [0.0, 0.255, 0.0]
+    },
+
+    { "name": "slat_01", "op": "beveled_box", "material": "slat_wood", "size": [1.50, 0.022, 0.085], "bevel": 0.003, "segments": 1, "uv_scale": 0.8, "position": [0.0, 0.312, -0.84] },
+    { "name": "slat_02", "op": "beveled_box", "material": "slat_wood", "size": [1.50, 0.022, 0.085], "bevel": 0.003, "segments": 1, "uv_scale": 0.8, "position": [0.0, 0.312, -0.68] },
+    { "name": "slat_03", "op": "beveled_box", "material": "slat_wood", "size": [1.50, 0.022, 0.085], "bevel": 0.003, "segments": 1, "uv_scale": 0.8, "position": [0.0, 0.312, -0.52] },
+    { "name": "slat_04", "op": "beveled_box", "material": "slat_wood", "size": [1.50, 0.022, 0.085], "bevel": 0.003, "segments": 1, "uv_scale": 0.8, "position": [0.0, 0.312, -0.36] },
+    { "name": "slat_05", "op": "beveled_box", "material": "slat_wood", "size": [1.50, 0.022, 0.085], "bevel": 0.003, "segments": 1, "uv_scale": 0.8, "position": [0.0, 0.312, -0.20] },
+    { "name": "slat_06", "op": "beveled_box", "material": "slat_wood", "size": [1.50, 0.022, 0.085], "bevel": 0.003, "segments": 1, "uv_scale": 0.8, "position": [0.0, 0.312, -0.04] },
+    { "name": "slat_07", "op": "beveled_box", "material": "slat_wood", "size": [1.50, 0.022, 0.085], "bevel": 0.003, "segments": 1, "uv_scale": 0.8, "position": [0.0, 0.312, 0.12] },
+    { "name": "slat_08", "op": "beveled_box", "material": "slat_wood", "size": [1.50, 0.022, 0.085], "bevel": 0.003, "segments": 1, "uv_scale": 0.8, "position": [0.0, 0.312, 0.28] },
+    { "name": "slat_09", "op": "beveled_box", "material": "slat_wood", "size": [1.50, 0.022, 0.085], "bevel": 0.003, "segments": 1, "uv_scale": 0.8, "position": [0.0, 0.312, 0.44] },
+    { "name": "slat_10", "op": "beveled_box", "material": "slat_wood", "size": [1.50, 0.022, 0.085], "bevel": 0.003, "segments": 1, "uv_scale": 0.8, "position": [0.0, 0.312, 0.60] },
+    { "name": "slat_11", "op": "beveled_box", "material": "slat_wood", "size": [1.50, 0.022, 0.085], "bevel": 0.003, "segments": 1, "uv_scale": 0.8, "position": [0.0, 0.312, 0.76] },
+    { "name": "slat_12", "op": "beveled_box", "material": "slat_wood", "size": [1.50, 0.022, 0.085], "bevel": 0.003, "segments": 1, "uv_scale": 0.8, "position": [0.0, 0.312, 0.90] },
+
+    {
+      "name": "headboard_wood_frame",
+      "op": "curved_headboard",
+      "material": "walnut_wood",
+      "width": 1.66,
+      "height": 1.00,
+      "depth": 0.075,
+      "arch_height": 0.14,
+      "segments": 24,
+      "uv_scale": 0.75,
+      "position": [0.0, 0.21, -1.00]
+    },
+    {
+      "name": "headboard_upholstery",
+      "op": "curved_headboard",
+      "material": "headboard_fabric",
+      "width": 1.54,
+      "height": 0.90,
+      "depth": 0.05,
+      "arch_height": 0.125,
+      "segments": 24,
+      "uv_scale": 1.15,
+      "position": [0.0, 0.28, -0.925]
+    },
+    {
+      "name": "mattress",
+      "op": "sculpted_cushion",
+      "material": "mattress_ticking",
+      "size": [1.52, 0.24, 1.94],
+      "segments": [22, 12],
+      "roundness": 0.20,
+      "pinch_seam": 0.03,
+      "uv_scale": 1.35,
+      "position": [0.0, 0.445, 0.02]
+    },
+    {
+      "name": "duvet",
+      "op": "draped_duvet",
+      "material": "linen_bedding",
+      "width": 1.50,
+      "length": 1.40,
+      "thickness": 0.055,
+      "drop": 0.22,
+      "fold_depth": 0.016,
+      "segments": [22, 20],
+      "uv_scale": 1.15,
+      "position": [0.0, 0.595, 0.29]
+    },
+    {
+      "name": "duvet_cuff",
+      "op": "draped_duvet",
+      "material": "linen_bedding",
+      "width": 1.52,
+      "length": 0.28,
+      "thickness": 0.032,
+      "drop": 0.18,
+      "fold_depth": 0.008,
+      "segments": [18, 8],
+      "uv_scale": 1.15,
+      "position": [0.0, 0.665, -0.28]
+    },
+    {
+      "name": "pillow_left",
+      "op": "sculpted_cushion",
+      "material": "linen_bedding",
+      "size": [0.64, 0.16, 0.42],
+      "segments": [18, 12],
+      "roundness": 0.56,
+      "pinch_seam": 0.22,
+      "uv_scale": 1.5,
+      "position": [-0.36, 0.705, -0.64],
+      "rotation_deg": [-15.0, 3.0, 0.0]
+    },
+    {
+      "name": "pillow_right",
+      "op": "sculpted_cushion",
+      "material": "linen_bedding",
+      "size": [0.64, 0.16, 0.42],
+      "segments": [18, 12],
+      "roundness": 0.56,
+      "pinch_seam": 0.22,
+      "uv_scale": 1.5,
+      "position": [0.36, 0.705, -0.64],
+      "rotation_deg": [-15.0, -3.0, 0.0]
+    }
+  ]
+}
