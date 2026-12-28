@@ -2517,6 +2517,8 @@ export class HotelEngine {
 
     const qaShowcase = this.qaConfig.enabled && this.qaConfig.target === 'myth_npc';
     if (qaShowcase) {
+      // keep the inspection dummy out of the NPC beauty shots
+      this.humanDummyGroup.visible = false;
       this.npcGroup.position.set(-3.55, 0, 2.05);
       this.npcYaw = 0;
       this.npcGroup.rotation.y = 0;

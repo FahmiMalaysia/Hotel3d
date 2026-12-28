@@ -47,8 +47,8 @@ HORN = (0.74, 0.63, 0.44)
 HORN_TIP = (0.52, 0.42, 0.28)
 MOSS = (0.24, 0.42, 0.20)
 MOSS_DARK = (0.15, 0.28, 0.12)
-EYE_WHITE = (0.90, 0.91, 0.87)
-IRIS = (0.88, 0.47, 0.07)
+EYE_WHITE = (0.85, 0.86, 0.80)
+IRIS = (0.90, 0.44, 0.04)
 IRIS_RIM = (0.40, 0.19, 0.03)
 PUPIL = (0.02, 0.015, 0.015)
 GLINT = (1.0, 1.0, 1.0)
@@ -69,8 +69,8 @@ def srgb_to_linear(c: Sequence[float]) -> np.ndarray:
 # The game renders with ACES filmic tone mapping, which lifts and desaturates
 # mid-tones. Swatches are therefore pre-compensated so the creature keeps its
 # saturation in-engine instead of turning into a pastel blob.
-GAME_SATURATION = 1.32
-GAME_EXPOSURE = 0.90
+GAME_SATURATION = 1.44
+GAME_EXPOSURE = 0.78
 
 
 def pal(c: Sequence[float]) -> np.ndarray:
@@ -654,10 +654,10 @@ def paint(verts: np.ndarray, faces: np.ndarray, prims: Sequence[Prim]) -> np.nda
         # upper lid shadow, only on the very top of the eyeball
         lid = front * sstep(0.0300, 0.0430, d[:, 1]) * 0.45
         blend(lid, skin_deep)
-        blend(front * sstep(0.0328, 0.0288, radial), pal(IRIS))
-        band = front * (sstep(0.0366, 0.0328, radial) * sstep(0.0272, 0.0296, radial))
+        blend(front * sstep(0.0344, 0.0300, radial), pal(IRIS))
+        band = front * (sstep(0.0384, 0.0344, radial) * sstep(0.0286, 0.0312, radial))
         blend(band, pal(IRIS_RIM))
-        blend(front * sstep(0.0208, 0.0168, radial), pal(PUPIL))
+        blend(front * sstep(0.0232, 0.0192, radial), pal(PUPIL))
         # main catch-light (upper outer) + small secondary glint
         gx = d[:, 0] - sx * 0.0115
         gy = d[:, 1] - 0.0150
@@ -880,7 +880,7 @@ def build(out_path: Path | None = None, voxel: float = 0.0055, smooth_iters: int
         bones=bones,
         clips=clips,
         name="BunianKecil",
-        roughness=0.55,
+        roughness=0.86,
         emissive=(0.02, 0.03, 0.025),
     )
     stats["height"] = height
