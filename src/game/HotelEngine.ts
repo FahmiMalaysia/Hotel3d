@@ -3,6 +3,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 import {
   QA_TARGETS,
   parseQAConfigFromLocation,
@@ -138,6 +139,34 @@ export class HotelEngine {
   private counterLegacyPc: THREE.Object3D | null = null;
   private humanDummyGroup = new THREE.Group();
   private readonly showInspectionDummy = true;
+
+  // ---- Myth NPC ("Bunian Kecil"): skinned + animated wanderer ----------
+  private npcGroup = new THREE.Group();
+  private npcMixer: THREE.AnimationMixer | null = null;
+  private npcActions = new Map<string, THREE.AnimationAction>();
+  private npcReady = false;
+  private npcClipName = 'idle';
+  private npcPathIndex = 0;
+  private npcPauseTimer = 0;
+  private npcPauseClip = '';
+  private npcYaw = 0;
+  private npcHandBone: THREE.Object3D | null = null;
+  private npcTriangles = 0;
+  private npcBoneCount = 0;
+  private npcWalked = 0;
+  // Loop: greet at the counter -> stroll to the hallway -> push through the
+  // Bilik 1 door -> rest inside -> come back out and start again.
+  private readonly npcPath: Array<{ x: number; z: number; pause?: number; clip?: string }> = [
+    { x: -4.35, z: 0.95, pause: 2.4, clip: 'wave' },
+    { x: -3.60, z: -1.60 },
+    { x: -5.10, z: -3.05 },
+    { x: -6.10, z: -4.55 },
+    { x: -6.35, z: -5.85, pause: 0.5, clip: 'enter' },
+    { x: -6.55, z: -7.60, pause: 2.2, clip: 'idle' },
+    { x: -6.35, z: -5.85, pause: 0.4, clip: 'enter' },
+    { x: -5.60, z: -4.20 },
+    { x: -4.10, z: -2.00 },
+  ];
 
   // Visual QA mode state (?qa=1&target=<id>&view=<view>)
   private qaConfig: QAConfig = parseQAConfigFromLocation();
@@ -299,6 +328,7 @@ export class HotelEngine {
       aircond: '/assets/models/aircond.glb',
       counter_pc: '/assets/models/counter_pc.glb',
       human_character: '/assets/models/human_character.glb',
+      myth_npc: '/assets/models/myth_npc.glb',
     };
     const glbEntries = Object.entries(glbMap);
     this.qaGlbTotal = glbEntries.length;
@@ -316,6 +346,7 @@ export class HotelEngine {
           });
           this.glbTemplates.set(kind, root);
           if (kind === 'bed_queen') this.customBedTemplate = root;
+          if (kind === 'myth_npc') this.setupNpc(root, gltf.animations || []);
           this.qaGlbLoaded += 1;
           this.syncWorldFromState();
           this.publishQAState();
@@ -1076,6 +1107,10 @@ export class HotelEngine {
     this.humanDummyGroup.position.set(-4.35, 0.0, 0.25);
     this.humanDummyGroup.visible = this.showInspectionDummy;
     this.scene.add(this.humanDummyGroup);
+
+    // Myth NPC (Bunian Kecil) starts at the first path waypoint
+    this.npcGroup.position.set(this.npcPath[0].x, 0, this.npcPath[0].z);
+    this.scene.add(this.npcGroup);
 
     const counterSign = new THREE.Mesh(
       new THREE.PlaneGeometry(1.85, 0.56),
@@ -2200,6 +2235,8 @@ export class HotelEngine {
       d.pivot.rotation.y = d.currentAngle;
     }
 
+    this.updateNpc(dt);
+
     // Update particle pool
     let pDirty = false;
     for (let i = 0; i < this.particleData.length; i++) {
@@ -2374,10 +2411,134 @@ export class HotelEngine {
     this.emitPose(false);
   }
 
+  /** Instantiate the skinned Myth NPC + its animation mixer. */
+  private setupNpc(template: THREE.Group, animations: THREE.AnimationClip[]): void {
+    while (this.npcGroup.children.length > 0) this.npcGroup.remove(this.npcGroup.children[0]);
+    const instance = cloneSkinned(template) as THREE.Group;
+    let tris = 0;
+    instance.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if ((mesh as unknown as { isSkinnedMesh?: boolean }).isSkinnedMesh) {
+        // animated bounds drift from the static ones -> never cull
+        mesh.frustumCulled = false;
+      }
+      if (mesh.isMesh) {
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        const geo = mesh.geometry as THREE.BufferGeometry;
+        const index = geo.getIndex();
+        const posAttr = geo.getAttribute('position');
+        tris += index ? index.count / 3 : (posAttr?.count ?? 0) / 3;
+        const skinned = mesh as unknown as THREE.SkinnedMesh;
+        if (skinned.isSkinnedMesh && skinned.skeleton) {
+          this.npcBoneCount = skinned.skeleton.bones.length;
+        }
+      }
+      if ((obj as THREE.Bone).isBone && !this.npcHandBone && /hand_R/i.test(obj.name)) {
+        this.npcHandBone = obj;
+      }
+    });
+    this.npcTriangles = Math.round(tris);
+    this.npcGroup.add(instance);
+
+    this.npcActions.clear();
+    this.npcMixer = new THREE.AnimationMixer(instance);
+    animations.forEach((clip) => {
+      const action = this.npcMixer!.clipAction(clip);
+      action.enabled = true;
+      action.setLoop(THREE.LoopRepeat, Infinity);
+      this.npcActions.set(clip.name, action);
+    });
+    this.npcReady = this.npcActions.size > 0;
+    this.npcClipName = 'idle';
+    this.playNpcClip('idle', 0);
+    console.info(
+      `[npc] Myth NPC ready: ${animations.length} clips (${[...this.npcActions.keys()].join(', ')}), ` +
+        `${this.npcBoneCount} bones, ${this.npcTriangles} tris`
+    );
+  }
+
+  private playNpcClip(name: string, fade = 0.22): void {
+    if (!this.npcReady) return;
+    const next = this.npcActions.get(name);
+    if (!next || this.npcClipName === name) return;
+    const prev = this.npcActions.get(this.npcClipName);
+    next.reset();
+    next.enabled = true;
+    next.setEffectiveTimeScale(1);
+    next.setEffectiveWeight(1);
+    next.play();
+    if (prev && prev !== next && fade > 0) next.crossFadeFrom(prev, fade, true);
+    else prev?.stop();
+    this.npcClipName = name;
+  }
+
+  /** Waypoint walker: walk -> pause/greet -> push through the door -> rest inside. */
+  private updateNpc(dt: number): void {
+    if (!this.npcReady || !this.npcMixer) return;
+
+    const qaShowcase = this.qaConfig.enabled && this.qaConfig.target === 'myth_npc';
+    if (qaShowcase) {
+      this.npcGroup.position.set(-4.35, 0, 1.85);
+      this.npcYaw = 0;
+      this.npcGroup.rotation.y = 0;
+      const forced = this.qaConfig.npcClip;
+      this.playNpcClip(forced && this.npcActions.has(forced) ? forced : 'idle', 0);
+      this.npcMixer.update(dt);
+      return;
+    }
+
+    const speed = 0.62;
+    if (this.npcPauseTimer > 0) {
+      this.npcPauseTimer -= dt;
+      if (this.npcPauseClip) this.playNpcClip(this.npcPauseClip);
+      if (this.npcPauseTimer <= 0) {
+        this.npcPauseClip = '';
+        this.npcPathIndex = (this.npcPathIndex + 1) % this.npcPath.length;
+        this.playNpcClip('walk');
+      }
+      this.npcMixer.update(dt);
+      return;
+    }
+
+    const target = this.npcPath[this.npcPathIndex];
+    const dx = target.x - this.npcGroup.position.x;
+    const dz = target.z - this.npcGroup.position.z;
+    const dist = Math.hypot(dx, dz);
+    const step = speed * dt;
+    if (dist <= Math.max(step, 0.06)) {
+      this.npcGroup.position.x = target.x;
+      this.npcGroup.position.z = target.z;
+      if (target.pause && target.pause > 0) {
+        this.npcPauseTimer = target.pause;
+        this.npcPauseClip = target.clip || 'idle';
+        if (this.npcPauseClip) this.playNpcClip(this.npcPauseClip);
+      } else {
+        this.npcPathIndex = (this.npcPathIndex + 1) % this.npcPath.length;
+      }
+      this.npcMixer.update(dt);
+      return;
+    }
+
+    this.npcGroup.position.x += (dx / dist) * step;
+    this.npcGroup.position.z += (dz / dist) * step;
+    this.npcWalked += step;
+    const wantYaw = Math.atan2(dx, dz);
+    let delta = wantYaw - this.npcYaw;
+    while (delta > Math.PI) delta -= Math.PI * 2;
+    while (delta < -Math.PI) delta += Math.PI * 2;
+    this.npcYaw += delta * Math.min(1, dt * 9);
+    this.npcGroup.rotation.y = this.npcYaw;
+    this.playNpcClip(target.clip === 'enter' ? 'enter' : 'walk');
+    this.npcMixer.update(dt);
+  }
+
   private resolveQATargetObject(targetId: QATargetId): THREE.Object3D | null {
     switch (targetId) {
       case 'human_character':
         return this.humanDummyGroup;
+      case 'myth_npc':
+        return this.npcGroup;
       case 'sofa':
         return this.lobbySofaGroup;
       case 'counter_pc':
@@ -2394,7 +2555,7 @@ export class HotelEngine {
         });
         if (found) return found;
         // Fallback: locate Room 1 bathroom center from ROOM_BATHROOMS
-        const bath = ROOM_BATHROOMS.find((b) => b.roomId === 1);
+        const bath = Object.values(ROOM_BATHROOMS).find((b) => b.roomId === 'bilik_1');
         if (bath) {
           const anchor = new THREE.Object3D();
           anchor.position.set(bath.x1 + 0.55, 0.0, bath.z1 + 0.55);
@@ -2503,6 +2664,19 @@ export class HotelEngine {
       glbTotal: this.qaGlbTotal,
       glbLoaded: this.qaGlbLoaded,
       glbFailed: [...this.qaGlbFailed],
+      npc: {
+        present: this.npcReady,
+        clip: this.npcClipName,
+        clipTime: this.npcActions.get(this.npcClipName)?.time ?? 0,
+        clipNames: [...this.npcActions.keys()],
+        bonePos: this.npcHandBone
+          ? (this.npcHandBone.getWorldPosition(new THREE.Vector3()).toArray() as [number, number, number])
+          : null,
+        boneCount: this.npcBoneCount,
+        triangles: this.npcTriangles,
+        position: [this.npcGroup.position.x, this.npcGroup.position.y, this.npcGroup.position.z],
+        walked: Number(this.npcWalked.toFixed(2)),
+      },
       firstFrameRendered: this.qaFirstFrameRendered,
       ready: status === 'passed' || status === 'failed',
       status,

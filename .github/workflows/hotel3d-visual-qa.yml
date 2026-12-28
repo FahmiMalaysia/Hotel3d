@@ -6,7 +6,7 @@ on:
       targets:
         description: Comma-separated QA targets
         required: false
-        default: human_character,sofa,counter_pc,shower,aircond
+        default: human_character,myth_npc,sofa,counter_pc,shower,aircond
   push:
     branches:
       - 'arena/**'
@@ -49,7 +49,7 @@ jobs:
 
       - name: Capture real WebGL screenshots
         env:
-          QA_TARGETS: ${{ github.event.inputs.targets || 'human_character,sofa,counter_pc,shower,aircond' }}
+          QA_TARGETS: ${{ github.event.inputs.targets || 'human_character,myth_npc,sofa,counter_pc,shower,aircond' }}
         run: node tests/visual-qa/capture.mjs
 
       - name: Upload Visual QA artifact

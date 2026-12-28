@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "hashAlgorithm": "sha256",
-  "assetCount": 20,
-  "totalBytes": 11467371,
+  "assetCount": 21,
+  "totalBytes": 13940415,
   "assets": {
     "models/aircond.glb": {
       "path": "models/aircond.glb",
@@ -65,6 +65,13 @@
       "url": "/assets/models/mirror.glb",
       "sizeBytes": 8436,
       "sha256": "e17ac9d259a953ac243595bc02f4d5edf59b4009f64ee1ba002dd3db47b6b285",
+      "mimeType": "model/gltf-binary"
+    },
+    "models/myth_npc.glb": {
+      "path": "models/myth_npc.glb",
+      "url": "/assets/models/myth_npc.glb",
+      "sizeBytes": 2473044,
+      "sha256": "72fa30683004373dbe9be8f6b6a315f4e260e292fbf9e4cb68a56860428a983b",
       "mimeType": "model/gltf-binary"
     },
     "models/painting.glb": {

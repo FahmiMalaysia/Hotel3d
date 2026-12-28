@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+
+# Asset Foundry generated binaries (the shipped copy lives in public/assets/models)
+tools/asset-foundry/out/**/*.glb

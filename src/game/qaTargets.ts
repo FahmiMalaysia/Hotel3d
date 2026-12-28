@@ -1,4 +1,4 @@
-export type QATargetId = 'human_character' | 'sofa' | 'counter_pc' | 'shower' | 'aircond';
+export type QATargetId = 'human_character' | 'myth_npc' | 'sofa' | 'counter_pc' | 'shower' | 'aircond';
 export type QAViewId = 'wide' | 'medium' | 'close' | 'gameplay';
 
 export interface QACameraView {
@@ -38,6 +38,22 @@ export const QA_TARGETS: Record<QATargetId, QATargetSpec> = {
       close: { offset: [0.0, 1.62, 0.78], lookAtOffset: [0.0, 1.58, 0.0], fov: 38 },
       // Gameplay: normal player eye height approaching counter
       gameplay: { offset: [1.4, 1.62, 3.0], lookAtOffset: [-0.2, 1.1, 0.0], fov: 65 },
+    },
+  },
+  myth_npc: {
+    id: 'myth_npc',
+    label: 'Myth NPC (Bunian Kecil) — animated mythological wanderer',
+    requiredGlb: 'myth_npc',
+    supportedViews: ['wide', 'medium', 'close', 'gameplay'],
+    views: {
+      // Wide: whole creature with the lobby behind it
+      wide: { offset: [0.0, 1.35, 3.05], lookAtOffset: [0.0, 0.52, 0.0], fov: 55 },
+      // Medium: full body head-to-toe
+      medium: { offset: [0.0, 0.86, 1.78], lookAtOffset: [0.0, 0.50, 0.0], fov: 48 },
+      // Close: head / eyes / horns detail
+      close: { offset: [0.0, 0.80, 0.86], lookAtOffset: [0.0, 0.74, 0.0], fov: 40 },
+      // Gameplay: player eye height walking up to the NPC
+      gameplay: { offset: [1.45, 1.58, 2.45], lookAtOffset: [0.0, 0.55, 0.0], fov: 65 },
     },
   },
   sofa: {
@@ -94,11 +110,13 @@ export interface QAConfig {
   enabled: boolean;
   target: string | null;
   view: QAViewId;
+  /** Optional forced animation clip for the Myth NPC (idle | walk | wave | enter) */
+  npcClip: string | null;
 }
 
 export function parseQAConfigFromLocation(): QAConfig {
   if (typeof window === 'undefined') {
-    return { enabled: false, target: null, view: 'medium' };
+    return { enabled: false, target: null, view: 'medium', npcClip: null };
   }
   const params = new URLSearchParams(window.location.search);
   const enabled = params.get('qa') === '1';
@@ -107,7 +125,8 @@ export function parseQAConfigFromLocation(): QAConfig {
   const view: QAViewId = ['wide', 'medium', 'close', 'gameplay'].includes(rawView)
     ? rawView
     : 'medium';
-  return { enabled, target, view };
+  const npcClip = params.get('npcClip');
+  return { enabled, target, view, npcClip: npcClip && npcClip.trim() ? npcClip.trim() : null };
 }
 
 export interface QAStatusSnapshot {
@@ -130,6 +149,17 @@ export interface QAStatusSnapshot {
   status: 'loading' | 'passed' | 'failed';
   error: string | null;
   errors: string[];
+  npc?: {
+    present: boolean;
+    clip: string;
+    clipTime: number;
+    clipNames: string[];
+    bonePos: [number, number, number] | null;
+    boneCount: number;
+    triangles: number;
+    position: [number, number, number];
+    walked: number;
+  };
   renderInfo: {
     calls: number;
     triangles: number;

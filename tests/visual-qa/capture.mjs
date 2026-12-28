@@ -40,7 +40,7 @@ function startServer() {
   });
 }
 
-const rawTargets = process.env.QA_TARGETS || 'human_character,sofa,counter_pc,shower,aircond';
+const rawTargets = process.env.QA_TARGETS || 'human_character,myth_npc,sofa,counter_pc,shower,aircond';
 const targets = rawTargets.split(',').map((s) => s.trim()).filter(Boolean);
 const rawViews = process.env.QA_VIEWS || 'wide,medium,close';
 const views = rawViews.split(',').map((s) => s.trim()).filter(Boolean);
@@ -59,6 +59,50 @@ const browser = await chromium.launch({
     '--no-sandbox',
   ],
 });
+
+/** Read the live Myth NPC animation telemetry published by the engine. */
+const sampleNpc = (page) => page.evaluate(() => window.__HOTEL3D_QA__?.npc ?? null);
+
+/**
+ * Proves the NPC is really animating: the clip clock must advance, the skeleton
+ * must move, and the expected clip must be the one playing.
+ */
+function checkNpcAnimation(before, after, expectedClip = null) {
+  const fail = (reason) => ({ ok: false, reason });
+  if (!before || !after) return fail('no NPC animation telemetry exposed');
+  if (!before.present) return fail('NPC not instantiated in the scene');
+  const required = ['idle', 'walk', 'wave', 'enter'];
+  const missing = required.filter((c) => !before.clipNames?.includes(c));
+  if (missing.length) return fail(`missing animation clips: ${missing.join(',')}`);
+  if (expectedClip && before.clip !== expectedClip) {
+    return fail(`expected clip "${expectedClip}" but engine plays "${before.clip}"`);
+  }
+  const dt = after.clipTime - before.clipTime;
+  const advanced = dt > 0.05 || dt < -0.05; // negative => the loop wrapped
+  const travel =
+    before.bonePos && after.bonePos
+      ? Math.hypot(
+          after.bonePos[0] - before.bonePos[0],
+          after.bonePos[1] - before.bonePos[1],
+          after.bonePos[2] - before.bonePos[2]
+        )
+      : 0;
+  if (!advanced) return fail(`clip clock did not advance (${before.clipTime.toFixed(3)} -> ${after.clipTime.toFixed(3)})`);
+  if (travel < 0.0008) return fail(`skeleton frozen (bone moved ${(travel * 1000).toFixed(2)} mm)`);
+  return {
+    ok: true,
+    clip: before.clip,
+    clips: before.clipNames,
+    clipDelta: Number(dt.toFixed(3)),
+    boneTravelMm: Number((travel * 1000).toFixed(2)),
+    boneCount: before.boneCount,
+    triangles: before.triangles,
+    samples: [
+      { t: before.clipTime, bone: before.bonePos },
+      { t: after.clipTime, bone: after.bonePos },
+    ],
+  };
+}
 
 const report = {
   timestamp: new Date().toISOString(),
@@ -145,14 +189,24 @@ try {
         } else if (!qa.targetFound || !qa.targetApplied) {
           viewResult.failureReason = `Target not resolved or camera not applied`;
         } else {
-          await page.screenshot({ path: outPath });
-          const stats = fs.statSync(outPath);
-          viewResult.screenshot = `screenshots/${filename}`;
-          viewResult.bytes = stats.size;
-          if (stats.size < MIN_PNG_BYTES) {
-            viewResult.failureReason = `Screenshot too small (${stats.size} bytes) - likely blank`;
-          } else {
-            viewResult.status = 'passed';
+          if (target === 'myth_npc') {
+            const before = await sampleNpc(page);
+            await page.waitForTimeout(600);
+            const after = await sampleNpc(page);
+            const anim = checkNpcAnimation(before, after);
+            viewResult.anim = anim;
+            if (!anim.ok) viewResult.failureReason = `Animation check failed: ${anim.reason}`;
+          }
+          if (!viewResult.failureReason) {
+            await page.screenshot({ path: outPath });
+            const stats = fs.statSync(outPath);
+            viewResult.screenshot = `screenshots/${filename}`;
+            viewResult.bytes = stats.size;
+            if (stats.size < MIN_PNG_BYTES) {
+              viewResult.failureReason = `Screenshot too small (${stats.size} bytes) - likely blank`;
+            } else {
+              viewResult.status = 'passed';
+            }
           }
         }
       } catch (err) {
@@ -168,6 +222,48 @@ try {
       console.log(
         `[${viewResult.status.toUpperCase()}] ${target}__${view} -> ${viewResult.screenshot || viewResult.failureReason}`
       );
+    }
+  }
+
+  // ---- Myth NPC clip strip: prove every animation clip plays in-engine ----
+  if (targets.includes('myth_npc')) {
+    report.npcClips = { status: 'passed', clips: {} };
+    for (const clipName of ['idle', 'walk', 'wave', 'enter']) {
+      for (const view of ['medium', 'close']) {
+        currentErrors = [];
+        const filename = `myth_npc__clip_${clipName}__${view}.png`;
+        const url = `${baseUrl}/?qa=1&target=myth_npc&view=${view}&npcClip=${clipName}`;
+        const entry = { url, status: 'failed', screenshot: null, anim: null, failureReason: null };
+        try {
+          await page.goto(url, { waitUntil: 'domcontentloaded', timeout: READY_TIMEOUT_MS });
+          await page.waitForFunction(
+            () => Boolean(window.__HOTEL3D_QA__ && window.__HOTEL3D_QA__.ready === true),
+            { timeout: READY_TIMEOUT_MS }
+          );
+          const before = await sampleNpc(page);
+          await page.waitForTimeout(600);
+          const after = await sampleNpc(page);
+          entry.anim = checkNpcAnimation(before, after, clipName);
+          if (entry.anim.ok) {
+            await page.screenshot({ path: path.join(SHOT_DIR, filename) });
+            entry.screenshot = `screenshots/${filename}`;
+            entry.bytes = fs.statSync(path.join(SHOT_DIR, filename)).size;
+            entry.status = 'passed';
+          } else {
+            entry.failureReason = entry.anim.reason;
+          }
+        } catch (err) {
+          entry.failureReason = String(err);
+        }
+        if (entry.status !== 'passed') {
+          report.npcClips.status = 'failed';
+          report.status = 'failed';
+        }
+        report.npcClips.clips[`${clipName}__${view}`] = entry;
+        console.log(
+          `[${entry.status.toUpperCase()}] myth_npc clip ${clipName} (${view}) -> ${entry.screenshot || entry.failureReason}`
+        );
+      }
     }
   }
 } finally {
