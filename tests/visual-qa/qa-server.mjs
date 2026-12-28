@@ -116,6 +116,8 @@ function capture(request) {
     QA_TARGETS: (request.targets || ['myth_npc']).join(','),
     QA_VIEWS: (request.views || ['medium', 'close']).join(','),
     QA_NPC_CLIP: request.npcClip || '',
+    QA_NPC_MODE: request.npcMode || '',
+    QA_NPC_WARP: request.npcWarp === undefined || request.npcWarp === null ? '' : String(request.npcWarp),
     QA_TIMEOUT_MS: String(request.timeoutMs || 45000),
   };
   fs.rmSync(path.join(WORKSPACE, 'visual-qa'), { recursive: true, force: true });

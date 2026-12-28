@@ -47,6 +47,8 @@ const views = rawViews.split(',').map((s) => s.trim()).filter(Boolean);
 const READY_TIMEOUT_MS = Number(process.env.QA_TIMEOUT_MS || 45000);
 // Optional: force one animation clip for every shot (?npcClip=walk|wave|enter|idle)
 const forcedClip = (process.env.QA_NPC_CLIP || '').trim();
+const npcMode = (process.env.QA_NPC_MODE || '').trim();
+const npcWarp = (process.env.QA_NPC_WARP || '').trim();
 const MIN_PNG_BYTES = 5000;
 
 const { server, port } = await startServer();
@@ -170,7 +172,10 @@ try {
       currentErrors = [];
       const filename = `${target}__${view}.png`;
       const outPath = path.join(SHOT_DIR, filename);
-      const clipQuery = forcedClip ? `&npcClip=${encodeURIComponent(forcedClip)}` : '';
+      const clipQuery =
+        (forcedClip ? `&npcClip=${encodeURIComponent(forcedClip)}` : '') +
+        (npcMode ? `&npcMode=${encodeURIComponent(npcMode)}` : '') +
+        (npcWarp ? `&npcWarp=${encodeURIComponent(npcWarp)}` : '');
       const url = `${baseUrl}/?qa=1&target=${encodeURIComponent(target)}&view=${encodeURIComponent(view)}${clipQuery}`;
 
       let viewResult = {

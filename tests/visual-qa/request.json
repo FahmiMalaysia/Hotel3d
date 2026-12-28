@@ -1,15 +1,14 @@
 {
-  "id": "req-0005",
+  "id": "req-0006",
   "action": "capture",
-  "ref": "arena/6f9c3a7e-hotel3d",
   "targets": [
     "myth_npc"
   ],
   "views": [
     "wide",
-    "medium",
-    "close"
+    "medium"
   ],
-  "npcClip": "",
-  "note": "push a new id to ask the running server for fresh screenshots; {\"action\":\"stop\"} ends it"
+  "npcMode": "patrol",
+  "npcWarp": 5,
+  "note": "patrol mode: verifies the walker + entering Bilik 1"
 }

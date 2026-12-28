@@ -158,6 +158,7 @@ export class HotelEngine {
   private npcUpdateCalls = 0;
   private npcLastError = '';
   private npcMixerTime = -1;
+  private npcWarpDone = false;
   // Loop: greet at the counter -> stroll to the hallway -> push through the
   // Bilik 1 door -> rest inside -> come back out and start again.
   private readonly npcPath: Array<{ x: number; z: number; pause?: number; clip?: string }> = [
@@ -2515,10 +2516,22 @@ export class HotelEngine {
   private updateNpcInner(dt: number): void {
     if (!this.npcReady || !this.npcMixer) return;
 
-    const qaShowcase = this.qaConfig.enabled && this.qaConfig.target === 'myth_npc';
-    if (qaShowcase) {
+    const qaPatrol = this.qaConfig.enabled && this.qaConfig.npcMode === 'patrol';
+    const qaShowcase = this.qaConfig.enabled && this.qaConfig.target === 'myth_npc' && !qaPatrol;
+    if (this.qaConfig.enabled && this.qaConfig.target === 'myth_npc') {
       // keep the inspection dummy out of the NPC beauty shots
       this.humanDummyGroup.visible = false;
+    }
+    if (qaPatrol && this.qaConfig.npcWarp !== null && !this.npcWarpDone) {
+      const index = Math.max(0, Math.min(this.npcPath.length - 1, this.qaConfig.npcWarp));
+      const wp = this.npcPath[index];
+      this.npcGroup.position.set(wp.x, 0, wp.z);
+      this.npcPathIndex = (index + 1) % this.npcPath.length;
+      this.npcPauseTimer = 0;
+      this.npcPauseClip = '';
+      this.npcWarpDone = true;
+    }
+    if (qaShowcase) {
       this.npcGroup.position.set(-3.55, 0, 2.05);
       this.npcYaw = 0;
       this.npcGroup.rotation.y = 0;

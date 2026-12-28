@@ -112,11 +112,15 @@ export interface QAConfig {
   view: QAViewId;
   /** Optional forced animation clip for the Myth NPC (idle | walk | wave | enter) */
   npcClip: string | null;
+  /** 'showcase' (default, frozen pose) or 'patrol' (let the waypoint AI walk) */
+  npcMode: string | null;
+  /** Teleport the patrolling NPC to a waypoint index before capturing */
+  npcWarp: number | null;
 }
 
 export function parseQAConfigFromLocation(): QAConfig {
   if (typeof window === 'undefined') {
-    return { enabled: false, target: null, view: 'medium', npcClip: null };
+    return { enabled: false, target: null, view: 'medium', npcClip: null, npcMode: null, npcWarp: null };
   }
   const params = new URLSearchParams(window.location.search);
   const enabled = params.get('qa') === '1';
@@ -126,7 +130,17 @@ export function parseQAConfigFromLocation(): QAConfig {
     ? rawView
     : 'medium';
   const npcClip = params.get('npcClip');
-  return { enabled, target, view, npcClip: npcClip && npcClip.trim() ? npcClip.trim() : null };
+  const npcMode = params.get('npcMode');
+  const rawWarp = params.get('npcWarp');
+  const warpParsed = rawWarp !== null && rawWarp.trim() !== '' ? Number(rawWarp) : NaN;
+  return {
+    enabled,
+    target,
+    view,
+    npcClip: npcClip && npcClip.trim() ? npcClip.trim() : null,
+    npcMode: npcMode && npcMode.trim() ? npcMode.trim() : null,
+    npcWarp: Number.isFinite(warpParsed) ? warpParsed : null,
+  };
 }
 
 export interface QAStatusSnapshot {
