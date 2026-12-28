@@ -2,8 +2,9 @@
   "name": "bedside_table",
   "ground_to_y0": true,
   "materials": {
-    "walnut_wood": { "preset": "wood", "albedo": "../textures/walnut_wood_albedo.jpg", "max_dim": 512, "jpeg_quality": 80, "roughness": 0.45 },
-    "brass": { "preset": "metal", "baseColor": [198, 166, 98, 255], "roughness": 0.28, "metallic": 0.92 }
+    "walnut_wood": { "preset": "wood", "albedo": "../textures/ref_walnut_wood.jpg", "max_dim": 512, "jpeg_quality": 82, "roughness": 0.42 },
+    "brass": { "preset": "metal", "baseColor": [201, 174, 109, 255], "roughness": 0.28, "metallic": 0.90 },
+    "blackened_steel": { "preset": "metal", "baseColor": [42, 38, 35, 255], "roughness": 0.58, "metallic": 0.82 }
   },
   "components": [
     { "name": "leg_fl_wood", "op": "lathe", "material": "walnut_wood", "segments": 16, "profile": [[0.015, 0.035], [0.020, 0.05], [0.025, 0.14], [0.028, 0.20]], "position": [-0.21, 0.0, 0.16], "mirror": ["x", "z"] },

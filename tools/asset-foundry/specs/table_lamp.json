@@ -2,14 +2,17 @@
   "name": "table_lamp",
   "ground_to_y0": true,
   "materials": {
-    "ceramic_cream": { "preset": "ceramic", "baseColor": [240, 235, 224, 255], "roughness": 0.22, "metallic": 0.0 },
-    "brass": { "preset": "metal", "baseColor": [198, 166, 98, 255], "roughness": 0.28, "metallic": 0.92 },
-    "linen_shade": { "preset": "bedding", "albedo": "../textures/linen_bedding_albedo.jpg", "max_dim": 512, "jpeg_quality": 78, "roughness": 0.90 }
+    "ceramic_cream": { "preset": "ceramic", "albedo": "../textures/ref_cream_ceramic.jpg", "max_dim": 512, "jpeg_quality": 82, "roughness": 0.14, "metallic": 0.0 },
+    "aged_brass": { "preset": "metal", "baseColor": [158, 131, 78, 255], "roughness": 0.34, "metallic": 0.88 },
+    "linen_shade": { "preset": "bedding", "albedo": "../textures/linen_bedding_albedo.jpg", "baseColor": [232, 224, 210, 255], "max_dim": 512, "jpeg_quality": 80, "roughness": 0.92 },
+    "felt_dark": { "preset": "fabric", "baseColor": [34, 32, 30, 255], "roughness": 0.98, "metallic": 0.0 }
   },
   "components": [
-    { "name": "base_rim", "op": "lathe", "material": "brass", "segments": 24, "profile": [[0.0, 0.0], [0.095, 0.0], [0.098, 0.012], [0.088, 0.022], [0.082, 0.024]], "position": [0.0, 0.0, 0.0] },
-    { "name": "ceramic_body", "op": "lathe", "material": "ceramic_cream", "segments": 28, "profile": [[0.078, 0.022], [0.105, 0.09], [0.112, 0.16], [0.085, 0.23], [0.042, 0.28], [0.036, 0.30]], "position": [0.0, 0.0, 0.0] },
-    { "name": "brass_neck", "op": "lathe", "material": "brass", "segments": 20, "profile": [[0.038, 0.295], [0.038, 0.315], [0.014, 0.32], [0.014, 0.365]], "position": [0.0, 0.0, 0.0] },
-    { "name": "linen_drum_shade", "op": "lathe", "material": "linen_shade", "segments": 28, "profile": [[0.145, 0.34], [0.148, 0.345], [0.132, 0.56], [0.128, 0.565], [0.124, 0.56], [0.140, 0.345]], "position": [0.0, 0.0, 0.0] }
+    { "name": "felt_pad", "op": "lathe", "material": "felt_dark", "segments": 24, "profile": [[0.0, 0.0], [0.088, 0.0], [0.088, 0.004], [0.0, 0.004]], "position": [0.0, 0.0, 0.0] },
+    { "name": "base_rim", "op": "lathe", "material": "aged_brass", "segments": 24, "profile": [[0.086, 0.0], [0.098, 0.0], [0.100, 0.022], [0.088, 0.026]], "position": [0.0, 0.0, 0.0] },
+    { "name": "ceramic_body", "op": "lathe", "material": "ceramic_cream", "segments": 28, "profile": [[0.078, 0.022], [0.108, 0.09], [0.114, 0.16], [0.086, 0.235], [0.042, 0.285], [0.036, 0.30]], "position": [0.0, 0.0, 0.0] },
+    { "name": "brass_neck", "op": "lathe", "material": "aged_brass", "segments": 20, "profile": [[0.038, 0.292], [0.040, 0.312], [0.028, 0.335], [0.016, 0.34], [0.016, 0.365]], "position": [0.0, 0.0, 0.0] },
+    { "name": "top_finial", "op": "lathe", "material": "aged_brass", "segments": 16, "profile": [[0.0, 0.562], [0.013, 0.562], [0.013, 0.585], [0.007, 0.594], [0.0, 0.595]], "position": [0.0, 0.0, 0.0] },
+    { "name": "linen_drum_shade", "op": "lathe", "material": "linen_shade", "segments": 28, "profile": [[0.146, 0.34], [0.150, 0.345], [0.142, 0.56], [0.138, 0.565], [0.134, 0.56], [0.142, 0.345]], "position": [0.0, 0.0, 0.0] }
   ]
 }

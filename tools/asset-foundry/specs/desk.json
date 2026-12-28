@@ -2,8 +2,8 @@
   "name": "desk",
   "ground_to_y0": true,
   "materials": {
-    "walnut_wood": { "preset": "wood", "albedo": "../textures/walnut_wood_albedo.jpg", "max_dim": 512, "jpeg_quality": 80, "roughness": 0.45 },
-    "brass": { "preset": "metal", "baseColor": [198, 166, 98, 255], "roughness": 0.28, "metallic": 0.92 }
+    "walnut_wood": { "preset": "wood", "albedo": "../textures/ref_walnut_wood.jpg", "max_dim": 512, "jpeg_quality": 82, "roughness": 0.42 },
+    "brass": { "preset": "metal", "baseColor": [201, 174, 109, 255], "roughness": 0.28, "metallic": 0.90 }
   },
   "components": [
     { "name": "leg_fl_wood", "op": "lathe", "material": "walnut_wood", "segments": 16, "profile": [[0.018, 0.045], [0.024, 0.06], [0.030, 0.42], [0.034, 0.65]], "position": [-0.54, 0.0, 0.24], "mirror": ["x", "z"] },

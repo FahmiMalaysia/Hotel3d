@@ -3,49 +3,65 @@
   "spec": "/home/user/Hotel3d/tools/asset-foundry/specs/table_lamp.json",
   "glb": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/table_lamp/table_lamp.glb",
   "mesh": {
-    "meshCount": 4,
-    "totalVertices": 557,
-    "totalTriangles": 872,
+    "meshCount": 6,
+    "totalVertices": 738,
+    "totalTriangles": 1136,
     "dimensionsM": [
-      0.296,
-      0.565,
-      0.296
+      0.3,
+      0.595,
+      0.3
     ],
     "boundingBoxMin": [
-      -0.148,
+      -0.15,
       0.0,
-      -0.148
+      -0.15
     ],
     "boundingBoxMax": [
-      0.148,
-      0.565,
-      0.148
+      0.15,
+      0.595,
+      0.15
     ],
     "groundedAtY0": true,
     "allPartsHaveUV": true,
     "nonManifoldEdges": 0,
-    "duplicateVerts": 44,
+    "duplicateVerts": 106,
     "materials": [
-      "brass",
+      "felt_dark",
+      "aged_brass",
       "ceramic_cream",
       "linen_shade"
     ],
-    "glbSizeBytes": 196484,
-    "glbSizeKB": 191.88,
+    "glbSizeBytes": 240248,
+    "glbSizeKB": 234.62,
     "parts": [
       {
-        "name": "base_rim",
-        "vertices": 125,
-        "triangles": 192,
-        "material": "brass",
+        "name": "felt_pad",
+        "vertices": 100,
+        "triangles": 144,
+        "material": "felt_dark",
         "hasUV": true,
         "watertight": false,
         "nonManifoldEdges": 0,
-        "duplicateVerts": 28,
+        "duplicateVerts": 50,
         "dimensionsM": [
-          0.196,
-          0.024,
-          0.196
+          0.176,
+          0.004,
+          0.176
+        ]
+      },
+      {
+        "name": "base_rim",
+        "vertices": 100,
+        "triangles": 144,
+        "material": "aged_brass",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.2,
+          0.026,
+          0.2
         ]
       },
       {
@@ -58,24 +74,39 @@
         "nonManifoldEdges": 0,
         "duplicateVerts": 6,
         "dimensionsM": [
-          0.224,
+          0.228,
           0.278,
-          0.224
+          0.228
         ]
       },
       {
         "name": "brass_neck",
-        "vertices": 84,
-        "triangles": 120,
-        "material": "brass",
+        "vertices": 105,
+        "triangles": 160,
+        "material": "aged_brass",
         "hasUV": true,
         "watertight": false,
         "nonManifoldEdges": 0,
-        "duplicateVerts": 4,
+        "duplicateVerts": 5,
         "dimensionsM": [
-          0.076,
-          0.07,
-          0.076
+          0.08,
+          0.073,
+          0.08
+        ]
+      },
+      {
+        "name": "top_finial",
+        "vertices": 85,
+        "triangles": 128,
+        "material": "aged_brass",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 35,
+        "dimensionsM": [
+          0.026,
+          0.033,
+          0.026
         ]
       },
       {
@@ -88,9 +119,9 @@
         "nonManifoldEdges": 0,
         "duplicateVerts": 6,
         "dimensionsM": [
-          0.296,
+          0.3,
           0.225,
-          0.296
+          0.3
         ]
       }
     ]
@@ -98,18 +129,28 @@
   "textures": {
     "budgetBytes": 614400,
     "budgetKB": 600.0,
-    "totalBytes": 25142,
-    "totalKB": 24.55,
+    "totalBytes": 31293,
+    "totalKB": 30.56,
     "withinBudget": true,
-    "uniqueTextureCount": 1,
+    "uniqueTextureCount": 2,
     "textures": [
+      {
+        "name": "ref_cream_ceramic_512.jpg",
+        "format": "JPEG",
+        "width": 512,
+        "height": 341,
+        "sizeBytes": 4446,
+        "sizeKB": 4.34,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/table_lamp/textures/ref_cream_ceramic_512.jpg"
+      },
       {
         "name": "linen_bedding_albedo_512.jpg",
         "format": "JPEG",
         "width": 512,
         "height": 500,
-        "sizeBytes": 25142,
-        "sizeKB": 24.55,
+        "sizeBytes": 26847,
+        "sizeKB": 26.22,
         "shared": false,
         "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/table_lamp/textures/linen_bedding_albedo_512.jpg"
       }

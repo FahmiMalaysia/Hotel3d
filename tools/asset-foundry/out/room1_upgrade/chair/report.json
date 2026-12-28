@@ -30,8 +30,8 @@
       "brass",
       "taupe_fabric"
     ],
-    "glbSizeBytes": 549772,
-    "glbSizeKB": 536.89,
+    "glbSizeBytes": 549620,
+    "glbSizeKB": 536.74,
     "parts": [
       {
         "name": "leg_fl_wood",
@@ -248,28 +248,28 @@
   "textures": {
     "budgetBytes": 614400,
     "budgetKB": 600.0,
-    "totalBytes": 95704,
-    "totalKB": 93.46,
+    "totalBytes": 98799,
+    "totalKB": 96.48,
     "withinBudget": true,
     "uniqueTextureCount": 2,
     "textures": [
       {
-        "name": "walnut_wood_albedo_512.jpg",
+        "name": "ref_walnut_wood_512.jpg",
         "format": "JPEG",
         "width": 512,
         "height": 341,
-        "sizeBytes": 22890,
-        "sizeKB": 22.35,
+        "sizeBytes": 22368,
+        "sizeKB": 21.84,
         "shared": false,
-        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/chair/textures/walnut_wood_albedo_512.jpg"
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/chair/textures/ref_walnut_wood_512.jpg"
       },
       {
         "name": "headboard_fabric_albedo_512.jpg",
         "format": "JPEG",
         "width": 512,
         "height": 501,
-        "sizeBytes": 72814,
-        "sizeKB": 71.11,
+        "sizeBytes": 76431,
+        "sizeKB": 74.64,
         "shared": false,
         "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/chair/textures/headboard_fabric_albedo_512.jpg"
       }
