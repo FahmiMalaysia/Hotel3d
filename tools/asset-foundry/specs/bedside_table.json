@@ -1,0 +1,17 @@
+{
+  "name": "bedside_table",
+  "ground_to_y0": true,
+  "materials": {
+    "walnut_wood": { "preset": "wood", "albedo": "../textures/walnut_wood_albedo.jpg", "max_dim": 512, "jpeg_quality": 80, "roughness": 0.45 },
+    "brass": { "preset": "metal", "baseColor": [198, 166, 98, 255], "roughness": 0.28, "metallic": 0.92 }
+  },
+  "components": [
+    { "name": "leg_fl_wood", "op": "lathe", "material": "walnut_wood", "segments": 16, "profile": [[0.015, 0.035], [0.020, 0.05], [0.025, 0.14], [0.028, 0.20]], "position": [-0.21, 0.0, 0.16], "mirror": ["x", "z"] },
+    { "name": "leg_fl_ferrule", "op": "lathe", "material": "brass", "segments": 14, "profile": [[0.013, 0.0], [0.014, 0.004], [0.016, 0.035], [0.015, 0.038]], "position": [-0.21, 0.0, 0.16], "mirror": ["x", "z"] },
+    { "name": "cabinet_body", "op": "beveled_box", "material": "walnut_wood", "size": [0.52, 0.34, 0.42], "bevel": 0.015, "segments": 3, "uv_scale": 1.0, "position": [0.0, 0.37, 0.0] },
+    { "name": "drawer_top_face", "op": "beveled_box", "material": "walnut_wood", "size": [0.46, 0.135, 0.024], "bevel": 0.006, "segments": 2, "uv_scale": 1.0, "position": [0.0, 0.445, 0.212] },
+    { "name": "drawer_bot_face", "op": "beveled_box", "material": "walnut_wood", "size": [0.46, 0.135, 0.024], "bevel": 0.006, "segments": 2, "uv_scale": 1.0, "position": [0.0, 0.295, 0.212] },
+    { "name": "handle_top", "op": "beveled_box", "material": "brass", "size": [0.14, 0.012, 0.022], "bevel": 0.004, "segments": 2, "position": [0.0, 0.445, 0.232] },
+    { "name": "handle_bot", "op": "beveled_box", "material": "brass", "size": [0.14, 0.012, 0.022], "bevel": 0.004, "segments": 2, "position": [0.0, 0.295, 0.232] }
+  ]
+}

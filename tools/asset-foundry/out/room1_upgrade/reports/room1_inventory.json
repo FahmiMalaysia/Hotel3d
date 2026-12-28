@@ -1,0 +1,16 @@
+{
+  "room": "bilik_1",
+  "objectCount": 10,
+  "objects": [
+    { "id": "p_b1_bed", "kind": "bed_queen", "label": "Katil Queen", "pos": "b1.x1+1.08, 0, b1.z1+1.55", "rotY": 0, "replacement": "hotel_bed_ref.glb", "status": "BUILT_AND_INTEGRATED" },
+    { "id": "p_b1_bedside", "kind": "bedside_table", "label": "Meja Sisi", "pos": "b1.x1+2.25, 0, b1.z1+0.55", "rotY": 0, "replacement": "bedside_table.glb", "status": "IN_PROGRESS" },
+    { "id": "p_b1_lamp", "kind": "table_lamp", "label": "Lampu Meja", "pos": "b1.x1+2.25, 0.55, b1.z1+0.55", "rotY": 0, "replacement": "table_lamp.glb", "status": "IN_PROGRESS" },
+    { "id": "p_b1_desk", "kind": "desk", "label": "Meja Bilik", "pos": "b1.x2-0.85, 0, b1.z2-1.75", "rotY": -1.5708, "replacement": "desk.glb", "status": "IN_PROGRESS" },
+    { "id": "p_b1_chair", "kind": "chair", "label": "Kerusi", "pos": "b1.x2-1.65, 0, b1.z2-1.75", "rotY": 1.5708, "replacement": "chair.glb", "status": "IN_PROGRESS" },
+    { "id": "p_b1_art", "kind": "painting", "label": "Gambar Dinding", "pos": "b1.x1+0.14, 1.7, b1.z1+3.8", "rotY": 1.5708, "replacement": "painting.glb", "status": "PENDING" },
+    { "id": "p_b1_sink", "kind": "sink", "label": "Sinki", "pos": "b1.x2-0.45, 0, b1.z1+1.45", "rotY": -1.5708, "replacement": "sink.glb", "status": "PENDING" },
+    { "id": "p_b1_mirror", "kind": "mirror", "label": "Cermin", "pos": "b1.x2-0.15, 1.42, b1.z1+1.45", "rotY": -1.5708, "replacement": "mirror.glb", "status": "PENDING" },
+    { "id": "p_b1_toilet", "kind": "toilet", "label": "Tandas", "pos": "b1.x2-0.55, 0, b1.z1+0.52", "rotY": 0, "replacement": "toilet.glb", "status": "PENDING" },
+    { "id": "p_b1_shower", "kind": "shower", "label": "Pancuran", "pos": "b1.x2-1.42, 0, b1.z1+0.55", "rotY": 0, "replacement": "shower.glb", "status": "PENDING" }
+  ]
+}

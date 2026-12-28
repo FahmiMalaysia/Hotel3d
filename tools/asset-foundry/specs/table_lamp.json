@@ -1,0 +1,15 @@
+{
+  "name": "table_lamp",
+  "ground_to_y0": true,
+  "materials": {
+    "ceramic_cream": { "preset": "ceramic", "baseColor": [240, 235, 224, 255], "roughness": 0.22, "metallic": 0.0 },
+    "brass": { "preset": "metal", "baseColor": [198, 166, 98, 255], "roughness": 0.28, "metallic": 0.92 },
+    "linen_shade": { "preset": "bedding", "albedo": "../textures/linen_bedding_albedo.jpg", "max_dim": 512, "jpeg_quality": 78, "roughness": 0.90 }
+  },
+  "components": [
+    { "name": "base_rim", "op": "lathe", "material": "brass", "segments": 24, "profile": [[0.0, 0.0], [0.095, 0.0], [0.098, 0.012], [0.088, 0.022], [0.082, 0.024]], "position": [0.0, 0.0, 0.0] },
+    { "name": "ceramic_body", "op": "lathe", "material": "ceramic_cream", "segments": 28, "profile": [[0.078, 0.022], [0.105, 0.09], [0.112, 0.16], [0.085, 0.23], [0.042, 0.28], [0.036, 0.30]], "position": [0.0, 0.0, 0.0] },
+    { "name": "brass_neck", "op": "lathe", "material": "brass", "segments": 20, "profile": [[0.038, 0.295], [0.038, 0.315], [0.014, 0.32], [0.014, 0.365]], "position": [0.0, 0.0, 0.0] },
+    { "name": "linen_drum_shade", "op": "lathe", "material": "linen_shade", "segments": 28, "profile": [[0.145, 0.34], [0.148, 0.345], [0.132, 0.56], [0.128, 0.565], [0.124, 0.56], [0.140, 0.345]], "position": [0.0, 0.0, 0.0] }
+  ]
+}

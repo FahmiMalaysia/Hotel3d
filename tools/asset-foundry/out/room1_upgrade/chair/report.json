@@ -1,0 +1,286 @@
+{
+  "asset": "chair",
+  "spec": "/home/user/Hotel3d/tools/asset-foundry/specs/chair.json",
+  "glb": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/chair/chair.glb",
+  "mesh": {
+    "meshCount": 14,
+    "totalVertices": 1062,
+    "totalTriangles": 1724,
+    "dimensionsM": [
+      0.46,
+      0.8946,
+      0.4891
+    ],
+    "boundingBoxMin": [
+      -0.23,
+      0.0,
+      -0.2691
+    ],
+    "boundingBoxMax": [
+      0.23,
+      0.8946,
+      0.22
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "duplicateVerts": 118,
+    "materials": [
+      "walnut_wood",
+      "brass",
+      "taupe_fabric"
+    ],
+    "glbSizeBytes": 549772,
+    "glbSizeKB": 536.89,
+    "parts": [
+      {
+        "name": "leg_fl_wood",
+        "vertices": 60,
+        "triangles": 84,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.052,
+          0.385,
+          0.0507
+        ]
+      },
+      {
+        "name": "leg_fl_wood_mirror_x",
+        "vertices": 60,
+        "triangles": 84,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.052,
+          0.385,
+          0.0507
+        ]
+      },
+      {
+        "name": "leg_fl_wood_mirror_z",
+        "vertices": 60,
+        "triangles": 84,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.052,
+          0.385,
+          0.0507
+        ]
+      },
+      {
+        "name": "leg_fl_wood_mirror_x_mirror_z",
+        "vertices": 60,
+        "triangles": 84,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.052,
+          0.385,
+          0.0507
+        ]
+      },
+      {
+        "name": "leg_fl_ferrule",
+        "vertices": 52,
+        "triangles": 72,
+        "material": "brass",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.032,
+          0.038,
+          0.032
+        ]
+      },
+      {
+        "name": "leg_fl_ferrule_mirror_x",
+        "vertices": 52,
+        "triangles": 72,
+        "material": "brass",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.032,
+          0.038,
+          0.032
+        ]
+      },
+      {
+        "name": "leg_fl_ferrule_mirror_z",
+        "vertices": 52,
+        "triangles": 72,
+        "material": "brass",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.032,
+          0.038,
+          0.032
+        ]
+      },
+      {
+        "name": "leg_fl_ferrule_mirror_x_mirror_z",
+        "vertices": 52,
+        "triangles": 72,
+        "material": "brass",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.032,
+          0.038,
+          0.032
+        ]
+      },
+      {
+        "name": "seat_frame",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.46,
+          0.04,
+          0.44
+        ]
+      },
+      {
+        "name": "seat_cushion",
+        "vertices": 209,
+        "triangles": 360,
+        "material": "taupe_fabric",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 45,
+        "dimensionsM": [
+          0.45,
+          0.065,
+          0.4279
+        ]
+      },
+      {
+        "name": "back_post_left",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.034,
+          0.3992,
+          0.0877
+        ]
+      },
+      {
+        "name": "back_post_left_mirror_x",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.034,
+          0.3992,
+          0.0877
+        ]
+      },
+      {
+        "name": "backrest_wood",
+        "vertices": 68,
+        "triangles": 132,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.44,
+          0.2768,
+          0.07
+        ]
+      },
+      {
+        "name": "backrest_pad",
+        "vertices": 187,
+        "triangles": 320,
+        "material": "taupe_fabric",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 41,
+        "dimensionsM": [
+          0.4,
+          0.208,
+          0.0593
+        ]
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 95704,
+    "totalKB": 93.46,
+    "withinBudget": true,
+    "uniqueTextureCount": 2,
+    "textures": [
+      {
+        "name": "walnut_wood_albedo_512.jpg",
+        "format": "JPEG",
+        "width": 512,
+        "height": 341,
+        "sizeBytes": 22890,
+        "sizeKB": 22.35,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/chair/textures/walnut_wood_albedo_512.jpg"
+      },
+      {
+        "name": "headboard_fabric_albedo_512.jpg",
+        "format": "JPEG",
+        "width": 512,
+        "height": 501,
+        "sizeBytes": 72814,
+        "sizeKB": 71.11,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/chair/textures/headboard_fabric_albedo_512.jpg"
+      }
+    ]
+  },
+  "renders": {
+    "perspective": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/chair/renders/perspective.png",
+    "front": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/chair/renders/front.png",
+    "side": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/chair/renders/side.png",
+    "rear": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/chair/renders/rear.png",
+    "wireframe": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/chair/renders/wireframe.png"
+  },
+  "status": "PASS"
+}

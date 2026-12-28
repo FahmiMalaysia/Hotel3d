@@ -123,8 +123,9 @@ export class HotelEngine {
   private placementGhostGroup = new THREE.Group();
   private placementGhostKey = '';
 
-  // Asset Foundry GLB bed template (replaces old procedural bed_queen)
+  // Asset Foundry GLB templates (replaces old procedural Room 1 furniture)
   private customBedTemplate: THREE.Group | null = null;
+  private glbTemplates = new Map<string, THREE.Group>();
 
   // Inputs
   private keys = new Set<string>();
@@ -258,27 +259,37 @@ export class HotelEngine {
     this.placementGhostGroup.visible = false;
     this.scene.add(this.placementGhostGroup);
 
-    // Load Asset Foundry reference-driven queen bed GLB
+    // Load Asset Foundry reference-driven Room 1 GLB models
     const gltfLoader = new GLTFLoader();
-    gltfLoader.load(
-      '/assets/models/hotel_bed_ref.glb',
-      (gltf) => {
-        const root = gltf.scene;
-        root.traverse((obj) => {
-          if ((obj as THREE.Mesh).isMesh) {
-            const m = obj as THREE.Mesh;
-            m.castShadow = true;
-            m.receiveShadow = true;
-          }
-        });
-        this.customBedTemplate = root;
-        this.syncWorldFromState();
-      },
-      undefined,
-      (err) => {
-        console.warn('Failed to load /assets/models/hotel_bed_ref.glb:', err);
-      }
-    );
+    const glbMap: Record<string, string> = {
+      bed_queen: '/assets/models/hotel_bed_ref.glb',
+      bedside_table: '/assets/models/bedside_table.glb',
+      table_lamp: '/assets/models/table_lamp.glb',
+      desk: '/assets/models/desk.glb',
+      chair: '/assets/models/chair.glb',
+    };
+    Object.entries(glbMap).forEach(([kind, url]) => {
+      gltfLoader.load(
+        url,
+        (gltf) => {
+          const root = gltf.scene;
+          root.traverse((obj) => {
+            if ((obj as THREE.Mesh).isMesh) {
+              const m = obj as THREE.Mesh;
+              m.castShadow = true;
+              m.receiveShadow = true;
+            }
+          });
+          this.glbTemplates.set(kind, root);
+          if (kind === 'bed_queen') this.customBedTemplate = root;
+          this.syncWorldFromState();
+        },
+        undefined,
+        (err) => {
+          console.warn(`Failed to load ${url}:`, err);
+        }
+      );
+    });
 
     const maxAniso = this.renderer.capabilities.getMaxAnisotropy();
     this.tex = createTextureBundle(maxAniso);
@@ -1230,10 +1241,8 @@ export class HotelEngine {
     this.dynamicObstacles = [];
 
     this.state.props.forEach((prop) => {
-      const model =
-        prop.kind === 'bed_queen' && this.customBedTemplate
-          ? this.customBedTemplate.clone(true)
-          : buildPropModel(prop, this.tex);
+      const glbTpl = this.glbTemplates.get(prop.kind);
+      const model = glbTpl ? glbTpl.clone(true) : buildPropModel(prop, this.tex);
       model.position.set(prop.x, prop.y, prop.z);
       model.rotation.set(prop.rotX ?? 0, prop.rotY, prop.rotZ ?? 0);
       this.propsGroup.add(model);

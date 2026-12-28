@@ -1,0 +1,275 @@
+{
+  "asset": "desk",
+  "spec": "/home/user/Hotel3d/tools/asset-foundry/specs/desk.json",
+  "glb": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/desk/desk.glb",
+  "mesh": {
+    "meshCount": 14,
+    "totalVertices": 860,
+    "totalTriangles": 1392,
+    "dimensionsM": [
+      1.24,
+      0.754,
+      0.62
+    ],
+    "boundingBoxMin": [
+      -0.62,
+      0.0,
+      -0.31
+    ],
+    "boundingBoxMax": [
+      0.62,
+      0.754,
+      0.31
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "duplicateVerts": 32,
+    "materials": [
+      "walnut_wood",
+      "brass"
+    ],
+    "glbSizeBytes": 190964,
+    "glbSizeKB": 186.49,
+    "parts": [
+      {
+        "name": "leg_fl_wood",
+        "vertices": 68,
+        "triangles": 96,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.068,
+          0.605,
+          0.068
+        ]
+      },
+      {
+        "name": "leg_fl_wood_mirror_x",
+        "vertices": 68,
+        "triangles": 96,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.068,
+          0.605,
+          0.068
+        ]
+      },
+      {
+        "name": "leg_fl_wood_mirror_z",
+        "vertices": 68,
+        "triangles": 96,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.068,
+          0.605,
+          0.068
+        ]
+      },
+      {
+        "name": "leg_fl_wood_mirror_x_mirror_z",
+        "vertices": 68,
+        "triangles": 96,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.068,
+          0.605,
+          0.068
+        ]
+      },
+      {
+        "name": "leg_fl_ferrule",
+        "vertices": 60,
+        "triangles": 84,
+        "material": "brass",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.038,
+          0.048,
+          0.037
+        ]
+      },
+      {
+        "name": "leg_fl_ferrule_mirror_x",
+        "vertices": 60,
+        "triangles": 84,
+        "material": "brass",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.038,
+          0.048,
+          0.037
+        ]
+      },
+      {
+        "name": "leg_fl_ferrule_mirror_z",
+        "vertices": 60,
+        "triangles": 84,
+        "material": "brass",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.038,
+          0.048,
+          0.037
+        ]
+      },
+      {
+        "name": "leg_fl_ferrule_mirror_x_mirror_z",
+        "vertices": 60,
+        "triangles": 84,
+        "material": "brass",
+        "hasUV": true,
+        "watertight": false,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.038,
+          0.048,
+          0.037
+        ]
+      },
+      {
+        "name": "apron",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.14,
+          0.105,
+          0.52
+        ]
+      },
+      {
+        "name": "tabletop",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.24,
+          0.038,
+          0.62
+        ]
+      },
+      {
+        "name": "drawer_left_face",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.5,
+          0.088,
+          0.022
+        ]
+      },
+      {
+        "name": "drawer_left_face_mirror_x",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.5,
+          0.088,
+          0.022
+        ]
+      },
+      {
+        "name": "pull_left",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "brass",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.12,
+          0.011,
+          0.02
+        ]
+      },
+      {
+        "name": "pull_left_mirror_x",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "brass",
+        "hasUV": true,
+        "watertight": true,
+        "nonManifoldEdges": 0,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.12,
+          0.011,
+          0.02
+        ]
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 22890,
+    "totalKB": 22.35,
+    "withinBudget": true,
+    "uniqueTextureCount": 1,
+    "textures": [
+      {
+        "name": "walnut_wood_albedo_512.jpg",
+        "format": "JPEG",
+        "width": 512,
+        "height": 341,
+        "sizeBytes": 22890,
+        "sizeKB": 22.35,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/desk/textures/walnut_wood_albedo_512.jpg"
+      }
+    ]
+  },
+  "renders": {
+    "perspective": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/desk/renders/perspective.png",
+    "front": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/desk/renders/front.png",
+    "side": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/desk/renders/side.png",
+    "rear": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/desk/renders/rear.png",
+    "wireframe": "/home/user/Hotel3d/tools/asset-foundry/out/room1_upgrade/desk/renders/wireframe.png"
+  },
+  "status": "PASS"
+}

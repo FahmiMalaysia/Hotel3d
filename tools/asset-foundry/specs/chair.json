@@ -1,0 +1,18 @@
+{
+  "name": "chair",
+  "ground_to_y0": true,
+  "materials": {
+    "walnut_wood": { "preset": "wood", "albedo": "../textures/walnut_wood_albedo.jpg", "max_dim": 512, "jpeg_quality": 80, "roughness": 0.45 },
+    "taupe_fabric": { "preset": "fabric", "albedo": "../textures/headboard_fabric_albedo.jpg", "max_dim": 512, "jpeg_quality": 78, "roughness": 0.90 },
+    "brass": { "preset": "metal", "baseColor": [198, 166, 98, 255], "roughness": 0.28, "metallic": 0.92 }
+  },
+  "components": [
+    { "name": "leg_fl_wood", "op": "lathe", "material": "walnut_wood", "segments": 14, "profile": [[0.015, 0.035], [0.019, 0.05], [0.024, 0.30], [0.026, 0.42]], "position": [-0.20, 0.0, 0.19], "mirror": ["x", "z"] },
+    { "name": "leg_fl_ferrule", "op": "lathe", "material": "brass", "segments": 12, "profile": [[0.012, 0.0], [0.014, 0.004], [0.016, 0.035], [0.015, 0.038]], "position": [-0.20, 0.0, 0.19], "mirror": ["x", "z"] },
+    { "name": "seat_frame", "op": "beveled_box", "material": "walnut_wood", "size": [0.46, 0.04, 0.44], "bevel": 0.008, "segments": 2, "position": [0.0, 0.43, 0.0] },
+    { "name": "seat_cushion", "op": "sculpted_cushion", "material": "taupe_fabric", "size": [0.45, 0.065, 0.43], "segments": [18, 10], "roundness": 0.32, "pinch_seam": 0.0, "uv_scale": 1.4, "position": [0.0, 0.475, 0.0] },
+    { "name": "back_post_left", "op": "beveled_box", "material": "walnut_wood", "size": [0.034, 0.40, 0.034], "bevel": 0.006, "segments": 2, "position": [-0.19, 0.62, -0.20], "rotation_deg": [-8.0, 0.0, 0.0], "mirror": ["x"] },
+    { "name": "backrest_wood", "op": "curved_headboard", "material": "walnut_wood", "width": 0.44, "height": 0.24, "depth": 0.032, "arch_height": 0.035, "segments": 16, "position": [0.0, 0.62, -0.215], "rotation_deg": [-8.0, 0.0, 0.0] },
+    { "name": "backrest_pad", "op": "sculpted_cushion", "material": "taupe_fabric", "size": [0.40, 0.21, 0.04], "segments": [16, 10], "roundness": 0.38, "pinch_seam": 0.0, "uv_scale": 1.5, "position": [0.0, 0.74, -0.195], "rotation_deg": [-8.0, 0.0, 0.0] }
+  ]
+}
