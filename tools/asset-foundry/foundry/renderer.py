@@ -43,6 +43,8 @@ def render_view(
     width: int = 640,
     height: int = 480,
     wireframe: bool = False,
+    backface_cull: bool = True,
+    face_orientation_debug: bool = False,
     bg_color: Tuple[int, int, int] = (238, 235, 228),
     title: str = "",
 ) -> Image.Image:
@@ -64,6 +66,7 @@ def render_view(
         verts = np.asarray(geom.vertices, dtype=np.float64)
         faces = np.asarray(geom.faces, dtype=np.int32)
         fnorms = np.asarray(geom.face_normals, dtype=np.float64)
+        fcenters = np.asarray(geom.triangles_center, dtype=np.float64)
 
         # Transform to camera space
         v_cam = (verts - eye) @ R.T
@@ -78,13 +81,23 @@ def render_view(
             i0, i1, i2 = faces[fi]
             if not (valid_v[i0] and valid_v[i1] and valid_v[i2]):
                 continue
-            depth = float((z_neg[i0] + z_neg[i1] + z_neg[i2]) / 3.0)
             n = fnorms[fi]
-            ndotl = max(0.0, float(np.dot(n, light_dir)))
-            # Warm studio hemisphere lighting
-            hemi = 0.48 + 0.18 * float(n[1])
+            view_vec = eye - fcenters[fi]
+            is_front = float(np.dot(n, view_vec)) >= 0.0
+
+            if backface_cull and not wireframe and not face_orientation_debug and not is_front:
+                continue
+
+            depth = float((z_neg[i0] + z_neg[i1] + z_neg[i2]) / 3.0)
+            ndotl = max(0.0, float(np.dot(n if is_front else -n, light_dir)))
+            hemi = 0.48 + 0.18 * float(n[1] if is_front else -n[1])
             shade = np.clip(hemi + 0.56 * ndotl, 0.18, 1.05)
-            col = tuple(int(np.clip(c * shade, 0, 255)) for c in base_rgb)
+
+            if face_orientation_debug:
+                dbg_rgb = np.array([34.0, 178.0, 162.0]) if is_front else np.array([228.0, 58.0, 58.0])
+                col = tuple(int(np.clip(c * shade, 0, 255)) for c in dbg_rgb)
+            else:
+                col = tuple(int(np.clip(c * shade, 0, 255)) for c in base_rgb)
             edge_col = (35, 42, 48) if wireframe else col
             pts = [(float(px[i0]), float(py[i0])), (float(px[i1]), float(py[i1])), (float(px[i2]), float(py[i2]))]
             tris_to_draw.append((depth, pts, col, edge_col))
@@ -112,16 +125,18 @@ def render_all_views(scene: trimesh.Scene, out_dir: Path) -> Dict[str, str]:
     dist = float(np.linalg.norm(dims)) * 1.48
 
     views = {
-        "perspective": (center + np.array([dist * 0.72, dist * 0.52, dist * 0.78]), False, "Perspective"),
-        "front": (center + np.array([0.0, dims[1] * 0.12, dist]), False, "Front"),
-        "side": (center + np.array([dist, dims[1] * 0.12, 0.0]), False, "Side"),
-        "rear": (center + np.array([0.0, dims[1] * 0.18, -dist]), False, "Rear"),
-        "wireframe": (center + np.array([dist * 0.72, dist * 0.52, dist * 0.78]), True, "Wireframe"),
+        "perspective": (center + np.array([dist * 0.72, dist * 0.52, dist * 0.78]), False, False, "Perspective"),
+        "front": (center + np.array([0.0, dims[1] * 0.12, dist]), False, False, "Front"),
+        "side": (center + np.array([dist, dims[1] * 0.12, 0.0]), False, False, "Side"),
+        "rear": (center + np.array([0.0, dims[1] * 0.18, -dist]), False, False, "Rear"),
+        "top": (center + np.array([0.01, dist * 1.15, 0.01]), False, False, "Top"),
+        "wireframe": (center + np.array([dist * 0.72, dist * 0.52, dist * 0.78]), True, False, "Wireframe"),
+        "orientation_debug": (center + np.array([dist * 0.72, dist * 0.52, dist * 0.78]), False, True, "Face Orientation"),
     }
 
     paths: Dict[str, str] = {}
-    for name, (eye, wf, label) in views.items():
-        img = render_view(scene, eye=eye, target=center, wireframe=wf, title=label)
+    for name, (eye, wf, dbg, label) in views.items():
+        img = render_view(scene, eye=eye, target=center, wireframe=wf, face_orientation_debug=dbg, title=label)
         p = out_dir / f"{name}.png"
         img.save(p)
         paths[name] = str(p)

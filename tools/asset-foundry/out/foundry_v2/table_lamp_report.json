@@ -1,0 +1,360 @@
+{
+  "model": "table_lamp",
+  "script": "tools/asset-foundry/models/table_lamp.py",
+  "glb": "tools/asset-foundry/out/foundry_v2/table_lamp.glb",
+  "qa": {
+    "meshCount": 12,
+    "totalVertices": 1481,
+    "totalTriangles": 2832,
+    "dimensionsM": [
+      0.356,
+      0.608,
+      0.356
+    ],
+    "boundingBoxMin": [
+      -0.178,
+      0.0,
+      -0.178
+    ],
+    "boundingBoxMax": [
+      0.178,
+      0.608,
+      0.178
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 98,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 48,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "dark_felt",
+      "champagne_brass",
+      "cream_ceramic",
+      "frosted_bulb",
+      "linen_shade"
+    ],
+    "glbSizeBytes": 288716,
+    "glbSizeKB": 281.95,
+    "parts": [
+      {
+        "name": "felt_pad",
+        "vertices": 60,
+        "triangles": 112,
+        "material": "dark_felt",
+        "hasUV": true,
+        "duplicateVerts": 2,
+        "dimensionsM": [
+          0.176,
+          0.004,
+          0.176
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 6,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "base_rim",
+        "vertices": 118,
+        "triangles": 224,
+        "material": "champagne_brass",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.192,
+          0.02,
+          0.192
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 10,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "ceramic_body",
+        "vertices": 250,
+        "triangles": 480,
+        "material": "cream_ceramic",
+        "hasUV": true,
+        "duplicateVerts": 8,
+        "dimensionsM": [
+          0.232,
+          0.278,
+          0.2307
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 18,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "brass_neck",
+        "vertices": 152,
+        "triangles": 288,
+        "material": "champagne_brass",
+        "hasUV": true,
+        "duplicateVerts": 6,
+        "dimensionsM": [
+          0.092,
+          0.082,
+          0.092
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 14,
+        "frontFacingPct": 95.64,
+        "inwardFacingPct": 4.36,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "bulb_socket",
+        "vertices": 65,
+        "triangles": 120,
+        "material": "champagne_brass",
+        "hasUV": true,
+        "duplicateVerts": 3,
+        "dimensionsM": [
+          0.042,
+          0.058,
+          0.042
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 8,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "rotary_switch",
+        "vertices": 80,
+        "triangles": 144,
+        "material": "champagne_brass",
+        "hasUV": true,
+        "duplicateVerts": 6,
+        "dimensionsM": [
+          0.022,
+          0.017,
+          0.017
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 14,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "wire_harp",
+        "vertices": 74,
+        "triangles": 144,
+        "material": "champagne_brass",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.1364,
+          0.2053,
+          0.0064
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1.3e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 51.21,
+        "inwardFacingPct": 48.79,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "frosted_bulb",
+        "vertices": 116,
+        "triangles": 216,
+        "material": "frosted_bulb",
+        "hasUV": true,
+        "duplicateVerts": 6,
+        "dimensionsM": [
+          0.062,
+          0.08,
+          0.0611
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 14,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "linen_drum_shade",
+        "vertices": 198,
+        "triangles": 392,
+        "material": "linen_shade",
+        "hasUV": true,
+        "duplicateVerts": 3,
+        "dimensionsM": [
+          0.35,
+          0.2005,
+          0.35
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.001441,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 52.99,
+        "inwardFacingPct": 47.01,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "shade_trim_bottom",
+        "vertices": 132,
+        "triangles": 260,
+        "material": "champagne_brass",
+        "hasUV": true,
+        "duplicateVerts": 2,
+        "dimensionsM": [
+          0.356,
+          0.008,
+          0.356
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 5.2e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 71.93,
+        "inwardFacingPct": 28.07,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "shade_trim_top",
+        "vertices": 132,
+        "triangles": 260,
+        "material": "champagne_brass",
+        "hasUV": true,
+        "duplicateVerts": 2,
+        "dimensionsM": [
+          0.326,
+          0.008,
+          0.326
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 4.8e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 71.99,
+        "inwardFacingPct": 28.01,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "top_finial",
+        "vertices": 104,
+        "triangles": 192,
+        "material": "champagne_brass",
+        "hasUV": true,
+        "duplicateVerts": 6,
+        "dimensionsM": [
+          0.026,
+          0.032,
+          0.026
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 14,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 31293,
+    "totalKB": 30.56,
+    "withinBudget": true,
+    "uniqueTextureCount": 2,
+    "textures": [
+      {
+        "name": "ref_cream_ceramic_512.jpg",
+        "format": "JPEG",
+        "width": 512,
+        "height": 341,
+        "sizeBytes": 4446,
+        "sizeKB": 4.34,
+        "shared": false,
+        "outputPath": "tools/asset-foundry/out/foundry_v2/textures/ref_cream_ceramic_512.jpg"
+      },
+      {
+        "name": "linen_bedding_albedo_512.jpg",
+        "format": "JPEG",
+        "width": 512,
+        "height": 500,
+        "sizeBytes": 26847,
+        "sizeKB": 26.22,
+        "shared": false,
+        "outputPath": "tools/asset-foundry/out/foundry_v2/textures/linen_bedding_albedo_512.jpg"
+      }
+    ]
+  },
+  "renders": {
+    "perspective": "tools/asset-foundry/out/foundry_v2/renders/table_lamp/perspective.png",
+    "front": "tools/asset-foundry/out/foundry_v2/renders/table_lamp/front.png",
+    "side": "tools/asset-foundry/out/foundry_v2/renders/table_lamp/side.png",
+    "rear": "tools/asset-foundry/out/foundry_v2/renders/table_lamp/rear.png",
+    "top": "tools/asset-foundry/out/foundry_v2/renders/table_lamp/top.png",
+    "wireframe": "tools/asset-foundry/out/foundry_v2/renders/table_lamp/wireframe.png",
+    "orientation_debug": "tools/asset-foundry/out/foundry_v2/renders/table_lamp/orientation_debug.png"
+  }
+}

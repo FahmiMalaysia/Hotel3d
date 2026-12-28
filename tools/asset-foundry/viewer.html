@@ -48,6 +48,7 @@
     <div class="row">
       <button id="btnWire">Wireframe</button>
       <button id="btnNormal">Normals</button>
+      <button id="btnOrient">Face Orient</button>
       <button id="btnGrid">Grid</button>
     </div>
     <div id="stats">Load a .glb file or open with ?glb=/assets/models/hotel_bed.glb</div>
@@ -86,8 +87,14 @@
     let currentRoot = null;
     let wireMode = false;
     let normalMode = false;
+    let orientMode = false;
     const origMats = new WeakMap();
     const normalMat = new THREE.MeshNormalMaterial();
+    const orientMat = new THREE.ShaderMaterial({
+      side: THREE.DoubleSide,
+      vertexShader: `varying vec3 vNormal; void main() { vNormal = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+      fragmentShader: `varying vec3 vNormal; void main() { float shade = 0.45 + 0.55 * abs(vNormal.z); vec3 col = gl_FrontFacing ? vec3(0.13, 0.70, 0.64) : vec3(0.90, 0.22, 0.22); gl_FragColor = vec4(col * shade, 1.0); }`
+    });
     const statsEl = document.getElementById('stats');
 
     function loadUrl(url) {
@@ -144,7 +151,13 @@
     });
     document.getElementById('btnNormal').addEventListener('click', () => {
       normalMode = !normalMode;
+      orientMode = false;
       currentRoot?.traverse((o) => { if (o.isMesh) o.material = normalMode ? normalMat : origMats.get(o); });
+    });
+    document.getElementById('btnOrient').addEventListener('click', () => {
+      orientMode = !orientMode;
+      normalMode = false;
+      currentRoot?.traverse((o) => { if (o.isMesh) o.material = orientMode ? orientMat : origMats.get(o); });
     });
     document.getElementById('btnGrid').addEventListener('click', () => { grid.visible = !grid.visible; });
 
