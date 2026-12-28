@@ -47,12 +47,12 @@ HORN = (0.74, 0.63, 0.44)
 HORN_TIP = (0.52, 0.42, 0.28)
 MOSS = (0.24, 0.42, 0.20)
 MOSS_DARK = (0.15, 0.28, 0.12)
-EYE_WHITE = (0.95, 0.96, 0.92)
+EYE_WHITE = (0.97, 0.98, 0.95)
 IRIS = (0.90, 0.44, 0.04)
 IRIS_RIM = (0.40, 0.19, 0.03)
 PUPIL = (0.02, 0.015, 0.015)
 GLINT = (1.0, 1.0, 1.0)
-MOUTH = (0.32, 0.12, 0.14)
+MOUTH = (0.24, 0.08, 0.10)
 BLUSH = (0.90, 0.52, 0.50)
 TUNIC = (0.36, 0.55, 0.24)
 TUNIC_DARK = (0.26, 0.41, 0.16)
@@ -74,10 +74,15 @@ GAME_EXPOSURE = 0.52
 
 
 def pal(c: Sequence[float]) -> np.ndarray:
-    """sRGB swatch -> linear vertex colour, pre-compensated for ACES."""
+    """sRGB swatch -> linear vertex colour, pre-compensated for ACES.
+
+    Bright swatches (eye whites, catch-lights) keep full exposure - dimming them
+    is what previously turned the sclera into grey sockets.
+    """
     rgb = np.asarray(c, dtype=np.float64)[:3]
     lum = float(rgb @ np.array([0.2126, 0.7152, 0.0722]))
-    rgb = np.clip(lum + (rgb - lum) * GAME_SATURATION, 0.0, 1.0) * GAME_EXPOSURE
+    exposure = GAME_EXPOSURE if lum < 0.75 else 1.0
+    rgb = np.clip(lum + (rgb - lum) * GAME_SATURATION, 0.0, 1.0) * exposure
     return srgb_to_linear(rgb)
 
 
@@ -654,10 +659,10 @@ def paint(verts: np.ndarray, faces: np.ndarray, prims: Sequence[Prim]) -> np.nda
         # upper lid shadow, only on the very top of the eyeball
         lid = front * sstep(0.0300, 0.0430, d[:, 1]) * 0.45
         blend(lid, skin_deep)
-        blend(front * sstep(0.0344, 0.0300, radial), pal(IRIS))
-        band = front * (sstep(0.0384, 0.0344, radial) * sstep(0.0286, 0.0312, radial))
+        blend(front * sstep(0.0312, 0.0274, radial), pal(IRIS))
+        band = front * (sstep(0.0352, 0.0312, radial) * sstep(0.0260, 0.0286, radial))
         blend(band, pal(IRIS_RIM))
-        blend(front * sstep(0.0232, 0.0192, radial), pal(PUPIL))
+        blend(front * sstep(0.0214, 0.0176, radial), pal(PUPIL))
         # main catch-light (upper outer) + small secondary glint
         gx = d[:, 0] - sx * 0.0115
         gy = d[:, 1] - 0.0150
@@ -677,7 +682,7 @@ def paint(verts: np.ndarray, faces: np.ndarray, prims: Sequence[Prim]) -> np.nda
     mx = v[:, 0]
     my = v[:, 1] - (MOUTH_Y + 0.014 * (mx / 0.030) ** 2)
     mouth = (
-        sstep(0.0080, 0.0030, np.abs(my))
+        sstep(0.0092, 0.0034, np.abs(my))
         * sstep(0.0345, 0.0250, np.abs(mx))
         * sstep(0.095, 0.120, v[:, 2])
     )
