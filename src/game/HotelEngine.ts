@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { soundEngine } from './audio';
 import { getPaintName } from './catalog';
 import {
@@ -121,6 +122,9 @@ export class HotelEngine {
   // World-space translucent ghost preview showing exact placement position & angle
   private placementGhostGroup = new THREE.Group();
   private placementGhostKey = '';
+
+  // Asset Foundry GLB bed template (replaces old procedural bed_queen)
+  private customBedTemplate: THREE.Group | null = null;
 
   // Inputs
   private keys = new Set<string>();
@@ -253,6 +257,28 @@ export class HotelEngine {
     // World-space ghost placement preview (1:1 scale at target position)
     this.placementGhostGroup.visible = false;
     this.scene.add(this.placementGhostGroup);
+
+    // Load Asset Foundry reference-driven queen bed GLB
+    const gltfLoader = new GLTFLoader();
+    gltfLoader.load(
+      '/assets/models/hotel_bed_ref.glb',
+      (gltf) => {
+        const root = gltf.scene;
+        root.traverse((obj) => {
+          if ((obj as THREE.Mesh).isMesh) {
+            const m = obj as THREE.Mesh;
+            m.castShadow = true;
+            m.receiveShadow = true;
+          }
+        });
+        this.customBedTemplate = root;
+        this.syncWorldFromState();
+      },
+      undefined,
+      (err) => {
+        console.warn('Failed to load /assets/models/hotel_bed_ref.glb:', err);
+      }
+    );
 
     const maxAniso = this.renderer.capabilities.getMaxAnisotropy();
     this.tex = createTextureBundle(maxAniso);
@@ -1204,7 +1230,10 @@ export class HotelEngine {
     this.dynamicObstacles = [];
 
     this.state.props.forEach((prop) => {
-      const model = buildPropModel(prop, this.tex);
+      const model =
+        prop.kind === 'bed_queen' && this.customBedTemplate
+          ? this.customBedTemplate.clone(true)
+          : buildPropModel(prop, this.tex);
       model.position.set(prop.x, prop.y, prop.z);
       model.rotation.set(prop.rotX ?? 0, prop.rotY, prop.rotZ ?? 0);
       this.propsGroup.add(model);
