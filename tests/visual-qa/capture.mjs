@@ -191,7 +191,18 @@ try {
         } else {
           if (target === 'myth_npc') {
             const before = await sampleNpc(page);
-            await page.waitForTimeout(600);
+            // software-GL frames can be slow: wait for real simulation frames
+            // instead of a fixed delay so the animation check is meaningful
+            await page
+              .waitForFunction(
+                (startFrame) => {
+                  const q = window.__HOTEL3D_QA__;
+                  return Boolean(q && q.npc && q.npc.debug && q.npc.debug.simFrames >= startFrame + 3);
+                },
+                before?.debug?.simFrames ?? 0,
+                { timeout: 20000 }
+              )
+              .catch(() => {});
             const after = await sampleNpc(page);
             const anim = checkNpcAnimation(before, after);
             viewResult.anim = anim;
@@ -241,7 +252,16 @@ try {
             { timeout: READY_TIMEOUT_MS }
           );
           const before = await sampleNpc(page);
-          await page.waitForTimeout(600);
+          await page
+            .waitForFunction(
+              (startFrame) => {
+                const q = window.__HOTEL3D_QA__;
+                return Boolean(q && q.npc && q.npc.debug && q.npc.debug.simFrames >= startFrame + 3);
+              },
+              before?.debug?.simFrames ?? 0,
+              { timeout: 20000 }
+            )
+            .catch(() => {});
           const after = await sampleNpc(page);
           entry.anim = checkNpcAnimation(before, after, clipName);
           if (entry.anim.ok) {

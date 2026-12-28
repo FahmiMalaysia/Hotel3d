@@ -2216,16 +2216,37 @@ export class HotelEngine {
     }
     const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
     gl.flush();
+    // Hard deadline: some software rasterisers (SwiftShader/llvmpipe) never
+    // signal the fence, which used to stall the whole render loop after a
+    // couple of frames - no animations, no live preview, no QA motion.
+    const deadline = performance.now() + 250;
     const poll = () => {
       if (this.disposed) {
-        if (sync) gl.deleteSync(sync);
+        if (sync) {
+          try {
+            gl.deleteSync(sync);
+          } catch {
+            /* already gone */
+          }
+        }
         return;
       }
-      const status = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
-      if (status === gl.UNSIGNALED) {
+      let status: number | undefined;
+      try {
+        status = sync ? (gl.getSyncParameter(sync, gl.SYNC_STATUS) as number) : undefined;
+      } catch {
+        status = undefined;
+      }
+      if (status === gl.UNSIGNALED && performance.now() < deadline) {
         this.frameId = window.setTimeout(poll, 6);
       } else {
-        if (sync) gl.deleteSync(sync);
+        if (sync) {
+          try {
+            gl.deleteSync(sync);
+          } catch {
+            /* already gone */
+          }
+        }
         this.frameId = window.setTimeout(cb, 80);
       }
     };
