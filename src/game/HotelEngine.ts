@@ -129,6 +129,8 @@ export class HotelEngine {
   private lobbySofaGroup = new THREE.Group();
   private counterPcGroup = new THREE.Group();
   private counterLegacyPc: THREE.Object3D | null = null;
+  private humanDummyGroup = new THREE.Group();
+  private readonly showInspectionDummy = true;
 
   // Inputs
   private keys = new Set<string>();
@@ -278,6 +280,7 @@ export class HotelEngine {
       sofa: '/assets/models/sofa.glb',
       aircond: '/assets/models/aircond.glb',
       counter_pc: '/assets/models/counter_pc.glb',
+      human_character: '/assets/models/human_character.glb',
     };
     Object.entries(glbMap).forEach(([kind, url]) => {
       gltfLoader.load(
@@ -1043,6 +1046,11 @@ export class HotelEngine {
     this.counterPcGroup.rotation.y = Math.PI; // screen faces staff/behind counter just like original
     counter.group.add(this.counterPcGroup);
 
+    // Temporary human inspection dummy standing beside reception counter (non-blocking)
+    this.humanDummyGroup.position.set(-4.35, 0.0, 0.25);
+    this.humanDummyGroup.visible = this.showInspectionDummy;
+    this.scene.add(this.humanDummyGroup);
+
     const counterSign = new THREE.Mesh(
       new THREE.PlaneGeometry(1.85, 0.56),
       new THREE.MeshBasicMaterial({
@@ -1218,6 +1226,13 @@ export class HotelEngine {
       const pcClone = pcTpl.clone(true);
       this.counterPcGroup.add(pcClone);
       this.counterPcGroup.userData.glbApplied = true;
+    }
+
+    const humanTpl = this.glbTemplates.get('human_character');
+    if (this.showInspectionDummy && humanTpl && !this.humanDummyGroup.userData.glbApplied) {
+      while (this.humanDummyGroup.children.length > 0) this.humanDummyGroup.remove(this.humanDummyGroup.children[0]);
+      this.humanDummyGroup.add(humanTpl.clone(true));
+      this.humanDummyGroup.userData.glbApplied = true;
     }
 
     // 1. Update room wall colors, aircond units, emissive ceiling lights & warm/dim status tinting

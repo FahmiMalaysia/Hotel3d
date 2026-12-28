@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 1,
+  "hashAlgorithm": "sha256",
+  "assetCount": 20,
+  "totalBytes": 11000511,
+  "assets": {
+    "models/aircond.glb": {
+      "path": "models/aircond.glb",
+      "url": "/assets/models/aircond.glb",
+      "sizeBytes": 24640,
+      "sha256": "6d97e481c7e35fb3d829cd3dfcac74394213be110da10ad6491509edf980d892",
+      "mimeType": "model/gltf-binary"
+    },
+    "models/bedside_table.glb": {
+      "path": "models/bedside_table.glb",
+      "url": "/assets/models/bedside_table.glb",
+      "sizeBytes": 187540,
+      "sha256": "8ae0b851ae6da3c91041c159c054d415ac2b893e56d50ad95175ee09cc39c2d7",
+      "mimeType": "model/gltf-binary"
+    },
+    "models/chair.glb": {
+      "path": "models/chair.glb",
+      "url": "/assets/models/chair.glb",
+      "sizeBytes": 565912,
+      "sha256": "1dd694be5cbf0e0218bcd15fa3b67788bb2b3e04ae457f5862fda9ad2cba71c3",
+      "mimeType": "model/gltf-binary"
+    },
+    "models/counter_pc.glb": {
+      "path": "models/counter_pc.glb",
+      "url": "/assets/models/counter_pc.glb",
+      "sizeBytes": 201680,
+      "sha256": "82f51744c158640c1bc6ce9895eb48bf44f7386b17931144aa32c5206371dffc",
+      "mimeType": "model/gltf-binary"
+    },
+    "models/desk.glb": {
+      "path": "models/desk.glb",
+      "url": "/assets/models/desk.glb",
+      "sizeBytes": 190488,
+      "sha256": "076e84b0db1536b985b6ac7a74af545b4c95b7a294ac8aa44417c76a0ef0a502",
+      "mimeType": "model/gltf-binary"
+    },
+    "models/hotel_bed.glb": {
+      "path": "models/hotel_bed.glb",
+      "url": "/assets/models/hotel_bed.glb",
+      "sizeBytes": 1024796,
+      "sha256": "83fa67f99e9322cd4eccf8ce5a1f8ac9dc3c79f427acbaeee5ffcb82787f336c",
+      "mimeType": "model/gltf-binary"
+    },
+    "models/hotel_bed_ref.glb": {
+      "path": "models/hotel_bed_ref.glb",
+      "url": "/assets/models/hotel_bed_ref.glb",
+      "sizeBytes": 1081340,
+      "sha256": "3cd503d398c3fc72b5a5d38e8c193137ca23fa3689ac98d367cf7dcb5b2eea35",
+      "mimeType": "model/gltf-binary"
+    },
+    "models/human_character.glb": {
+      "path": "models/human_character.glb",
+      "url": "/assets/models/human_character.glb",
+      "sizeBytes": 141020,
+      "sha256": "69e8df0cea8685dddd6d2ea079d423a9f432870f74b35480e314545464b7972c",
+      "mimeType": "model/gltf-binary"
+    },
+    "models/mirror.glb": {
+      "path": "models/mirror.glb",
+      "url": "/assets/models/mirror.glb",
+      "sizeBytes": 8436,
+      "sha256": "e17ac9d259a953ac243595bc02f4d5edf59b4009f64ee1ba002dd3db47b6b285",
+      "mimeType": "model/gltf-binary"
+    },
+    "models/painting.glb": {
+      "path": "models/painting.glb",
+      "url": "/assets/models/painting.glb",
+      "sizeBytes": 519144,
+      "sha256": "a4d0cd3c0b71a63409bbb55c98e282dd565ec51f8a1c996e94666aa0a595452d",
+      "mimeType": "model/gltf-binary"
+    },
+    "models/shower.glb": {
+      "path": "models/shower.glb",
+      "url": "/assets/models/shower.glb",
+      "sizeBytes": 47196,
+      "sha256": "7beed5cdb8a277b0b05065ec33e8d611c259d5a15b2199eb7fba29684d4f1f01",
+      "mimeType": "model/gltf-binary"
+    },
+    "models/sink.glb": {
+      "path": "models/sink.glb",
+      "url": "/assets/models/sink.glb",
+      "sizeBytes": 239744,
+      "sha256": "597b4e4593470bf2545e1c2a2ef48fd4759aec76e844ca794a8548242a50448f",
+      "mimeType": "model/gltf-binary"
+    },
+    "models/sofa.glb": {
+      "path": "models/sofa.glb",
+      "url": "/assets/models/sofa.glb",
+      "sizeBytes": 750336,
+      "sha256": "2388d1eadd9af4197c0f47926aae6242d307c7a56dae8c1adaa51d54b4639170",
+      "mimeType": "model/gltf-binary"
+    },
+    "models/table_lamp.glb": {
+      "path": "models/table_lamp.glb",
+      "url": "/assets/models/table_lamp.glb",
+      "sizeBytes": 288716,
+      "sha256": "ffc2e305188a6f10041f611bc67d215bb0d7610777d9261963f65181d61f0f4b",
+      "mimeType": "model/gltf-binary"
+    },
+    "models/toilet.glb": {
+      "path": "models/toilet.glb",
+      "url": "/assets/models/toilet.glb",
+      "sizeBytes": 26372,
+      "sha256": "166fc4fb8a7efdd4832771795ba958de3a25459ac9c356d961cfab010fac5179",
+      "mimeType": "model/gltf-binary"
+    },
+    "os-icons/beli.png": {
+      "path": "os-icons/beli.png",
+      "url": "/assets/os-icons/beli.png",
+      "sizeBytes": 1464879,
+      "sha256": "d762c0cd5886a4ded0aec91aedf8ae90c6a8e57d00ca4fdaa98b4b3221c356c6",
+      "mimeType": "image/png"
+    },
+    "os-icons/booking.png": {
+      "path": "os-icons/booking.png",
+      "url": "/assets/os-icons/booking.png",
+      "sizeBytes": 1076421,
+      "sha256": "07b378445842a577ec38c61b43a854da56d1c083a8348ee05d285f74f7661c40",
+      "mimeType": "image/png"
+    },
+    "os-icons/gambar.png": {
+      "path": "os-icons/gambar.png",
+      "url": "/assets/os-icons/gambar.png",
+      "sizeBytes": 1056828,
+      "sha256": "16ce9f5eeb7b5067d810fa8bcd56675df4b46c0fb161c69dc7197870aa8d91f0",
+      "mimeType": "image/png"
+    },
+    "os-icons/harga.png": {
+      "path": "os-icons/harga.png",
+      "url": "/assets/os-icons/harga.png",
+      "sizeBytes": 1160424,
+      "sha256": "86bb95eaf800f2fe85dd27dfb859902405f260345141958ea96082b7c7f45bc4",
+      "mimeType": "image/png"
+    },
+    "os-icons/power.png": {
+      "path": "os-icons/power.png",
+      "url": "/assets/os-icons/power.png",
+      "sizeBytes": 944599,
+      "sha256": "29232b29a0ff0dde13d38ef13c521de28ce781c53f3862d2ce5fb58b55802cdf",
+      "mimeType": "image/png"
+    }
+  }
+}
