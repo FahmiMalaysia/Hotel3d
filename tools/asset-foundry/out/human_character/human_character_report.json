@@ -3,47 +3,49 @@
   "script": "tools/asset-foundry/models/human_character.py",
   "glb": "tools/asset-foundry/out/human_character/human_character.glb",
   "qa": {
-    "meshCount": 45,
-    "totalVertices": 3573,
-    "totalTriangles": 5684,
+    "meshCount": 52,
+    "totalVertices": 4688,
+    "totalTriangles": 7588,
     "dimensionsM": [
       0.6623,
-      1.764,
-      0.2956
+      1.785,
+      0.294
     ],
     "boundingBoxMin": [
       -0.3311,
       0.0,
-      -0.1201
+      -0.1185
     ],
     "boundingBoxMax": [
       0.3311,
-      1.764,
+      1.785,
       0.1755
     ],
     "groundedAtY0": true,
     "allPartsHaveUV": true,
     "nonManifoldEdges": 0,
-    "openBoundaryEdges": 1252,
+    "openBoundaryEdges": 1544,
     "degenerateTriangles": 0,
-    "duplicateVerts": 669,
+    "duplicateVerts": 818,
     "invertedParts": [],
     "hasInvertedFaces": false,
     "doubleSidedParts": [],
     "materials": [
       "leather_shoes",
       "charcoal_trousers",
+      "leather_belt",
+      "brass_buckle",
       "navy_blazer",
       "white_shirt",
       "burgundy_tie",
       "skin_warm",
+      "hair_dark",
       "eye_sclera",
       "eye_iris",
-      "lips_natural",
-      "hair_dark"
+      "lips_natural"
     ],
-    "glbSizeBytes": 141020,
-    "glbSizeKB": 137.71,
+    "glbSizeBytes": 230872,
+    "glbSizeKB": 225.46,
     "parts": [
       {
         "name": "shoe_l",
@@ -191,13 +193,59 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.344,
-          0.185,
-          0.2206
+          0.328,
+          0.175,
+          0.2048
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.010251,
+        "signedVolume": 0.0089,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "waist_belt",
+        "vertices": 38,
+        "triangles": 72,
+        "material": "leather_belt",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.324,
+          0.04,
+          0.2048
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.002074,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "belt_buckle",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "brass_buckle",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.044,
+          0.036,
+          0.016
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2.3e-05,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -214,13 +262,13 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.41,
-          0.48,
-          0.2403
+          0.428,
+          0.447,
+          0.2364
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.028562,
+        "signedVolume": 0.026937,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -237,9 +285,9 @@
         "hasUV": true,
         "duplicateVerts": 31,
         "dimensionsM": [
-          0.108,
-          0.24,
-          0.032
+          0.088,
+          0.22,
+          0.026
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -253,6 +301,29 @@
         "doubleSided": false
       },
       {
+        "name": "tie_knot",
+        "vertices": 77,
+        "triangles": 100,
+        "material": "burgundy_tie",
+        "hasUV": true,
+        "duplicateVerts": 25,
+        "dimensionsM": [
+          0.028,
+          0.026,
+          0.0176
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 48,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
         "name": "neck_tie",
         "vertices": 32,
         "triangles": 60,
@@ -260,18 +331,18 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.044,
-          0.25,
-          0.029
+          0.04,
+          0.245,
+          0.0192
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000119,
+        "signedVolume": 8.2e-05,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
-        "frontFacingPct": 91.21,
-        "inwardFacingPct": 8.79,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
         "orientationStatus": "ok",
         "doubleSided": false
       },
@@ -323,19 +394,19 @@
       },
       {
         "name": "head_skull",
-        "vertices": 110,
-        "triangles": 216,
+        "vertices": 226,
+        "triangles": 448,
         "material": "skin_warm",
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
           0.168,
-          0.231,
-          0.1941
+          0.228,
+          0.197
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.004665,
+        "signedVolume": 0.004408,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -345,23 +416,46 @@
         "doubleSided": false
       },
       {
-        "name": "brow_ridge",
-        "vertices": 91,
-        "triangles": 120,
-        "material": "skin_warm",
+        "name": "eyebrow_l",
+        "vertices": 26,
+        "triangles": 48,
+        "material": "hair_dark",
         "hasUV": true,
-        "duplicateVerts": 29,
+        "duplicateVerts": 0,
         "dimensionsM": [
-          0.118,
-          0.022,
-          0.032
+          0.0351,
+          0.0142,
+          0.0142
         ],
-        "watertight": false,
+        "watertight": true,
         "windingConsistent": true,
-        "signedVolume": null,
+        "signedVolume": 2e-06,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
-        "openBoundaryEdges": 56,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "eyebrow_r",
+        "vertices": 26,
+        "triangles": 48,
+        "material": "hair_dark",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0351,
+          0.0142,
+          0.0142
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
         "frontFacingPct": 100.0,
         "inwardFacingPct": 0.0,
         "orientationStatus": "ok",
@@ -376,8 +470,8 @@
         "duplicateVerts": 31,
         "dimensionsM": [
           0.024,
-          0.022,
-          0.022
+          0.02,
+          0.02
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -398,8 +492,8 @@
         "hasUV": true,
         "duplicateVerts": 25,
         "dimensionsM": [
-          0.011,
-          0.011,
+          0.013,
+          0.013,
           0.0077
         ],
         "watertight": false,
@@ -421,9 +515,9 @@
         "hasUV": true,
         "duplicateVerts": 25,
         "dimensionsM": [
-          0.028,
-          0.008,
-          0.0156
+          0.027,
+          0.007,
+          0.0146
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -445,8 +539,8 @@
         "duplicateVerts": 31,
         "dimensionsM": [
           0.024,
-          0.022,
-          0.022
+          0.02,
+          0.02
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -467,8 +561,8 @@
         "hasUV": true,
         "duplicateVerts": 25,
         "dimensionsM": [
-          0.011,
-          0.011,
+          0.013,
+          0.013,
           0.0077
         ],
         "watertight": false,
@@ -490,9 +584,9 @@
         "hasUV": true,
         "duplicateVerts": 25,
         "dimensionsM": [
-          0.028,
-          0.008,
-          0.0156
+          0.027,
+          0.007,
+          0.0146
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -513,13 +607,13 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.026,
-          0.0569,
-          0.0429
+          0.022,
+          0.0499,
+          0.0357
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 1.7e-05,
+        "signedVolume": 1.1e-05,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -536,9 +630,9 @@
         "hasUV": true,
         "duplicateVerts": 25,
         "dimensionsM": [
-          0.013,
-          0.012,
-          0.0155
+          0.011,
+          0.01,
+          0.0126
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -559,9 +653,9 @@
         "hasUV": true,
         "duplicateVerts": 25,
         "dimensionsM": [
-          0.013,
-          0.012,
-          0.0155
+          0.011,
+          0.01,
+          0.0126
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -582,9 +676,9 @@
         "hasUV": true,
         "duplicateVerts": 29,
         "dimensionsM": [
-          0.048,
-          0.012,
-          0.016
+          0.04,
+          0.009,
+          0.014
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -605,9 +699,9 @@
         "hasUV": true,
         "duplicateVerts": 29,
         "dimensionsM": [
-          0.044,
-          0.012,
-          0.016
+          0.036,
+          0.009,
+          0.014
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -628,9 +722,9 @@
         "hasUV": true,
         "duplicateVerts": 27,
         "dimensionsM": [
-          0.018,
-          0.056,
-          0.0313
+          0.016,
+          0.052,
+          0.0273
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -651,9 +745,9 @@
         "hasUV": true,
         "duplicateVerts": 27,
         "dimensionsM": [
-          0.018,
-          0.056,
-          0.0313
+          0.016,
+          0.052,
+          0.0273
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -668,15 +762,61 @@
       },
       {
         "name": "hair_crown",
+        "vertices": 425,
+        "triangles": 720,
+        "material": "hair_dark",
+        "hasUV": true,
+        "duplicateVerts": 63,
+        "dimensionsM": [
+          0.186,
+          0.122,
+          0.214
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 124,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "hair_fringe",
+        "vertices": 187,
+        "triangles": 288,
+        "material": "hair_dark",
+        "hasUV": true,
+        "duplicateVerts": 41,
+        "dimensionsM": [
+          0.156,
+          0.042,
+          0.058
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 80,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "hair_back",
         "vertices": 247,
         "triangles": 396,
         "material": "hair_dark",
         "hasUV": true,
         "duplicateVerts": 47,
         "dimensionsM": [
-          0.172,
-          0.088,
-          0.1958
+          0.178,
+          0.145,
+          0.097
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -690,39 +830,16 @@
         "doubleSided": false
       },
       {
-        "name": "hair_back",
-        "vertices": 165,
-        "triangles": 252,
-        "material": "hair_dark",
-        "hasUV": true,
-        "duplicateVerts": 37,
-        "dimensionsM": [
-          0.168,
-          0.125,
-          0.0867
-        ],
-        "watertight": false,
-        "windingConsistent": true,
-        "signedVolume": null,
-        "degenerateTriangles": 0,
-        "nonManifoldEdges": 0,
-        "openBoundaryEdges": 72,
-        "frontFacingPct": 100.0,
-        "inwardFacingPct": 0.0,
-        "orientationStatus": "ok",
-        "doubleSided": false
-      },
-      {
-        "name": "shoulder_cap_l",
+        "name": "hair_side_l",
         "vertices": 117,
         "triangles": 168,
-        "material": "navy_blazer",
+        "material": "hair_dark",
         "hasUV": true,
         "duplicateVerts": 31,
         "dimensionsM": [
-          0.115,
-          0.115,
-          0.115
+          0.024,
+          0.088,
+          0.076
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -730,6 +847,52 @@
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 60,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "hair_side_r",
+        "vertices": 117,
+        "triangles": 168,
+        "material": "hair_dark",
+        "hasUV": true,
+        "duplicateVerts": 31,
+        "dimensionsM": [
+          0.024,
+          0.088,
+          0.076
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 60,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "shoulder_cap_l",
+        "vertices": 221,
+        "triangles": 352,
+        "material": "navy_blazer",
+        "hasUV": true,
+        "duplicateVerts": 43,
+        "dimensionsM": [
+          0.082,
+          0.068,
+          0.092
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 84,
         "frontFacingPct": 100.0,
         "inwardFacingPct": 0.0,
         "orientationStatus": "ok",
@@ -898,22 +1061,22 @@
       },
       {
         "name": "shoulder_cap_r",
-        "vertices": 117,
-        "triangles": 168,
+        "vertices": 221,
+        "triangles": 352,
         "material": "navy_blazer",
         "hasUV": true,
-        "duplicateVerts": 31,
+        "duplicateVerts": 43,
         "dimensionsM": [
-          0.115,
-          0.115,
-          0.115
+          0.082,
+          0.068,
+          0.092
         ],
         "watertight": false,
         "windingConsistent": true,
         "signedVolume": null,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
-        "openBoundaryEdges": 60,
+        "openBoundaryEdges": 84,
         "frontFacingPct": 100.0,
         "inwardFacingPct": 0.0,
         "orientationStatus": "ok",
