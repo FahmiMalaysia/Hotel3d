@@ -1,18 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  DOORS,
   PLAYER_SPAWN,
   ROOM_ZONES,
   EXTRA_ZONES,
+  computeDoorObstacle,
   isPointReachable,
   resolvePlayerCollision,
 } from './floorPlan';
+import { PAINT_NAME_MAP, SHOP_ITEMS } from './catalog';
 import {
   auditRoom,
   calculateBookingChance,
   calculateGuestRating,
   cleanMessSpot,
   createInitialGameState,
+  advanceDay,
   performCheckIn,
   performCheckOut,
   purchaseShopItem,
@@ -173,4 +177,79 @@ test('submitting a room photo records silent audit data for that room', () => {
   assert.equal(res.ok, true);
   assert.equal(state.rooms.bilik_1.submittedPhotoId, 'ph_1');
   assert.equal(state.rooms.bilik_1.submittedAudit?.bedCapacity, 2);
+});
+
+test('DOOR-1: a closed door leaf blocks the player, an open leaf does not', () => {
+  const def = DOORS.find((d) => d.id === 'door_bilik_1')!;
+  const closed = computeDoorObstacle(def, 0);
+  assert.ok(closed, 'closed door must produce a collider');
+  // Player walking straight at the closed leaf from inside the room gets pushed out
+  const cx = (closed!.x1 + closed!.x2) / 2;
+  const cz = (closed!.z1 + closed!.z2) / 2;
+  const blocked = resolvePlayerCollision(cx, cz, 0.34, [closed!]);
+  const insideLeaf =
+    blocked.x > closed!.x1 - 0.001 &&
+    blocked.x < closed!.x2 + 0.001 &&
+    blocked.z > closed!.z1 - 0.001 &&
+    blocked.z < closed!.z2 + 0.001;
+  assert.equal(insideLeaf, false, 'player must not rest inside the closed leaf collider');
+
+  const open = computeDoorObstacle(def, Math.PI / 2 - 0.14);
+  assert.equal(open, null, 'swung-open door must not collide');
+});
+
+test('DOOR-1: leaf collider matches the leaf, not the whole opening', () => {
+  const def = DOORS.find((d) => d.id === 'door_bilik_1')!;
+  const ob = computeDoorObstacle(def, 0)!;
+  const spanW = ob.x2 - ob.x1;
+  // leaf 1.13 + hinge margin 0.08 ≈ 1.21, far narrower than the 1.15 opening + slack
+  assert.ok(spanW < 1.3, `leaf collider too wide: ${spanW}`);
+  assert.ok(spanW > 1.0, `leaf collider too narrow: ${spanW}`);
+  // Span is centred on the doorway
+  assert.ok(Math.abs((ob.x1 + ob.x2) / 2 - def.x) < 0.05);
+});
+
+test('C-1: the plant/wall pinch no longer traps the route to the right wing', () => {
+  // Point right inside the old 0.34 m dead zone (between plant and x=0 wall)
+  // must be reachable on foot from spawn now that the plant moved west.
+  assert.equal(isPointReachable(PLAYER_SPAWN.x, PLAYER_SPAWN.z, -0.5, 9.8), true);
+  assert.equal(isPointReachable(PLAYER_SPAWN.x, PLAYER_SPAWN.z, 0.9, 9.8), true, 'must cross into Laluan Bawah');
+});
+
+test('catalog invariants: paint swatches distinct, named, and priced sanely', () => {
+  const paints = SHOP_ITEMS.filter((i) => i.kind === 'wall_paint');
+  const hexes = new Set(paints.map((p) => p.paintColor));
+  assert.equal(hexes.size, paints.length, 'paint colours must be distinct');
+  paints.forEach((p) => {
+    assert.ok(p.paintColor && PAINT_NAME_MAP[p.paintColor], `missing name for ${p.paintColor}`);
+    assert.ok(p.price > 0);
+  });
+  SHOP_ITEMS.forEach((i) => assert.ok(i.price > 0 && i.qualityPoints >= 0));
+});
+
+test('advanceDay charges utilities for operational rooms and increments the day', () => {
+  const state = createInitialGameState();
+  const before = state.money;
+  const res = advanceDay(state);
+  assert.equal(res.day, 2);
+  assert.equal(state.day, 2);
+  // Bilik 1 aktif with working bulb (10) + aircond (15) = 25; others rosak → 0
+  assert.equal(res.upkeep, 25);
+  assert.equal(state.money, before - 25);
+});
+
+test('C6: a photo captured outside a room cannot be registered for that room', () => {
+  const state = createInitialGameState();
+  const b1Audit = auditRoom(state, 'bilik_1');
+  state.photos.push({
+    id: 'ph_lobi',
+    dataUrl: 'data:image/jpeg;base64,abc',
+    capturedInRoomId: 'lobi',
+    capturedAtDay: 1,
+    label: 'Foto Lobi',
+    snapshotAudit: b1Audit,
+  });
+  const res = submitRoomPhoto(state, 'bilik_1', 'ph_lobi');
+  assert.equal(res.ok, false);
+  assert.equal(state.rooms.bilik_1.submittedPhotoId, null);
 });

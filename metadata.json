@@ -2,5 +2,5 @@
   "name": "Hotel Pengurus 3D",
   "description": "Permainan pengurusan hotel 3D pandangan orang pertama dengan sokongan skrin sentuh, PC Windows 10, kamera pengesahan bilik, dan sistem pembaikan bilik.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

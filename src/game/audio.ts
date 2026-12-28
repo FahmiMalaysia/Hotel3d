@@ -1,6 +1,10 @@
 class SoundEngine {
   private ctx: AudioContext | null = null;
   private muted = false;
+  private ambienceSrc: AudioBufferSourceNode | null = null;
+  private ambienceGain: GainNode | null = null;
+  private ambienceZone = '';
+  private noiseBuffer: AudioBuffer | null = null;
 
   private ensureContext(): AudioContext | null {
     if (this.muted || typeof window === 'undefined') return null;
@@ -13,6 +17,57 @@ class SoundEngine {
       this.ctx.resume().catch(() => {});
     }
     return this.ctx;
+  }
+
+  private getNoise(ctx: AudioContext): AudioBuffer {
+    if (!this.noiseBuffer || this.noiseBuffer.sampleRate !== ctx.sampleRate) {
+      const len = ctx.sampleRate * 2;
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+      this.noiseBuffer = buf;
+    }
+    return this.noiseBuffer;
+  }
+
+  // C4: ambient room-tone bed — soft filtered HVAC hum, crossfaded by zone type.
+  // 'lobby' is a touch livelier; rooms get a hushed tone. Empty zone = silence.
+  public setAmbience(zone: 'lobby' | 'room' | 'corridor' | 'none'): void {
+    if (zone === this.ambienceZone) return;
+    this.ambienceZone = zone;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    if (this.ambienceSrc) {
+      try {
+        this.ambienceSrc.stop();
+      } catch {
+        /* already stopped */
+      }
+      this.ambienceSrc.disconnect();
+      this.ambienceSrc = null;
+    }
+    if (zone === 'none') return;
+    const src = ctx.createBufferSource();
+    src.buffer = this.getNoise(ctx);
+    src.loop = true;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = zone === 'lobby' ? 340 : zone === 'corridor' ? 240 : 170;
+    const gain = ctx.createGain();
+    const targetVol = zone === 'lobby' ? 0.014 : zone === 'corridor' ? 0.009 : 0.006;
+    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(targetVol, ctx.currentTime + 1.2);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start();
+    this.ambienceSrc = src;
+    this.ambienceGain = gain;
+  }
+
+  public stopAmbience(): void {
+    this.setAmbience('none');
+    this.ambienceGain = null;
   }
 
   public isMuted(): boolean {
@@ -105,6 +160,53 @@ class SoundEngine {
 
   public error(): void {
     this.playTone(220, 0.12, 'sawtooth', 0.05, 160);
+  }
+
+  // Verb-specific one-shots (audit C4): doors no longer share the pickup blip,
+  // painting gets a spray burst, installs get a drill chirp, cash gets a cha-ching.
+  public doorOpen(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    this.playTone(180, 0.16, 'sawtooth', 0.028, 260); // hinge creak sweep
+    setTimeout(() => this.playTone(90, 0.05, 'triangle', 0.04, 60), 130);
+  }
+
+  public doorClose(): void {
+    this.playTone(120, 0.07, 'triangle', 0.075, 55);
+    setTimeout(() => this.playTone(70, 0.05, 'sine', 0.05, 45), 55);
+  }
+
+  public paintSpray(): void {
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    const src = ctx.createBufferSource();
+    src.buffer = this.getNoise(ctx);
+    const hp = ctx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 2400;
+    const g = ctx.createGain();
+    const now = ctx.currentTime;
+    g.gain.setValueAtTime(0.0001, now);
+    g.gain.linearRampToValueAtTime(0.05, now + 0.05);
+    g.gain.linearRampToValueAtTime(0.03, now + 0.5);
+    g.gain.linearRampToValueAtTime(0.0001, now + 0.75);
+    src.connect(hp);
+    hp.connect(g);
+    g.connect(ctx.destination);
+    src.start(now);
+    src.stop(now + 0.8);
+  }
+
+  public install(): void {
+    this.playTone(480, 0.05, 'square', 0.045, 320);
+    setTimeout(() => this.playTone(360, 0.05, 'square', 0.045, 260), 90);
+    setTimeout(() => this.playTone(300, 0.09, 'triangle', 0.05, 120), 180);
+  }
+
+  public cash(): void {
+    this.playTone(880, 0.08, 'sine', 0.06);
+    setTimeout(() => this.playTone(1320, 0.14, 'sine', 0.055), 70);
+    setTimeout(() => this.playTone(1760, 0.12, 'sine', 0.03), 140);
   }
 }
 

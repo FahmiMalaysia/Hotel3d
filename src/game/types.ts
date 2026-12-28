@@ -63,6 +63,11 @@ export type PropKind =
   | 'kettle'
   | 'microwave'
   | 'tv'
+  | 'tv_unit'
+  | 'wall_clock'
+  | 'bath_mat'
+  | 'towel_stack'
+  | 'slippers'
   | 'pc_setup'
   | 'laptop'
   | 'router'
@@ -104,6 +109,8 @@ export interface PlacedProp {
   broken: boolean;
   dirty: boolean;
   unmade?: boolean;
+  // Set when a textile box (cadar/bantal/selimut) is applied to a bed — brighter dressing
+  freshLinen?: boolean;
   qualityPoints: number;
   inBathroom?: boolean;
   bedCapacity?: number;

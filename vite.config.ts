@@ -28,6 +28,16 @@ export default defineConfig(() => {
         },
       },
     ],
+    // Two entries: the game (index.html) and the dev asset inspector
+    // (inspector.html — open http://localhost:3000/inspector.html in dev).
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          inspector: path.resolve(__dirname, 'inspector.html'),
+        },
+      },
+    },
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
     optimizeDeps: {
