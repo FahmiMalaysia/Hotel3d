@@ -118,6 +118,10 @@ export class HotelEngine {
   private heldPreviewGroup = new THREE.Group();
   private heldPreviewKey = '';
 
+  // World-space translucent ghost preview showing exact placement position & angle
+  private placementGhostGroup = new THREE.Group();
+  private placementGhostKey = '';
+
   // Inputs
   private keys = new Set<string>();
   private touchMove = { x: 0, y: 0 };
@@ -245,6 +249,10 @@ export class HotelEngine {
     this.heldPreviewGroup.visible = false;
     this.camera.add(this.heldPreviewGroup);
     this.scene.add(this.camera);
+
+    // World-space ghost placement preview (1:1 scale at target position)
+    this.placementGhostGroup.visible = false;
+    this.scene.add(this.placementGhostGroup);
 
     const maxAniso = this.renderer.capabilities.getMaxAnisotropy();
     this.tex = createTextureBundle(maxAniso);
@@ -1326,6 +1334,11 @@ export class HotelEngine {
       while (this.heldPreviewGroup.children.length > 0) {
         this.heldPreviewGroup.remove(this.heldPreviewGroup.children[0]);
       }
+      this.placementGhostGroup.visible = false;
+      this.placementGhostKey = '';
+      while (this.placementGhostGroup.children.length > 0) {
+        this.placementGhostGroup.remove(this.placementGhostGroup.children[0]);
+      }
       return;
     }
 
@@ -1356,6 +1369,86 @@ export class HotelEngine {
     }
     this.heldPreviewGroup.rotation.set(this.heldRot.x, this.heldRot.y, this.heldRot.z);
     this.heldPreviewGroup.visible = true;
+
+    // Update world-space translucent ghost preview at exact placement position & angle
+    if (key !== this.placementGhostKey) {
+      this.placementGhostKey = key;
+      while (this.placementGhostGroup.children.length > 0) {
+        this.placementGhostGroup.remove(this.placementGhostGroup.children[0]);
+      }
+      let ghostModel: THREE.Object3D | null = null;
+      if (slot.kind === 'prop' && slot.propData) {
+        ghostModel = buildPropModel(slot.propData, this.tex);
+      } else if (slot.kind === 'box' && slot.boxData) {
+        ghostModel = buildDeliveryBox(slot.boxData, this.tex);
+      }
+      if (ghostModel) {
+        const ghostMat = new THREE.MeshBasicMaterial({
+          color: 0x34d399,
+          transparent: true,
+          opacity: 0.42,
+          depthWrite: false,
+        });
+        ghostModel.traverse((child) => {
+          if ((child as THREE.Mesh).isMesh) {
+            const m = child as THREE.Mesh;
+            m.material = ghostMat;
+            m.castShadow = false;
+            m.receiveShadow = false;
+          }
+        });
+        // Add subtle wireframe bounding edges so shape & angle read clearly
+        const box = new THREE.Box3().setFromObject(ghostModel);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+        const edgeGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(size.x, size.y, size.z));
+        const edgeMat = new THREE.LineBasicMaterial({
+          color: 0x10b981,
+          transparent: true,
+          opacity: 0.85,
+        });
+        const edges = new THREE.LineSegments(edgeGeo, edgeMat);
+        edges.position.copy(center);
+        ghostModel.add(edges);
+
+        // Floor ring & front direction marker for clear angle visibility
+        const radius = Math.max(0.32, Math.hypot(size.x, size.z) * 0.52);
+        const ringGeo = new THREE.RingGeometry(radius - 0.04, radius, 32);
+        ringGeo.rotateX(-Math.PI / 2);
+        const ringMat = new THREE.MeshBasicMaterial({
+          color: 0x10b981,
+          side: THREE.DoubleSide,
+          transparent: true,
+          opacity: 0.65,
+          depthWrite: false,
+        });
+        const ring = new THREE.Mesh(ringGeo, ringMat);
+        ring.position.y = 0.025;
+        ghostModel.add(ring);
+
+        const arrowGeo = new THREE.ConeGeometry(0.08, 0.22, 12);
+        arrowGeo.rotateX(Math.PI / 2);
+        const arrowMat = new THREE.MeshBasicMaterial({
+          color: 0x059669,
+          transparent: true,
+          opacity: 0.9,
+          depthWrite: false,
+        });
+        const arrow = new THREE.Mesh(arrowGeo, arrowMat);
+        arrow.position.set(0, 0.05, radius + 0.12);
+        ghostModel.add(arrow);
+
+        this.placementGhostGroup.add(ghostModel);
+      }
+    }
+
+    const px = this.playerX - Math.sin(this.yaw) * 1.4;
+    const pz = this.playerZ - Math.cos(this.yaw) * 1.4;
+    this.placementGhostGroup.position.set(px, 0, pz);
+    this.placementGhostGroup.rotation.set(this.heldRot.x, this.heldRot.y, this.heldRot.z);
+    this.placementGhostGroup.visible = true;
   }
 
   private spawnBurst(x: number, y: number, z: number, count = 10): void {
