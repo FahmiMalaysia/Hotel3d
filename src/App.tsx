@@ -82,7 +82,7 @@ function HotelGameApp() {
   const [screen, setScreen] = useState<GameScreenState>(() => {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
-      if (params.get('autostart') === '1') return 'playing';
+      if (params.get('autostart') === '1' || params.get('qa') === '1') return 'playing';
     }
     return 'title';
   });
