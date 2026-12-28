@@ -42,6 +42,10 @@ function startServer() {
 
 const rawTargets = process.env.QA_TARGETS || 'human_character,sofa,counter_pc,shower,aircond';
 const targets = rawTargets.split(',').map((s) => s.trim()).filter(Boolean);
+const rawViews = process.env.QA_VIEWS || 'wide,medium,close';
+const views = rawViews.split(',').map((s) => s.trim()).filter(Boolean);
+const READY_TIMEOUT_MS = Number(process.env.QA_TIMEOUT_MS || 45000);
+const MIN_PNG_BYTES = 5000;
 
 const { server, port } = await startServer();
 const baseUrl = `http://127.0.0.1:${port}`;
@@ -56,30 +60,124 @@ const browser = await chromium.launch({
   ],
 });
 
-const report = { timestamp: new Date().toISOString(), targets: {}, errors: [] };
+const report = {
+  timestamp: new Date().toISOString(),
+  requestedTargets: targets,
+  requestedViews: views,
+  status: 'passed',
+  targets: {},
+  errors: [],
+};
 
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  let currentErrors = [];
+
   page.on('console', (msg) => {
-    if (msg.type() === 'error') report.errors.push({ type: 'console', text: msg.text() });
+    if (msg.type() === 'error') {
+      const entry = { type: 'console', text: msg.text() };
+      currentErrors.push(entry);
+      report.errors.push(entry);
+    }
   });
   page.on('pageerror', (err) => {
-    report.errors.push({ type: 'pageerror', text: String(err) });
+    const entry = { type: 'pageerror', text: String(err) };
+    currentErrors.push(entry);
+    report.errors.push(entry);
+  });
+  page.on('requestfailed', (req) => {
+    const entry = { type: 'requestfailed', url: req.url(), reason: req.failure()?.errorText || 'failed' };
+    currentErrors.push(entry);
+    report.errors.push(entry);
+  });
+  page.on('response', (res) => {
+    if (res.status() >= 400) {
+      const entry = { type: 'http', status: res.status(), url: res.url() };
+      currentErrors.push(entry);
+      report.errors.push(entry);
+    }
   });
 
   for (const target of targets) {
-    const url = `${baseUrl}/?qa=1&target=${encodeURIComponent(target)}`;
-    await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
-    await page.waitForTimeout(3500);
-    const outPath = path.join(SHOT_DIR, `${target}.png`);
-    await page.screenshot({ path: outPath });
-    report.targets[target] = { screenshot: `screenshots/${target}.png`, url };
-    console.log(`Captured ${target} -> ${outPath}`);
+    report.targets[target] = { status: 'passed', views: {} };
+
+    for (const view of views) {
+      currentErrors = [];
+      const filename = `${target}__${view}.png`;
+      const outPath = path.join(SHOT_DIR, filename);
+      const url = `${baseUrl}/?qa=1&target=${encodeURIComponent(target)}&view=${encodeURIComponent(view)}`;
+
+      let viewResult = {
+        status: 'failed',
+        requestedTarget: target,
+        requestedView: view,
+        url,
+        screenshot: null,
+        bytes: 0,
+        qa: null,
+        errors: [],
+        failureReason: null,
+      };
+
+      try {
+        await page.goto(url, { waitUntil: 'domcontentloaded', timeout: READY_TIMEOUT_MS });
+        await page.waitForFunction(
+          () => Boolean(window.__HOTEL3D_QA__ && window.__HOTEL3D_QA__.ready === true),
+          { timeout: READY_TIMEOUT_MS }
+        );
+        // Allow one extra animation frame after ready signal before snapping
+        await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
+
+        const qa = await page.evaluate(() => window.__HOTEL3D_QA__);
+        const hasCanvas = await page.evaluate(() => Boolean(document.querySelector('canvas')));
+
+        viewResult.qa = qa;
+        viewResult.errors = [...currentErrors];
+
+        if (!hasCanvas) {
+          viewResult.failureReason = 'WebGL canvas element not found';
+        } else if (!qa || qa.status !== 'passed') {
+          viewResult.failureReason = qa?.error || `QA state status=${qa?.status}`;
+        } else if (qa.target !== target) {
+          viewResult.failureReason = `Target mismatch: expected=${target} actual=${qa.target}`;
+        } else if (qa.view !== view) {
+          viewResult.failureReason = `View mismatch: expected=${view} actual=${qa.view}`;
+        } else if (!qa.targetFound || !qa.targetApplied) {
+          viewResult.failureReason = `Target not resolved or camera not applied`;
+        } else {
+          await page.screenshot({ path: outPath });
+          const stats = fs.statSync(outPath);
+          viewResult.screenshot = `screenshots/${filename}`;
+          viewResult.bytes = stats.size;
+          if (stats.size < MIN_PNG_BYTES) {
+            viewResult.failureReason = `Screenshot too small (${stats.size} bytes) - likely blank`;
+          } else {
+            viewResult.status = 'passed';
+          }
+        }
+      } catch (err) {
+        viewResult.failureReason = String(err);
+        viewResult.errors = [...currentErrors];
+      }
+
+      if (viewResult.status !== 'passed') {
+        report.targets[target].status = 'failed';
+        report.status = 'failed';
+      }
+      report.targets[target].views[view] = viewResult;
+      console.log(
+        `[${viewResult.status.toUpperCase()}] ${target}__${view} -> ${viewResult.screenshot || viewResult.failureReason}`
+      );
+    }
   }
 } finally {
   await browser.close();
   server.close();
 }
 
-fs.writeFileSync(path.join(OUT_DIR, 'visual-qa-report.json'), JSON.stringify(report, null, 2));
-console.log('Visual QA complete:', JSON.stringify(report));
+const reportPath = path.join(OUT_DIR, 'visual-qa-report.json');
+fs.writeFileSync(reportPath, JSON.stringify(report, null, 2));
+console.log(`Visual QA report written to ${reportPath} (status=${report.status})`);
+if (report.status !== 'passed') {
+  process.exitCode = 1;
+}

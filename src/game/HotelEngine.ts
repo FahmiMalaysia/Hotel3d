@@ -3,6 +3,13 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import {
+  QA_TARGETS,
+  parseQAConfigFromLocation,
+  type QAConfig,
+  type QATargetId,
+  type QAStatusSnapshot,
+} from './qaTargets';
 import { soundEngine } from './audio';
 import { getPaintName } from './catalog';
 import {
@@ -131,6 +138,17 @@ export class HotelEngine {
   private counterLegacyPc: THREE.Object3D | null = null;
   private humanDummyGroup = new THREE.Group();
   private readonly showInspectionDummy = true;
+
+  // Visual QA mode state (?qa=1&target=<id>&view=<view>)
+  private qaConfig: QAConfig = parseQAConfigFromLocation();
+  private qaGlbTotal = 0;
+  private qaGlbLoaded = 0;
+  private qaGlbFailed: string[] = [];
+  private qaErrors: string[] = [];
+  private qaFirstFrameRendered = false;
+  private qaLastCameraPos: [number, number, number] | null = null;
+  private qaLastCameraLookAt: [number, number, number] | null = null;
+  private qaTargetWorldPos: [number, number, number] | null = null;
 
   // Inputs
   private keys = new Set<string>();
@@ -282,7 +300,9 @@ export class HotelEngine {
       counter_pc: '/assets/models/counter_pc.glb',
       human_character: '/assets/models/human_character.glb',
     };
-    Object.entries(glbMap).forEach(([kind, url]) => {
+    const glbEntries = Object.entries(glbMap);
+    this.qaGlbTotal = glbEntries.length;
+    glbEntries.forEach(([kind, url]) => {
       gltfLoader.load(
         url,
         (gltf) => {
@@ -296,11 +316,17 @@ export class HotelEngine {
           });
           this.glbTemplates.set(kind, root);
           if (kind === 'bed_queen') this.customBedTemplate = root;
+          this.qaGlbLoaded += 1;
           this.syncWorldFromState();
+          this.publishQAState();
         },
         undefined,
         (err) => {
-          console.warn(`Failed to load ${url}:`, err);
+          const msg = `Failed to load ${url}: ${String(err)}`;
+          console.warn(msg);
+          this.qaGlbFailed.push(kind);
+          this.qaErrors.push(msg);
+          this.publishQAState();
         }
       );
     });
@@ -2253,8 +2279,12 @@ export class HotelEngine {
     }
 
     const bobY = len > 0.05 ? Math.sin(this.walkDistance * 3.4) * 0.032 : 0;
-    this.camera.position.set(this.playerX, EYE_HEIGHT + bobY, this.playerZ);
-    this.camera.rotation.set(this.pitch, this.yaw, 0, 'YXZ');
+    if (this.qaConfig.enabled && this.qaConfig.target) {
+      this.applyQACamera();
+    } else {
+      this.camera.position.set(this.playerX, EYE_HEIGHT + bobY, this.playerZ);
+      this.camera.rotation.set(this.pitch, this.yaw, 0, 'YXZ');
+    }
 
     // Raycast interaction prompt (throttled ~15Hz for efficiency)
     const now = performance.now();
@@ -2344,6 +2374,147 @@ export class HotelEngine {
     this.emitPose(false);
   }
 
+  private resolveQATargetObject(targetId: QATargetId): THREE.Object3D | null {
+    switch (targetId) {
+      case 'human_character':
+        return this.humanDummyGroup;
+      case 'sofa':
+        return this.lobbySofaGroup;
+      case 'counter_pc':
+        return this.counterPcGroup;
+      case 'aircond':
+        return this.roomAircondGroup.get(1) ?? null;
+      case 'shower': {
+        let found: THREE.Object3D | null = null;
+        this.scene.traverse((obj) => {
+          if (found) return;
+          if (obj.userData?.kind === 'shower' || obj.name === 'shower') {
+            found = obj;
+          }
+        });
+        if (found) return found;
+        // Fallback: locate Room 1 bathroom center from ROOM_BATHROOMS
+        const bath = ROOM_BATHROOMS.find((b) => b.roomId === 1);
+        if (bath) {
+          const anchor = new THREE.Object3D();
+          anchor.position.set(bath.x1 + 0.55, 0.0, bath.z1 + 0.55);
+          return anchor;
+        }
+        return null;
+      }
+      default:
+        return null;
+    }
+  }
+
+  private applyQACamera(): boolean {
+    if (!this.qaConfig.enabled || !this.qaConfig.target) return false;
+    const targetId = this.qaConfig.target as QATargetId;
+    const spec = QA_TARGETS[targetId];
+    if (!spec) return false;
+    const obj = this.resolveQATargetObject(targetId);
+    if (!obj) return false;
+
+    const viewSpec = spec.views[this.qaConfig.view] ?? spec.views.medium;
+    const worldPos = new THREE.Vector3();
+    obj.updateWorldMatrix(true, false);
+    obj.getWorldPosition(worldPos);
+
+    const camPos = new THREE.Vector3(
+      worldPos.x + viewSpec.offset[0],
+      worldPos.y + viewSpec.offset[1],
+      worldPos.z + viewSpec.offset[2]
+    );
+    const lookAt = new THREE.Vector3(
+      worldPos.x + viewSpec.lookAtOffset[0],
+      worldPos.y + viewSpec.lookAtOffset[1],
+      worldPos.z + viewSpec.lookAtOffset[2]
+    );
+
+    if (viewSpec.fov && this.camera.fov !== viewSpec.fov) {
+      this.camera.fov = viewSpec.fov;
+      this.camera.updateProjectionMatrix();
+    }
+    this.camera.position.copy(camPos);
+    this.camera.lookAt(lookAt);
+
+    this.qaTargetWorldPos = [
+      Number(worldPos.x.toFixed(3)),
+      Number(worldPos.y.toFixed(3)),
+      Number(worldPos.z.toFixed(3)),
+    ];
+    this.qaLastCameraPos = [
+      Number(camPos.x.toFixed(3)),
+      Number(camPos.y.toFixed(3)),
+      Number(camPos.z.toFixed(3)),
+    ];
+    this.qaLastCameraLookAt = [
+      Number(lookAt.x.toFixed(3)),
+      Number(lookAt.y.toFixed(3)),
+      Number(lookAt.z.toFixed(3)),
+    ];
+    return true;
+  }
+
+  private publishQAState(): void {
+    if (typeof window === 'undefined' || !this.qaConfig.enabled) return;
+    const requestedTarget = this.qaConfig.target;
+    const targetId = requestedTarget as QATargetId | null;
+    const spec = targetId ? QA_TARGETS[targetId] : undefined;
+    const obj = targetId && spec ? this.resolveQATargetObject(targetId) : null;
+    const requiredGlb = spec?.requiredGlb;
+    const requiredGlbLoaded = requiredGlb ? this.glbTemplates.has(requiredGlb) : true;
+    const allGlbsDone = this.qaGlbLoaded + this.qaGlbFailed.length >= this.qaGlbTotal;
+    const targetFailed = requiredGlb ? this.qaGlbFailed.includes(requiredGlb) : false;
+    const targetFound = Boolean(obj);
+    const targetApplied = Boolean(this.qaLastCameraPos && this.qaLastCameraLookAt);
+
+    let status: QAStatusSnapshot['status'] = 'loading';
+    let error: string | null = null;
+    if (requestedTarget && !spec) {
+      status = 'failed';
+      error = `Unknown QA target: ${requestedTarget}`;
+    } else if (targetFailed) {
+      status = 'failed';
+      error = `Required GLB failed to load: ${requiredGlb}`;
+    } else if (allGlbsDone && !targetFound) {
+      status = 'failed';
+      error = `Target object not found in scene: ${requestedTarget}`;
+    } else if (requiredGlbLoaded && targetFound && targetApplied && this.qaFirstFrameRendered && allGlbsDone) {
+      status = 'passed';
+    }
+
+    window.__HOTEL3D_QA__ = {
+      initialized: true,
+      webglReady: Boolean(this.renderer?.getContext()),
+      enabled: true,
+      requestedTarget,
+      target: spec ? spec.id : null,
+      view: this.qaConfig.view,
+      targetFound,
+      targetApplied,
+      targetWorldPos: this.qaTargetWorldPos,
+      cameraPos: this.qaLastCameraPos,
+      cameraLookAt: this.qaLastCameraLookAt,
+      glbTotal: this.qaGlbTotal,
+      glbLoaded: this.qaGlbLoaded,
+      glbFailed: [...this.qaGlbFailed],
+      firstFrameRendered: this.qaFirstFrameRendered,
+      ready: status === 'passed' || status === 'failed',
+      status,
+      error,
+      errors: [...this.qaErrors],
+      renderInfo: this.renderer?.info
+        ? {
+            calls: this.renderer.info.render.calls,
+            triangles: this.renderer.info.render.triangles,
+            geometries: this.renderer.info.memory.geometries,
+            textures: this.renderer.info.memory.textures,
+          }
+        : null,
+    };
+  }
+
   private tick = (): void => {
     if (this.disposed) return;
 
@@ -2353,6 +2524,10 @@ export class HotelEngine {
       this.lastTime = now;
       this.updateSimulation(dt);
       this.renderer.render(this.scene, this.camera);
+      if (this.qaConfig.enabled) {
+        this.qaFirstFrameRendered = true;
+        this.publishQAState();
+      }
       this.afterDraw(this.tick);
       return;
     }
@@ -2368,6 +2543,10 @@ export class HotelEngine {
 
     this.updateSimulation(dt);
     this.renderer.render(this.scene, this.camera);
+    if (this.qaConfig.enabled) {
+      this.qaFirstFrameRendered = true;
+      this.publishQAState();
+    }
   };
 
   public dispose(): void {
