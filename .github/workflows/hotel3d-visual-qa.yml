@@ -57,3 +57,16 @@ jobs:
           name: hotel3d-visual-qa
           path: visual-qa/
           retention-days: 14
+
+      - name: Publish Visual QA results to visual-qa-results branch
+        if: always()
+        run: |
+          if [ -d visual-qa ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git checkout --orphan visual-qa-results
+            git rm -rf . >/dev/null 2>&1 || true
+            git add -f visual-qa/
+            git commit -m "Visual QA results for ${GITHUB_SHA::7} (run ${GITHUB_RUN_ID})" || true
+            git push -f origin visual-qa-results
+          fi
