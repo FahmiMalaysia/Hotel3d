@@ -159,6 +159,14 @@ export interface QAStatusSnapshot {
     triangles: number;
     position: [number, number, number];
     walked: number;
+    debug?: {
+      simFrames: number;
+      npcUpdateCalls: number;
+      mixerTime: number;
+      showcase: boolean;
+      forcedClip: string | null;
+      lastError: string;
+    };
   };
   renderInfo: {
     calls: number;

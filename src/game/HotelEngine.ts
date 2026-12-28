@@ -154,6 +154,10 @@ export class HotelEngine {
   private npcTriangles = 0;
   private npcBoneCount = 0;
   private npcWalked = 0;
+  private simFrames = 0;
+  private npcUpdateCalls = 0;
+  private npcLastError = '';
+  private npcMixerTime = -1;
   // Loop: greet at the counter -> stroll to the hallway -> push through the
   // Bilik 1 door -> rest inside -> come back out and start again.
   private readonly npcPath: Array<{ x: number; z: number; pause?: number; clip?: string }> = [
@@ -2229,6 +2233,7 @@ export class HotelEngine {
   }
 
   private updateSimulation(dt: number): void {
+    this.simFrames += 1;
     // Animate hinged doors smoothly
     for (const d of this.doors) {
       d.currentAngle = THREE.MathUtils.damp(d.currentAngle, d.targetAngle, 7.5, dt);
@@ -2450,8 +2455,9 @@ export class HotelEngine {
       this.npcActions.set(clip.name, action);
     });
     this.npcReady = this.npcActions.size > 0;
-    this.npcClipName = 'idle';
-    this.playNpcClip('idle', 0);
+    this.npcClipName = '';
+    const firstClip = this.npcActions.has('idle') ? 'idle' : [...this.npcActions.keys()][0];
+    if (firstClip) this.playNpcClip(firstClip, 0);
     console.info(
       `[npc] Myth NPC ready: ${animations.length} clips (${[...this.npcActions.keys()].join(', ')}), ` +
         `${this.npcBoneCount} bones, ${this.npcTriangles} tris`
@@ -2475,6 +2481,17 @@ export class HotelEngine {
 
   /** Waypoint walker: walk -> pause/greet -> push through the door -> rest inside. */
   private updateNpc(dt: number): void {
+    this.npcUpdateCalls += 1;
+    if (!this.npcReady || !this.npcMixer) return;
+    try {
+      this.updateNpcInner(dt);
+    } catch (err) {
+      this.npcLastError = String(err);
+    }
+    this.npcMixerTime = this.npcMixer.time;
+  }
+
+  private updateNpcInner(dt: number): void {
     if (!this.npcReady || !this.npcMixer) return;
 
     const qaShowcase = this.qaConfig.enabled && this.qaConfig.target === 'myth_npc';
@@ -2676,6 +2693,14 @@ export class HotelEngine {
         triangles: this.npcTriangles,
         position: [this.npcGroup.position.x, this.npcGroup.position.y, this.npcGroup.position.z],
         walked: Number(this.npcWalked.toFixed(2)),
+        debug: {
+          simFrames: this.simFrames,
+          npcUpdateCalls: this.npcUpdateCalls,
+          mixerTime: Number(this.npcMixerTime.toFixed(3)),
+          showcase: this.qaConfig.enabled && this.qaConfig.target === 'myth_npc',
+          forcedClip: this.qaConfig.npcClip,
+          lastError: this.npcLastError,
+        },
       },
       firstFrameRendered: this.qaFirstFrameRendered,
       ready: status === 'passed' || status === 'failed',
