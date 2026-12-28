@@ -1,0 +1,337 @@
+{
+  "model": "shower",
+  "script": "tools/asset-foundry/models/shower.py",
+  "glb": "tools/asset-foundry/out/phase4_priority/shower.glb",
+  "qa": {
+    "meshCount": 12,
+    "totalVertices": 755,
+    "totalTriangles": 1416,
+    "dimensionsM": [
+      0.577,
+      2.0718,
+      0.72
+    ],
+    "boundingBoxMin": [
+      -0.131,
+      0.0,
+      -0.34
+    ],
+    "boundingBoxMax": [
+      0.446,
+      2.0718,
+      0.38
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 52,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 21,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "shower_chrome",
+      "nozzle_dark",
+      "tempered_glass"
+    ],
+    "glbSizeBytes": 35832,
+    "glbSizeKB": 34.99,
+    "parts": [
+      {
+        "name": "wall_flange_top",
+        "vertices": 59,
+        "triangles": 108,
+        "material": "shower_chrome",
+        "hasUV": true,
+        "duplicateVerts": 3,
+        "dimensionsM": [
+          0.064,
+          0.063,
+          0.018
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 8,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "wall_flange_bot",
+        "vertices": 59,
+        "triangles": 108,
+        "material": "shower_chrome",
+        "hasUV": true,
+        "duplicateVerts": 3,
+        "dimensionsM": [
+          0.064,
+          0.063,
+          0.018
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 8,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "riser_pipe",
+        "vertices": 86,
+        "triangles": 168,
+        "material": "shower_chrome",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0234,
+          1.0218,
+          0.3205
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000552,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 57.65,
+        "inwardFacingPct": 42.35,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "rain_head",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shower_chrome",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.24,
+          0.016,
+          0.24
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000901,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "rain_nozzle_plate",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "nozzle_dark",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.21,
+          0.006,
+          0.21
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000261,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "mixer_bar",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shower_chrome",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.26,
+          0.048,
+          0.056
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000592,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "mixer_dial_l",
+        "vertices": 92,
+        "triangles": 168,
+        "material": "shower_chrome",
+        "hasUV": true,
+        "duplicateVerts": 6,
+        "dimensionsM": [
+          0.026,
+          0.036,
+          0.0351
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 14,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "mixer_dial_r",
+        "vertices": 92,
+        "triangles": 168,
+        "material": "shower_chrome",
+        "hasUV": true,
+        "duplicateVerts": 6,
+        "dimensionsM": [
+          0.026,
+          0.036,
+          0.0351
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 14,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "mixer_lever",
+        "vertices": 97,
+        "triangles": 180,
+        "material": "shower_chrome",
+        "hasUV": true,
+        "duplicateVerts": 3,
+        "dimensionsM": [
+          0.024,
+          0.0252,
+          0.0743
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 8,
+        "frontFacingPct": 93.12,
+        "inwardFacingPct": 6.88,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "hand_hose",
+        "vertices": 52,
+        "triangles": 100,
+        "material": "shower_chrome",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.1135,
+          0.5652,
+          0.0837
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000116,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 50.75,
+        "inwardFacingPct": 49.25,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "hand_wand",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shower_chrome",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.042,
+          0.2067,
+          0.0649
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000182,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "glass_screen",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "tempered_glass",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.012,
+          1.92,
+          0.72
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.016568,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {
+    "perspective": "tools/asset-foundry/out/phase4_priority/renders/shower/perspective.png",
+    "front": "tools/asset-foundry/out/phase4_priority/renders/shower/front.png",
+    "side": "tools/asset-foundry/out/phase4_priority/renders/shower/side.png",
+    "rear": "tools/asset-foundry/out/phase4_priority/renders/shower/rear.png",
+    "top": "tools/asset-foundry/out/phase4_priority/renders/shower/top.png",
+    "wireframe": "tools/asset-foundry/out/phase4_priority/renders/shower/wireframe.png",
+    "orientation_debug": "tools/asset-foundry/out/phase4_priority/renders/shower/orientation_debug.png"
+  }
+}

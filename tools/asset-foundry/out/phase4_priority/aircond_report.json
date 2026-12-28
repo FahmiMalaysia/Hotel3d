@@ -1,0 +1,293 @@
+{
+  "model": "aircond",
+  "script": "tools/asset-foundry/models/aircond.py",
+  "glb": "tools/asset-foundry/out/phase4_priority/aircond.glb",
+  "qa": {
+    "meshCount": 10,
+    "totalVertices": 600,
+    "totalTriangles": 1152,
+    "dimensionsM": [
+      0.88,
+      0.28,
+      0.2117
+    ],
+    "boundingBoxMin": [
+      -0.44,
+      0.0,
+      -0.095
+    ],
+    "boundingBoxMax": [
+      0.44,
+      0.28,
+      0.1167
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 28,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "ac_matte_white",
+      "ac_outlet_dark",
+      "ac_display_glass",
+      "ac_status_led",
+      "ac_bracket_steel"
+    ],
+    "glbSizeBytes": 24640,
+    "glbSizeKB": 24.06,
+    "parts": [
+      {
+        "name": "back_chassis",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "ac_matte_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.88,
+          0.28,
+          0.16
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.038782,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "front_panel",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "ac_matte_white",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.86,
+          0.1806,
+          0.0693
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.008079,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "panel_seam_strip",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "ac_outlet_dark",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.84,
+          0.008,
+          0.01
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 6.6e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "outlet_recess",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "ac_outlet_dark",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.78,
+          0.052,
+          0.045
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.001798,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "louver_upper",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "ac_matte_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.76,
+          0.03,
+          0.0374
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000478,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "louver_lower",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "ac_matte_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.76,
+          0.0278,
+          0.0318
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000334,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "display_panel",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "ac_display_glass",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.095,
+          0.0322,
+          0.0109
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2.3e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "status_led",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "ac_status_led",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.01,
+          0.0104,
+          0.0068
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "wall_bracket_l",
+        "vertices": 100,
+        "triangles": 192,
+        "material": "ac_bracket_steel",
+        "hasUV": true,
+        "duplicateVerts": 12,
+        "dimensionsM": [
+          0.032,
+          0.14,
+          0.04
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3.4e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 60.94,
+        "inwardFacingPct": 39.06,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "wall_bracket_r",
+        "vertices": 100,
+        "triangles": 192,
+        "material": "ac_bracket_steel",
+        "hasUV": true,
+        "duplicateVerts": 12,
+        "dimensionsM": [
+          0.032,
+          0.14,
+          0.04
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3.4e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 60.94,
+        "inwardFacingPct": 39.06,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {
+    "perspective": "tools/asset-foundry/out/phase4_priority/renders/aircond/perspective.png",
+    "front": "tools/asset-foundry/out/phase4_priority/renders/aircond/front.png",
+    "side": "tools/asset-foundry/out/phase4_priority/renders/aircond/side.png",
+    "rear": "tools/asset-foundry/out/phase4_priority/renders/aircond/rear.png",
+    "top": "tools/asset-foundry/out/phase4_priority/renders/aircond/top.png",
+    "wireframe": "tools/asset-foundry/out/phase4_priority/renders/aircond/wireframe.png",
+    "orientation_debug": "tools/asset-foundry/out/phase4_priority/renders/aircond/orientation_debug.png"
+  }
+}

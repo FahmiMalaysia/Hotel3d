@@ -272,6 +272,9 @@ export class HotelEngine {
       mirror: '/assets/models/mirror.glb',
       toilet: '/assets/models/toilet.glb',
       shower: '/assets/models/shower.glb',
+      sofa: '/assets/models/sofa.glb',
+      aircond: '/assets/models/aircond.glb',
+      counter_pc: '/assets/models/counter_pc.glb',
     };
     Object.entries(glbMap).forEach(([kind, url]) => {
       gltfLoader.load(
