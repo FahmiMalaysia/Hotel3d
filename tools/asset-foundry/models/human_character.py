@@ -31,6 +31,12 @@ from foundry.mesh_ops import (
 
 
 def _add(scene: trimesh.Scene, name: str, mesh: trimesh.Trimesh, mat) -> None:
+    # Ensure smooth organic shading normals across every sculpted surface
+    try:
+        mesh.fix_normals()
+        _ = mesh.vertex_normals
+    except Exception:
+        pass
     apply_material(mesh, mat)
     scene.add_geometry(mesh, node_name=name, geom_name=name)
 
@@ -160,15 +166,16 @@ def build_model(registry: MaterialRegistry) -> trimesh.Scene:
     )
     _add(scene, "neck", neck, m_skin)
 
-    # 5. Sculpted Head & 3D Facial Anatomy
+    # 5. Sculpted Head & 3D Facial Anatomy (high-segment smooth contours)
     head = loft(
         [
-            _oval_ring(0.058, 0.064, 1.525, z_off=0.012),  # chin/jaw
-            _oval_ring(0.074, 0.088, 1.565, z_off=0.008),  # mouth/jaw
-            _oval_ring(0.082, 0.095, 1.625, z_off=0.002),  # cheekbones
-            _oval_ring(0.084, 0.098, 1.675, z_off=-0.002),  # brow/forehead
-            _oval_ring(0.074, 0.088, 1.725, z_off=-0.006),  # upper skull
-            _oval_ring(0.036, 0.044, 1.756, z_off=-0.008),  # crown
+            _oval_ring(0.036, 0.044, 1.526, z_off=0.022, segs=32),  # tapered chin
+            _oval_ring(0.062, 0.076, 1.555, z_off=0.014, segs=32),  # jawline
+            _oval_ring(0.078, 0.090, 1.595, z_off=0.008, segs=32),  # cheeks
+            _oval_ring(0.083, 0.095, 1.635, z_off=0.002, segs=32),  # cheekbones / eyes
+            _oval_ring(0.084, 0.097, 1.678, z_off=-0.002, segs=32), # brow / forehead
+            _oval_ring(0.075, 0.088, 1.722, z_off=-0.006, segs=32), # upper skull
+            _oval_ring(0.038, 0.046, 1.754, z_off=-0.008, segs=32), # crown
         ],
         cap_ends=True,
         uv_scale=2.5,
