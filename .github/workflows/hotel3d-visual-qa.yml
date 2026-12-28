@@ -17,7 +17,7 @@ on:
       - 'tools/asset-foundry/visual_qa/**'
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   visual-qa:
