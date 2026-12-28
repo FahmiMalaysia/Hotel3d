@@ -1,0 +1,9 @@
+{
+  "id": "req-0001",
+  "action": "capture",
+  "ref": "arena/6f9c3a7e-hotel3d",
+  "targets": ["myth_npc"],
+  "views": ["wide", "medium", "close"],
+  "npcClip": "",
+  "note": "push a new id to ask the running server for fresh screenshots; {\"action\":\"stop\"} ends it"
+}
