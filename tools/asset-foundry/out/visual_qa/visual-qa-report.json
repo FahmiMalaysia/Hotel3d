@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-12-28T13:09:36.450Z",
+  "timestamp": "2026-12-28T13:31:32.584Z",
   "requestedTargets": [
     "human_character",
     "sofa",
@@ -21,9 +21,9 @@
           "status": "passed",
           "requestedTarget": "human_character",
           "requestedView": "wide",
-          "url": "http://127.0.0.1:46215/?qa=1&target=human_character&view=wide",
+          "url": "http://127.0.0.1:40515/?qa=1&target=human_character&view=wide",
           "screenshot": "screenshots/human_character__wide.png",
-          "bytes": 184241,
+          "bytes": 190384,
           "qa": {
             "initialized": true,
             "webglReady": true,
@@ -57,9 +57,9 @@
             "error": null,
             "errors": [],
             "renderInfo": {
-              "calls": 328,
-              "triangles": 38404,
-              "geometries": 542,
+              "calls": 289,
+              "triangles": 63840,
+              "geometries": 503,
               "textures": 26
             }
           },
@@ -70,9 +70,9 @@
           "status": "passed",
           "requestedTarget": "human_character",
           "requestedView": "medium",
-          "url": "http://127.0.0.1:46215/?qa=1&target=human_character&view=medium",
+          "url": "http://127.0.0.1:40515/?qa=1&target=human_character&view=medium",
           "screenshot": "screenshots/human_character__medium.png",
-          "bytes": 149742,
+          "bytes": 156273,
           "qa": {
             "initialized": true,
             "webglReady": true,
@@ -106,9 +106,9 @@
             "error": null,
             "errors": [],
             "renderInfo": {
-              "calls": 347,
-              "triangles": 40712,
-              "geometries": 561,
+              "calls": 308,
+              "triangles": 66148,
+              "geometries": 522,
               "textures": 26
             }
           },
@@ -119,9 +119,9 @@
           "status": "passed",
           "requestedTarget": "human_character",
           "requestedView": "close",
-          "url": "http://127.0.0.1:46215/?qa=1&target=human_character&view=close",
+          "url": "http://127.0.0.1:40515/?qa=1&target=human_character&view=close",
           "screenshot": "screenshots/human_character__close.png",
-          "bytes": 112301,
+          "bytes": 112664,
           "qa": {
             "initialized": true,
             "webglReady": true,
@@ -155,9 +155,9 @@
             "error": null,
             "errors": [],
             "renderInfo": {
-              "calls": 245,
-              "triangles": 34078,
-              "geometries": 508,
+              "calls": 225,
+              "triangles": 58744,
+              "geometries": 488,
               "textures": 26
             }
           },
@@ -173,9 +173,9 @@
           "status": "passed",
           "requestedTarget": "sofa",
           "requestedView": "wide",
-          "url": "http://127.0.0.1:46215/?qa=1&target=sofa&view=wide",
+          "url": "http://127.0.0.1:40515/?qa=1&target=sofa&view=wide",
           "screenshot": "screenshots/sofa__wide.png",
-          "bytes": 185046,
+          "bytes": 186793,
           "qa": {
             "initialized": true,
             "webglReady": true,
@@ -209,9 +209,9 @@
             "error": null,
             "errors": [],
             "renderInfo": {
-              "calls": 330,
-              "triangles": 35524,
-              "geometries": 545,
+              "calls": 291,
+              "triangles": 60960,
+              "geometries": 506,
               "textures": 27
             }
           },
@@ -222,9 +222,9 @@
           "status": "passed",
           "requestedTarget": "sofa",
           "requestedView": "medium",
-          "url": "http://127.0.0.1:46215/?qa=1&target=sofa&view=medium",
+          "url": "http://127.0.0.1:40515/?qa=1&target=sofa&view=medium",
           "screenshot": "screenshots/sofa__medium.png",
-          "bytes": 95718,
+          "bytes": 97314,
           "qa": {
             "initialized": true,
             "webglReady": true,
@@ -258,9 +258,9 @@
             "error": null,
             "errors": [],
             "renderInfo": {
-              "calls": 323,
-              "triangles": 36358,
-              "geometries": 539,
+              "calls": 284,
+              "triangles": 61794,
+              "geometries": 500,
               "textures": 26
             }
           },
@@ -271,9 +271,9 @@
           "status": "passed",
           "requestedTarget": "sofa",
           "requestedView": "close",
-          "url": "http://127.0.0.1:46215/?qa=1&target=sofa&view=close",
+          "url": "http://127.0.0.1:40515/?qa=1&target=sofa&view=close",
           "screenshot": "screenshots/sofa__close.png",
-          "bytes": 40949,
+          "bytes": 41183,
           "qa": {
             "initialized": true,
             "webglReady": true,
@@ -307,9 +307,9 @@
             "error": null,
             "errors": [],
             "renderInfo": {
-              "calls": 308,
-              "triangles": 35752,
-              "geometries": 531,
+              "calls": 269,
+              "triangles": 61188,
+              "geometries": 492,
               "textures": 26
             }
           },
@@ -325,9 +325,9 @@
           "status": "passed",
           "requestedTarget": "counter_pc",
           "requestedView": "wide",
-          "url": "http://127.0.0.1:46215/?qa=1&target=counter_pc&view=wide",
+          "url": "http://127.0.0.1:40515/?qa=1&target=counter_pc&view=wide",
           "screenshot": "screenshots/counter_pc__wide.png",
-          "bytes": 82563,
+          "bytes": 83010,
           "qa": {
             "initialized": true,
             "webglReady": true,
@@ -361,9 +361,9 @@
             "error": null,
             "errors": [],
             "renderInfo": {
-              "calls": 111,
-              "triangles": 5310,
-              "geometries": 403,
+              "calls": 101,
+              "triangles": 34228,
+              "geometries": 393,
               "textures": 23
             }
           },
@@ -374,7 +374,7 @@
           "status": "passed",
           "requestedTarget": "counter_pc",
           "requestedView": "medium",
-          "url": "http://127.0.0.1:46215/?qa=1&target=counter_pc&view=medium",
+          "url": "http://127.0.0.1:40515/?qa=1&target=counter_pc&view=medium",
           "screenshot": "screenshots/counter_pc__medium.png",
           "bytes": 79133,
           "qa": {
@@ -423,7 +423,7 @@
           "status": "passed",
           "requestedTarget": "counter_pc",
           "requestedView": "close",
-          "url": "http://127.0.0.1:46215/?qa=1&target=counter_pc&view=close",
+          "url": "http://127.0.0.1:40515/?qa=1&target=counter_pc&view=close",
           "screenshot": "screenshots/counter_pc__close.png",
           "bytes": 103943,
           "qa": {
@@ -477,7 +477,7 @@
           "status": "passed",
           "requestedTarget": "shower",
           "requestedView": "wide",
-          "url": "http://127.0.0.1:46215/?qa=1&target=shower&view=wide",
+          "url": "http://127.0.0.1:40515/?qa=1&target=shower&view=wide",
           "screenshot": "screenshots/shower__wide.png",
           "bytes": 26874,
           "qa": {
@@ -526,7 +526,7 @@
           "status": "passed",
           "requestedTarget": "shower",
           "requestedView": "medium",
-          "url": "http://127.0.0.1:46215/?qa=1&target=shower&view=medium",
+          "url": "http://127.0.0.1:40515/?qa=1&target=shower&view=medium",
           "screenshot": "screenshots/shower__medium.png",
           "bytes": 242321,
           "qa": {
@@ -575,7 +575,7 @@
           "status": "passed",
           "requestedTarget": "shower",
           "requestedView": "close",
-          "url": "http://127.0.0.1:46215/?qa=1&target=shower&view=close",
+          "url": "http://127.0.0.1:40515/?qa=1&target=shower&view=close",
           "screenshot": "screenshots/shower__close.png",
           "bytes": 243882,
           "qa": {
@@ -629,7 +629,7 @@
           "status": "passed",
           "requestedTarget": "aircond",
           "requestedView": "wide",
-          "url": "http://127.0.0.1:46215/?qa=1&target=aircond&view=wide",
+          "url": "http://127.0.0.1:40515/?qa=1&target=aircond&view=wide",
           "screenshot": "screenshots/aircond__wide.png",
           "bytes": 467160,
           "qa": {
@@ -678,7 +678,7 @@
           "status": "passed",
           "requestedTarget": "aircond",
           "requestedView": "medium",
-          "url": "http://127.0.0.1:46215/?qa=1&target=aircond&view=medium",
+          "url": "http://127.0.0.1:40515/?qa=1&target=aircond&view=medium",
           "screenshot": "screenshots/aircond__medium.png",
           "bytes": 457132,
           "qa": {
@@ -727,7 +727,7 @@
           "status": "passed",
           "requestedTarget": "aircond",
           "requestedView": "close",
-          "url": "http://127.0.0.1:46215/?qa=1&target=aircond&view=close",
+          "url": "http://127.0.0.1:40515/?qa=1&target=aircond&view=close",
           "screenshot": "screenshots/aircond__close.png",
           "bytes": 265276,
           "qa": {
