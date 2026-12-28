@@ -37,7 +37,9 @@ let lastBuiltCommit = '';
 const log = (...parts) => console.log(`[qa-server ${new Date().toISOString().slice(11, 19)}]`, ...parts);
 
 function sh(cmd, opts = {}) {
-  return execSync(cmd, { cwd: WORKSPACE, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], ...opts }).trim();
+  const out = execSync(cmd, { cwd: WORKSPACE, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], ...opts });
+  // stdio:'inherit' returns null - never call .trim() on that
+  return (out ?? '').toString().trim();
 }
 
 function shSafe(cmd) {
