@@ -1,0 +1,2197 @@
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { soundEngine } from './audio';
+import { getPaintName } from './catalog';
+import {
+  BUILDING,
+  CUSTOMER_PATH_POINTS,
+  DOORS,
+  EXTRA_ZONES,
+  PLAYER_SPAWN,
+  ROOM_BATHROOMS,
+  ROOM_ZONES,
+  TRASH_BIN_POS,
+  WALL_SEGMENTS,
+  getRoomAt,
+  isRoomId,
+  resolvePlayerCollision,
+  type BoxObstacle,
+  type DoorDef,
+} from './floorPlan';
+import {
+  buildAircond,
+  buildArmchair,
+  buildCeilingLight,
+  buildCoffeeTable,
+  buildDeliveryBox,
+  buildPlant,
+  buildPropModel,
+  buildReceptionCounter,
+  buildSofa,
+  buildTrashBin,
+} from './models';
+import {
+  ROOM_IDS,
+  auditRoom,
+  cleanMessSpot,
+  maybeSpawnBooking,
+  nextUid,
+  performCheckOut,
+  syncRoomStatus,
+} from './rules';
+import {
+  createSignTexture,
+  createTextureBundle,
+  loadBilik1PBRTextures,
+  type Bilik1PBRBundle,
+  type TextureBundle,
+} from './textures';
+import type {
+  DeliveryBox,
+  GameScreenState,
+  GameState,
+  InteractionPrompt,
+  MessSpot,
+  PlacedProp,
+  PlayerPose,
+  RoomId,
+  ToastNotice,
+} from './types';
+
+export interface EngineCallbacks {
+  onStateChange: (next: GameState) => void;
+  onPromptChange: (prompt: InteractionPrompt | null) => void;
+  onCleanProgress: (progress: number) => void;
+  onOpenPC: () => void;
+  onToast: (notice: ToastNotice) => void;
+  onPlayerPose: (pose: PlayerPose) => void;
+  onFlashShutter: () => void;
+}
+
+interface DoorRuntime {
+  def: DoorDef;
+  pivot: THREE.Group;
+  open: boolean;
+  currentAngle: number;
+  targetAngle: number;
+  hitMesh: THREE.Mesh;
+}
+
+// Pre-allocated scratch math helpers (zero GC in loop)
+const _forward = new THREE.Vector3();
+const _right = new THREE.Vector3();
+const _up = new THREE.Vector3(0, 1, 0);
+const _groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
+const _hitPoint = new THREE.Vector3();
+const _centerNdc = new THREE.Vector2(0, 0);
+
+const EYE_HEIGHT = 1.62;
+const WALK_SPEED = 4.15;
+const MAX_PARTICLES = 20;
+const TARGET_FRAME_MS = 1000 / 60;
+
+export class HotelEngine {
+  private container: HTMLElement;
+  private renderer: THREE.WebGLRenderer;
+  private scene: THREE.Scene;
+  private camera: THREE.PerspectiveCamera;
+  private tex: TextureBundle;
+  private isSoftwareGl: boolean;
+  private callbacks: EngineCallbacks;
+
+  private state: GameState;
+  private screenState: GameScreenState = 'title';
+  private paused = false;
+
+  // Player state
+  private playerX = PLAYER_SPAWN.x;
+  private playerZ = PLAYER_SPAWN.z;
+  private yaw = PLAYER_SPAWN.yaw;
+  private pitch = -0.04;
+  private heldRot = { x: 0, y: 0, z: 0 };
+  private walkDistance = 0;
+  private lastFootstepDist = 0;
+
+  // Held-object 3D preview attached to camera
+  private heldPreviewGroup = new THREE.Group();
+  private heldPreviewKey = '';
+
+  // Inputs
+  private keys = new Set<string>();
+  private touchMove = { x: 0, y: 0 };
+  private lookDragActive = false;
+  private lookPointerId: number | null = null;
+  private lastLookX = 0;
+  private lastLookY = 0;
+  private holdingE = false;
+  private cleanProgress = 0;
+  private lastScrubTime = 0;
+  private currentPrompt: InteractionPrompt | null = null;
+  private currentPromptKey = '';
+
+  // Lights & materials (RoomEnvironment + 1 Hemi + 1 Dir + optional player flashlight)
+  private flashlight: THREE.SpotLight;
+  private envRT: THREE.WebGLRenderTarget | null = null;
+  private bilik1PBR: Bilik1PBRBundle | null = null;
+  private bilik1ClonedTex: THREE.Texture[] = [];
+  private bilik1FloorMat: THREE.MeshStandardMaterial | null = null;
+  private bilik1WallMats: Array<{ mat: THREE.MeshStandardMaterial; w: number; h: number }> = [];
+  private roomWallMats = new Map<RoomId, THREE.MeshLambertMaterial | THREE.MeshStandardMaterial>();
+  private roomAircondGroup = new Map<RoomId, THREE.Group>();
+  private roomCeilingLightGroup = new Map<RoomId, THREE.Group>();
+  private roomFloorMeshes = new Map<RoomId, THREE.Mesh>();
+
+  // Dynamic object groups
+  private propsGroup = new THREE.Group();
+  private messGroup = new THREE.Group();
+  private boxesGroup = new THREE.Group();
+  private interactables: THREE.Object3D[] = [];
+  private doors: DoorRuntime[] = [];
+  private propMeshes = new Map<string, THREE.Object3D>();
+  private boxMeshes = new Map<string, THREE.Object3D>();
+  private messMeshes = new Map<string, THREE.Object3D>();
+  private dynamicObstacles: BoxObstacle[] = [];
+  private pcHitMesh!: THREE.Mesh;
+  private trashHitMesh!: THREE.Mesh;
+
+  // Pooled burst particles (unboxing / cleaning feedback)
+  private particleMesh: THREE.InstancedMesh;
+  private particleData: Array<{
+    active: boolean;
+    x: number;
+    y: number;
+    z: number;
+    vx: number;
+    vy: number;
+    vz: number;
+    life: number;
+    maxLife: number;
+  }> = [];
+  private _dummy = new THREE.Object3D();
+
+  // Raycaster
+  private raycaster = new THREE.Raycaster();
+  private lastPromptCheck = 0;
+  private lastPoseEmit = 0;
+  private titleTime = 0;
+  private simTimerAccum = 0;
+  private bookingTimerAccum = 0;
+
+  // Loop management
+  private frameId = 0;
+  private lastTime = 0;
+  private lastRenderTime = 0;
+  private disposed = false;
+  private resizeObserver: ResizeObserver;
+
+  constructor(container: HTMLElement, initialState: GameState, callbacks: EngineCallbacks) {
+    this.container = container;
+    this.state = initialState;
+    this.callbacks = callbacks;
+
+    this.isSoftwareGl = (() => {
+      try {
+        const probe = document.createElement('canvas').getContext('webgl2');
+        if (!probe) return true;
+        const ext = probe.getExtension('WEBGL_debug_renderer_info');
+        const param = ext ? ext.UNMASKED_RENDERER_WEBGL : probe.RENDERER;
+        const gpu = String(probe.getParameter(param));
+        probe.getExtension('WEBGL_lose_context')?.loseContext();
+        return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
+      } catch {
+        return true;
+      }
+    })();
+
+    this.renderer = new THREE.WebGLRenderer({
+      antialias: !this.isSoftwareGl,
+      powerPreference: 'high-performance',
+      preserveDrawingBuffer: false,
+    });
+    this.renderer.outputColorSpace = THREE.SRGBColorSpace;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.0;
+    // Pixel ratio strictly capped at 1.5x (1x on software GL)
+    this.renderer.setPixelRatio(this.isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+    // All real-time shadows disabled; use soft blob shadow planes at y = 0.005
+    this.renderer.shadowMap.enabled = false;
+    this.renderer.domElement.style.width = '100%';
+    this.renderer.domElement.style.height = '100%';
+    this.renderer.domElement.style.display = 'block';
+    this.renderer.domElement.setAttribute('data-testid', 'hotel-canvas');
+    container.appendChild(this.renderer.domElement);
+
+    this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color(0xdfd8cd);
+    this.scene.fog = new THREE.Fog(0xdfd8cd, 16, 40);
+
+    const width = container.clientWidth || window.innerWidth;
+    const height = container.clientHeight || window.innerHeight;
+    this.camera = new THREE.PerspectiveCamera(68, width / Math.max(1, height), 0.1, 60);
+    this.camera.rotation.order = 'YXZ';
+    this.renderer.setSize(width, height);
+
+    // Player flashlight attached to camera (single dynamic SpotLight)
+    this.flashlight = new THREE.SpotLight(0xfff7dc, 0, 18, Math.PI / 4.8, 0.45, 1.35);
+    this.flashlight.position.set(0.18, -0.14, 0.05);
+    this.flashlight.target.position.set(0, -0.05, -4);
+    this.camera.add(this.flashlight);
+    this.camera.add(this.flashlight.target);
+
+    // Held-object 3D preview mounted in lower-right foreground
+    this.heldPreviewGroup.position.set(0.42, -0.34, -0.82);
+    this.heldPreviewGroup.visible = false;
+    this.camera.add(this.heldPreviewGroup);
+    this.scene.add(this.camera);
+
+    const maxAniso = this.renderer.capabilities.getMaxAnisotropy();
+    this.tex = createTextureBundle(maxAniso);
+
+    // RoomEnvironment via PMREMGenerator once
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    pmrem.compileEquirectangularShader();
+    const roomEnv = new RoomEnvironment();
+    this.envRT = pmrem.fromScene(roomEnv, 0.04);
+    this.scene.environment = this.envRT.texture;
+    this.scene.environmentIntensity = 0.5;
+    roomEnv.dispose();
+    pmrem.dispose();
+
+    // Section 9: Particle pool strictly capped at 20 simultaneous particles
+    const pGeo = new THREE.BoxGeometry(0.06, 0.06, 0.06);
+    const pMat = new THREE.MeshBasicMaterial({ color: 0xffe4b5 });
+    this.particleMesh = new THREE.InstancedMesh(pGeo, pMat, MAX_PARTICLES);
+    this.particleMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    this.particleMesh.frustumCulled = false;
+    for (let i = 0; i < MAX_PARTICLES; i++) {
+      this.particleData.push({ active: false, x: 0, y: -10, z: 0, vx: 0, vy: 0, vz: 0, life: 0, maxLife: 0.6 });
+      this._dummy.position.set(0, -10, 0);
+      this._dummy.scale.setScalar(0.001);
+      this._dummy.updateMatrix();
+      this.particleMesh.setMatrixAt(i, this._dummy.matrix);
+    }
+    this.scene.add(this.particleMesh);
+
+    this.scene.add(this.propsGroup);
+    this.scene.add(this.messGroup);
+    this.scene.add(this.boxesGroup);
+
+    this.buildLighting();
+    this.buildArchitecture();
+    this.syncWorldFromState();
+    this.initBilik1Textures(maxAniso);
+
+    if (!this.isSoftwareGl) {
+      this.renderer.compile(this.scene, this.camera);
+    }
+
+    this.bindEvents();
+    this.resizeObserver = new ResizeObserver(() => this.handleResize());
+    this.resizeObserver.observe(container);
+
+    this.lastTime = performance.now();
+    this.tick();
+  }
+
+  public syncCallbacks(cb: EngineCallbacks): void {
+    this.callbacks = cb;
+  }
+
+  public setScreenState(next: GameScreenState): void {
+    const prev = this.screenState;
+    this.screenState = next;
+    this.paused = next === 'paused' || next === 'pc';
+    if (next !== 'playing') {
+      this.keys.clear();
+      this.holdingE = false;
+      this.touchMove.x = 0;
+      this.touchMove.y = 0;
+      this.cleanProgress = 0;
+      this.callbacks.onCleanProgress(0);
+      if (document.pointerLockElement === this.renderer.domElement) {
+        document.exitPointerLock?.();
+      }
+    }
+    if (prev === 'title' && next === 'playing') {
+      this.playerX = PLAYER_SPAWN.x;
+      this.playerZ = PLAYER_SPAWN.z;
+      this.yaw = PLAYER_SPAWN.yaw;
+      this.pitch = -0.04;
+      this.camera.position.set(this.playerX, EYE_HEIGHT, this.playerZ);
+      this.camera.rotation.set(this.pitch, this.yaw, 0, 'YXZ');
+      this.emitPose(true);
+    }
+    this.updateHeldPreview();
+  }
+
+  public resetPlayerPosition(): void {
+    this.playerX = PLAYER_SPAWN.x;
+    this.playerZ = PLAYER_SPAWN.z;
+    this.yaw = PLAYER_SPAWN.yaw;
+    this.pitch = -0.04;
+    this.heldRot = { x: 0, y: 0, z: 0 };
+    this.updateHeldPreview();
+    this.emitPose(true);
+  }
+
+  public applyExternalState(nextState: GameState): void {
+    this.state = nextState;
+    this.syncWorldFromState();
+  }
+
+  public setTouchMove(dx: number, dy: number): void {
+    this.touchMove.x = Math.max(-1, Math.min(1, dx));
+    this.touchMove.y = Math.max(-1, Math.min(1, dy));
+  }
+
+  public triggerLookDelta(dx: number, dy: number): void {
+    if (this.screenState !== 'playing') return;
+    const sens = 0.0048;
+    this.yaw -= dx * sens;
+    this.pitch = Math.max(-1.25, Math.min(1.15, this.pitch - dy * sens));
+  }
+
+  public triggerInteractDown(): void {
+    if (this.screenState !== 'playing') return;
+    this.holdingE = true;
+    const prompt = this.currentPrompt;
+    if (!prompt) return;
+    if (prompt.holdToClean) {
+      // Progress fills while holding E
+      return;
+    }
+    this.executeInstantInteract(prompt);
+  }
+
+  public triggerInteractUp(): void {
+    this.holdingE = false;
+    if (this.cleanProgress > 0 && this.cleanProgress < 1) {
+      this.cleanProgress = 0;
+      this.callbacks.onCleanProgress(0);
+    }
+  }
+
+  public triggerPickupMove(): void {
+    if (this.screenState !== 'playing') return;
+    const prompt = this.currentPrompt;
+    if (!prompt || prompt.targetType !== 'prop' || !prompt.targetId) return;
+    this.pickupPropToInventory(prompt.targetId);
+  }
+
+  public triggerRotateAxis(axis: 'x' | 'y' | 'z'): void {
+    const slot = this.state.inventory[this.state.activeSlot];
+    if (slot.kind !== 'box' && slot.kind !== 'prop') return;
+    this.heldRot[axis] = (this.heldRot[axis] + Math.PI / 4) % (Math.PI * 2);
+    this.heldPreviewGroup.rotation.set(this.heldRot.x, this.heldRot.y, this.heldRot.z);
+    const deg = Math.round((this.heldRot[axis] * 180) / Math.PI);
+    this.callbacks.onToast({
+      id: nextUid('t'),
+      text: `Paksi ${axis.toUpperCase()}: ${deg}°`,
+      tone: 'info',
+    });
+  }
+
+  public triggerRotateHeld(): void {
+    this.triggerRotateAxis('y');
+  }
+
+  public toggleFlashlight(): void {
+    this.state = {
+      ...this.state,
+      flashlightOn: !this.state.flashlightOn,
+    };
+    this.flashlight.intensity = this.state.flashlightOn ? 9.5 : 0;
+    soundEngine.flashlightClick();
+    this.callbacks.onStateChange(this.state);
+  }
+
+  public selectSlot(slot: 0 | 1 | 2 | 3): void {
+    this.state = {
+      ...this.state,
+      activeSlot: slot,
+    };
+    // Auto-disable flashlight when switching away unless user wants it on
+    this.flashlight.intensity = this.state.flashlightOn && slot === 1 ? 9.5 : this.state.flashlightOn ? 6.5 : 0;
+    this.updateHeldPreview();
+    this.callbacks.onStateChange(this.state);
+  }
+
+  public capturePhoto(): void {
+    if (this.screenState !== 'playing') return;
+    const roomId = getRoomAt(this.playerX, this.playerZ);
+    // Ensure fresh rendered frame right before toDataURL (per Three.js skill!)
+    this.renderer.render(this.scene, this.camera);
+    let dataUrl = '';
+    try {
+      dataUrl = this.renderer.domElement.toDataURL('image/jpeg', 0.68);
+    } catch {
+      dataUrl = '';
+    }
+    const targetRoomId: RoomId = isRoomId(roomId) ? roomId : 'bilik_1';
+    const snapshotAudit = auditRoom(this.state, targetRoomId);
+    const zoneLabel = isRoomId(roomId)
+      ? this.state.rooms[roomId].name
+      : EXTRA_ZONES.find((z) => z.id === roomId)?.label ?? 'Lobi';
+
+    const photo = {
+      id: nextUid('ph'),
+      dataUrl,
+      capturedInRoomId: roomId,
+      capturedAtDay: this.state.day,
+      label: `Foto ${zoneLabel} #${this.state.photos.length + 1}`,
+      snapshotAudit,
+    };
+    this.state = {
+      ...this.state,
+      photos: [photo, ...this.state.photos].slice(0, 12),
+    };
+    soundEngine.cameraShutter();
+    this.callbacks.onFlashShutter();
+    this.callbacks.onToast({
+      id: nextUid('t'),
+      text: `Gambar diambil (${zoneLabel}). Hantar di PC untuk semakan.`,
+      tone: 'good',
+    });
+    this.callbacks.onStateChange(this.state);
+  }
+
+  private initBilik1Textures(maxAniso: number): void {
+    loadBilik1PBRTextures(maxAniso).then((bundle) => {
+      if (this.disposed) {
+        bundle.dispose();
+        return;
+      }
+      this.bilik1PBR = bundle;
+      const z = ROOM_ZONES.bilik_1;
+      const roomW = z.x2 - z.x1; // 5m
+      const roomD = z.z2 - z.z1; // 6m
+      const repeatFloorX = roomW / 2; // 1 repeat = 2 meters
+      const repeatFloorY = roomD / 2;
+
+      if (this.bilik1FloorMat) {
+        if (bundle.floorMap) {
+          bundle.floorMap.repeat.set(repeatFloorX, repeatFloorY);
+          this.bilik1FloorMat.map = bundle.floorMap;
+        }
+        if (bundle.floorNormal) {
+          bundle.floorNormal.repeat.set(repeatFloorX, repeatFloorY);
+          this.bilik1FloorMat.normalMap = bundle.floorNormal;
+          this.bilik1FloorMat.normalScale.set(0.85, 0.85);
+        }
+        if (bundle.floorRough) {
+          bundle.floorRough.repeat.set(repeatFloorX, repeatFloorY);
+          this.bilik1FloorMat.roughnessMap = bundle.floorRough;
+          this.bilik1FloorMat.roughness = 1.0;
+        }
+        this.bilik1FloorMat.needsUpdate = true;
+      }
+
+      if (bundle.wallMap || bundle.wallNormal) {
+        this.bilik1WallMats.forEach(({ mat, w, h }) => {
+          const rx = Math.max(0.25, w / 2);
+          const ry = Math.max(0.25, h / 2);
+          if (bundle.wallMap) {
+            const cMap = bundle.wallMap.clone();
+            cMap.repeat.set(rx, ry);
+            cMap.needsUpdate = true;
+            this.bilik1ClonedTex.push(cMap);
+            mat.map = cMap;
+          }
+          if (bundle.wallNormal) {
+            const cNor = bundle.wallNormal.clone();
+            cNor.repeat.set(rx, ry);
+            cNor.needsUpdate = true;
+            this.bilik1ClonedTex.push(cNor);
+            mat.normalMap = cNor;
+            mat.normalScale.set(0.55, 0.55);
+          }
+          mat.needsUpdate = true;
+        });
+      }
+    });
+  }
+
+  private buildLighting(): void {
+    // Spec: HemisphereLight(0xfff4e6, 0x5a4a3a, 0.6) + DirectionalLight(0xfff1dd, 1.2), castShadow = false
+    const hemi = new THREE.HemisphereLight(0xfff4e6, 0x5a4a3a, 0.6);
+    this.scene.add(hemi);
+
+    const key = new THREE.DirectionalLight(0xfff1dd, 1.2);
+    key.position.set(-6, 12, 8);
+    key.castShadow = false;
+    this.scene.add(key);
+  }
+
+  private buildArchitecture(): void {
+    const H = BUILDING.wallHeight;
+    // Section 11: Lightweight MeshLambertMaterial across all static architecture
+    const baseWallMat = new THREE.MeshLambertMaterial({ color: 0xf2ede4 });
+    const ceilingMat = new THREE.MeshLambertMaterial({ color: 0xf8f4ec, emissive: 0x26211b });
+    const trimMat = new THREE.MeshLambertMaterial({ color: 0x6f4e34 });
+
+    // Global ceiling slab (indoor only!)
+    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(20.6, 24.6), ceilingMat);
+    ceil.rotation.x = Math.PI / 2;
+    ceil.position.set(0, H, 0);
+    this.scene.add(ceil);
+
+    // Zone floors
+    const addFloor = (x1: number, x2: number, z1: number, z2: number, mat: THREE.Material, y = 0) => {
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(x2 - x1, z2 - z1), mat);
+      mesh.rotation.x = -Math.PI / 2;
+      mesh.position.set((x1 + x2) / 2, y, (z1 + z2) / 2);
+      this.scene.add(mesh);
+      return mesh;
+    };
+
+    // Lobi
+    addFloor(-10, 0, -3.6, 12, new THREE.MeshLambertMaterial({
+      map: this.tex.lobbyFloor,
+      color: 0xffffff,
+    }), 0);
+
+    // Laluan Atas & Laluan Bawah
+    const corridorMat = new THREE.MeshLambertMaterial({
+      map: this.tex.corridorFloor,
+      color: 0xffffff,
+    });
+    addFloor(-10, 10, -6, -3.6, corridorMat, 0);
+    addFloor(0, 10, 7.6, 12, corridorMat, 0);
+
+    // Tempat kotak (amber floor matching plan!)
+    addFloor(0, 5, 2.2, 7.6, new THREE.MeshLambertMaterial({
+      map: this.tex.boxZoneFloor,
+      color: 0xffffff,
+    }), 0.004);
+
+    // Bilik air Lobi
+    addFloor(5, 10, 2.2, 5.5, new THREE.MeshLambertMaterial({
+      map: this.tex.bathTile,
+      color: 0xffffff,
+    }), 0.004);
+
+    // Stor
+    addFloor(5, 10, 5.5, 7.6, new THREE.MeshLambertMaterial({
+      map: this.tex.concreteFloor,
+      color: 0xd6d2ca,
+    }), 0.004);
+
+    // Guest rooms (Bilik 1–6) floors + interior bathrooms + room wall tint panels
+    const bathTileSharedMat = new THREE.MeshLambertMaterial({
+      map: this.tex.bathTile,
+      color: 0xffffff,
+    });
+    const invisibleMat = new THREE.MeshBasicMaterial({ visible: false });
+
+    ROOM_IDS.forEach((rid) => {
+      const z = ROOM_ZONES[rid];
+      const roomState = this.state.rooms[rid];
+      const isBilik1 = rid === 'bilik_1';
+
+      let floorMesh: THREE.Mesh;
+      if (isBilik1) {
+        // Bilik 1 upgraded to MeshStandardMaterial; Poly Haven maps loaded asynchronously
+        const b1FloorMat = new THREE.MeshStandardMaterial({
+          color: 0xffffff,
+          roughness: 0.78,
+          metalness: 0.02,
+          map: this.tex.woodFloor,
+        });
+        this.bilik1FloorMat = b1FloorMat;
+        floorMesh = addFloor(z.x1, z.x2, z.z1, z.z2, b1FloorMat, 0);
+      } else {
+        const floorTex =
+          roomState.initialMode === 'active'
+            ? this.tex.woodFloor
+            : roomState.initialMode === 'broken_empty'
+            ? this.tex.concreteFloor
+            : this.tex.woodFloorDirty;
+        floorMesh = addFloor(
+          z.x1,
+          z.x2,
+          z.z1,
+          z.z2,
+          new THREE.MeshLambertMaterial({
+            map: floorTex,
+            color: 0xffffff,
+          }),
+          0
+        );
+      }
+      this.roomFloorMeshes.set(rid, floorMesh);
+
+      // Bathroom tile floor (raised by 0.02 to prevent Z-fighting!)
+      const b = ROOM_BATHROOMS[rid];
+      addFloor(b.x1, b.x2, b.z1, b.z2, bathTileSharedMat, 0.02);
+
+      // Repaintable room wall liner material
+      const sharedWallMat: THREE.MeshLambertMaterial | THREE.MeshStandardMaterial = isBilik1
+        ? new THREE.MeshStandardMaterial({
+            color: new THREE.Color(roomState.wallPaintHex),
+            roughness: 0.92,
+            metalness: 0.0,
+          })
+        : new THREE.MeshLambertMaterial({
+            color: new THREE.Color(roomState.wallPaintHex),
+          });
+      this.roomWallMats.set(rid, sharedWallMat);
+
+      const panelH = H - 0.10;
+      const addPaintPanel = (px: number, pz: number, w: number, rotY: number) => {
+        if (w <= 0.12) return;
+        let mat: THREE.Material = sharedWallMat;
+        if (isBilik1) {
+          // Each Bilik 1 panel gets its own cloned material reference so UV repeat scales to 1 repeat = 2m
+          const pMat = (sharedWallMat as THREE.MeshStandardMaterial).clone();
+          this.bilik1WallMats.push({ mat: pMat, w, h: panelH });
+          mat = pMat;
+        }
+        const panel = new THREE.Mesh(new THREE.PlaneGeometry(w, panelH), mat);
+        panel.position.set(px, 0.10 + panelH / 2, pz);
+        panel.rotation.y = rotY;
+        panel.userData = { targetType: 'wall', roomId: rid, label: `Dinding ${roomState.name}` };
+        this.scene.add(panel);
+        this.interactables.push(panel);
+      };
+
+      // Split North/South wall panels cleanly around any doorway so walls NEVER cover doors (fixes Bilik 5 & 6!)
+      const addHorizontalWallPanels = (wallZ: number, insetZ: number, rotY: number) => {
+        const gaps = DOORS.filter((d) => d.orientation === 'h' && Math.abs(d.z - wallZ) < 0.15)
+          .map((d): [number, number] => [d.x - d.width / 2 - 0.04, d.x + d.width / 2 + 0.04])
+          .filter(([gx1, gx2]) => gx2 > z.x1 + 0.12 && gx1 < z.x2 - 0.12)
+          .sort((a, b) => a[0] - b[0]);
+        let cursor = z.x1 + 0.12;
+        const limit = z.x2 - 0.12;
+        for (const [gx1, gx2] of gaps) {
+          const segEnd = Math.min(gx1, limit);
+          if (segEnd > cursor + 0.08) {
+            addPaintPanel((cursor + segEnd) / 2, wallZ + insetZ, segEnd - cursor, rotY);
+          }
+          cursor = Math.max(cursor, gx2);
+        }
+        if (limit > cursor + 0.08) {
+          addPaintPanel((cursor + limit) / 2, wallZ + insetZ, limit - cursor, rotY);
+        }
+      };
+
+      addHorizontalWallPanels(z.z1, 0.128, 0); // North (splits around Bilik 5 & 6 doorways!)
+      if (isBilik1) {
+        addHorizontalWallPanels(z.z2, -0.128, Math.PI); // South interior wall of Bilik 1 (splits around door)
+      }
+      addPaintPanel(z.x1 + 0.128, (z.z1 + z.z2) / 2, z.z2 - z.z1 - 0.24, Math.PI / 2); // West
+      addPaintPanel(z.x2 - 0.128, (z.z1 + z.z2) / 2, z.z2 - z.z1 - 0.24, -Math.PI / 2); // East
+
+      // Bilik 1 extra architectural finish: skirting boards, door frame architraves & light switch
+      if (isBilik1) {
+        const skirtMat = new THREE.MeshStandardMaterial({ color: 0x6d4c33, roughness: 0.62, metalness: 0.02 });
+        const frameMat = new THREE.MeshStandardMaterial({ color: 0x5d3f29, roughness: 0.58, metalness: 0.02 });
+        const addSkirt = (sx: number, sz: number, cx: number, cz: number) => {
+          const sk = new THREE.Mesh(new RoundedBoxGeometry(sx, 0.12, sz, 2, 0.01), skirtMat);
+          sk.position.set(cx, 0.06, cz);
+          this.scene.add(sk);
+        };
+        // North (bedroom segment), West, South (left & right of door), Bathroom bedroom-facing walls
+        addSkirt(b.x1 - z.x1 - 0.24, 0.032, (z.x1 + b.x1) / 2, z.z1 + 0.132);
+        addSkirt(0.032, z.z2 - z.z1 - 0.26, z.x1 + 0.132, (z.z1 + z.z2) / 2);
+        addSkirt(2.92, 0.032, -8.42, z.z2 - 0.132); // left of Bilik 1 door (-6.95)
+        addSkirt(0.6, 0.032, -5.42, z.z2 - 0.132); // right of Bilik 1 door (-5.75)
+        addSkirt(0.032, z.z2 - b.z2 - 0.26, z.x2 - 0.132, (b.z2 + z.z2) / 2); // east wall below bath
+        addSkirt(0.032, b.z2 - b.z1 - 0.02, b.x1 - 0.125, (b.z1 + b.z2) / 2 + 0.05); // bath west face
+        addSkirt(0.39, 0.032, -5.305, b.z2 + 0.125); // bath south-right face
+
+        // Bathroom doorway overhead transom header (closes open gap above brown frame!)
+        const bathTopH = H - 2.15;
+        const bathLintelMat = (sharedWallMat as THREE.MeshStandardMaterial).clone();
+        this.bilik1WallMats.push({ mat: bathLintelMat, w: b.doorWidth + 0.04, h: bathTopH });
+        const bathLintel = new THREE.Mesh(
+          new THREE.BoxGeometry(b.doorWidth + 0.04, bathTopH, BUILDING.wallThickness),
+          bathLintelMat
+        );
+        bathLintel.position.set(b.doorX, 2.15 + bathTopH / 2, b.z2);
+        this.scene.add(bathLintel);
+
+        // Wrap bedroom-facing bathroom partition walls in Poly Haven beige wall liner
+        const addBathPanel = (px: number, pz: number, w: number, h: number, py: number, rotY: number) => {
+          const pMat = (sharedWallMat as THREE.MeshStandardMaterial).clone();
+          this.bilik1WallMats.push({ mat: pMat, w, h });
+          const panel = new THREE.Mesh(new THREE.PlaneGeometry(w, h), pMat);
+          panel.position.set(px, py, pz);
+          panel.rotation.y = rotY;
+          panel.userData = { targetType: 'wall', roomId: rid, label: `Dinding ${roomState.name}` };
+          this.scene.add(panel);
+          this.interactables.push(panel);
+        };
+        addBathPanel(b.x1 - 0.122, (b.z1 + b.z2) / 2 + 0.061, b.z2 - b.z1 + 0.122, panelH, 0.10 + panelH / 2, -Math.PI / 2); // bath west exterior face
+        addBathPanel(-6.711, b.z2 + 0.122, 0.622, panelH, 0.10 + panelH / 2, 0); // bath south-left strip
+        addBathPanel(-5.305, b.z2 + 0.122, 0.39, panelH, 0.10 + panelH / 2, 0); // bath south-right strip
+        addBathPanel(b.doorX, b.z2 + 0.122, b.doorWidth + 0.04, bathTopH, 2.15 + bathTopH / 2, 0); // above bath door
+
+        // Door frame architrave around Bilik 1 main doorway & bathroom doorway
+        const addArchitrave = (dx: number, dz: number, dw: number, dh = 2.15) => {
+          const jambGeo = new RoundedBoxGeometry(0.085, dh, 0.27, 2, 0.012);
+          const jL = new THREE.Mesh(jambGeo, frameMat);
+          jL.position.set(dx - dw / 2 - 0.02, dh / 2, dz);
+          const jR = new THREE.Mesh(jambGeo, frameMat);
+          jR.position.set(dx + dw / 2 + 0.02, dh / 2, dz);
+          const header = new THREE.Mesh(new RoundedBoxGeometry(dw + 0.19, 0.095, 0.28, 2, 0.012), frameMat);
+          header.position.set(dx, dh + 0.02, dz);
+          this.scene.add(jL, jR, header);
+        };
+        addArchitrave(-6.35, -6.0, 1.15);
+        addArchitrave(b.doorX, b.z2, b.doorWidth);
+
+        // Wall light switch beside Bilik 1 door (inside room, right side of door)
+        const swPlate = new THREE.Mesh(
+          new RoundedBoxGeometry(0.09, 0.09, 0.022, 2, 0.008),
+          new THREE.MeshStandardMaterial({ color: 0xf4f1eb, roughness: 0.42, metalness: 0.05 })
+        );
+        swPlate.position.set(-5.52, 1.28, z.z2 - 0.138);
+        const swRocker = new THREE.Mesh(
+          new RoundedBoxGeometry(0.032, 0.05, 0.016, 2, 0.005),
+          new THREE.MeshStandardMaterial({ color: 0xe2ddd4, roughness: 0.36, metalness: 0.05 })
+        );
+        swRocker.position.set(-5.52, 1.28, z.z2 - 0.152);
+        this.scene.add(swPlate, swRocker);
+      }
+
+      // Ceiling light mount inside each room
+      const lGroup = new THREE.Group();
+      lGroup.position.set((z.x1 + z.x2) / 2 - 0.35, H - 0.01, (z.z1 + z.z2) / 2 + 0.35);
+      this.scene.add(lGroup);
+      this.roomCeilingLightGroup.set(rid, lGroup);
+
+      // Invisible generous raycast box for ceiling light replacement
+      const lHit = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.7, 0.9), invisibleMat);
+      lHit.position.set(lGroup.position.x, H - 0.45, lGroup.position.z);
+      lHit.userData = { targetType: 'light_socket', roomId: rid, label: `Lampu ${roomState.name}` };
+      this.scene.add(lHit);
+      this.interactables.push(lHit);
+
+      // Aircond mount on NORTH wall (shift clear of Bilik 5 & 6 doorways!)
+      const acGroup = new THREE.Group();
+      if (rid === 'bilik_5' || rid === 'bilik_6') {
+        acGroup.position.set(z.x1 + 0.62, 2.38, z.z1 + 0.23);
+        acGroup.scale.set(0.82, 0.92, 0.92);
+      } else {
+        acGroup.position.set(z.x1 + 1.05, 2.38, z.z1 + 0.23);
+      }
+      this.scene.add(acGroup);
+      this.roomAircondGroup.set(rid, acGroup);
+
+      const acHit = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.55, 0.55), invisibleMat);
+      acHit.position.copy(acGroup.position);
+      acHit.userData = { targetType: 'aircond_slot', roomId: rid, label: `Aircond ${roomState.name}` };
+      this.scene.add(acHit);
+      this.interactables.push(acHit);
+    });
+
+    // Subtle green dashed customer path on lobby floor batched into 1 InstancedMesh!
+    const dashTransforms: Array<{ x: number; z: number; angle: number }> = [];
+    for (let i = 0; i < CUSTOMER_PATH_POINTS.length - 1; i++) {
+      const [ax, az] = CUSTOMER_PATH_POINTS[i];
+      const [bx, bz] = CUSTOMER_PATH_POINTS[i + 1];
+      const dist = Math.hypot(bx - ax, bz - az);
+      const angle = Math.atan2(bx - ax, bz - az);
+      const steps = Math.floor(dist / 0.65);
+      for (let s = 0; s < steps; s++) {
+        const t = (s + 0.5) / steps;
+        dashTransforms.push({ x: ax + (bx - ax) * t, z: az + (bz - az) * t, angle });
+      }
+    }
+    if (dashTransforms.length > 0) {
+      const dashGeo = new THREE.BoxGeometry(0.11, 0.01, 0.34);
+      const pathMat = new THREE.MeshBasicMaterial({ color: 0x5c9b31, transparent: true, opacity: 0.72 });
+      const pathInst = new THREE.InstancedMesh(dashGeo, pathMat, dashTransforms.length);
+      dashTransforms.forEach((d, idx) => {
+        this._dummy.position.set(d.x, 0.022, d.z);
+        this._dummy.rotation.set(0, d.angle, 0);
+        this._dummy.scale.setScalar(1);
+        this._dummy.updateMatrix();
+        pathInst.setMatrixAt(idx, this._dummy.matrix);
+      });
+      pathInst.instanceMatrix.needsUpdate = true;
+      pathInst.computeBoundingSphere();
+      this.scene.add(pathInst);
+    }
+
+    // Section 7: Collect static wall & trim geometries to merge into 2 draw calls!
+    const wallGeos: THREE.BufferGeometry[] = [];
+    const trimGeos: THREE.BufferGeometry[] = [];
+    const addBoxGeo = (arr: THREE.BufferGeometry[], w: number, h: number, d: number, cx: number, cy: number, cz: number) => {
+      const g = new THREE.BoxGeometry(w, h, d);
+      g.translate(cx, cy, cz);
+      arr.push(g);
+    };
+
+    WALL_SEGMENTS.forEach((w) => {
+      const sx = w.x2 - w.x1;
+      const sz = w.z2 - w.z1;
+      const cx = (w.x1 + w.x2) / 2;
+      const cz = (w.z1 + w.z2) / 2;
+
+      if (w.kind === 'entrance_glass') {
+        const glass = new THREE.Mesh(
+          new THREE.BoxGeometry(sx, H - 0.5, 0.08),
+          new THREE.MeshLambertMaterial({
+            map: this.tex.frostedGlass,
+            emissive: 0xe0f2fe,
+            emissiveIntensity: 0.42,
+          })
+        );
+        glass.position.set(cx, (H - 0.5) / 2, cz);
+        this.scene.add(glass);
+        // Header lintel above door
+        addBoxGeo(trimGeos, sx, 0.55, w.thickness, cx, H - 0.275, cz);
+        return;
+      }
+
+      addBoxGeo(wallGeos, sx, H, sz, cx, H / 2, cz);
+      // Baseboard trim
+      addBoxGeo(trimGeos, sx + 0.02, 0.11, sz + 0.02, cx, 0.055, cz);
+    });
+
+    // Shared materials for hinged doors
+    const doorWoodMat = new THREE.MeshLambertMaterial({ color: 0x7c5333 });
+    const brassMat = new THREE.MeshLambertMaterial({ color: 0xd4a656 });
+
+    // Overhead transom beams over doorways + hinged wooden doors
+    DOORS.forEach((d) => {
+      const topH = H - 2.15;
+      const w = d.orientation === 'h' ? d.width + 0.08 : BUILDING.wallThickness + 0.04;
+      const dep = d.orientation === 'v' ? d.width + 0.08 : BUILDING.wallThickness + 0.04;
+      addBoxGeo(wallGeos, w, topH, dep, d.x, 2.15 + topH / 2, d.z);
+
+      // Doorway jambs + wooden hinged door (skip sealed glass entrance)
+      if (d.isEntrance) return;
+      const pivot = new THREE.Group();
+      const hingeX = d.orientation === 'h' ? d.x + d.hingeSide * (d.width / 2) : d.x;
+      const hingeZ = d.orientation === 'v' ? d.z + d.hingeSide * (d.width / 2) : d.z;
+      pivot.position.set(hingeX, 0, hingeZ);
+
+      const leafW = d.orientation === 'h' ? d.width - 0.06 : 0.055;
+      const leafD = d.orientation === 'v' ? d.width - 0.06 : 0.055;
+      const leaf = new THREE.Mesh(new THREE.BoxGeometry(leafW, 2.1, leafD), doorWoodMat);
+      const offsetX = d.orientation === 'h' ? -d.hingeSide * (d.width / 2 - 0.03) : 0;
+      const offsetZ = d.orientation === 'v' ? -d.hingeSide * (d.width / 2 - 0.03) : 0;
+      leaf.position.set(offsetX, 1.05, offsetZ);
+      pivot.add(leaf);
+
+      // Brass door handle
+      const handle = new THREE.Mesh(new THREE.SphereGeometry(0.038, 8, 6), brassMat);
+      handle.position.set(
+        d.orientation === 'h' ? -d.hingeSide * (d.width - 0.22) : 0.06,
+        1.02,
+        d.orientation === 'v' ? -d.hingeSide * (d.width - 0.22) : 0.06
+      );
+      pivot.add(handle);
+
+      const hitMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(
+          d.orientation === 'h' ? d.width : 0.22,
+          2.1,
+          d.orientation === 'v' ? d.width : 0.22
+        ),
+        invisibleMat
+      );
+      hitMesh.position.set(offsetX, 1.05, offsetZ);
+      hitMesh.userData = { targetType: 'door', targetId: d.id, label: d.label ? `Pintu ${d.label}` : 'Pintu' };
+      pivot.add(hitMesh);
+      this.interactables.push(hitMesh);
+
+      const openAngle = d.swingDir * (Math.PI / 2 - 0.14);
+      const isOpen = d.startOpen ?? true;
+      pivot.rotation.y = isOpen ? openAngle : 0;
+      this.scene.add(pivot);
+      this.doors.push({
+        def: d,
+        pivot,
+        open: isOpen,
+        currentAngle: pivot.rotation.y,
+        targetAngle: pivot.rotation.y,
+        hitMesh,
+      });
+
+      // Doorway signage plaque above every room/zone door
+      if (d.label) {
+        const isActiveRoom = d.roomId === 'bilik_1';
+        const isKotak = d.roomId === 'tempat_kotak';
+        const tex = createSignTexture(
+          d.label.toUpperCase(),
+          isActiveRoom ? 'AKTIF' : isKotak ? 'BARANG ONLINE' : '',
+          isActiveRoom ? '#14532d' : isKotak ? '#78350f' : '#1f2937',
+          '#f8fafc',
+          isActiveRoom ? '#34d399' : isKotak ? '#f59e0b' : '#94a3b8'
+        );
+        const sign = new THREE.Mesh(
+          new THREE.PlaneGeometry(0.95, 0.34),
+          new THREE.MeshBasicMaterial({ map: tex })
+        );
+        const signSide = d.roomId === 'bilik_5' || d.roomId === 'bilik_6' ? -0.14 : 0.14;
+        if (d.orientation === 'h') {
+          sign.position.set(d.x, 2.48, d.z + signSide);
+          if (signSide < 0) sign.rotation.y = Math.PI;
+        } else {
+          sign.position.set(d.x - 0.14, 2.48, d.z);
+          sign.rotation.y = -Math.PI / 2;
+        }
+        this.scene.add(sign);
+      }
+    });
+
+    // Overhead archway beam above Lobby -> Upper Laluan opening
+    addBoxGeo(trimGeos, 2.68, H - 2.75, BUILDING.wallThickness + 0.04, -2.8, 2.75 + (H - 2.75) / 2, -3.6);
+
+    // Finalize merged static walls & trim meshes
+    if (wallGeos.length > 0) {
+      const mergedWalls = mergeGeometries(wallGeos, false);
+      wallGeos.forEach((g) => g.dispose());
+      if (mergedWalls) {
+        this.scene.add(new THREE.Mesh(mergedWalls, baseWallMat));
+      }
+    }
+    if (trimGeos.length > 0) {
+      const mergedTrim = mergeGeometries(trimGeos, false);
+      trimGeos.forEach((g) => g.dispose());
+      if (mergedTrim) {
+        this.scene.add(new THREE.Mesh(mergedTrim, trimMat));
+      }
+    }
+
+    // Overhead ceiling lamps in Lobby & corridors (emissive + warm halo sprites!)
+    [
+      [-5.2, 3.0],
+      [-2.2, 8.8],
+      [-6.8, -4.8],
+      [2.2, -4.8],
+      [2.5, 4.9],
+      [4.5, 9.8],
+    ].forEach(([lx, lz]) => {
+      const fixture = buildCeilingLight(true, false, this.tex.lampGlow);
+      fixture.position.set(lx, H - 0.01, lz);
+      this.scene.add(fixture);
+    });
+
+    // Static Lobby Furniture matching exact blueprint positions!
+    const counter = buildReceptionCounter(this.tex);
+    counter.group.position.set(-7.0, 0, 0.1);
+    this.scene.add(counter.group);
+    this.pcHitMesh = counter.pcHitMesh;
+    this.interactables.push(counter.pcHitMesh);
+
+    const counterSign = new THREE.Mesh(
+      new THREE.PlaneGeometry(1.85, 0.56),
+      new THREE.MeshBasicMaterial({
+        map: createSignTexture('KAUNTER', 'TEKAN E DI PC', '#3b2416', '#fef3c7', '#d4a656'),
+      })
+    );
+    counterSign.position.set(-7.0, 2.38, -0.2);
+    this.scene.add(counterSign);
+    // Brass ceiling suspension rods & slim back plate so sign is physically anchored
+    const signBack = new THREE.Mesh(
+      new THREE.BoxGeometry(1.9, 0.6, 0.04),
+      new THREE.MeshLambertMaterial({ color: 0x2b190e })
+    );
+    signBack.position.set(-7.0, 2.38, -0.225);
+    this.scene.add(signBack);
+    [-0.72, 0.72].forEach((rx) => {
+      const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, H - 2.66, 6), brassMat);
+      rod.position.set(-7.0 + rx, 2.66 + (H - 2.66) / 2, -0.225);
+      this.scene.add(rod);
+    });
+
+    // Left lobby wall warm boutique framed painting so the arrival vista feels cozy & complete
+    const lobbyLeftArt = buildPropModel(
+      {
+        id: 'lobby_art_west_b1',
+        kind: 'painting',
+        label: 'Lukisan Lobi Barat',
+        roomId: 'lobi',
+        x: 0,
+        y: 0,
+        z: 0,
+        rotY: 0,
+        broken: false,
+        dirty: false,
+        qualityPoints: 0,
+        movable: false,
+        removable: false,
+      },
+      this.tex
+    );
+    lobbyLeftArt.scale.set(1.5, 1.35, 1);
+    lobbyLeftArt.position.set(-9.86, 1.72, 2.4);
+    lobbyLeftArt.rotation.y = Math.PI / 2;
+    this.scene.add(lobbyLeftArt);
+
+    // Subtle woven rug under lobby sofa & coffee table
+    const lobbyRug = new THREE.Mesh(
+      new THREE.BoxGeometry(3.8, 0.018, 3.6),
+      new THREE.MeshLambertMaterial({ color: 0xcabca5 })
+    );
+    lobbyRug.position.set(-3.15, 0.012, 7.15);
+    this.scene.add(lobbyRug);
+
+    const sofa = buildSofa(this.tex.blobShadow);
+    sofa.position.set(-3.15, 0, 6.15);
+    this.scene.add(sofa);
+
+    const coffeeTable = buildCoffeeTable(this.tex.blobShadow);
+    coffeeTable.position.set(-3.15, 0, 8.15);
+    this.scene.add(coffeeTable);
+
+    const arm1 = buildArmchair(this.tex.blobShadow);
+    arm1.position.set(-1.65, 0, 2.75);
+    arm1.rotation.y = -Math.PI / 2;
+    this.scene.add(arm1);
+
+    const arm2 = buildArmchair(this.tex.blobShadow);
+    arm2.position.set(-1.65, 0, 4.55);
+    arm2.rotation.y = -Math.PI / 2;
+    this.scene.add(arm2);
+
+    const lobbyPlant1 = buildPlant(1.1, this.tex.blobShadow);
+    lobbyPlant1.position.set(-9.0, 0, -2.7);
+    this.scene.add(lobbyPlant1);
+
+    const lobbyPlant2 = buildPlant(1.0, this.tex.blobShadow);
+    lobbyPlant2.position.set(-0.9, 0, 8.45);
+    this.scene.add(lobbyPlant2);
+
+    // Wall painting on east wall of lobby (red thin rectangle on blueprint!)
+    const lobbyArt = buildPropModel(
+      {
+        id: 'lobby_art_b1',
+        kind: 'painting',
+        label: 'Lukisan Lobi',
+        roomId: 'lobi',
+        x: 0,
+        y: 0,
+        z: 0,
+        rotY: 0,
+        broken: false,
+        dirty: false,
+        qualityPoints: 0,
+        movable: false,
+        removable: false,
+      },
+      this.tex
+    );
+    lobbyArt.scale.set(1.6, 1.45, 1);
+    lobbyArt.position.set(-0.14, 1.65, 1.6);
+    lobbyArt.rotation.y = -Math.PI / 2;
+    this.scene.add(lobbyArt);
+
+    // Bilik air Lobi static fixtures
+    const lwcSink = buildPropModel(
+      { id: 'lwc_sink', kind: 'sink', label: 'Sinki', roomId: 'bilik_air_lobi', x: 0, y: 0, z: 0, rotY: 0, broken: false, dirty: false, qualityPoints: 0, movable: false, removable: false },
+      this.tex
+    );
+    lwcSink.position.set(7.4, 0, 2.55);
+    this.scene.add(lwcSink);
+    const lwcMirror = buildPropModel(
+      { id: 'lwc_mirror', kind: 'mirror', label: 'Cermin', roomId: 'bilik_air_lobi', x: 0, y: 0, z: 0, rotY: 0, broken: false, dirty: false, qualityPoints: 0, movable: false, removable: false },
+      this.tex
+    );
+    lwcMirror.position.set(7.4, 1.42, 2.34);
+    this.scene.add(lwcMirror);
+    const lwcToilet = buildPropModel(
+      { id: 'lwc_toilet', kind: 'toilet', label: 'Tandas', roomId: 'bilik_air_lobi', x: 0, y: 0, z: 0, rotY: 0, broken: false, dirty: false, qualityPoints: 0, movable: false, removable: false },
+      this.tex
+    );
+    lwcToilet.position.set(9.1, 0, 2.75);
+    this.scene.add(lwcToilet);
+
+    // Stor shelf + Trash Bin (for disposing broken picked-up items!)
+    const storShelf = buildPropModel(
+      { id: 'stor_shelf', kind: 'shelf', label: 'Rak Stor', roomId: 'stor', x: 0, y: 0, z: 0, rotY: 0, broken: false, dirty: false, qualityPoints: 0, movable: false, removable: false },
+      this.tex
+    );
+    storShelf.position.set(6.0, 0, 6.0);
+    this.scene.add(storShelf);
+
+    const bin = buildTrashBin(this.tex.blobShadow);
+    bin.position.set(TRASH_BIN_POS.x, 0, TRASH_BIN_POS.z);
+    this.scene.add(bin);
+    this.trashHitMesh = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.45, 0.45, 1.1, 8),
+      invisibleMat
+    );
+    this.trashHitMesh.position.set(TRASH_BIN_POS.x, 0.55, TRASH_BIN_POS.z);
+    this.trashHitMesh.userData = { targetType: 'trash_bin', label: 'Tong Sampah (Buang Barang)' };
+    this.scene.add(this.trashHitMesh);
+    this.interactables.push(this.trashHitMesh);
+
+    // Place wall sign inside Tempat kotak
+    const kotakWallSign = new THREE.Mesh(
+      new THREE.PlaneGeometry(2.1, 0.65),
+      new THREE.MeshBasicMaterial({
+        map: createSignTexture('TEMPAT KOTAK', 'BELIAN ONLINE MUNCUL DI SINI', '#78350f', '#fef3c7', '#f59e0b'),
+      })
+    );
+    kotakWallSign.position.set(2.5, 2.0, 2.34);
+    this.scene.add(kotakWallSign);
+  }
+
+  private syncWorldFromState(): void {
+    // 1. Update room wall colors, aircond units, emissive ceiling lights & warm/dim status tinting
+    const dimTint = new THREE.Color(0x888f99);
+    ROOM_IDS.forEach((rid) => {
+      const r = this.state.rooms[rid];
+      const lightWorking = r.hasCeilingBulb && !r.lightBroken;
+
+      const wallMat = this.roomWallMats.get(rid);
+      if (wallMat) {
+        wallMat.color.set(r.wallPaintHex);
+        if (!lightWorking) {
+          wallMat.color.multiply(dimTint);
+        }
+        if (rid === 'bilik_1') {
+          this.bilik1WallMats.forEach(({ mat }) => {
+            mat.color.copy(wallMat.color);
+          });
+        }
+      }
+
+      const acGroup = this.roomAircondGroup.get(rid);
+      if (acGroup) {
+        while (acGroup.children.length > 0) acGroup.remove(acGroup.children[0]);
+        acGroup.add(buildAircond(r.hasAircond && r.aircondWorking));
+      }
+
+      const lGroup = this.roomCeilingLightGroup.get(rid);
+      if (lGroup) {
+        while (lGroup.children.length > 0) lGroup.remove(lGroup.children[0]);
+        lGroup.add(buildCeilingLight(r.hasCeilingBulb, r.lightBroken, this.tex.lampGlow));
+      }
+
+      const fm = this.roomFloorMeshes.get(rid);
+      if (fm && fm.material instanceof THREE.MeshStandardMaterial && rid === 'bilik_1') {
+        fm.material.color.setHex(lightWorking ? 0xffffff : 0x7d848c);
+      } else if (fm && fm.material instanceof THREE.MeshLambertMaterial) {
+        const wantMap =
+          r.status === 'aktif' || r.floorClean
+            ? r.initialMode === 'broken_empty' && !r.wallPaintedClean
+              ? this.tex.concreteFloor
+              : this.tex.woodFloor
+            : r.initialMode === 'broken_empty'
+            ? this.tex.concreteFloor
+            : this.tex.woodFloorDirty;
+        if (fm.material.map !== wantMap) {
+          fm.material.map = wantMap;
+          fm.material.needsUpdate = true;
+        }
+        fm.material.color.setHex(lightWorking ? 0xffffff : 0x7d848c);
+      }
+    });
+
+    // 2. Rebuild dynamic props cleanly
+    this.propMeshes.forEach((obj) => {
+      const idx = this.interactables.indexOf(obj);
+      if (idx !== -1) this.interactables.splice(idx, 1);
+    });
+    while (this.propsGroup.children.length > 0) this.propsGroup.remove(this.propsGroup.children[0]);
+    this.propMeshes.clear();
+    this.dynamicObstacles = [];
+
+    this.state.props.forEach((prop) => {
+      const model = buildPropModel(prop, this.tex);
+      model.position.set(prop.x, prop.y, prop.z);
+      model.rotation.set(prop.rotX ?? 0, prop.rotY, prop.rotZ ?? 0);
+      this.propsGroup.add(model);
+
+      // Generous raycast proxy box attached to interactables
+      const hitSize = prop.kind.startsWith('bed_')
+        ? [1.55, 0.85, 2.0]
+        : prop.kind === 'wardrobe'
+        ? [1.2, 1.9, 0.65]
+        : prop.kind === 'mirror'
+        ? [0.85, 1.0, 0.35]
+        : [0.85, 0.9, 0.85];
+      const hit = new THREE.Mesh(
+        new THREE.BoxGeometry(hitSize[0], hitSize[1], hitSize[2]),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      hit.position.set(prop.x, prop.y + (prop.kind === 'mirror' || prop.kind === 'painting' ? 0 : hitSize[1] / 2), prop.z);
+      hit.rotation.y = prop.rotY;
+      hit.userData = {
+        targetType: 'prop',
+        targetId: prop.id,
+        roomId: prop.roomId,
+        label: prop.label,
+        broken: prop.broken,
+        movable: prop.movable,
+        removable: prop.removable,
+        kind: prop.kind,
+      };
+      this.propsGroup.add(hit);
+      this.interactables.push(hit);
+      this.propMeshes.set(prop.id, hit);
+
+      if (prop.kind === 'bed_queen' || prop.kind === 'bed_single' || prop.kind === 'wardrobe') {
+        const hw = prop.kind === 'bed_queen' ? 0.78 : 0.52;
+        const hd = prop.kind === 'wardrobe' ? 0.28 : 0.95;
+        this.dynamicObstacles.push({
+          id: prop.id,
+          x1: prop.x - hw,
+          x2: prop.x + hw,
+          z1: prop.z - hd,
+          z2: prop.z + hd,
+        });
+      }
+    });
+
+    // 3. Rebuild Mess Spots
+    this.messMeshes.forEach((obj) => {
+      const idx = this.interactables.indexOf(obj);
+      if (idx !== -1) this.interactables.splice(idx, 1);
+    });
+    while (this.messGroup.children.length > 0) this.messGroup.remove(this.messGroup.children[0]);
+    this.messMeshes.clear();
+
+    this.state.messSpots.forEach((mess) => {
+      const isBedMess = mess.type === 'unmade_bed' || mess.type === 'dirty_sheet';
+      const mesh = isBedMess
+        ? new THREE.Mesh(
+            new THREE.PlaneGeometry(1.1, 1.3),
+            new THREE.MeshBasicMaterial({
+              map: this.tex.dirtDecal,
+              transparent: true,
+              opacity: mess.type === 'dirty_sheet' ? 0.8 : 0.45,
+              depthWrite: false,
+            })
+          )
+        : new THREE.Mesh(
+            new THREE.PlaneGeometry(1.15, 1.15),
+            new THREE.MeshBasicMaterial({
+              map: this.tex.dirtDecal,
+              transparent: true,
+              opacity: 0.9,
+              depthWrite: false,
+            })
+          );
+      mesh.rotation.x = -Math.PI / 2;
+      mesh.position.set(mess.x, isBedMess ? 0.58 : 0.032, mess.z);
+      this.messGroup.add(mesh);
+
+      const hit = new THREE.Mesh(
+        new THREE.BoxGeometry(1.1, isBedMess ? 0.6 : 0.45, 1.1),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      hit.position.set(mess.x, isBedMess ? 0.6 : 0.25, mess.z);
+      hit.userData = { targetType: 'mess', targetId: mess.id, roomId: mess.roomId, label: mess.label };
+      this.messGroup.add(hit);
+      this.interactables.push(hit);
+      this.messMeshes.set(mess.id, hit);
+    });
+
+    // 4. Rebuild Delivery Boxes in Tempat kotak
+    this.boxMeshes.forEach((obj) => {
+      const idx = this.interactables.indexOf(obj);
+      if (idx !== -1) this.interactables.splice(idx, 1);
+    });
+    while (this.boxesGroup.children.length > 0) this.boxesGroup.remove(this.boxesGroup.children[0]);
+    this.boxMeshes.clear();
+
+    this.state.deliveryBoxes.forEach((box) => {
+      const model = buildDeliveryBox(box, this.tex);
+      model.position.set(box.x, 0, box.z);
+      model.rotation.y = box.rotY;
+      this.boxesGroup.add(model);
+
+      const hit = new THREE.Mesh(
+        new THREE.BoxGeometry(0.95, 0.85, 0.95),
+        new THREE.MeshBasicMaterial({ visible: false })
+      );
+      hit.position.set(box.x, 0.42, box.z);
+      hit.userData = { targetType: 'box', targetId: box.id, label: `Kotak: ${box.label}` };
+      this.boxesGroup.add(hit);
+      this.interactables.push(hit);
+      this.boxMeshes.set(box.id, hit);
+    });
+
+    // Update flashlight intensity & held-object 3D preview
+    this.flashlight.intensity = this.state.flashlightOn ? 9.5 : 0;
+    this.updateHeldPreview();
+  }
+
+  private updateHeldPreview(): void {
+    const slot = this.state.inventory[this.state.activeSlot];
+    const shouldShow =
+      this.screenState === 'playing' && (slot.kind === 'box' || slot.kind === 'prop');
+    if (!shouldShow) {
+      this.heldPreviewGroup.visible = false;
+      this.heldPreviewKey = '';
+      while (this.heldPreviewGroup.children.length > 0) {
+        this.heldPreviewGroup.remove(this.heldPreviewGroup.children[0]);
+      }
+      return;
+    }
+
+    const key = `${slot.kind}|${slot.refId ?? slot.label}`;
+    if (key !== this.heldPreviewKey) {
+      this.heldPreviewKey = key;
+      while (this.heldPreviewGroup.children.length > 0) {
+        this.heldPreviewGroup.remove(this.heldPreviewGroup.children[0]);
+      }
+      let model: THREE.Object3D | null = null;
+      if (slot.kind === 'box' && slot.boxData) {
+        model = buildDeliveryBox(slot.boxData, this.tex);
+      } else if (slot.kind === 'prop' && slot.propData) {
+        model = buildPropModel(slot.propData, this.tex);
+      }
+      if (model) {
+        const box = new THREE.Box3().setFromObject(model);
+        const size = new THREE.Vector3();
+        const center = new THREE.Vector3();
+        box.getSize(size);
+        box.getCenter(center);
+        const maxDim = Math.max(0.25, size.x, size.y, size.z);
+        const scale = 0.38 / maxDim;
+        model.position.set(-center.x * scale, -center.y * scale, -center.z * scale);
+        model.scale.setScalar(scale);
+        this.heldPreviewGroup.add(model);
+      }
+    }
+    this.heldPreviewGroup.rotation.set(this.heldRot.x, this.heldRot.y, this.heldRot.z);
+    this.heldPreviewGroup.visible = true;
+  }
+
+  private spawnBurst(x: number, y: number, z: number, count = 10): void {
+    let spawned = 0;
+    for (let i = 0; i < this.particleData.length && spawned < count; i++) {
+      const p = this.particleData[i];
+      if (!p.active) {
+        p.active = true;
+        p.x = x;
+        p.y = y;
+        p.z = z;
+        const a = Math.random() * Math.PI * 2;
+        const spd = 1.1 + Math.random() * 1.9;
+        p.vx = Math.cos(a) * spd;
+        p.vy = 1.4 + Math.random() * 1.8;
+        p.vz = Math.sin(a) * spd;
+        p.life = 0;
+        p.maxLife = 0.45 + Math.random() * 0.25;
+        spawned++;
+      }
+    }
+  }
+
+  private findEmptySlot(): (2 | 3) | null {
+    if (this.state.inventory[2].kind === 'empty') return 2;
+    if (this.state.inventory[3].kind === 'empty') return 3;
+    return null;
+  }
+
+  private pickupBoxToInventory(boxId: string): void {
+    const emptySlot = this.findEmptySlot();
+    if (emptySlot === null) {
+      soundEngine.error();
+      this.callbacks.onToast({ id: nextUid('t'), text: 'Slot 3 & 4 penuh. Letakkan kotak dahulu.', tone: 'warn' });
+      return;
+    }
+    const idx = this.state.deliveryBoxes.findIndex((b) => b.id === boxId);
+    if (idx === -1) return;
+    const [box] = this.state.deliveryBoxes.splice(idx, 1);
+    const inv = [...this.state.inventory] as GameState['inventory'];
+    inv[emptySlot] = { index: emptySlot, kind: 'box', label: box.label, refId: box.id, boxData: box };
+    this.state = { ...this.state, inventory: inv, activeSlot: emptySlot };
+    soundEngine.boxPickup();
+    this.syncWorldFromState();
+    this.callbacks.onToast({ id: nextUid('t'), text: `Angkat kotak: ${box.label}. Bawa ke bilik & tekan E untuk letak.`, tone: 'info' });
+    this.callbacks.onStateChange(this.state);
+  }
+
+  private pickupPropToInventory(propId: string): void {
+    const emptySlot = this.findEmptySlot();
+    if (emptySlot === null) {
+      soundEngine.error();
+      this.callbacks.onToast({ id: nextUid('t'), text: 'Slot 3 & 4 penuh.', tone: 'warn' });
+      return;
+    }
+    const idx = this.state.props.findIndex((p) => p.id === propId);
+    if (idx === -1) return;
+    const prop = this.state.props[idx];
+    if (!prop.movable && !prop.removable) return;
+    const nextProps = [...this.state.props];
+    nextProps.splice(idx, 1);
+
+    const nextRooms = { ...this.state.rooms };
+    if (isRoomId(prop.roomId) && prop.kind === 'mirror') {
+      nextRooms[prop.roomId] = { ...nextRooms[prop.roomId], hasMirror: false, mirrorBroken: false };
+    }
+    const inv = [...this.state.inventory] as GameState['inventory'];
+    inv[emptySlot] = { index: emptySlot, kind: 'prop', label: prop.label, refId: prop.id, propData: prop };
+    this.state = { ...this.state, props: nextProps, rooms: nextRooms, inventory: inv, activeSlot: emptySlot };
+    if (isRoomId(prop.roomId)) syncRoomStatus(this.state, prop.roomId);
+    soundEngine.boxPickup();
+    this.syncWorldFromState();
+    this.callbacks.onToast({
+      id: nextUid('t'),
+      text: prop.broken
+        ? `Diambil: ${prop.label}. Buang ke Tong Sampah di Stor atau letak semula.`
+        : `Alih: ${prop.label}. Tekan E untuk letak (R untuk pusing).`,
+      tone: 'info',
+    });
+    this.callbacks.onStateChange(this.state);
+  }
+
+  private placeHeldItem(prompt: InteractionPrompt): void {
+    const slot = this.state.inventory[this.state.activeSlot];
+    if (slot.kind !== 'box' && slot.kind !== 'prop') return;
+
+    const currentZone = getRoomAt(this.playerX, this.playerZ);
+
+    // Throwing broken/unwanted item into Trash Bin in Stor
+    if (prompt.targetType === 'trash_bin') {
+      const inv = [...this.state.inventory] as GameState['inventory'];
+      inv[slot.index] = { index: slot.index, kind: 'empty', label: 'Kosong' };
+      this.state = { ...this.state, inventory: inv, activeSlot: 0 };
+      soundEngine.boxPlace();
+      this.spawnBurst(TRASH_BIN_POS.x, 0.8, TRASH_BIN_POS.z, 10);
+      this.callbacks.onToast({ id: nextUid('t'), text: `${slot.label} dibuang ke tong sampah.`, tone: 'good' });
+      this.callbacks.onStateChange(this.state);
+      return;
+    }
+
+    // Special consumable installs when holding a box!
+    if (slot.kind === 'box' && slot.boxData) {
+      const box: DeliveryBox = slot.boxData;
+      // 1) Wall paint
+      if (box.kind === 'wall_paint' && isRoomId(currentZone)) {
+        const hex = box.paintColor ?? '#dce8df';
+        const nextRooms = { ...this.state.rooms };
+        nextRooms[currentZone] = {
+          ...nextRooms[currentZone],
+          wallPaintHex: hex,
+          wallPaintName: getPaintName(hex),
+          wallPaintedClean: true,
+        };
+        const inv = [...this.state.inventory] as GameState['inventory'];
+        inv[slot.index] = { index: slot.index, kind: 'empty', label: 'Kosong' };
+        this.state = { ...this.state, rooms: nextRooms, inventory: inv, activeSlot: 0 };
+        syncRoomStatus(this.state, currentZone);
+        soundEngine.cleanDone();
+        this.spawnBurst(this.playerX, 1.5, this.playerZ, 12);
+        this.syncWorldFromState();
+        this.callbacks.onToast({ id: nextUid('t'), text: `Dinding ${nextRooms[currentZone].name} dicat baharu!`, tone: 'good' });
+        this.callbacks.onStateChange(this.state);
+        return;
+      }
+
+      // 2) Lightbulb / Ceiling light
+      if ((box.kind === 'lightbulb' || box.kind === 'ceiling_light') && isRoomId(currentZone)) {
+        const nextRooms = { ...this.state.rooms };
+        nextRooms[currentZone] = { ...nextRooms[currentZone], hasCeilingBulb: true, lightBroken: false };
+        const inv = [...this.state.inventory] as GameState['inventory'];
+        inv[slot.index] = { index: slot.index, kind: 'empty', label: 'Kosong' };
+        this.state = { ...this.state, rooms: nextRooms, inventory: inv, activeSlot: 0 };
+        syncRoomStatus(this.state, currentZone);
+        soundEngine.cleanDone();
+        this.syncWorldFromState();
+        this.callbacks.onToast({ id: nextUid('t'), text: `Lampu ${nextRooms[currentZone].name} kini menyala terang!`, tone: 'good' });
+        this.callbacks.onStateChange(this.state);
+        return;
+      }
+
+      // 3) Aircond replacement
+      if (box.kind === 'aircond' && isRoomId(currentZone)) {
+        const nextRooms = { ...this.state.rooms };
+        nextRooms[currentZone] = { ...nextRooms[currentZone], hasAircond: true, aircondWorking: true };
+        const inv = [...this.state.inventory] as GameState['inventory'];
+        inv[slot.index] = { index: slot.index, kind: 'empty', label: 'Kosong' };
+        this.state = { ...this.state, rooms: nextRooms, inventory: inv, activeSlot: 0 };
+        syncRoomStatus(this.state, currentZone);
+        soundEngine.cleanDone();
+        this.syncWorldFromState();
+        this.callbacks.onToast({ id: nextUid('t'), text: `Aircond ${nextRooms[currentZone].name} aktif!`, tone: 'good' });
+        this.callbacks.onStateChange(this.state);
+        return;
+      }
+
+      // 4) Mirror replacement
+      if ((box.kind === 'mirror_replace' || box.kind === 'mirror') && isRoomId(currentZone)) {
+        const bath = ROOM_BATHROOMS[currentZone];
+        const nextRooms = { ...this.state.rooms };
+        nextRooms[currentZone] = { ...nextRooms[currentZone], hasMirror: true, mirrorBroken: false };
+        const filteredProps = this.state.props.filter((p) => !(p.roomId === currentZone && p.kind === 'mirror'));
+        filteredProps.push({
+          id: nextUid('p'),
+          kind: 'mirror',
+          label: 'Cermin Baharu',
+          roomId: currentZone,
+          x: bath.x2 - 0.15,
+          y: 1.42,
+          z: bath.z1 + 1.45,
+          rotY: -Math.PI / 2,
+          broken: false,
+          dirty: false,
+          qualityPoints: box.qualityPoints,
+          inBathroom: true,
+          fixedAnchor: 'mirror',
+          movable: false,
+          removable: false,
+        });
+        const inv = [...this.state.inventory] as GameState['inventory'];
+        inv[slot.index] = { index: slot.index, kind: 'empty', label: 'Kosong' };
+        this.state = { ...this.state, rooms: nextRooms, props: filteredProps, inventory: inv, activeSlot: 0 };
+        syncRoomStatus(this.state, currentZone);
+        soundEngine.boxPlace();
+        this.syncWorldFromState();
+        this.callbacks.onToast({ id: nextUid('t'), text: `Cermin ${nextRooms[currentZone].name} diganti baharu!`, tone: 'good' });
+        this.callbacks.onStateChange(this.state);
+        return;
+      }
+
+      // General unboxing on floor right in front of player!
+      this.raycaster.setFromCamera(_centerNdc, this.camera);
+      let px = this.playerX - Math.sin(this.yaw) * 1.5;
+      let pz = this.playerZ - Math.cos(this.yaw) * 1.5;
+      if (this.raycaster.ray.intersectPlane(_groundPlane, _hitPoint)) {
+        const dist = Math.hypot(_hitPoint.x - this.playerX, _hitPoint.z - this.playerZ);
+        if (dist > 0.6 && dist < 3.6) {
+          px = _hitPoint.x;
+          pz = _hitPoint.z;
+        }
+      }
+      const targetZone = getRoomAt(px, pz);
+      const isBathroomItem = box.kind === 'sink' || box.kind === 'toilet' || box.kind === 'shower';
+      const newProp: PlacedProp = {
+        id: nextUid('p'),
+        kind: box.kind,
+        label: box.label,
+        roomId: targetZone,
+        x: px,
+        y: box.kind === 'painting' ? 1.65 : 0,
+        z: pz,
+        rotX: this.heldRot.x,
+        rotY: this.heldRot.y,
+        rotZ: this.heldRot.z,
+        broken: false,
+        dirty: false,
+        qualityPoints: box.qualityPoints,
+        bedCapacity: box.bedCapacity,
+        bedSizeLabel: box.bedSizeLabel,
+        inBathroom: isBathroomItem,
+        movable: true,
+        removable: true,
+      };
+      this.heldRot = { x: 0, y: 0, z: 0 };
+      const inv = [...this.state.inventory] as GameState['inventory'];
+      inv[slot.index] = { index: slot.index, kind: 'empty', label: 'Kosong' };
+      this.state = {
+        ...this.state,
+        props: [...this.state.props, newProp],
+        inventory: inv,
+        activeSlot: 0,
+      };
+      if (isRoomId(targetZone)) syncRoomStatus(this.state, targetZone);
+      soundEngine.boxPlace();
+      this.spawnBurst(px, 0.5, pz, 12);
+      this.syncWorldFromState();
+      this.callbacks.onToast({ id: nextUid('t'), text: `${box.label} diletakkan!`, tone: 'good' });
+      this.callbacks.onStateChange(this.state);
+      return;
+    }
+
+    // Re-placing a moved furniture prop
+    if (slot.kind === 'prop' && slot.propData) {
+      const px = this.playerX - Math.sin(this.yaw) * 1.4;
+      const pz = this.playerZ - Math.cos(this.yaw) * 1.4;
+      const targetZone = getRoomAt(px, pz);
+      const moved: PlacedProp = {
+        ...slot.propData,
+        roomId: targetZone,
+        x: px,
+        z: pz,
+        rotX: this.heldRot.x,
+        rotY: this.heldRot.y,
+        rotZ: this.heldRot.z,
+      };
+      this.heldRot = { x: 0, y: 0, z: 0 };
+      const inv = [...this.state.inventory] as GameState['inventory'];
+      inv[slot.index] = { index: slot.index, kind: 'empty', label: 'Kosong' };
+      this.state = {
+        ...this.state,
+        props: [...this.state.props, moved],
+        inventory: inv,
+        activeSlot: 0,
+      };
+      if (isRoomId(targetZone)) syncRoomStatus(this.state, targetZone);
+      soundEngine.boxPlace();
+      this.syncWorldFromState();
+      this.callbacks.onToast({ id: nextUid('t'), text: `${moved.label} dialihkan.`, tone: 'info' });
+      this.callbacks.onStateChange(this.state);
+    }
+  }
+
+  private executeInstantInteract(prompt: InteractionPrompt): void {
+    const activeSlotObj = this.state.inventory[this.state.activeSlot];
+    const holdingSomething = activeSlotObj.kind === 'box' || activeSlotObj.kind === 'prop';
+
+    if (prompt.targetType === 'pc') {
+      soundEngine.pcChime();
+      this.callbacks.onOpenPC();
+      return;
+    }
+    if (prompt.targetType === 'door' && prompt.targetId) {
+      const door = this.doors.find((d) => d.def.id === prompt.targetId);
+      if (door) {
+        door.open = !door.open;
+        door.targetAngle = door.open ? door.def.swingDir * (Math.PI / 2 - 0.14) : 0;
+        soundEngine.boxPickup();
+      }
+      return;
+    }
+    if (prompt.targetType === 'box' && prompt.targetId) {
+      this.pickupBoxToInventory(prompt.targetId);
+      return;
+    }
+    if (holdingSomething) {
+      this.placeHeldItem(prompt);
+      return;
+    }
+    if (prompt.targetType === 'prop' && prompt.targetId) {
+      const prop = this.state.props.find((p) => p.id === prompt.targetId);
+      if (prop && prop.broken) {
+        if (prop.kind === 'mirror') {
+          soundEngine.error();
+          this.callbacks.onToast({
+            id: nextUid('t'),
+            text: 'Cermin pecah tidak boleh dibersihkan sahaja. Beli Cermin Ganti di PC.',
+            tone: 'warn',
+          });
+          return;
+        }
+        this.pickupPropToInventory(prop.id);
+      } else if (prop && prop.movable) {
+        this.pickupPropToInventory(prop.id);
+      }
+    }
+  }
+
+  private updatePrompt(): void {
+    if (this.screenState !== 'playing') {
+      if (this.currentPrompt !== null) {
+        this.currentPrompt = null;
+        this.currentPromptKey = '';
+        this.callbacks.onPromptChange(null);
+      }
+      return;
+    }
+
+    const activeSlot = this.state.inventory[this.state.activeSlot];
+    const holdingBoxOrProp = activeSlot.kind === 'box' || activeSlot.kind === 'prop';
+    const currentZone = getRoomAt(this.playerX, this.playerZ);
+
+    this.raycaster.setFromCamera(_centerNdc, this.camera);
+    this.raycaster.far = 3.8;
+    const hits = this.raycaster.intersectObjects(this.interactables, false);
+
+    let next: InteractionPrompt | null = null;
+
+    if (hits.length > 0) {
+      const d = hits[0].object.userData as {
+        targetType: InteractionPrompt['targetType'];
+        targetId?: string;
+        roomId?: RoomId;
+        label?: string;
+        broken?: boolean;
+        movable?: boolean;
+        removable?: boolean;
+        kind?: string;
+      };
+
+      if (d.targetType === 'pc') {
+        next = { keyLabel: 'E', label: 'Buka PC', sublabel: 'Harga · Gambar · Booking · Beli Barang', targetType: 'pc' };
+      } else if (d.targetType === 'trash_bin' && holdingBoxOrProp) {
+        next = { keyLabel: 'E', label: `Buang ${activeSlot.label}`, targetType: 'trash_bin' };
+      } else if (d.targetType === 'box' && !holdingBoxOrProp) {
+        next = { keyLabel: 'E', label: `Angkat ${d.label}`, targetType: 'box', targetId: d.targetId };
+      } else if (d.targetType === 'mess' && !holdingBoxOrProp) {
+        next = {
+          keyLabel: 'Tahan E',
+          label: `Bersihkan ${d.label}`,
+          sublabel: 'Percuma (RM 0)',
+          holdToClean: true,
+          targetType: 'mess',
+          targetId: d.targetId,
+          roomId: d.roomId,
+        };
+      } else if (d.targetType === 'door') {
+        next = { keyLabel: 'E', label: `Buka / Tutup ${d.label}`, targetType: 'door', targetId: d.targetId };
+      } else if (d.targetType === 'light_socket' && d.roomId) {
+        const r = this.state.rooms[d.roomId];
+        if (holdingBoxOrProp && (activeSlot.boxData?.kind === 'lightbulb' || activeSlot.boxData?.kind === 'ceiling_light')) {
+          next = { keyLabel: 'E', label: `Pasang ${activeSlot.label}`, targetType: 'light_socket', roomId: d.roomId };
+        } else if (!r.hasCeilingBulb || r.lightBroken) {
+          next = {
+            keyLabel: '!',
+            label: !r.hasCeilingBulb ? 'Tiada Mentol' : 'Lampu Rosak',
+            sublabel: 'Beli Mentol / Lampu di PC',
+            cannotClean: true,
+            targetType: 'light_socket',
+            roomId: d.roomId,
+          };
+        }
+      } else if (d.targetType === 'aircond_slot' && d.roomId) {
+        const r = this.state.rooms[d.roomId];
+        if (holdingBoxOrProp && activeSlot.boxData?.kind === 'aircond') {
+          next = { keyLabel: 'E', label: `Pasang Aircond Baharu`, targetType: 'aircond_slot', roomId: d.roomId };
+        } else if (!r.aircondWorking) {
+          next = {
+            keyLabel: '!',
+            label: 'Aircond Rosak',
+            sublabel: 'Beli Aircond di tab Pendingin PC',
+            cannotClean: true,
+            targetType: 'aircond_slot',
+            roomId: d.roomId,
+          };
+        }
+      } else if (d.targetType === 'prop' && !holdingBoxOrProp) {
+        if (d.broken && d.kind === 'mirror') {
+          next = {
+            keyLabel: '!',
+            label: 'Cermin Pecah',
+            sublabel: 'Perlu ganti guna duit di PC (Cermin Ganti)',
+            cannotClean: true,
+            targetType: 'prop',
+            targetId: d.targetId,
+          };
+        } else if (d.broken) {
+          next = {
+            keyLabel: 'E',
+            label: `Ambil ${d.label}`,
+            sublabel: 'Buang di Tong Sampah (Stor)',
+            targetType: 'prop',
+            targetId: d.targetId,
+            canPickupMove: true,
+          };
+        } else if (d.movable) {
+          next = {
+            keyLabel: 'F',
+            label: `Alih ${d.label}`,
+            targetType: 'prop',
+            targetId: d.targetId,
+            canPickupMove: true,
+          };
+        }
+      }
+    }
+
+    // If holding a box or prop and no special target matched, show placement prompt!
+    if (!next && holdingBoxOrProp) {
+      let placeLabel = `Letak ${activeSlot.label}`;
+      if (activeSlot.boxData?.kind === 'wall_paint' && isRoomId(currentZone)) {
+        placeLabel = `Cat Dinding ${this.state.rooms[currentZone].name}`;
+      } else if (
+        (activeSlot.boxData?.kind === 'lightbulb' || activeSlot.boxData?.kind === 'ceiling_light') &&
+        isRoomId(currentZone)
+      ) {
+        placeLabel = `Pasang Lampu ${this.state.rooms[currentZone].name}`;
+      } else if (activeSlot.boxData?.kind === 'aircond' && isRoomId(currentZone)) {
+        placeLabel = `Pasang Aircond ${this.state.rooms[currentZone].name}`;
+      } else if (activeSlot.boxData?.kind === 'mirror_replace' && isRoomId(currentZone)) {
+        placeLabel = `Ganti Cermin ${this.state.rooms[currentZone].name}`;
+      }
+      next = {
+        keyLabel: 'E',
+        label: placeLabel,
+        sublabel: 'X / Y(R) / Z untuk pusing objek',
+        targetType: 'none',
+      };
+    }
+
+    const key = next ? `${next.keyLabel}|${next.label}|${next.targetId ?? ''}` : '';
+    if (key !== this.currentPromptKey) {
+      this.currentPromptKey = key;
+      this.currentPrompt = next;
+      this.callbacks.onPromptChange(next);
+    }
+  }
+
+  private emitPose(force = false): void {
+    const now = performance.now();
+    if (!force && now - this.lastPoseEmit < 120) return;
+    this.lastPoseEmit = now;
+    this.callbacks.onPlayerPose({ x: this.playerX, z: this.playerZ, yaw: this.yaw });
+  }
+
+  private bindEvents(): void {
+    const dom = this.renderer.domElement;
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (this.screenState !== 'playing') return;
+      const code = e.code;
+      if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space'].includes(code)) {
+        e.preventDefault();
+      }
+      const wasDown = this.keys.has(code);
+      this.keys.add(code);
+
+      if (!wasDown) {
+        if (code === 'Digit1') this.selectSlot(0);
+        else if (code === 'Digit2') {
+          if (this.state.activeSlot === 1) this.toggleFlashlight();
+          else {
+            this.selectSlot(1);
+            this.toggleFlashlight();
+          }
+        } else if (code === 'Digit3') this.selectSlot(2);
+        else if (code === 'Digit4') this.selectSlot(3);
+        else if (code === 'KeyE') this.triggerInteractDown();
+        else if (code === 'KeyF') this.triggerPickupMove();
+        else if (code === 'KeyX') this.triggerRotateAxis('x');
+        else if (code === 'KeyY' || code === 'KeyR') this.triggerRotateAxis('y');
+        else if (code === 'KeyZ') this.triggerRotateAxis('z');
+        else if (code === 'Space' && this.state.activeSlot === 0) this.capturePhoto();
+      }
+    };
+
+    const onKeyUp = (e: KeyboardEvent) => {
+      this.keys.delete(e.code);
+      if (e.code === 'KeyE') this.triggerInteractUp();
+    };
+
+    const onBlur = () => {
+      this.keys.clear();
+      this.holdingE = false;
+      this.touchMove.x = 0;
+      this.touchMove.y = 0;
+    };
+
+    const onMouseMove = (e: MouseEvent) => {
+      if (this.screenState !== 'playing') return;
+      if (document.pointerLockElement === dom) {
+        this.triggerLookDelta(e.movementX, e.movementY);
+      } else if (this.lookDragActive) {
+        const dx = e.clientX - this.lastLookX;
+        const dy = e.clientY - this.lastLookY;
+        this.lastLookX = e.clientX;
+        this.lastLookY = e.clientY;
+        this.triggerLookDelta(dx * 1.15, dy * 1.15);
+      }
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (this.screenState !== 'playing') return;
+      if (e.target !== dom) return;
+      // Touch drag look (multi-touch friendly — never interferes with left joystick!)
+      if (e.pointerType === 'touch') {
+        if (this.lookPointerId === null) {
+          this.lookPointerId = e.pointerId;
+          this.lastLookX = e.clientX;
+          this.lastLookY = e.clientY;
+        }
+        return;
+      }
+      // Desktop mouse drag fallback + shutter when camera slot active
+      this.lookDragActive = true;
+      this.lastLookX = e.clientX;
+      this.lastLookY = e.clientY;
+      // Allow desktop pointer lock smoothly if user clicks canvas directly
+      if (document.pointerLockElement !== dom && dom.requestPointerLock) {
+        try {
+          const promise = dom.requestPointerLock() as unknown as Promise<void> | undefined;
+          promise?.catch?.(() => {});
+        } catch {
+          // Safe fallback to drag-look
+        }
+      }
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      if (e.pointerType === 'touch' && e.pointerId === this.lookPointerId) {
+        const dx = e.clientX - this.lastLookX;
+        const dy = e.clientY - this.lastLookY;
+        this.lastLookX = e.clientX;
+        this.lastLookY = e.clientY;
+        this.triggerLookDelta(dx * 1.45, dy * 1.45);
+      }
+    };
+
+    const onPointerUp = (e: PointerEvent) => {
+      if (e.pointerType === 'touch' && e.pointerId === this.lookPointerId) {
+        this.lookPointerId = null;
+      }
+      this.lookDragActive = false;
+    };
+
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', onBlur);
+    document.addEventListener('visibilitychange', onBlur);
+    window.addEventListener('mousemove', onMouseMove);
+    dom.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('pointermove', onPointerMove);
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
+
+    this.unbindEvents = () => {
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', onBlur);
+      document.removeEventListener('visibilitychange', onBlur);
+      window.removeEventListener('mousemove', onMouseMove);
+      dom.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('pointerup', onPointerUp);
+      window.removeEventListener('pointercancel', onPointerUp);
+    };
+  }
+
+  private unbindEvents: () => void = () => {};
+
+  private handleResize(): void {
+    const w = this.container.clientWidth || window.innerWidth;
+    const h = this.container.clientHeight || window.innerHeight;
+    this.camera.aspect = w / Math.max(1, h);
+    this.camera.updateProjectionMatrix();
+    this.renderer.setSize(w, h);
+  }
+
+  private afterDraw(cb: () => void): void {
+    const gl = this.renderer.getContext() as WebGL2RenderingContext;
+    if (!gl || !gl.fenceSync) {
+      this.frameId = window.setTimeout(cb, 80);
+      return;
+    }
+    const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    gl.flush();
+    const poll = () => {
+      if (this.disposed) {
+        if (sync) gl.deleteSync(sync);
+        return;
+      }
+      const status = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
+      if (status === gl.UNSIGNALED) {
+        this.frameId = window.setTimeout(poll, 6);
+      } else {
+        if (sync) gl.deleteSync(sync);
+        this.frameId = window.setTimeout(cb, 80);
+      }
+    };
+    this.frameId = window.setTimeout(poll, 6);
+  }
+
+  private updateSimulation(dt: number): void {
+    // Animate hinged doors smoothly
+    for (const d of this.doors) {
+      d.currentAngle = THREE.MathUtils.damp(d.currentAngle, d.targetAngle, 7.5, dt);
+      d.pivot.rotation.y = d.currentAngle;
+    }
+
+    // Update particle pool
+    let pDirty = false;
+    for (let i = 0; i < this.particleData.length; i++) {
+      const p = this.particleData[i];
+      if (!p.active) continue;
+      pDirty = true;
+      p.life += dt;
+      if (p.life >= p.maxLife) {
+        p.active = false;
+        this._dummy.position.set(0, -10, 0);
+        this._dummy.scale.setScalar(0.001);
+        this._dummy.updateMatrix();
+        this.particleMesh.setMatrixAt(i, this._dummy.matrix);
+      } else {
+        p.vy -= 5.8 * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.z += p.vz * dt;
+        const s = 1 - p.life / p.maxLife;
+        this._dummy.position.set(p.x, p.y, p.z);
+        this._dummy.scale.setScalar(s);
+        this._dummy.rotation.set(p.life * 6, p.life * 4, 0);
+        this._dummy.updateMatrix();
+        this.particleMesh.setMatrixAt(i, this._dummy.matrix);
+      }
+    }
+    if (pDirty) {
+      this.particleMesh.instanceMatrix.needsUpdate = true;
+    }
+
+    // Live world camera flyover for Title screen
+    if (this.screenState === 'title') {
+      this.titleTime += dt;
+      const t = this.titleTime * 0.22;
+      const camX = -5.6 + Math.sin(t) * 1.4;
+      const camZ = 5.4 + Math.cos(t * 0.8) * 1.1;
+      const camY = 2.05 + Math.sin(t * 0.6) * 0.12;
+      this.camera.position.set(camX, camY, camZ);
+      this.camera.lookAt(-6.2 + Math.sin(t * 0.5) * 1.8, 1.25, -1.2);
+      return;
+    }
+
+    if (this.paused) return;
+
+    // Movement input (WASD + Arrows + left touch joystick)
+    let moveF = 0;
+    let moveR = 0;
+    if (this.keys.has('KeyW') || this.keys.has('ArrowUp')) moveF += 1;
+    if (this.keys.has('KeyS') || this.keys.has('ArrowDown')) moveF -= 1;
+    if (this.keys.has('KeyD') || this.keys.has('ArrowRight')) moveR += 1;
+    if (this.keys.has('KeyA') || this.keys.has('ArrowLeft')) moveR -= 1;
+
+    moveF += this.touchMove.y;
+    moveR += this.touchMove.x;
+
+    const len = Math.hypot(moveF, moveR);
+    if (len > 1) {
+      moveF /= len;
+      moveR /= len;
+    }
+
+    if (len > 0.04) {
+      _forward.set(-Math.sin(this.yaw), 0, -Math.cos(this.yaw)).normalize();
+      _right.crossVectors(_forward, _up).normalize();
+      const dx = (_forward.x * moveF + _right.x * moveR) * WALK_SPEED * dt;
+      const dz = (_forward.z * moveF + _right.z * moveR) * WALK_SPEED * dt;
+      const resolved = resolvePlayerCollision(this.playerX + dx, this.playerZ + dz, 0.34, this.dynamicObstacles);
+      const stepDist = Math.hypot(resolved.x - this.playerX, resolved.z - this.playerZ);
+      this.playerX = resolved.x;
+      this.playerZ = resolved.z;
+      this.walkDistance += stepDist;
+      if (this.walkDistance - this.lastFootstepDist > 1.35) {
+        this.lastFootstepDist = this.walkDistance;
+        const z = getRoomAt(this.playerX, this.playerZ);
+        soundEngine.footstep(z === 'lobi' || z === 'laluan_atas' || z === 'laluan_bawah');
+      }
+    }
+
+    const bobY = len > 0.05 ? Math.sin(this.walkDistance * 3.4) * 0.032 : 0;
+    this.camera.position.set(this.playerX, EYE_HEIGHT + bobY, this.playerZ);
+    this.camera.rotation.set(this.pitch, this.yaw, 0, 'YXZ');
+
+    // Raycast interaction prompt (throttled ~15Hz for efficiency)
+    const now = performance.now();
+    if (now - this.lastPromptCheck > 65) {
+      this.lastPromptCheck = now;
+      this.updatePrompt();
+    }
+
+    // Hold-E cleaning progress (section 9.3: RM 0, smooth progress ring!)
+    if (this.holdingE && this.currentPrompt?.holdToClean && this.currentPrompt.targetId) {
+      const spot: MessSpot | undefined = this.state.messSpots.find((m) => m.id === this.currentPrompt?.targetId);
+      if (spot) {
+        this.cleanProgress += dt / spot.cleanDuration;
+        if (now - this.lastScrubTime > 240) {
+          this.lastScrubTime = now;
+          soundEngine.cleanScrub();
+        }
+        if (this.cleanProgress >= 1) {
+          this.cleanProgress = 0;
+          this.holdingE = false;
+          const res = cleanMessSpot(this.state, spot.id);
+          soundEngine.cleanDone();
+          this.spawnBurst(spot.x, 0.25, spot.z, 12);
+          this.syncWorldFromState();
+          this.callbacks.onCleanProgress(0);
+          this.callbacks.onToast({
+            id: nextUid('t'),
+            text: `${spot.label} selesai dibersihkan! (RM 0)`,
+            tone: 'good',
+          });
+          if (res.roomId) {
+            this.state = { ...this.state };
+          }
+          this.callbacks.onStateChange(this.state);
+        } else {
+          this.callbacks.onCleanProgress(Math.min(1, this.cleanProgress));
+        }
+      }
+    }
+
+    // Advance active guest stay timers & automatic check-outs
+    this.simTimerAccum += dt;
+    if (this.simTimerAccum >= 1.0) {
+      const elapsed = this.simTimerAccum;
+      this.simTimerAccum = 0;
+      let changed = false;
+      ROOM_IDS.forEach((rid) => {
+        const room = this.state.rooms[rid];
+        if (!room.currentGuestId) return;
+        const bk = this.state.bookings.find((b) => b.id === room.currentGuestId);
+        if (!bk || bk.remainingSeconds === undefined) return;
+        bk.remainingSeconds -= elapsed;
+        if (bk.remainingSeconds <= 0) {
+          const out = performCheckOut(this.state, rid);
+          soundEngine.bell();
+          this.callbacks.onToast({
+            id: nextUid('t'),
+            text: out.message,
+            tone: 'info',
+          });
+          this.syncWorldFromState();
+          changed = true;
+        }
+      });
+
+      this.bookingTimerAccum += elapsed;
+      if (this.bookingTimerAccum >= 18) {
+        this.bookingTimerAccum = 0;
+        const spawned = maybeSpawnBooking(this.state);
+        if (spawned) {
+          soundEngine.bell();
+          this.callbacks.onToast({
+            id: nextUid('t'),
+            text: `Tempahan baharu: ${spawned.guestName} untuk ${this.state.rooms[spawned.roomId].name}`,
+            tone: 'info',
+          });
+          changed = true;
+        }
+      }
+
+      if (changed) {
+        this.state = { ...this.state };
+        this.callbacks.onStateChange(this.state);
+      }
+    }
+
+    this.emitPose(false);
+  }
+
+  private tick = (): void => {
+    if (this.disposed) return;
+
+    if (this.isSoftwareGl) {
+      const now = performance.now();
+      const dt = Math.min(0.05, Math.max(0.001, (now - this.lastTime) / 1000));
+      this.lastTime = now;
+      this.updateSimulation(dt);
+      this.renderer.render(this.scene, this.camera);
+      this.afterDraw(this.tick);
+      return;
+    }
+
+    this.frameId = requestAnimationFrame(this.tick);
+    const now = performance.now();
+    // Section 10: Cap frame rate at 60 FPS for steady mobile thermals & smoothness
+    if (now - this.lastRenderTime < TARGET_FRAME_MS - 0.5) return;
+    this.lastRenderTime = now;
+
+    const dt = Math.min(0.05, Math.max(0.001, (now - this.lastTime) / 1000));
+    this.lastTime = now;
+
+    this.updateSimulation(dt);
+    this.renderer.render(this.scene, this.camera);
+  };
+
+  public dispose(): void {
+    this.disposed = true;
+    cancelAnimationFrame(this.frameId);
+    window.clearTimeout(this.frameId);
+    this.unbindEvents();
+    this.resizeObserver.disconnect();
+    this.tex.dispose();
+    this.bilik1ClonedTex.forEach((t) => t.dispose());
+    this.bilik1PBR?.dispose();
+    this.envRT?.dispose();
+    this.renderer.dispose();
+    if (this.renderer.domElement.parentNode === this.container) {
+      this.container.removeChild(this.renderer.domElement);
+    }
+  }
+}
