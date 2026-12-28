@@ -7,6 +7,14 @@ on:
         description: Comma-separated QA targets
         required: false
         default: human_character,sofa,counter_pc,shower,aircond
+  push:
+    branches:
+      - 'arena/**'
+    paths:
+      - '.github/workflows/hotel3d-visual-qa.yml'
+      - 'tests/visual-qa/**'
+      - 'src/game/qaTargets.ts'
+      - 'tools/asset-foundry/visual_qa/**'
 
 permissions:
   contents: read
