@@ -326,24 +326,24 @@ Source: the 26-page "Hotel3d Independent Quality Audit" (archived PDF/DOCX in th
 | # | Task | Finding | Status after tracker creation |
 | --- | --- | --- | --- |
 | 1 | Neutralise wall texture, paint = tint only | B1 | `VERIFIED COMPLETE` (commit `2a46a09`) |
-| 2 | Door leaves join collision when closed | C1 | `NOT STARTED` (see C-2 DOOR-1) |
-| 3 | Model or remove the 5 invisible shop items | C2 | `NOT STARTED` |
-| 4 | Photo trim mismatch + quota toast | D5 | `NOT STARTED` |
-| 5 | Test script + door-collision regression test | D7 | `NOT STARTED` |
-| 6 | Remove dead deps + phantom capability | E1 | `NOT STARTED` |
-| 7 | Restart confirmation in pause modal | F2 | `NOT STARTED` |
-| 8 | Guest entity walking check-in/out path | C3/G1 | `NOT STARTED` |
-| 9 | Room-local darkness + flashlight rework | B5/H4 | `NOT STARTED` |
-| 10 | Three ambience beds + verb-specific SFX | C4 | `NOT STARTED` |
-| 11 | Broken-state silhouettes | D4 | `NOT STARTED` |
-| 12 | Fake windows + Room-1 storytelling kit | B2/B6 | `NOT STARTED` |
-| 13 | Day cycle + nightly revenue + AC upkeep | C5/G5 | `NOT STARTED` |
+| 2 | Door leaves join collision when closed | C1 | `IMPLEMENTED — NOT VERIFIED (runtime)` — unit-tested + live blocked push observed; see G.2 |
+| 3 | Model or remove the 5 invisible shop items | C2 | `IMPLEMENTED — NOT VERIFIED (runtime)` — all 5 now build real models; textiles apply onto beds; see G.5 |
+| 4 | Photo trim mismatch + quota toast | D5 | `NOT STARTED` (C6 zone validation shipped instead this cycle; trim still open) |
+| 5 | Test script + door-collision regression test | D7 | `VERIFIED COMPLETE` — `npm run test` wired (bun test), 15/15 pass incl. DOOR-1 + pinch regressions |
+| 6 | Remove dead deps + phantom capability | E1 | `VERIFIED COMPLETE` — @google/genai, express, dotenv (+@types/express) removed; metadata capability cleared; .env.example rewritten |
+| 7 | Restart confirmation in pause modal | F2 | `IMPLEMENTED` — two-step confirm in PauseModal |
+| 8 | Guest entity walking check-in/out path | C3/G1 | `IMPLEMENTED — NOT VERIFIED (runtime)` — see G.6 |
+| 9 | Room-local darkness + flashlight rework | B5/H4 | `NOT STARTED` (deferred — see G.9) |
+| 10 | Ambience bed + verb-specific SFX | C4 | `IMPLEMENTED — NOT VERIFIED (runtime audio)` — see G.7 |
+| 11 | Broken-state silhouettes | D4 | `IMPLEMENTED` — built into every redesigned builder; see G.3 |
+| 12 | Fake windows + Room-1 storytelling kit | B2/B6 | `VERIFIED COMPLETE (visual)` — windows + kit render in live captures; see G.4 |
+| 13 | Day cycle + utility upkeep + booking rebalance | C5/G5/F1 | `IMPLEMENTED` — advanceDay unit-tested; live day tick observed (RM 450→425→400); see G.8 |
 | 14 | Prop draw-call reduction | D1/H5 | `NOT STARTED` |
-| 15 | Diff-based sync + dispose | D3/H6 | `NOT STARTED` |
-| 16 | Photo skill grading + zone validation | C6/G3 | `NOT STARTED` |
-| 17 | Un-gate Bilik-1 builders by quality tier | B3/E4 | `NOT STARTED` |
+| 15 | Diff-based sync + dispose | D3/H6 | `IMPLEMENTED` (cache approach) — all model geometry/materials cached module-level; see G.10 |
+| 16 | Photo skill grading + zone validation | C6/G3 | `IMPLEMENTED (zone validation half)` — cross-room photo registration rejected + unit test; grading minigame still open |
+| 17 | Un-gate Bilik-1 builders by quality tier | B3/E4 | `VERIFIED COMPLETE` — one parametrised builder per kind used by all rooms |
 | 18 | Input grammar cleanup + key map | C7 | `NOT STARTED` |
-| 19 | Software-GL rAF pacing | D2 | `NOT STARTED` |
+| 19 | Software-GL rAF pacing | D2 | `IMPLEMENTED` — fence+80 ms loop replaced by shared rAF loop; see G.10 |
 | 20 | WebGL context-loss recovery | D6 | `NOT STARTED` |
 | 21 | Title flyover re-keyframed | F4 | `NOT STARTED` |
 
@@ -456,3 +456,213 @@ Things a future task must know, respect, or deliberately change — **do not unn
 - **Remaining issues (summary):** 31 audit findings open (all except B1) + discovered problems C-1 (core-loop reachability pinch — HIGH) and C-2 door visual-fit gaps (MEDIUM-HIGH) + C-3 test false confidence. Nothing in the audit's P0 list is started except its task #1.
 - **Current test status:** `tsc --noEmit` clean; `bun test src/game/rules.test.ts` → 9/9 pass (manual run; no test script wired — D7 open); `vite build` succeeds with a pre-existing chunk-size warning (C-5); runtime visual verification performed in headless Chromium with before/after captures (method in E.9).
 - **Recommended next task:** with user approval — **C1/DOOR-1 (door collision)**, executed together with a DOOR-2 minimal visual-fit pass if desired, followed by wiring the test script (D7) and a door regression test. If a smaller task is preferred first: D5 (photo trim) or F2 (restart confirm) are half-hour fixes per the audit.
+
+---
+
+## G. Quality Upgrade Development Cycle (2026-12-28, this commit)
+
+Broad single-cycle upgrade per the Senior Game Director brief. Statuses below are honest:
+`VERIFIED` items have evidence in this repo/runtime; `IMPLEMENTED — NOT VERIFIED (runtime)`
+means the code ships with unit tests / build green but the live in-game pass was not completed
+in this cycle (headless software-GL navigation was the bottleneck — see G.11).
+
+### G.1 — Room 1 & world model redesign (audit B3/B4/E4, D4 partially)
+- **Status:** `IMPLEMENTED` — static checks green, live renders confirmed by captures
+  (`download/upgrade_evidence/02–05_*.png`: TV console + wall clock wall, bed with sage duvet/
+  cream runner/pillows + window wall, bathroom view, west wall view).
+- `src/game/models.ts` fully rewritten (~1,470 lines): ONE parametrised constructed builder per
+  prop kind, used by every room (the `roomId === 'bilik_1'` quality gate is gone). Bilik 1 still
+  renders PBR materials, other rooms Lambert.
+- Bed: turned legs (lathe), side rails, batten headboard with upholstered pad, footboard bench,
+  slat deck, mattress + fold-back, duvet with side/foot drapes, foot runner, pillows + fresh-linen
+  accent cushion. Desk: apron, modesty panel, 2-drawer pedestal with brass bar pulls.
+  Chair: pad, curved back with slats, stretchers. Bedside: drawer + open niche + cup pull.
+  Sink: oak vanity + stone counter + undermount basin + L-spout mixer + levers.
+  Toilet: lathe bowl, seat torus, tank + lid + push button. Shower: tray + drain + riser/arm/head +
+  valve + framed sliding glass. Wardrobe/Shelf/Fridge/Microwave/Kettle/PC/Laptop/Router/Safe/Fan/
+  Aircond/CeilingLight all re-detailed (ceiling rose, dangling broken fixture, AC louvers).
+- **Broken states (D4)** built into builders: snapped leg lying beside bed, mattress slid off with
+  exposed slats, fallen pillow, drawer pulled out, detached chair leg, leaning tank lid + upright
+  seat, shattered shower glass with floor shards + drooped head, grime decals, ajar doors.
+- **New prop kinds:** `tv_unit` (console + TV), `wall_clock`, `bath_mat`, `towel_stack`, `slippers`
+  (+ `wall_switch`, `smoke_alarm` models for the previously invisible shop items).
+- **Files:** `src/game/models.ts`, `src/game/types.ts` (kinds + `freshLinen`), `src/game/textures.ts`
+  (paintingAbstract, tvScreen, clockFace, windowSky).
+
+### G.2 — Door system (C-2 DOOR-1 + DOOR-2, all 9 hinged doors)
+- **Status:** collision `IMPLEMENTED` (unit-verified + live blocked push observed in run 1);
+  visual fit `IMPLEMENTED` (renders confirmed in captures; numbers below are derived, not yet
+  pixel-measured live).
+- **DOOR-1 collision:** `computeDoorObstacle(def, angle)` in `floorPlan.ts` returns a leaf-shaped
+  AABB when |angle| < 0.5 rad; engine feeds per-frame `doorObstacleScratch` into
+  `resolvePlayerCollision(..., dynamicObstacles, doorObstacleScratch)`.
+  Unit tests: closed leaf blocks + pushes player out; swung-open leaf returns null; leaf collider
+  spans the leaf (≈1.21 m), not the opening, centred on the doorway.
+  Live evidence: phase-1 run pressed against the closed Bilik-1 leaf — z pinned at −6.449 (exactly
+  radius off the collider) with zero z progress while pushing (verify_log.txt).
+- **DOOR-2 visual fit:** wall gaps now derived from `doorOpening(def)` = `width + 0.02` (was
+  +0.05 → 8.5 cm latch-side daylight, now 4 cm total); leaf `width − 0.02` × `2.12` high
+  (kills the 5 cm top slit), closed leaf symmetric in the opening; recessed field panels; lever
+  handle + rosette on both faces; universal casing (jambs + head on BOTH wall faces) for all 9
+  hinged doorways; bathroom doorways got transom beams + casings in ALL rooms (were full-height
+  holes outside Bilik 1); hit proxy shrunk to leaf size (B7 proxy-steal fix).
+- **Not completed this cycle:** a live E-press toggle → close → push → reopen sequence driven
+  end-to-end by the automation (G.11); per-doorway furniture-clearance sweep is deferred to a
+  later pass. Door toggle SFX wired (`doorOpen`/`doorClose`).
+
+### G.3 — C-1 pinch + C-3 test honesty (core-loop blocker)
+- `lobby_plant_2` obstacle moved west/shrunk (x −1.7..−1.0, gap to x=0 wall now 0.89 m > 0.68 m
+  player diameter); plant mesh follows. `PLAYER_RADIUS` exported; `isPointReachable` pad now
+  equals the real player radius (was 0.16) at 0.25 m cells. Regression tests assert the old
+  dead-zone point (−0.5, 9.8) and the crossing into Laluan Bawah are reachable.
+- Nav.py recalibrated after the D2 pacing change (0.45 → measured 0.6–1.4 m/s variable).
+
+### G.4 — Environment pass (B2/B6)
+- 5 mullioned windows with emissive sky gradient + sheer curtains + floor light pools (Bilik 1–4
+  north wall, Bilik 6 east wall; frames merged into static trim; AC units repositioned to clear
+  them). Storytelling kit seeded in Bilik 1: TV unit + wall clock, second + third artworks,
+  slippers, rug, smoke alarm, bath mat, towel stack on the vanity.
+- New textures: `windowSky` (warm morning gradient + rooftops), `clockFace` (10:10),
+  `paintingAbstract`, `tvScreen` (standby glow).
+
+### G.5 — Invisible shop items made real (C2)
+- `bedsheet` / `pillow_set` / `blanket`: E-applied onto a working bed → bed resets to
+  freshLinen (visual dressing + qualityPoints added); with no bed they place as visible folded
+  textile props. `towel_set` → stocks a towel stack beside the sink. `wall_switch` → installs a
+  switch plate beside the room door. `smoke_alarm` → mounts a ceiling alarm. All five kinds now
+  have real models (no anonymous white box).
+- **Not live-verified:** install interactions exercised by unit tests only at the rules level
+  (quality flow), not clicked through in-engine.
+
+### G.6 — Guest entities (C3/F-01)
+- Implemented in `HotelEngine.ts`: `buildGuest` (capsule body, hair cap, scarf, arms, blob shadow),
+  fixed waypoint paths entrance→lobby→archway→door→room-idle (and reverse), walk-in on check-in
+  transitions detected via `detectGuestTransitions()` (React-driven) and engine-side checkout,
+  walk-out on check-out (converts an in-walking guest), idle bob + facing. Dev telemetry exposes
+  `guestCount()/guests()` for verification.
+- **Status:** `IMPLEMENTED — NOT VERIFIED (runtime)`: the PC check-in click-through was not
+  completed headlessly (snapshot ref for the Check-in button not matched before cutoff). No unit
+  test covers the engine-side guest layer (it is render/loop code).
+
+### G.7 — Audio (C4)
+- `setAmbience(zone)` filtered-noise room-tone bed (lobby/corridor/room crossfade), verb SFX:
+  doorOpen/doorClose, paintSpray (noise burst), install, cash. Wired: zone changes each frame,
+  door toggle, repaint, installs, day tick.
+
+### G.8 — Day cycle + economy (C5/F1)
+- `advanceDay(state)`: day++, upkeep RM 10 (bulb) + RM 15 (AC) per operational room, floor 0;
+  engine ticks every 90 s of play with a toast + cash SFX. Booking curve rebalanced
+  (under-pricing bonus 0.25 → 0.15, over-pricing penalties up). Unit tests: upkeep math,
+  curve invariants. **Live observed:** two day ticks fired during verification (RM 450 → 425 → 400).
+
+### G.9 — Photo integrity (C6 half)
+- `submitRoomPhoto` rejects photos whose `capturedInRoomId` ≠ target room (lobby photo can no
+  longer be registered as Bilik 1); WindowsPC already surfaces the rejection. Unit-tested.
+- Deferred: photo skill grading (G3 half), D5 photo trim/quota toast.
+
+### G.10 — Technical hygiene (D2, D3-approach, E1, D7, F2, F-12)
+- **D2:** software-GL fence+80 ms pacing loop deleted; both render paths share the rAF + 60 FPS
+  cap loop. (Side effect: nav automation recalibrated; real-GPU behaviour unchanged.)
+- **D3 (leak):** rebuild-allocation eliminated by design — every model geometry + material comes
+  from module-level caches (`geoCache`/`matCache`), invisible hit proxies + mess decals + blob
+  shadows share cached materials; `disposeSharedModelAssets()` on engine teardown. Rebuilds now
+  allocate ~0 GPU objects (the audit's 749-geometry growth pattern cannot recur).
+- **E1:** dead deps removed from package.json (`@google/genai`, `express`, `dotenv`,
+  `@types/express`), `clean` script fixed, metadata phantom capability cleared, `.env.example`
+  rewritten. `bun.lock` re-synced.
+- **D7:** `"test": "bun test src/game/rules.test.ts"` wired; suite grown 9 → 15 tests
+  (door collision ×2, pinch, catalog invariants, advanceDay, photo zone rejection). **15/15 pass.**
+- **F2:** pause-modal restart now requires an explicit confirm step.
+- **F-12 (new, P2 from backlog):** `window.__hotel3d` dev telemetry (doors/pose/room/guests/props),
+  `import.meta.env.DEV`-gated, stripped from prod. This is what made the honest door-state reads
+  possible.
+
+### G.11 — Verification summary & known gaps
+- `tsc --noEmit` clean; `bun test` 15/15; `vite build` succeeds (pre-existing chunk-size warning).
+- Live headless run (software GL): captures in `download/upgrade_evidence/` — spawn lobby,
+  Room 1 from 4 angles (TV/clock wall, bed+window wall, bathroom, west wall), door corridor
+  closed/open views; verify_log.txt has the full step log incl. the day-cycle money ticks and
+  the phase-1 closed-leaf blocking trace.
+- **Gaps (honest):** (1) the in-engine E-toggle door sequence + reopened-leaf screenshots were
+  not completed — door *collision* has unit + phase-1 evidence, door *interaction* is exercised
+  by the same code path as the verified prompt system but not end-to-end here; (2) guest walk-in
+  not demonstrated live (G.6); (3) B5 room-darkness/flashlight rework deliberately deferred
+  (large lighting-architecture change, pairs with E2 decision); (4) D1 draw-call reduction only
+  partially served by material/geometry caching (per-mesh submit cost remains); (5) D5 photo
+  trim, D6 context-loss recovery, F4 title flyover, F5 language sweep untouched.
+- **Automation notes for the next agent:** use `window.__hotel3d` (dev builds only) instead of
+  the minimap modal for pose/doors; KeyM opens a full-screen modal that pauses gameplay — never
+  leave it open; touch-look drag is `yaw -= px * 0.00696` exactly; walk speed varies 0.6–1.4 m/s
+  under SwiftShader, probe-correct every leg; an OPEN leaf's raycast proxy hangs at the swung
+  position (~x −6.78 for Bilik 1), aim there to close it.
+
+---
+
+## H. Asset Overhaul, Developer Tooling & Performance Cycle (2026-12-28, second cycle)
+
+### H.1 — In-game developer API `window.__hotel3d` (dev builds only)
+
+Available whenever the game runs from `bun run dev` (Vite `import.meta.env.DEV`). Returns JSON-safe values; all state mutations go through the same paths the game itself uses (syncWorldFromState + onStateChange), so save/UI stay consistent.
+
+| Call | Purpose |
+| --- | --- |
+| `pose()` / `teleport(x, z, yaw?, pitch?)` / `look(yaw, pitch?)` | Read/set player transform. **yaw 0 faces NORTH (-z)**, π faces south — this inverted assumption caused a false door-bug alarm (see H.5) |
+| `noclip(true)` / `freeze(true)` | Bypass collision / zero movement input for stable inspection shots |
+| `doors()` / `door(id, open)` | Read door states / drive a door (dev control, NOT the interaction path) |
+| `room(rid)` / `rooms()` / `setRoom(rid, patch)` | Read or mutate room state (e.g. `{lightBroken:true}`) with world rebuild |
+| `props(rid?)` / `spawnProp(kind, x, z, rotY?, {broken,dirty,label})` / `removeProp(id)` | Asset showroom: spawn any catalog kind at any coords, isolated |
+| `stats()` | `renderer.info`: draw calls, triangles, GPU geometries/textures, programs |
+| `inspect(nameOrTargetId)` | Per-object: world bbox, size, mesh/triangle counts, material list, userData |
+| `sceneTree(maxDepth?)` | Serialised scene tree with per-object triangle counts |
+| `prompt()` / `dbg()` | Current interaction prompt + engine debug snapshot (screenState/paused/interactables/camera) |
+| `guests()` / `guestCount()` | Live guest entity states |
+
+**Verified live this cycle:** PC prompt + door prompt fire with correct facing; door E-close → blocked push → E-reopen → walk-through (H.5); guest spawn on PC check-in and waypoint walking (H.5); day-cycle upkeep ticks.
+
+### H.2 — Asset Inspector page (`inspector.html`)
+
+Second Vite entry (`bun run dev` → http://localhost:3000/inspector.html; also built to dist). Renders the game's REAL builders (same `models.ts` code paths) in isolation.
+
+- Orbit/zoom/pan; wireframe toggle; broken/dirty variants; grid toggle.
+- Per-asset stats: triangles, vertices, meshes, live draw calls, bbox size (m), GPU memory, material list.
+- View presets (front/rear/left/right/top/iso) and **"capture 6-pack"** → downloads 6 PNGs (`<asset>_<view>.png`) for documentation/regression comparison.
+- Left list = 53 assets (all prop kinds + lobby statics + door-adjacent electricals + delivery boxes + guest).
+- Headless API: `window.__inspector.stats() / load(id) / list() / capture(name)`.
+
+**First finding it produced:** `bed_queen` was **28 meshes / 30 draw calls** → drove the consolidation work (H.3).
+
+### H.3 — Per-material prop consolidation + world-space UV bake
+
+`mergePropMeshes(group, cacheKey, uvScale)` in `models.ts`:
+- Merges every builder output mesh **per material** into one mesh each (baked world transforms), cached by full variant signature (kind/broken/dirty/freshLinen/pbr) so rebuilds allocate zero GPU objects and zero CPU merge cost.
+- While merging, textures get **baked world-space triplanar-dominant UVs** (1.6 texel-units/m) — texture scale is now constant across part sizes (no stretched grain on long planks vs short legs), which is what makes the new procedural maps usable.
+- Applied to `buildPropModel` and the lobby statics; `disposeMergedPropCache()` frees everything on engine teardown.
+
+Measured (inspector, same builder): bed_queen **28→8 meshes, 30→10 draw calls**; wardrobe 5 meshes; sofa 5 meshes/7 DC; armchair 3 meshes/5 DC. Full-scene steady state measured in-game: **149 draw calls / 60k triangles** (audit baseline was 259 calls; viewpoint differs, so treat as directional — the per-asset numbers are exact).
+
+### H.4 — Procedural surface textures + lobby furniture rebuild
+
+- `surfaceTextures()` in `models.ts`: three grayscale multiply-maps generated at runtime (no new deps): **wood grain** (wobbling streaks + fibre noise, 256²), **fabric weave** (crosshatch + cloth noise, 128²), **ceramic glaze** (soft mottling, 128²). Applied to the shared wood/fabric/ceramic material families — palette color stays dominant, surfaces gain scale-correct variation. No polka-dot/random-blob patterns (explicit audit ban respected).
+- **Sofa rebuilt** with real constructed geometry: extruded backrest profile (recline + rounded top), extruded scroll arms, cushion set, accent pillows, turned legs — replaces the box assembly. **Armchair rebuilt** the same way. (First render exposed an un-centred extrusion — fixed by translating the sweep −depth/2 after the axis rotate; exactly the class of bug the inspector exists to catch.)
+
+### H.5 — Verification evidence (this cycle)
+
+- `tsc --noEmit` clean; `bun test` **15/15**; `vite build` OK (2 entries; pre-existing chunk-size warning only).
+- Inspector: bed/wardrobe/sofa/armchair stats + captures (`scripts/inspector_*.png`).
+- In-game (dev API, no keyboard navigation): lobby/room/bathroom/teleport captures in `download/upgrade_evidence2/` (20–27) — some early shots used the inverted yaw assumption; framing may be off but the content is post-merge.
+- **Door system END-TO-END verified live** (closing last cycle's gap): correct facing (yaw 0) → prompt `Buka / Tutup Pintu Bilik 1` → E → telemetry `open:false, angle 1.43→0.15` → push W → **z pinned −5.500→−5.560 (blocked)** → E → `open:true` → walk-through → z −6.33 (inside). Captures 24/25/26.
+- **Guest system verified live**: PC → Booking app → Check-in click → telemetry guest `phase 'in'` at entrance path → progressed (−3.60,−0.56)→(−2.86,−3.26) over 3 s ≈ 1.1 m/s. Captures 28/29.
+- PC prompt verified live (`Buka PC` + sublabels).
+
+### H.6 — Remaining problems / next priorities (exact)
+
+1. **P1 — Door-blocked BFS cell check**: add a unit test asserting `isPointReachable` treats closed doors as blockers (needs a doors-aware BFS variant) — prevents a future regression that traps the player in a room.
+2. **P1 — In-game same-viewpoint draw-call before/after**: capture `stats()` at 3 fixed camera presets on a pre-merge build (git stash H.3) for an exact full-scene Δ, closing the directional-only comparison in H.3.
+3. **P2 — Plant foliage rebuild**: leaves are still dodecahedron blobs (weakest remaining asset per the inspector walk); rebuild with profiled leaf blades (flattened extruded shapes) on curved branches.
+4. **P2 — Architectural profiles**: casing/skirting are plain boxes; an extruded stepped profile (one shared geometry) would lift every doorway and wall base.
+5. **P2 — Bed duvet silhouette**: fold-back + runner are slab-based; a curved drape (extruded profile or lathe section) would read softer at gameplay distance.
+6. **P3 — Window sill/curtain detail pass** and **P3 — broken-state deco review** via `spawnProp(kind, …, {broken:true})` gallery captures for every kind.
+7. **P3 — `disposeSharedModelAssets` vs inspector double-visit**: engine teardown frees module caches; the inspector page holds its own bundle — fine in practice (separate documents), but document that both pages must not share one renderer.
+8. Deferred from earlier cycles (unchanged): B5 room-local darkness/flashlight rework, D5 photo trim, D6 context-loss recovery, F4 title flyover, F5 language sweep, D1 full draw-call merge of static rooms.
+
+**Automation warning (cost us ~30 min):** KeyM opens a FULL-SCREEN floor-plan modal and pauses gameplay — never leave it open; prefer `__hotel3d.pose()` (exact, no modal). Touch-look drag is exactly `yaw -= px * 0.00696`. SwiftShader walk speed varies 0.6–1.4 m/s — probe-correct or use `noclip`+`teleport` instead. An OPEN leaf's raycast proxy hangs at the swung position (~x −6.78 for Bilik 1); aim there to close it, or aim at the doorway centre when closed.
