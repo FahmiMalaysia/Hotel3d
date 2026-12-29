@@ -68,6 +68,32 @@ ASSETS = {
         "Reference sheet generated for this rebuild (no user photo supplied) and recorded as "
         "the working authority.",
     ),
+    "aircond_unit": (
+        "aircond_unit",
+        "docs/ref/aircond_unit_sixview.png",
+        "Split-system indoor wall unit, 0.88 x 0.28 x 0.21 m. Reference sheet generated for "
+        "this rebuild (no user photo supplied) and recorded as the working authority. Origin is "
+        "the unit's bottom centre so the game can hang it on the room wall.",
+    ),
+    "meja_tulis": (
+        "meja_tulis",
+        "docs/ref/meja_tulis_sixview.png",
+        "Two-drawer console desk, 1.26 x 0.75 x 0.64 m. Reference sheet generated for this "
+        "rebuild (no user photo supplied) and recorded as the working authority.",
+    ),
+    "kerusi_kayu": (
+        "kerusi_kayu",
+        "docs/ref/kerusi_kayu_sixview.png",
+        "Walnut and linen side chair, 0.46 x 0.90 x 0.47 m, seat height 0.48 m. Reference sheet "
+        "generated for this rebuild (no user photo supplied) and recorded as the working "
+        "authority.",
+    ),
+    "rak_kayu": (
+        "rak_kayu",
+        "docs/ref/rak_kayu_sixview.png",
+        "Four-bay open storage shelf, 0.84 x 1.50 x 0.40 m. Reference sheet generated for this "
+        "rebuild (no user photo supplied) and recorded as the working authority.",
+    ),
     "kipas_berdiri": (
         "kipas_berdiri",
         "docs/ref/kipas_berdiri_sixview.png",
@@ -169,6 +195,69 @@ MATERIALS = {
     "painting_hardware": ("metal", "textures/room/chrome_satin.png", 128, 80, 0.34, 0.92, None,
                           ["D-rings", "hanging wire", "frame screws"]),
     "painting_clip_black": ("paint", None, 128, 80, 0.60, 0.0, [28, 28, 30, 255], ["retaining clips"]),
+    # aircond_unit
+    "ac_abs_white": ("paint", "textures/pilot/abs_plastic_white.png", 256, 84, 0.34, 0.00, [246, 246, 243, 255],
+                         ["body", "rear_recess"]),
+    "ac_abs_shell": ("paint", "textures/pilot/abs_plastic_white.png", 256, 84, 0.44, 0.00, [233, 234, 231, 255],
+                         ["intake_lip", "intake_edge", "louver_divider", "outlet_hinge", "tray_lip",
+                          "rear_plate", "pipe_duct", "pipe_cover"]),
+    "ac_dark_plastic": ("paint", None, 128, 80, 0.52, 0.00, [30, 32, 34, 255],
+                         ["intake_grille", "louver_frame", "outlet_mouth", "cable_clamp"]),
+    "ac_flap_white": ("paint", "textures/pilot/abs_plastic_white.png", 256, 84, 0.28, 0.00, [250, 250, 248, 255],
+                         ["louver_left", "louver_right", "outlet_flap", "display_keys"]),
+    "ac_display_glass": ("glass", None, 128, 80, 0.08, 0.00, [16, 34, 30, 255],
+                         ["display_panel"]),
+    "ac_display_face": ("glass", None, 128, 80, 0.14, 0.00, [34, 214, 168, 255],
+                         ["display_face"]),
+    "ac_alu_badge": ("metal", "textures/pilot/brushed_alu.png", 256, 84, 0.30, 0.88, None,
+                         ["brand_badge"]),
+    "ac_steel": ("metal", "textures/room/chrome_satin.png", 192, 82, 0.28, 0.92, None,
+                         ["wall_bracket_l", "wall_bracket_r", "bracket_screws"]),
+    "ac_hose_white": ("paint", None, 128, 80, 0.62, 0.00, [228, 228, 224, 255],
+                         ["drain_stub", "drain_hose"]),
+    # meja_tulis
+    "desk_mahogany": ("wood", "textures/room/walnut_satin.png", 512, 86, 0.42, 0.00, [238, 214, 198, 255],
+                         ["top", "top_mould", "apron_front", "apron_back", "apron_left",
+                          "apron_right", "drawer_face_left", "drawer_face_right", "side_rail_left",
+                          "side_rail_right"]),
+    "desk_leg_wood": ("wood", "textures/room/walnut_satin_vertical.png", 256, 84, 0.44, 0.00, [228, 202, 186, 255],
+                         ["leg_1", "leg_2", "leg_3", "leg_4"]),
+    "desk_inner_wood": ("wood", "textures/room/walnut_grain.png", 256, 82, 0.62, 0.00, [166, 146, 134, 255],
+                         ["drawer_box_left", "drawer_box_right", "corner_block_1", "corner_block_2",
+                          "corner_block_3", "corner_block_4"]),
+    "desk_brass": ("metal", "textures/room/brass_satin.png", 256, 84, 0.26, 0.94, None,
+                         ["drawer_pull_left", "drawer_keyhole_left", "drawer_pull_right",
+                          "drawer_keyhole_right", "ferrule_1", "ferrule_2", "ferrule_3",
+                          "ferrule_4"]),
+    "desk_gap_black": ("paint", None, 128, 80, 0.72, 0.00, [24, 20, 18, 255],
+                         ["drawer_gap"]),
+    # kerusi_kayu
+    "chair_walnut": ("wood", "textures/room/walnut_satin.png", 512, 86, 0.44, 0.00, [196, 168, 150, 255],
+                         ["seat_frame", "apron_front", "apron_back", "apron_left", "apron_right",
+                          "top_rail", "back_lower_rail", "stretcher_front", "stretcher_back",
+                          "stretcher_left", "stretcher_right", "corner_block_1", "corner_block_2",
+                          "corner_block_3", "corner_block_4"]),
+    "chair_walnut_leg": ("wood", "textures/room/walnut_satin_vertical.png", 256, 84, 0.46, 0.00, [190, 162, 144, 255],
+                         ["leg_front_l", "leg_front_r", "post_rear_l", "post_rear_r"]),
+    "chair_linen": ("fabric", "textures/room/linen_taupe.png", 256, 84, 0.90, 0.00, [214, 200, 184, 255],
+                         ["seat_cushion", "back_panel"]),
+    "chair_brass": ("metal", "textures/room/brass_satin.png", 192, 82, 0.26, 0.94, None,
+                         ["ferrule_front_l", "ferrule_front_r", "ferrule_rear_l", "ferrule_rear_r"]),
+    "chair_dust_black": ("paint", None, 128, 80, 0.88, 0.00, [28, 28, 30, 255],
+                         ["dust_cover"]),
+    # rak_kayu
+    "shelf_walnut": ("wood", "textures/room/walnut_satin_vertical.png", 256, 84, 0.46, 0.00, [178, 150, 132, 255],
+                         ["post_1", "post_2", "post_3", "post_4", "back_batten_1", "back_batten_2",
+                          "back_batten_3", "back_batten_4", "plinth_rail"]),
+    "shelf_oak": ("wood", "textures/room/oak_veneer.png", 384, 86, 0.44, 0.00, [236, 222, 206, 255],
+                         ["base_slab", "shelf_1", "shelf_2", "shelf_3", "top_cap"]),
+    "shelf_back_cream": ("paint", "textures/room/linen_cream.png", 256, 82, 0.74, 0.00, [235, 228, 212, 255],
+                         ["back_panel"]),
+    "shelf_black_cap": ("paint", None, 128, 80, 0.70, 0.00, [30, 30, 32, 255],
+                         ["post_cap_1", "foot_1", "post_cap_2", "foot_2", "post_cap_3", "foot_3",
+                          "post_cap_4", "foot_4"]),
+    "shelf_screw": ("metal", "textures/room/brass_satin.png", 128, 80, 0.36, 0.82, None,
+                         ["batten_screws"]),
 }
 
 # hand-written construction notes, keyed by node-name prefix (longest match wins)
@@ -306,6 +395,51 @@ TECHNIQUES = {
     "hanging_wire": "swept wire with sag",
     "retaining_clip": "beveled back clip",
     "frame_screw": "revolved screw head",
+    # aircond
+    "body": "lofted rounded sections, front face tapering back",
+    "intake_": "slat row following the curved top surface",
+    "louver_": "angled slat stack in a recessed frame",
+    "outlet_": "flush flap over a recessed outlet mouth",
+    "tray_lip": "front lip of the condensate tray",
+    "display_": "flush LED window and touch keys",
+    "brand_badge": "brushed alu badge strip",
+    "rear_": "recessed rear plate and service recess",
+    "wall_bracket_": "steel L-bracket (plate + hook)",
+    "bracket_screws": "revolved screw heads",
+    "cable_clamp": "moulded cable clamp",
+    "pipe_duct": "moulded pipe duct cover",
+    "drain_stub": "revolved drain stub",
+    "drain_hose": "swept tube with real caps",
+    "pipe_cover": "small moulded pipe cover plate",
+    # desk
+    "top_mould": "stepped edge moulding",
+    "apron_": "beveled apron rail",
+    "drawer_gap": "dark gap line plate behind the drawer faces",
+    "drawer_face_": "beveled drawer face",
+    "drawer_pull_": "swept brass bar on turned standoffs",
+    "drawer_keyhole_": "revolved brass escutcheon",
+    "drawer_box_": "drawer carcass box",
+    "leg_": "turned, tapered lathe profile",
+    "ferrule_": "brass lathe ferrule",
+    "side_rail_": "beveled stretcher rail",
+    "corner_block_": "rotated corner block under the top",
+    # chair
+    "seat_frame": "beveled seat frame",
+    "seat_cushion": "sculpted cushion",
+    "dust_cover": "thin black dust plate",
+    "post_rear_": "swept tapered post with a rake",
+    "back_panel": "sculpted upholstered pad",
+    "back_lower_rail": "beveled rail under the pad",
+    "top_rail": "swept curved rail",
+    "stretcher_": "beveled stretcher rail",
+    # shelf
+    "post_cap_": "black square cap",
+    "foot_": "black floor foot",
+    "base_slab": "thick beveled slab",
+    "top_cap": "thick beveled slab",
+    "back_batten_": "beveled batten strip",
+    "batten_screws": "revolved screw heads",
+    "plinth_rail": "beveled plinth rail",
 }
 
 
@@ -425,6 +559,93 @@ INTENTIONAL = {
         ]),
         ("hanging wire is threaded through both D-rings", [
             ["hanging_dring_1", "hanging_wire"], ["hanging_dring_2", "hanging_wire"],
+        ]),
+    ],
+    "aircond_unit": [
+        ("louvre frame, slat groups and the divider are let into the front face", [
+            ["body", "louver_frame"], ["louver_frame", "louver_left"],
+            ["louver_frame", "louver_right"], ["louver_divider", "louver_frame"],
+        ]),
+        ("outlet flap and hinge are screwed over the recessed outlet mouth", [
+            ["body", "outlet_hinge"],
+        ]),
+        ("display window, its lit face and the touch keys are inset in the front face", [
+            ["display_face", "display_panel"], ["display_keys", "display_panel"],
+        ]),
+        ("rear plate, service recess and the two steel brackets are screwed to the back", [
+            ["rear_plate", "rear_recess"], ["rear_plate", "wall_bracket_l"],
+            ["rear_plate", "wall_bracket_r"], ["bracket_screws", "rear_plate"],
+            ["bracket_screws", "wall_bracket_l"], ["bracket_screws", "wall_bracket_r"],
+        ]),
+        ("cable clamp, pipe duct and pipe cover are moulded onto the rear plate", [
+            ["cable_clamp", "rear_plate"], ["pipe_duct", "rear_plate"],
+            ["pipe_cover", "rear_plate"], ["pipe_cover", "pipe_duct"],
+        ]),
+        ("drain stub passes through the rear plate", [
+            ["drain_stub", "rear_plate"],
+        ]),
+        ("top intake slats run into the white lips at both ends", [
+            ["intake_grille", "intake_lip"], ["intake_grille", "intake_edge"],
+        ]),
+    ],
+    "meja_tulis": [
+        ("aprons are tenoned into the legs and the edge moulding laps over the apron tops", [
+            ["apron_left", "leg_1"], ["apron_left", "leg_3"], ["apron_right", "leg_2"],
+            ["apron_right", "leg_4"], ["apron_back", "top_mould"], ["apron_front", "top_mould"],
+            ["apron_left", "top_mould"], ["apron_right", "top_mould"],
+        ]),
+        ("drawer faces stand proud of the apron and overlap the dark gap plate", [
+            ["apron_front", "drawer_face_left"], ["apron_front", "drawer_face_right"],
+            ["drawer_face_left", "drawer_gap"], ["drawer_face_right", "drawer_gap"],
+            ["apron_front", "drawer_gap"],
+        ]),
+        ("drawer carcasses run back behind the apron and past the mitred corner blocks", [
+            ["apron_front", "drawer_box_left"], ["apron_front", "drawer_box_right"],
+            ["corner_block_3", "drawer_box_left"], ["corner_block_4", "drawer_box_right"],
+            ["drawer_gap", "leg_3"], ["drawer_gap", "leg_4"],
+        ]),
+        ("corner blocks are mitred into the four corners under the top", [
+            ["apron_back", "corner_block_1"], ["apron_back", "corner_block_2"],
+            ["apron_front", "corner_block_3"], ["apron_front", "corner_block_4"],
+        ]),
+    ],
+    "kerusi_kayu": [
+        ("aprons and stretchers are tenoned into the legs and rear posts", [
+            ["apron_front", "leg_front_l"], ["apron_front", "leg_front_r"],
+            ["apron_left", "leg_front_l"], ["apron_right", "leg_front_r"],
+            ["post_rear_r", "stretcher_back"],
+        ]),
+        ("dust cover is stapled under the seat frame between the aprons", [
+            ["apron_front", "dust_cover"], ["apron_back", "dust_cover"],
+            ["apron_left", "dust_cover"], ["apron_right", "dust_cover"],
+        ]),
+        ("corner blocks are glued into the seat corners", [
+            ["corner_block_1", "leg_front_l"], ["corner_block_2", "leg_front_r"],
+        ]),
+        ("back pad and its lower rail are clamped between the posts under the curved top rail", [
+            ["back_panel", "post_rear_r"], ["back_lower_rail", "back_panel"],
+            ["back_lower_rail", "post_rear_r"], ["post_rear_r", "top_rail"],
+        ]),
+    ],
+    "rak_kayu": [
+        ("shelves are tenoned into the four posts", [
+            ["post_2", "shelf_1"], ["post_2", "shelf_2"], ["post_2", "shelf_3"],
+            ["post_3", "shelf_1"], ["post_3", "shelf_2"], ["post_3", "shelf_3"],
+            ["post_4", "shelf_1"], ["post_4", "shelf_2"], ["post_4", "shelf_3"],
+        ]),
+        ("top cap covers the post tops and the black caps sit in its top face", [
+            ["post_2", "top_cap"], ["post_3", "top_cap"], ["post_4", "top_cap"],
+            ["post_cap_1", "top_cap"], ["post_cap_2", "top_cap"],
+            ["post_cap_3", "top_cap"], ["post_cap_4", "top_cap"],
+        ]),
+        ("base slab is notched round the posts", [
+            ["base_slab", "post_2"], ["base_slab", "post_3"], ["base_slab", "post_4"],
+        ]),
+        ("back panel is grooved into the rear posts and the plinth rail runs between them", [
+            ["back_panel", "post_4"], ["plinth_rail", "post_2"],
+        ]),
+        ("feet sit under the plinth rail", [
+            ["foot_1", "plinth_rail"], ["foot_2", "plinth_rail"],
         ]),
     ],
     "kipas_berdiri": [

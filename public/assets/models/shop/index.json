@@ -143,12 +143,17 @@
       "kind": "desk",
       "category": "perabot",
       "glb": "assets/models/shop/meja_tulis.glb",
-      "triangles": 936,
-      "meshes": 8,
-      "kb": 17.95,
+      "triangles": 4352,
+      "meshes": 29,
+      "kb": 350.06,
       "grounded": true,
       "uvs": true,
-      "invertedFaces": 0
+      "invertedFaces": 0,
+      "rebuild": {
+        "pipeline": "tools/asset-foundry/models",
+        "referenceSheet": "docs/ref/meja_tulis_sixview.png",
+        "sha256": "c21da9835571"
+      }
     },
     "kerusi_kayu": {
       "id": "kerusi_kayu",
@@ -156,12 +161,17 @@
       "kind": "chair",
       "category": "perabot",
       "glb": "assets/models/shop/kerusi_kayu.glb",
-      "triangles": 1520,
-      "meshes": 10,
-      "kb": 28.12,
+      "triangles": 3752,
+      "meshes": 26,
+      "kb": 339.87,
       "grounded": true,
       "uvs": true,
-      "invertedFaces": 0
+      "invertedFaces": 0,
+      "rebuild": {
+        "pipeline": "tools/asset-foundry/models",
+        "referenceSheet": "docs/ref/kerusi_kayu_sixview.png",
+        "sha256": "e7ec8abc95b1"
+      }
     },
     "meja_sisi": {
       "id": "meja_sisi",
@@ -200,12 +210,17 @@
       "kind": "shelf",
       "category": "perabot",
       "glb": "assets/models/shop/rak_kayu.glb",
-      "triangles": 1728,
-      "meshes": 9,
-      "kb": 20.08,
+      "triangles": 2752,
+      "meshes": 24,
+      "kb": 384.62,
       "grounded": true,
       "uvs": true,
-      "invertedFaces": 0
+      "invertedFaces": 0,
+      "rebuild": {
+        "pipeline": "tools/asset-foundry/models",
+        "referenceSheet": "docs/ref/rak_kayu_sixview.png",
+        "sha256": "1cc503e395ec"
+      }
     },
     "cadar_baru": {
       "id": "cadar_baru",
@@ -356,12 +371,17 @@
       "kind": "aircond",
       "category": "pendingin",
       "glb": "assets/models/shop/aircond_unit.glb",
-      "triangles": 2472,
-      "meshes": 15,
-      "kb": 180.61,
+      "triangles": 3776,
+      "meshes": 26,
+      "kb": 138.83,
       "grounded": true,
       "uvs": true,
-      "invertedFaces": 0
+      "invertedFaces": 0,
+      "rebuild": {
+        "pipeline": "tools/asset-foundry/models",
+        "referenceSheet": "docs/ref/aircond_unit_sixview.png",
+        "sha256": "a73e8123b4b1"
+      }
     },
     "suis_dinding": {
       "id": "suis_dinding",

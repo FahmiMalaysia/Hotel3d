@@ -1,0 +1,779 @@
+{
+ "asset": "meja_tulis",
+ "referenceSheet": "docs/ref/meja_tulis_sixview.png",
+ "note": "Two-drawer console desk, 1.26 x 0.75 x 0.64 m. Reference sheet generated for this rebuild (no user photo supplied) and recorded as the working authority.",
+ "components": [
+  {
+   "name": "top",
+   "level": "A",
+   "material": "desk_mahogany",
+   "technique": "constructed profile",
+   "status": "built",
+   "dimensionsM": [
+    1.26,
+    0.03,
+    0.64
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "top_mould"
+     }
+    ]
+   }
+  },
+  {
+   "name": "top_mould",
+   "level": "A",
+   "material": "desk_mahogany",
+   "technique": "stepped edge moulding",
+   "status": "built",
+   "dimensionsM": [
+    1.264,
+    0.0125,
+    0.644
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "drawer_box_left"
+     }
+    ]
+   }
+  },
+  {
+   "name": "apron_front",
+   "level": "A",
+   "material": "desk_mahogany",
+   "technique": "beveled apron rail",
+   "status": "built",
+   "dimensionsM": [
+    1.156,
+    0.1,
+    0.024
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "top"
+     }
+    ]
+   }
+  },
+  {
+   "name": "apron_back",
+   "level": "A",
+   "material": "desk_mahogany",
+   "technique": "beveled apron rail",
+   "status": "built",
+   "dimensionsM": [
+    1.156,
+    0.1,
+    0.024
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "top"
+     }
+    ]
+   }
+  },
+  {
+   "name": "apron_left",
+   "level": "A",
+   "material": "desk_mahogany",
+   "technique": "beveled apron rail",
+   "status": "built",
+   "dimensionsM": [
+    0.024,
+    0.1,
+    0.572
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "top"
+     }
+    ]
+   }
+  },
+  {
+   "name": "apron_right",
+   "level": "A",
+   "material": "desk_mahogany",
+   "technique": "beveled apron rail",
+   "status": "built",
+   "dimensionsM": [
+    0.024,
+    0.1,
+    0.572
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "top"
+     }
+    ]
+   }
+  },
+  {
+   "name": "drawer_gap",
+   "level": "A",
+   "material": "desk_gap_black",
+   "technique": "dark gap line plate behind the drawer faces",
+   "status": "built",
+   "dimensionsM": [
+    1.06,
+    0.094,
+    0.006
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "top_mould"
+     }
+    ]
+   }
+  },
+  {
+   "name": "drawer_face_left",
+   "level": "A",
+   "material": "desk_mahogany",
+   "technique": "beveled drawer face",
+   "status": "built",
+   "dimensionsM": [
+    0.516,
+    0.086,
+    0.019
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "top_mould"
+     }
+    ]
+   }
+  },
+  {
+   "name": "drawer_pull_left",
+   "level": "A",
+   "material": "desk_brass",
+   "technique": "swept brass bar on turned standoffs",
+   "status": "built",
+   "dimensionsM": [
+    0.161,
+    0.0105,
+    0.0217
+   ],
+   "triangles": 260,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "drawer_face_left"
+     }
+    ]
+   }
+  },
+  {
+   "name": "drawer_keyhole_left",
+   "level": "A",
+   "material": "desk_brass",
+   "technique": "revolved brass escutcheon",
+   "status": "built",
+   "dimensionsM": [
+    0.025,
+    0.0244,
+    0.0056
+   ],
+   "triangles": 156,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "drawer_face_left"
+     }
+    ]
+   }
+  },
+  {
+   "name": "drawer_box_left",
+   "level": "A",
+   "material": "desk_inner_wood",
+   "technique": "drawer carcass box",
+   "status": "built",
+   "dimensionsM": [
+    0.486,
+    0.086,
+    0.3
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "top_mould"
+     }
+    ]
+   }
+  },
+  {
+   "name": "drawer_face_right",
+   "level": "A",
+   "material": "desk_mahogany",
+   "technique": "beveled drawer face",
+   "status": "built",
+   "dimensionsM": [
+    0.516,
+    0.086,
+    0.019
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "top_mould"
+     }
+    ]
+   }
+  },
+  {
+   "name": "drawer_pull_right",
+   "level": "A",
+   "material": "desk_brass",
+   "technique": "swept brass bar on turned standoffs",
+   "status": "built",
+   "dimensionsM": [
+    0.161,
+    0.0105,
+    0.0217
+   ],
+   "triangles": 260,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "drawer_face_right"
+     }
+    ]
+   }
+  },
+  {
+   "name": "drawer_keyhole_right",
+   "level": "A",
+   "material": "desk_brass",
+   "technique": "revolved brass escutcheon",
+   "status": "built",
+   "dimensionsM": [
+    0.025,
+    0.0244,
+    0.0056
+   ],
+   "triangles": 156,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "drawer_face_right"
+     }
+    ]
+   }
+  },
+  {
+   "name": "drawer_box_right",
+   "level": "A",
+   "material": "desk_inner_wood",
+   "technique": "drawer carcass box",
+   "status": "built",
+   "dimensionsM": [
+    0.486,
+    0.086,
+    0.3
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "top_mould"
+     }
+    ]
+   }
+  },
+  {
+   "name": "leg_1",
+   "level": "A",
+   "material": "desk_leg_wood",
+   "technique": "turned, tapered lathe profile",
+   "status": "built",
+   "dimensionsM": [
+    0.064,
+    0.628,
+    0.063
+   ],
+   "triangles": 360,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "apron_back"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ferrule_1",
+   "level": "A",
+   "material": "desk_brass",
+   "technique": "brass lathe ferrule",
+   "status": "built",
+   "dimensionsM": [
+    0.0602,
+    0.046,
+    0.0592
+   ],
+   "triangles": 144,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "leg_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "leg_2",
+   "level": "A",
+   "material": "desk_leg_wood",
+   "technique": "turned, tapered lathe profile",
+   "status": "built",
+   "dimensionsM": [
+    0.064,
+    0.628,
+    0.063
+   ],
+   "triangles": 360,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "apron_back"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ferrule_2",
+   "level": "A",
+   "material": "desk_brass",
+   "technique": "brass lathe ferrule",
+   "status": "built",
+   "dimensionsM": [
+    0.0602,
+    0.046,
+    0.0592
+   ],
+   "triangles": 144,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "leg_2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "leg_3",
+   "level": "A",
+   "material": "desk_leg_wood",
+   "technique": "turned, tapered lathe profile",
+   "status": "built",
+   "dimensionsM": [
+    0.064,
+    0.628,
+    0.063
+   ],
+   "triangles": 360,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "apron_front"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ferrule_3",
+   "level": "A",
+   "material": "desk_brass",
+   "technique": "brass lathe ferrule",
+   "status": "built",
+   "dimensionsM": [
+    0.0602,
+    0.046,
+    0.0592
+   ],
+   "triangles": 144,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "leg_3"
+     }
+    ]
+   }
+  },
+  {
+   "name": "leg_4",
+   "level": "A",
+   "material": "desk_leg_wood",
+   "technique": "turned, tapered lathe profile",
+   "status": "built",
+   "dimensionsM": [
+    0.064,
+    0.628,
+    0.063
+   ],
+   "triangles": 360,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "apron_front"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ferrule_4",
+   "level": "A",
+   "material": "desk_brass",
+   "technique": "brass lathe ferrule",
+   "status": "built",
+   "dimensionsM": [
+    0.0602,
+    0.046,
+    0.0592
+   ],
+   "triangles": 144,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "leg_4"
+     }
+    ]
+   }
+  },
+  {
+   "name": "side_rail_left",
+   "level": "A",
+   "material": "desk_mahogany",
+   "technique": "beveled stretcher rail",
+   "status": "built",
+   "dimensionsM": [
+    0.022,
+    0.04,
+    0.46
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "leg_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "side_rail_right",
+   "level": "A",
+   "material": "desk_mahogany",
+   "technique": "beveled stretcher rail",
+   "status": "built",
+   "dimensionsM": [
+    0.022,
+    0.04,
+    0.46
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "leg_2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "corner_block_1",
+   "level": "A",
+   "material": "desk_inner_wood",
+   "technique": "rotated corner block under the top",
+   "status": "built",
+   "dimensionsM": [
+    0.116,
+    0.03,
+    0.116
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "top_mould"
+     }
+    ]
+   }
+  },
+  {
+   "name": "corner_block_2",
+   "level": "A",
+   "material": "desk_inner_wood",
+   "technique": "rotated corner block under the top",
+   "status": "built",
+   "dimensionsM": [
+    0.116,
+    0.03,
+    0.116
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "top_mould"
+     }
+    ]
+   }
+  },
+  {
+   "name": "corner_block_3",
+   "level": "A",
+   "material": "desk_inner_wood",
+   "technique": "rotated corner block under the top",
+   "status": "built",
+   "dimensionsM": [
+    0.116,
+    0.03,
+    0.116
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "top_mould"
+     }
+    ]
+   }
+  },
+  {
+   "name": "corner_block_4",
+   "level": "A",
+   "material": "desk_inner_wood",
+   "technique": "rotated corner block under the top",
+   "status": "built",
+   "dimensionsM": [
+    0.116,
+    0.03,
+    0.116
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "top_mould"
+     }
+    ]
+   }
+  }
+ ],
+ "intentionalIntersections": [
+  {
+   "parts": [
+    "apron_left",
+    "leg_1"
+   ],
+   "reason": "aprons are tenoned into the legs and the edge moulding laps over the apron tops"
+  },
+  {
+   "parts": [
+    "apron_left",
+    "leg_3"
+   ],
+   "reason": "aprons are tenoned into the legs and the edge moulding laps over the apron tops"
+  },
+  {
+   "parts": [
+    "apron_right",
+    "leg_2"
+   ],
+   "reason": "aprons are tenoned into the legs and the edge moulding laps over the apron tops"
+  },
+  {
+   "parts": [
+    "apron_right",
+    "leg_4"
+   ],
+   "reason": "aprons are tenoned into the legs and the edge moulding laps over the apron tops"
+  },
+  {
+   "parts": [
+    "apron_back",
+    "top_mould"
+   ],
+   "reason": "aprons are tenoned into the legs and the edge moulding laps over the apron tops"
+  },
+  {
+   "parts": [
+    "apron_front",
+    "top_mould"
+   ],
+   "reason": "aprons are tenoned into the legs and the edge moulding laps over the apron tops"
+  },
+  {
+   "parts": [
+    "apron_left",
+    "top_mould"
+   ],
+   "reason": "aprons are tenoned into the legs and the edge moulding laps over the apron tops"
+  },
+  {
+   "parts": [
+    "apron_right",
+    "top_mould"
+   ],
+   "reason": "aprons are tenoned into the legs and the edge moulding laps over the apron tops"
+  },
+  {
+   "parts": [
+    "apron_front",
+    "drawer_face_left"
+   ],
+   "reason": "drawer faces stand proud of the apron and overlap the dark gap plate"
+  },
+  {
+   "parts": [
+    "apron_front",
+    "drawer_face_right"
+   ],
+   "reason": "drawer faces stand proud of the apron and overlap the dark gap plate"
+  },
+  {
+   "parts": [
+    "drawer_face_left",
+    "drawer_gap"
+   ],
+   "reason": "drawer faces stand proud of the apron and overlap the dark gap plate"
+  },
+  {
+   "parts": [
+    "drawer_face_right",
+    "drawer_gap"
+   ],
+   "reason": "drawer faces stand proud of the apron and overlap the dark gap plate"
+  },
+  {
+   "parts": [
+    "apron_front",
+    "drawer_gap"
+   ],
+   "reason": "drawer faces stand proud of the apron and overlap the dark gap plate"
+  },
+  {
+   "parts": [
+    "apron_front",
+    "drawer_box_left"
+   ],
+   "reason": "drawer carcasses run back behind the apron and past the mitred corner blocks"
+  },
+  {
+   "parts": [
+    "apron_front",
+    "drawer_box_right"
+   ],
+   "reason": "drawer carcasses run back behind the apron and past the mitred corner blocks"
+  },
+  {
+   "parts": [
+    "corner_block_3",
+    "drawer_box_left"
+   ],
+   "reason": "drawer carcasses run back behind the apron and past the mitred corner blocks"
+  },
+  {
+   "parts": [
+    "corner_block_4",
+    "drawer_box_right"
+   ],
+   "reason": "drawer carcasses run back behind the apron and past the mitred corner blocks"
+  },
+  {
+   "parts": [
+    "drawer_gap",
+    "leg_3"
+   ],
+   "reason": "drawer carcasses run back behind the apron and past the mitred corner blocks"
+  },
+  {
+   "parts": [
+    "drawer_gap",
+    "leg_4"
+   ],
+   "reason": "drawer carcasses run back behind the apron and past the mitred corner blocks"
+  },
+  {
+   "parts": [
+    "apron_back",
+    "corner_block_1"
+   ],
+   "reason": "corner blocks are mitred into the four corners under the top"
+  },
+  {
+   "parts": [
+    "apron_back",
+    "corner_block_2"
+   ],
+   "reason": "corner blocks are mitred into the four corners under the top"
+  },
+  {
+   "parts": [
+    "apron_front",
+    "corner_block_3"
+   ],
+   "reason": "corner blocks are mitred into the four corners under the top"
+  },
+  {
+   "parts": [
+    "apron_front",
+    "corner_block_4"
+   ],
+   "reason": "corner blocks are mitred into the four corners under the top"
+  }
+ ]
+}

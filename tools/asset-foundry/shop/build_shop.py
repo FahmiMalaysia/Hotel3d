@@ -32,6 +32,7 @@ from foundry.manifest_validator import validate_against_manifests  # noqa: E402
 REBUILT = {
     "almari_baju", "tv_led", "peti_sejuk_mini", "kipas_berdiri",
     "cerek_elektrik", "mikro_ketuhar", "laptop_kerja", "lukisan_dinding",
+    "aircond_unit", "meja_tulis", "kerusi_kayu", "rak_kayu",
 }
 
 SPEC_DIR = FOUNDRY / "specs" / "shop"

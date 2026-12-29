@@ -1,0 +1,695 @@
+{
+ "asset": "aircond_unit",
+ "referenceSheet": "docs/ref/aircond_unit_sixview.png",
+ "note": "Split-system indoor wall unit, 0.88 x 0.28 x 0.21 m. Reference sheet generated for this rebuild (no user photo supplied) and recorded as the working authority. Origin is the unit's bottom centre so the game can hang it on the room wall.",
+ "components": [
+  {
+   "name": "body",
+   "level": "A",
+   "material": "ac_abs_white",
+   "technique": "lofted rounded sections, front face tapering back",
+   "status": "built",
+   "dimensionsM": [
+    0.882,
+    0.282,
+    0.212
+   ],
+   "triangles": 288,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "intake_grille"
+     }
+    ]
+   }
+  },
+  {
+   "name": "intake_grille",
+   "level": "A",
+   "material": "ac_dark_plastic",
+   "technique": "slat row following the curved top surface",
+   "status": "built",
+   "dimensionsM": [
+    0.74,
+    0.0074,
+    0.1241
+   ],
+   "triangles": 768,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "intake_edge"
+     }
+    ]
+   }
+  },
+  {
+   "name": "intake_lip",
+   "level": "A",
+   "material": "ac_abs_shell",
+   "technique": "slat row following the curved top surface",
+   "status": "built",
+   "dimensionsM": [
+    0.762,
+    0.0055,
+    0.009
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "intake_edge",
+   "level": "A",
+   "material": "ac_abs_shell",
+   "technique": "slat row following the curved top surface",
+   "status": "built",
+   "dimensionsM": [
+    0.762,
+    0.0055,
+    0.008
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "louver_frame",
+   "level": "A",
+   "material": "ac_dark_plastic",
+   "technique": "angled slat stack in a recessed frame",
+   "status": "built",
+   "dimensionsM": [
+    0.58,
+    0.078,
+    0.004
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "louver_left",
+   "level": "A",
+   "material": "ac_flap_white",
+   "technique": "angled slat stack in a recessed frame",
+   "status": "built",
+   "dimensionsM": [
+    0.305,
+    0.0624,
+    0.0113
+   ],
+   "triangles": 256,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "louver_right",
+   "level": "A",
+   "material": "ac_flap_white",
+   "technique": "angled slat stack in a recessed frame",
+   "status": "built",
+   "dimensionsM": [
+    0.215,
+    0.0624,
+    0.0113
+   ],
+   "triangles": 256,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "louver_divider",
+   "level": "A",
+   "material": "ac_abs_shell",
+   "technique": "angled slat stack in a recessed frame",
+   "status": "built",
+   "dimensionsM": [
+    0.011,
+    0.072,
+    0.004
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "outlet_mouth",
+   "level": "A",
+   "material": "ac_dark_plastic",
+   "technique": "flush flap over a recessed outlet mouth",
+   "status": "built",
+   "dimensionsM": [
+    0.772,
+    0.046,
+    0.004
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "outlet_hinge",
+   "level": "A",
+   "material": "ac_abs_shell",
+   "technique": "flush flap over a recessed outlet mouth",
+   "status": "built",
+   "dimensionsM": [
+    0.79,
+    0.0085,
+    0.009
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "outlet_flap"
+     }
+    ]
+   }
+  },
+  {
+   "name": "outlet_flap",
+   "level": "A",
+   "material": "ac_flap_white",
+   "technique": "flush flap over a recessed outlet mouth",
+   "status": "built",
+   "dimensionsM": [
+    0.784,
+    0.0502,
+    0.0198
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "tray_lip",
+   "level": "A",
+   "material": "ac_abs_shell",
+   "technique": "front lip of the condensate tray",
+   "status": "built",
+   "dimensionsM": [
+    0.804,
+    0.0105,
+    0.008
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "display_panel",
+   "level": "A",
+   "material": "ac_display_glass",
+   "technique": "flush LED window and touch keys",
+   "status": "built",
+   "dimensionsM": [
+    0.086,
+    0.046,
+    0.0028
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "display_face",
+   "level": "A",
+   "material": "ac_display_face",
+   "technique": "flush LED window and touch keys",
+   "status": "built",
+   "dimensionsM": [
+    0.058,
+    0.022,
+    0.0016
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "display_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "display_keys",
+   "level": "A",
+   "material": "ac_flap_white",
+   "technique": "flush LED window and touch keys",
+   "status": "built",
+   "dimensionsM": [
+    0.0585,
+    0.0042,
+    0.0016
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "display_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "brand_badge",
+   "level": "A",
+   "material": "ac_alu_badge",
+   "technique": "brushed alu badge strip",
+   "status": "built",
+   "dimensionsM": [
+    0.098,
+    0.0135,
+    0.0028
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_plate",
+   "level": "A",
+   "material": "ac_abs_shell",
+   "technique": "recessed rear plate and service recess",
+   "status": "built",
+   "dimensionsM": [
+    0.856,
+    0.252,
+    0.01
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_recess",
+   "level": "A",
+   "material": "ac_abs_white",
+   "technique": "recessed rear plate and service recess",
+   "status": "built",
+   "dimensionsM": [
+    0.3,
+    0.104,
+    0.006
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "wall_bracket_l",
+   "level": "A",
+   "material": "ac_steel",
+   "technique": "steel L-bracket (plate + hook)",
+   "status": "built",
+   "dimensionsM": [
+    0.058,
+    0.225,
+    0.019
+   ],
+   "triangles": 128,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "wall_bracket_r",
+   "level": "A",
+   "material": "ac_steel",
+   "technique": "steel L-bracket (plate + hook)",
+   "status": "built",
+   "dimensionsM": [
+    0.058,
+    0.225,
+    0.019
+   ],
+   "triangles": 128,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "bracket_screws",
+   "level": "A",
+   "material": "ac_steel",
+   "technique": "revolved screw heads",
+   "status": "built",
+   "dimensionsM": [
+    0.5844,
+    0.1764,
+    0.0034
+   ],
+   "triangles": 288,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "cable_clamp",
+   "level": "A",
+   "material": "ac_dark_plastic",
+   "technique": "moulded cable clamp",
+   "status": "built",
+   "dimensionsM": [
+    0.034,
+    0.02,
+    0.013
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pipe_duct",
+   "level": "A",
+   "material": "ac_abs_shell",
+   "technique": "moulded pipe duct cover",
+   "status": "built",
+   "dimensionsM": [
+    0.11,
+    0.03,
+    0.02
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "drain_stub",
+   "level": "A",
+   "material": "ac_hose_white",
+   "technique": "revolved drain stub",
+   "status": "built",
+   "dimensionsM": [
+    0.0224,
+    0.0218,
+    0.04
+   ],
+   "triangles": 84,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "drain_hose",
+   "level": "A",
+   "material": "ac_hose_white",
+   "technique": "swept tube with real caps",
+   "status": "built",
+   "dimensionsM": [
+    0.0796,
+    0.0388,
+    0.0434
+   ],
+   "triangles": 140,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pipe_cover",
+   "level": "A",
+   "material": "ac_abs_shell",
+   "technique": "small moulded pipe cover plate",
+   "status": "built",
+   "dimensionsM": [
+    0.048,
+    0.026,
+    0.0055
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  }
+ ],
+ "intentionalIntersections": [
+  {
+   "parts": [
+    "body",
+    "louver_frame"
+   ],
+   "reason": "louvre frame, slat groups and the divider are let into the front face"
+  },
+  {
+   "parts": [
+    "louver_frame",
+    "louver_left"
+   ],
+   "reason": "louvre frame, slat groups and the divider are let into the front face"
+  },
+  {
+   "parts": [
+    "louver_frame",
+    "louver_right"
+   ],
+   "reason": "louvre frame, slat groups and the divider are let into the front face"
+  },
+  {
+   "parts": [
+    "louver_divider",
+    "louver_frame"
+   ],
+   "reason": "louvre frame, slat groups and the divider are let into the front face"
+  },
+  {
+   "parts": [
+    "body",
+    "outlet_hinge"
+   ],
+   "reason": "outlet flap and hinge are screwed over the recessed outlet mouth"
+  },
+  {
+   "parts": [
+    "display_face",
+    "display_panel"
+   ],
+   "reason": "display window, its lit face and the touch keys are inset in the front face"
+  },
+  {
+   "parts": [
+    "display_keys",
+    "display_panel"
+   ],
+   "reason": "display window, its lit face and the touch keys are inset in the front face"
+  },
+  {
+   "parts": [
+    "rear_plate",
+    "rear_recess"
+   ],
+   "reason": "rear plate, service recess and the two steel brackets are screwed to the back"
+  },
+  {
+   "parts": [
+    "rear_plate",
+    "wall_bracket_l"
+   ],
+   "reason": "rear plate, service recess and the two steel brackets are screwed to the back"
+  },
+  {
+   "parts": [
+    "rear_plate",
+    "wall_bracket_r"
+   ],
+   "reason": "rear plate, service recess and the two steel brackets are screwed to the back"
+  },
+  {
+   "parts": [
+    "bracket_screws",
+    "rear_plate"
+   ],
+   "reason": "rear plate, service recess and the two steel brackets are screwed to the back"
+  },
+  {
+   "parts": [
+    "bracket_screws",
+    "wall_bracket_l"
+   ],
+   "reason": "rear plate, service recess and the two steel brackets are screwed to the back"
+  },
+  {
+   "parts": [
+    "bracket_screws",
+    "wall_bracket_r"
+   ],
+   "reason": "rear plate, service recess and the two steel brackets are screwed to the back"
+  },
+  {
+   "parts": [
+    "cable_clamp",
+    "rear_plate"
+   ],
+   "reason": "cable clamp, pipe duct and pipe cover are moulded onto the rear plate"
+  },
+  {
+   "parts": [
+    "pipe_duct",
+    "rear_plate"
+   ],
+   "reason": "cable clamp, pipe duct and pipe cover are moulded onto the rear plate"
+  },
+  {
+   "parts": [
+    "pipe_cover",
+    "rear_plate"
+   ],
+   "reason": "cable clamp, pipe duct and pipe cover are moulded onto the rear plate"
+  },
+  {
+   "parts": [
+    "pipe_cover",
+    "pipe_duct"
+   ],
+   "reason": "cable clamp, pipe duct and pipe cover are moulded onto the rear plate"
+  },
+  {
+   "parts": [
+    "drain_stub",
+    "rear_plate"
+   ],
+   "reason": "drain stub passes through the rear plate"
+  },
+  {
+   "parts": [
+    "intake_grille",
+    "intake_lip"
+   ],
+   "reason": "top intake slats run into the white lips at both ends"
+  },
+  {
+   "parts": [
+    "intake_grille",
+    "intake_edge"
+   ],
+   "reason": "top intake slats run into the white lips at both ends"
+  }
+ ]
+}

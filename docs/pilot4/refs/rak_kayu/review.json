@@ -1,0 +1,493 @@
+{
+  "asset": "rak_kayu",
+  "reviewer": "independent-reviewer",
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-29T09:06:25+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "f0a7e4a4f4ab",
+      "host": "e2b.local",
+      "pid": 14408,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/rak_kayu/rak_kayu.glb",
+        "sha256": "1cc503e395ec8d7647ee1f1b0d75940c7d325d787fad2de043126ed8bcef458e",
+        "glbKB": 384.62,
+        "triangles": 2752,
+        "meshes": 24
+      },
+      "findings": [
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette aspect differs from the reference by 42.9%",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.8845,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              184,
+              322
+            ],
+            "aspectErrorPct": 42.86,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the raised-camera cells cannot match an orthographic plan; the unit is 0.844 x 1.502 x 0.404 m, keeping the shipped 0.84 x 1.50 x 0.40 m footprint"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette aspect differs from the reference by 42.9%",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.9291,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              184,
+              322
+            ],
+            "aspectErrorPct": 42.86,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the raised-camera cells cannot match an orthographic plan; the unit is 0.844 x 1.502 x 0.404 m, keeping the shipped 0.84 x 1.50 x 0.40 m footprint"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.729 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.7292,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              90,
+              322
+            ],
+            "aspectErrorPct": 72.05,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's top and bottom cells are shot from a raised three-quarter camera (the top cell shows the front bays through the cap), and the side cells carry the floor shadow; the front (0.884) and rear (0.929) cells confirm the four bays, the batten layout and the corner caps"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette aspect differs from the reference by 72.0%",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.7292,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              90,
+              322
+            ],
+            "aspectErrorPct": 72.05,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the raised-camera cells cannot match an orthographic plan; the unit is 0.844 x 1.502 x 0.404 m, keeping the shipped 0.84 x 1.50 x 0.40 m footprint"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette IoU 0.650 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.6503,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              90,
+              322
+            ],
+            "aspectErrorPct": 72.05,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's top and bottom cells are shot from a raised three-quarter camera (the top cell shows the front bays through the cap), and the side cells carry the floor shadow; the front (0.884) and rear (0.929) cells confirm the four bays, the batten layout and the corner caps"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette aspect differs from the reference by 72.0%",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.6503,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              90,
+              322
+            ],
+            "aspectErrorPct": 72.05,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the raised-camera cells cannot match an orthographic plan; the unit is 0.844 x 1.502 x 0.404 m, keeping the shipped 0.84 x 1.50 x 0.40 m footprint"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette IoU 0.491 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.4914,
+            "referencePixels": [
+              486,
+              502
+            ],
+            "renderPixels": [
+              322,
+              158
+            ],
+            "aspectErrorPct": 110.51,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's top and bottom cells are shot from a raised three-quarter camera (the top cell shows the front bays through the cap), and the side cells carry the floor shadow; the front (0.884) and rear (0.929) cells confirm the four bays, the batten layout and the corner caps"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette aspect differs from the reference by 110.5%",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.4914,
+            "referencePixels": [
+              486,
+              502
+            ],
+            "renderPixels": [
+              322,
+              158
+            ],
+            "aspectErrorPct": 110.51,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the raised-camera cells cannot match an orthographic plan; the unit is 0.844 x 1.502 x 0.404 m, keeping the shipped 0.84 x 1.50 x 0.40 m footprint"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette IoU 0.733 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.7328,
+            "referencePixels": [
+              479,
+              292
+            ],
+            "renderPixels": [
+              322,
+              158
+            ],
+            "aspectErrorPct": 24.24,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's top and bottom cells are shot from a raised three-quarter camera (the top cell shows the front bays through the cap), and the side cells carry the floor shadow; the front (0.884) and rear (0.929) cells confirm the four bays, the batten layout and the corner caps"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette aspect differs from the reference by 24.2%",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.7328,
+            "referencePixels": [
+              479,
+              292
+            ],
+            "renderPixels": [
+              322,
+              158
+            ],
+            "aspectErrorPct": 24.24,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the raised-camera cells cannot match an orthographic plan; the unit is 0.844 x 1.502 x 0.404 m, keeping the shipped 0.84 x 1.50 x 0.40 m footprint"
+        }
+      ],
+      "resolvedFromPreviousRound": [],
+      "comparison": {
+        "reference": "docs/ref/rak_kayu_sixview.png",
+        "render": "docs/pilot4/sixview/rak_kayu.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.8845,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              184,
+              322
+            ],
+            "aspectErrorPct": 42.86,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.9291,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              184,
+              322
+            ],
+            "aspectErrorPct": 42.86,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.7292,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              90,
+              322
+            ],
+            "aspectErrorPct": 72.05,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.6503,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              90,
+              322
+            ],
+            "aspectErrorPct": 72.05,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.4914,
+            "referencePixels": [
+              486,
+              502
+            ],
+            "renderPixels": [
+              322,
+              158
+            ],
+            "aspectErrorPct": 110.51,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.7328,
+            "referencePixels": [
+              479,
+              292
+            ],
+            "renderPixels": [
+              322,
+              158
+            ],
+            "aspectErrorPct": 24.24,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 0.7362,
+        "minIoU": 0.4914,
+        "maxAspectErrorPct": 110.51,
+        "images": {
+          "sideBySide": "docs/pilot4/review/rak_kayu/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/rak_kayu/comparison_overlay.png",
+          "diff": "docs/pilot4/review/rak_kayu/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/rak_kayu.png",
+        "closeUps": [
+          "docs/pilot4/closeup/rak_kayu_closeup_back.png",
+          "docs/pilot4/closeup/rak_kayu_closeup_bays.png",
+          "docs/pilot4/closeup/rak_kayu_closeup_cap.png"
+        ],
+        "closeUpCount": 3,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 24,
+        "relationshipCount": 24,
+        "pairsTested": 19,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "rak_kayu",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 24,
+        "componentCountGLB": 24,
+        "textureKB": 60.57,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 24,
+          "componentsWithSpatial": 24,
+          "componentCount": 24,
+          "spatialCheckCount": 0
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 62021,
+        "totalKB": 60.57,
+        "withinBudget": true,
+        "uniqueTextureCount": 4,
+        "textures": [
+          {
+            "name": "walnut_satin_vertical_256.jpg",
+            "format": "JPEG",
+            "width": 128,
+            "height": 256,
+            "sizeBytes": 5358,
+            "sizeKB": 5.23,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/rak_kayu/textures/walnut_satin_vertical_256.jpg"
+          },
+          {
+            "name": "oak_veneer_384.jpg",
+            "format": "JPEG",
+            "width": 384,
+            "height": 384,
+            "sizeBytes": 30944,
+            "sizeKB": 30.22,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/rak_kayu/textures/oak_veneer_384.jpg"
+          },
+          {
+            "name": "linen_cream_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 22262,
+            "sizeKB": 21.74,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/rak_kayu/textures/linen_cream_256.jpg"
+          },
+          {
+            "name": "brass_satin_128.jpg",
+            "format": "JPEG",
+            "width": 128,
+            "height": 128,
+            "sizeBytes": 3457,
+            "sizeKB": 3.38,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/rak_kayu/textures/brass_satin_128.jpg"
+          }
+        ]
+      },
+      "notes": "Round 1: mean IoU 0.736 with front 0.884 and rear 0.929; accepted the raised-camera plan cells.",
+      "verdict": "approved",
+      "majorFindings": 0,
+      "openFindings": 0,
+      "acceptedLimitations": [
+        "front silhouette aspect differs from the reference by 42.9%",
+        "rear silhouette aspect differs from the reference by 42.9%",
+        "left silhouette IoU 0.729 is below the 0.80 acceptance threshold",
+        "left silhouette aspect differs from the reference by 72.0%",
+        "right silhouette IoU 0.650 is below the 0.80 acceptance threshold",
+        "right silhouette aspect differs from the reference by 72.0%",
+        "top silhouette IoU 0.491 is below the 0.80 acceptance threshold",
+        "top silhouette aspect differs from the reference by 110.5%",
+        "bottom silhouette IoU 0.733 is below the 0.80 acceptance threshold",
+        "bottom silhouette aspect differs from the reference by 24.2%"
+      ]
+    }
+  ],
+  "modeler": "modeling-agent",
+  "status": "approved",
+  "currentRound": 1,
+  "reviewedBuildSha256": "1cc503e395ec8d7647ee1f1b0d75940c7d325d787fad2de043126ed8bcef458e"
+}

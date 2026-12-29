@@ -1,0 +1,674 @@
+{
+ "asset": "rak_kayu",
+ "referenceSheet": "docs/ref/rak_kayu_sixview.png",
+ "note": "Four-bay open storage shelf, 0.84 x 1.50 x 0.40 m. Reference sheet generated for this rebuild (no user photo supplied) and recorded as the working authority.",
+ "components": [
+  {
+   "name": "post_1",
+   "level": "A",
+   "material": "shelf_walnut",
+   "technique": "constructed profile",
+   "status": "built",
+   "dimensionsM": [
+    0.046,
+    1.5,
+    0.046
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_cap_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "post_cap_1",
+   "level": "A",
+   "material": "shelf_black_cap",
+   "technique": "black square cap",
+   "status": "built",
+   "dimensionsM": [
+    0.05,
+    0.016,
+    0.05
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "foot_1",
+   "level": "A",
+   "material": "shelf_black_cap",
+   "technique": "black floor foot",
+   "status": "built",
+   "dimensionsM": [
+    0.04,
+    0.018,
+    0.04
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "post_2",
+   "level": "A",
+   "material": "shelf_walnut",
+   "technique": "constructed profile",
+   "status": "built",
+   "dimensionsM": [
+    0.046,
+    1.5,
+    0.046
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_cap_2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "post_cap_2",
+   "level": "A",
+   "material": "shelf_black_cap",
+   "technique": "black square cap",
+   "status": "built",
+   "dimensionsM": [
+    0.05,
+    0.016,
+    0.05
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "foot_2",
+   "level": "A",
+   "material": "shelf_black_cap",
+   "technique": "black floor foot",
+   "status": "built",
+   "dimensionsM": [
+    0.04,
+    0.018,
+    0.04
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "post_3",
+   "level": "A",
+   "material": "shelf_walnut",
+   "technique": "constructed profile",
+   "status": "built",
+   "dimensionsM": [
+    0.046,
+    1.5,
+    0.046
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_cap_3"
+     }
+    ]
+   }
+  },
+  {
+   "name": "post_cap_3",
+   "level": "A",
+   "material": "shelf_black_cap",
+   "technique": "black square cap",
+   "status": "built",
+   "dimensionsM": [
+    0.05,
+    0.016,
+    0.05
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_3"
+     }
+    ]
+   }
+  },
+  {
+   "name": "foot_3",
+   "level": "A",
+   "material": "shelf_black_cap",
+   "technique": "black floor foot",
+   "status": "built",
+   "dimensionsM": [
+    0.04,
+    0.018,
+    0.04
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_3"
+     }
+    ]
+   }
+  },
+  {
+   "name": "post_4",
+   "level": "A",
+   "material": "shelf_walnut",
+   "technique": "constructed profile",
+   "status": "built",
+   "dimensionsM": [
+    0.046,
+    1.5,
+    0.046
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_cap_4"
+     }
+    ]
+   }
+  },
+  {
+   "name": "post_cap_4",
+   "level": "A",
+   "material": "shelf_black_cap",
+   "technique": "black square cap",
+   "status": "built",
+   "dimensionsM": [
+    0.05,
+    0.016,
+    0.05
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_4"
+     }
+    ]
+   }
+  },
+  {
+   "name": "foot_4",
+   "level": "A",
+   "material": "shelf_black_cap",
+   "technique": "black floor foot",
+   "status": "built",
+   "dimensionsM": [
+    0.04,
+    0.018,
+    0.04
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_4"
+     }
+    ]
+   }
+  },
+  {
+   "name": "base_slab",
+   "level": "A",
+   "material": "shelf_oak",
+   "technique": "thick beveled slab",
+   "status": "built",
+   "dimensionsM": [
+    0.76,
+    0.028,
+    0.34
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "shelf_1",
+   "level": "A",
+   "material": "shelf_oak",
+   "technique": "beveled shelf board",
+   "status": "built",
+   "dimensionsM": [
+    0.76,
+    0.028,
+    0.34
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "shelf_2",
+   "level": "A",
+   "material": "shelf_oak",
+   "technique": "beveled shelf board",
+   "status": "built",
+   "dimensionsM": [
+    0.76,
+    0.028,
+    0.34
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "shelf_3",
+   "level": "A",
+   "material": "shelf_oak",
+   "technique": "beveled shelf board",
+   "status": "built",
+   "dimensionsM": [
+    0.76,
+    0.028,
+    0.34
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "top_cap",
+   "level": "A",
+   "material": "shelf_oak",
+   "technique": "thick beveled slab",
+   "status": "built",
+   "dimensionsM": [
+    0.76,
+    0.028,
+    0.34
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "back_panel",
+   "level": "A",
+   "material": "shelf_back_cream",
+   "technique": "sculpted upholstered pad",
+   "status": "built",
+   "dimensionsM": [
+    0.768,
+    1.41,
+    0.01
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_3"
+     }
+    ]
+   }
+  },
+  {
+   "name": "back_batten_1",
+   "level": "A",
+   "material": "shelf_walnut",
+   "technique": "beveled batten strip",
+   "status": "built",
+   "dimensionsM": [
+    0.744,
+    0.03,
+    0.013
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "back_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "back_batten_2",
+   "level": "A",
+   "material": "shelf_walnut",
+   "technique": "beveled batten strip",
+   "status": "built",
+   "dimensionsM": [
+    0.744,
+    0.03,
+    0.013
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "back_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "back_batten_3",
+   "level": "A",
+   "material": "shelf_walnut",
+   "technique": "beveled batten strip",
+   "status": "built",
+   "dimensionsM": [
+    0.744,
+    0.03,
+    0.013
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "back_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "back_batten_4",
+   "level": "A",
+   "material": "shelf_walnut",
+   "technique": "beveled batten strip",
+   "status": "built",
+   "dimensionsM": [
+    0.744,
+    0.03,
+    0.013
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "back_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "batten_screws",
+   "level": "A",
+   "material": "shelf_screw",
+   "technique": "revolved screw heads",
+   "status": "built",
+   "dimensionsM": [
+    0.731,
+    1.091,
+    0.0028
+   ],
+   "triangles": 576,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "back_batten_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "plinth_rail",
+   "level": "A",
+   "material": "shelf_walnut",
+   "technique": "beveled plinth rail",
+   "status": "built",
+   "dimensionsM": [
+    0.76,
+    0.052,
+    0.018
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_1"
+     }
+    ]
+   }
+  }
+ ],
+ "intentionalIntersections": [
+  {
+   "parts": [
+    "post_2",
+    "shelf_1"
+   ],
+   "reason": "shelves are tenoned into the four posts"
+  },
+  {
+   "parts": [
+    "post_2",
+    "shelf_2"
+   ],
+   "reason": "shelves are tenoned into the four posts"
+  },
+  {
+   "parts": [
+    "post_2",
+    "shelf_3"
+   ],
+   "reason": "shelves are tenoned into the four posts"
+  },
+  {
+   "parts": [
+    "post_3",
+    "shelf_1"
+   ],
+   "reason": "shelves are tenoned into the four posts"
+  },
+  {
+   "parts": [
+    "post_3",
+    "shelf_2"
+   ],
+   "reason": "shelves are tenoned into the four posts"
+  },
+  {
+   "parts": [
+    "post_3",
+    "shelf_3"
+   ],
+   "reason": "shelves are tenoned into the four posts"
+  },
+  {
+   "parts": [
+    "post_4",
+    "shelf_1"
+   ],
+   "reason": "shelves are tenoned into the four posts"
+  },
+  {
+   "parts": [
+    "post_4",
+    "shelf_2"
+   ],
+   "reason": "shelves are tenoned into the four posts"
+  },
+  {
+   "parts": [
+    "post_4",
+    "shelf_3"
+   ],
+   "reason": "shelves are tenoned into the four posts"
+  },
+  {
+   "parts": [
+    "post_2",
+    "top_cap"
+   ],
+   "reason": "top cap covers the post tops and the black caps sit in its top face"
+  },
+  {
+   "parts": [
+    "post_3",
+    "top_cap"
+   ],
+   "reason": "top cap covers the post tops and the black caps sit in its top face"
+  },
+  {
+   "parts": [
+    "post_4",
+    "top_cap"
+   ],
+   "reason": "top cap covers the post tops and the black caps sit in its top face"
+  },
+  {
+   "parts": [
+    "post_cap_1",
+    "top_cap"
+   ],
+   "reason": "top cap covers the post tops and the black caps sit in its top face"
+  },
+  {
+   "parts": [
+    "post_cap_2",
+    "top_cap"
+   ],
+   "reason": "top cap covers the post tops and the black caps sit in its top face"
+  },
+  {
+   "parts": [
+    "post_cap_3",
+    "top_cap"
+   ],
+   "reason": "top cap covers the post tops and the black caps sit in its top face"
+  },
+  {
+   "parts": [
+    "post_cap_4",
+    "top_cap"
+   ],
+   "reason": "top cap covers the post tops and the black caps sit in its top face"
+  },
+  {
+   "parts": [
+    "base_slab",
+    "post_2"
+   ],
+   "reason": "base slab is notched round the posts"
+  },
+  {
+   "parts": [
+    "base_slab",
+    "post_3"
+   ],
+   "reason": "base slab is notched round the posts"
+  },
+  {
+   "parts": [
+    "base_slab",
+    "post_4"
+   ],
+   "reason": "base slab is notched round the posts"
+  },
+  {
+   "parts": [
+    "back_panel",
+    "post_4"
+   ],
+   "reason": "back panel is grooved into the rear posts and the plinth rail runs between them"
+  },
+  {
+   "parts": [
+    "plinth_rail",
+    "post_2"
+   ],
+   "reason": "back panel is grooved into the rear posts and the plinth rail runs between them"
+  },
+  {
+   "parts": [
+    "foot_1",
+    "plinth_rail"
+   ],
+   "reason": "feet sit under the plinth rail"
+  },
+  {
+   "parts": [
+    "foot_2",
+    "plinth_rail"
+   ],
+   "reason": "feet sit under the plinth rail"
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+  "reference": "docs/ref/meja_tulis_sixview.png",
+  "render": "docs/pilot4/sixview/meja_tulis.png",
+  "views": [
+    {
+      "view": "front",
+      "silhouetteIoU": 0.6672,
+      "referencePixels": [
+        497,
+        312
+      ],
+      "renderPixels": [
+        322,
+        194
+      ],
+      "aspectErrorPct": 4.2,
+      "mirroredMatch": false
+    },
+    {
+      "view": "rear",
+      "silhouetteIoU": 0.6485,
+      "referencePixels": [
+        495,
+        315
+      ],
+      "renderPixels": [
+        322,
+        194
+      ],
+      "aspectErrorPct": 5.62,
+      "mirroredMatch": false
+    },
+    {
+      "view": "left",
+      "silhouetteIoU": 0.7455,
+      "referencePixels": [
+        268,
+        317
+      ],
+      "renderPixels": [
+        280,
+        322
+      ],
+      "aspectErrorPct": 2.86,
+      "mirroredMatch": false
+    },
+    {
+      "view": "right",
+      "silhouetteIoU": 0.7411,
+      "referencePixels": [
+        268,
+        317
+      ],
+      "renderPixels": [
+        280,
+        322
+      ],
+      "aspectErrorPct": 2.86,
+      "mirroredMatch": false
+    },
+    {
+      "view": "top",
+      "silhouetteIoU": 0.9758,
+      "referencePixels": [
+        491,
+        247
+      ],
+      "renderPixels": [
+        322,
+        168
+      ],
+      "aspectErrorPct": 3.58,
+      "mirroredMatch": false
+    },
+    {
+      "view": "bottom",
+      "silhouetteIoU": 0.9035,
+      "referencePixels": [
+        489,
+        279
+      ],
+      "renderPixels": [
+        322,
+        168
+      ],
+      "aspectErrorPct": 9.36,
+      "mirroredMatch": true
+    }
+  ],
+  "meanIoU": 0.7803,
+  "minIoU": 0.6485,
+  "maxAspectErrorPct": 9.36,
+  "images": {
+    "sideBySide": "docs/pilot4/review/meja_tulis/comparison_side_by_side.png",
+    "overlay": "docs/pilot4/review/meja_tulis/comparison_overlay.png",
+    "diff": "docs/pilot4/review/meja_tulis/comparison_diff.png"
+  },
+  "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+}

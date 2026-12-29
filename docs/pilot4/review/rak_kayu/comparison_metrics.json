@@ -1,0 +1,99 @@
+{
+  "reference": "docs/ref/rak_kayu_sixview.png",
+  "render": "docs/pilot4/sixview/rak_kayu.png",
+  "views": [
+    {
+      "view": "front",
+      "silhouetteIoU": 0.8845,
+      "referencePixels": [
+        502,
+        502
+      ],
+      "renderPixels": [
+        184,
+        322
+      ],
+      "aspectErrorPct": 42.86,
+      "mirroredMatch": false
+    },
+    {
+      "view": "rear",
+      "silhouetteIoU": 0.9291,
+      "referencePixels": [
+        502,
+        502
+      ],
+      "renderPixels": [
+        184,
+        322
+      ],
+      "aspectErrorPct": 42.86,
+      "mirroredMatch": false
+    },
+    {
+      "view": "left",
+      "silhouetteIoU": 0.7292,
+      "referencePixels": [
+        502,
+        502
+      ],
+      "renderPixels": [
+        90,
+        322
+      ],
+      "aspectErrorPct": 72.05,
+      "mirroredMatch": false
+    },
+    {
+      "view": "right",
+      "silhouetteIoU": 0.6503,
+      "referencePixels": [
+        502,
+        502
+      ],
+      "renderPixels": [
+        90,
+        322
+      ],
+      "aspectErrorPct": 72.05,
+      "mirroredMatch": false
+    },
+    {
+      "view": "top",
+      "silhouetteIoU": 0.4914,
+      "referencePixels": [
+        486,
+        502
+      ],
+      "renderPixels": [
+        322,
+        158
+      ],
+      "aspectErrorPct": 110.51,
+      "mirroredMatch": false
+    },
+    {
+      "view": "bottom",
+      "silhouetteIoU": 0.7328,
+      "referencePixels": [
+        479,
+        292
+      ],
+      "renderPixels": [
+        322,
+        158
+      ],
+      "aspectErrorPct": 24.24,
+      "mirroredMatch": false
+    }
+  ],
+  "meanIoU": 0.7362,
+  "minIoU": 0.4914,
+  "maxAspectErrorPct": 110.51,
+  "images": {
+    "sideBySide": "docs/pilot4/review/rak_kayu/comparison_side_by_side.png",
+    "overlay": "docs/pilot4/review/rak_kayu/comparison_overlay.png",
+    "diff": "docs/pilot4/review/rak_kayu/comparison_diff.png"
+  },
+  "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+}

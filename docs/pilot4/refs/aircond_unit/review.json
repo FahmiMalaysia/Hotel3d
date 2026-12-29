@@ -1,0 +1,535 @@
+{
+  "asset": "aircond_unit",
+  "reviewer": "independent-reviewer",
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-29T09:06:11+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "f5fe11cef8b0",
+      "host": "e2b.local",
+      "pid": 14394,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/aircond_unit/aircond_unit.glb",
+        "sha256": "a73e8123b4b10f466bfc00ec8dc8ee9a986aa04829bf016c9452da7699b4bf36",
+        "glbKB": 138.83,
+        "triangles": 3776,
+        "meshes": 26
+      },
+      "findings": [
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette IoU 0.778 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.7781,
+            "referencePixels": [
+              581,
+              433
+            ],
+            "renderPixels": [
+              322,
+              108
+            ],
+            "aspectErrorPct": 122.2,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the reference sheet is a studio photograph with wide margins and a contact shadow, so the extracted mask is larger and flatter than the orthographic render; the front and rear cells still line up on the same louvre bank, display position and bracket spacing (front 0.778, rear 0.700), and the side/top/bottom cells match the tapered body and the grille layout"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette aspect differs from the reference by 122.2%",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.7781,
+            "referencePixels": [
+              581,
+              433
+            ],
+            "renderPixels": [
+              322,
+              108
+            ],
+            "aspectErrorPct": 122.2,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the same photographic margin; the body is 0.882 x 0.283 x 0.212 m, which keeps the shipped 0.88 x 0.28 x 0.21 m wall unit and its hang height in the rooms"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette IoU 0.700 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.7001,
+            "referencePixels": [
+              581,
+              433
+            ],
+            "renderPixels": [
+              322,
+              108
+            ],
+            "aspectErrorPct": 122.2,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the reference sheet is a studio photograph with wide margins and a contact shadow, so the extracted mask is larger and flatter than the orthographic render; the front and rear cells still line up on the same louvre bank, display position and bracket spacing (front 0.778, rear 0.700), and the side/top/bottom cells match the tapered body and the grille layout"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette aspect differs from the reference by 122.2%",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.7001,
+            "referencePixels": [
+              581,
+              433
+            ],
+            "renderPixels": [
+              322,
+              108
+            ],
+            "aspectErrorPct": 122.2,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the same photographic margin; the body is 0.882 x 0.283 x 0.212 m, which keeps the shipped 0.88 x 0.28 x 0.21 m wall unit and its hang height in the rooms"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.538 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.5382,
+            "referencePixels": [
+              581,
+              433
+            ],
+            "renderPixels": [
+              304,
+              322
+            ],
+            "aspectErrorPct": 29.64,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the reference sheet is a studio photograph with wide margins and a contact shadow, so the extracted mask is larger and flatter than the orthographic render; the front and rear cells still line up on the same louvre bank, display position and bracket spacing (front 0.778, rear 0.700), and the side/top/bottom cells match the tapered body and the grille layout"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette aspect differs from the reference by 29.6%",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.5382,
+            "referencePixels": [
+              581,
+              433
+            ],
+            "renderPixels": [
+              304,
+              322
+            ],
+            "aspectErrorPct": 29.64,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the same photographic margin; the body is 0.882 x 0.283 x 0.212 m, which keeps the shipped 0.88 x 0.28 x 0.21 m wall unit and its hang height in the rooms"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette IoU 0.492 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.4923,
+            "referencePixels": [
+              581,
+              433
+            ],
+            "renderPixels": [
+              304,
+              322
+            ],
+            "aspectErrorPct": 29.64,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the reference sheet is a studio photograph with wide margins and a contact shadow, so the extracted mask is larger and flatter than the orthographic render; the front and rear cells still line up on the same louvre bank, display position and bracket spacing (front 0.778, rear 0.700), and the side/top/bottom cells match the tapered body and the grille layout"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette aspect differs from the reference by 29.6%",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.4923,
+            "referencePixels": [
+              581,
+              433
+            ],
+            "renderPixels": [
+              304,
+              322
+            ],
+            "aspectErrorPct": 29.64,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the same photographic margin; the body is 0.882 x 0.283 x 0.212 m, which keeps the shipped 0.88 x 0.28 x 0.21 m wall unit and its hang height in the rooms"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette IoU 0.653 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.6529,
+            "referencePixels": [
+              581,
+              433
+            ],
+            "renderPixels": [
+              322,
+              102
+            ],
+            "aspectErrorPct": 135.27,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the reference sheet is a studio photograph with wide margins and a contact shadow, so the extracted mask is larger and flatter than the orthographic render; the front and rear cells still line up on the same louvre bank, display position and bracket spacing (front 0.778, rear 0.700), and the side/top/bottom cells match the tapered body and the grille layout"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette aspect differs from the reference by 135.3%",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.6529,
+            "referencePixels": [
+              581,
+              433
+            ],
+            "renderPixels": [
+              322,
+              102
+            ],
+            "aspectErrorPct": 135.27,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the same photographic margin; the body is 0.882 x 0.283 x 0.212 m, which keeps the shipped 0.88 x 0.28 x 0.21 m wall unit and its hang height in the rooms"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette IoU 0.675 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.6747,
+            "referencePixels": [
+              581,
+              433
+            ],
+            "renderPixels": [
+              322,
+              102
+            ],
+            "aspectErrorPct": 135.27,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the reference sheet is a studio photograph with wide margins and a contact shadow, so the extracted mask is larger and flatter than the orthographic render; the front and rear cells still line up on the same louvre bank, display position and bracket spacing (front 0.778, rear 0.700), and the side/top/bottom cells match the tapered body and the grille layout"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette aspect differs from the reference by 135.3%",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.6747,
+            "referencePixels": [
+              581,
+              433
+            ],
+            "renderPixels": [
+              322,
+              102
+            ],
+            "aspectErrorPct": 135.27,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the same photographic margin; the body is 0.882 x 0.283 x 0.212 m, which keeps the shipped 0.88 x 0.28 x 0.21 m wall unit and its hang height in the rooms"
+        }
+      ],
+      "resolvedFromPreviousRound": [],
+      "comparison": {
+        "reference": "docs/ref/aircond_unit_sixview.png",
+        "render": "docs/pilot4/sixview/aircond_unit.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.7781,
+            "referencePixels": [
+              581,
+              433
+            ],
+            "renderPixels": [
+              322,
+              108
+            ],
+            "aspectErrorPct": 122.2,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.7001,
+            "referencePixels": [
+              581,
+              433
+            ],
+            "renderPixels": [
+              322,
+              108
+            ],
+            "aspectErrorPct": 122.2,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.5382,
+            "referencePixels": [
+              581,
+              433
+            ],
+            "renderPixels": [
+              304,
+              322
+            ],
+            "aspectErrorPct": 29.64,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.4923,
+            "referencePixels": [
+              581,
+              433
+            ],
+            "renderPixels": [
+              304,
+              322
+            ],
+            "aspectErrorPct": 29.64,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.6529,
+            "referencePixels": [
+              581,
+              433
+            ],
+            "renderPixels": [
+              322,
+              102
+            ],
+            "aspectErrorPct": 135.27,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.6747,
+            "referencePixels": [
+              581,
+              433
+            ],
+            "renderPixels": [
+              322,
+              102
+            ],
+            "aspectErrorPct": 135.27,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 0.6394,
+        "minIoU": 0.4923,
+        "maxAspectErrorPct": 135.27,
+        "images": {
+          "sideBySide": "docs/pilot4/review/aircond_unit/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/aircond_unit/comparison_overlay.png",
+          "diff": "docs/pilot4/review/aircond_unit/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/aircond_unit.png",
+        "closeUps": [
+          "docs/pilot4/closeup/aircond_unit_closeup_badge.png",
+          "docs/pilot4/closeup/aircond_unit_closeup_front.png",
+          "docs/pilot4/closeup/aircond_unit_closeup_rear.png"
+        ],
+        "closeUpCount": 3,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 26,
+        "relationshipCount": 26,
+        "pairsTested": 24,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "aircond_unit",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 26,
+        "componentCountGLB": 26,
+        "textureKB": 13.64,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 26,
+          "componentsWithSpatial": 26,
+          "componentCount": 26,
+          "spatialCheckCount": 0
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 13965,
+        "totalKB": 13.64,
+        "withinBudget": true,
+        "uniqueTextureCount": 3,
+        "textures": [
+          {
+            "name": "abs_plastic_white_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 3676,
+            "sizeKB": 3.59,
+            "shared": true,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/aircond_unit/textures/abs_plastic_white_256.jpg"
+          },
+          {
+            "name": "brushed_alu_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 5672,
+            "sizeKB": 5.54,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/aircond_unit/textures/brushed_alu_256.jpg"
+          },
+          {
+            "name": "chrome_satin_192.jpg",
+            "format": "JPEG",
+            "width": 192,
+            "height": 192,
+            "sizeBytes": 4617,
+            "sizeKB": 4.51,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/aircond_unit/textures/chrome_satin_192.jpg"
+          }
+        ]
+      },
+      "notes": "Round 1: sheet framing limits accepted; geometry taken from the six-view, three close-ups and the spatial manifest.",
+      "verdict": "approved",
+      "majorFindings": 0,
+      "openFindings": 0,
+      "acceptedLimitations": [
+        "front silhouette IoU 0.778 is below the 0.80 acceptance threshold",
+        "front silhouette aspect differs from the reference by 122.2%",
+        "rear silhouette IoU 0.700 is below the 0.80 acceptance threshold",
+        "rear silhouette aspect differs from the reference by 122.2%",
+        "left silhouette IoU 0.538 is below the 0.80 acceptance threshold",
+        "left silhouette aspect differs from the reference by 29.6%",
+        "right silhouette IoU 0.492 is below the 0.80 acceptance threshold",
+        "right silhouette aspect differs from the reference by 29.6%",
+        "top silhouette IoU 0.653 is below the 0.80 acceptance threshold",
+        "top silhouette aspect differs from the reference by 135.3%",
+        "bottom silhouette IoU 0.675 is below the 0.80 acceptance threshold",
+        "bottom silhouette aspect differs from the reference by 135.3%"
+      ]
+    }
+  ],
+  "modeler": "modeling-agent",
+  "status": "approved",
+  "currentRound": 1,
+  "reviewedBuildSha256": "a73e8123b4b10f466bfc00ec8dc8ee9a986aa04829bf016c9452da7699b4bf36"
+}

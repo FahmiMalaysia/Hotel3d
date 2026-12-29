@@ -1,0 +1,660 @@
+{
+ "asset": "kerusi_kayu",
+ "referenceSheet": "docs/ref/kerusi_kayu_sixview.png",
+ "note": "Walnut and linen side chair, 0.46 x 0.90 x 0.47 m, seat height 0.48 m. Reference sheet generated for this rebuild (no user photo supplied) and recorded as the working authority.",
+ "components": [
+  {
+   "name": "seat_frame",
+   "level": "A",
+   "material": "chair_walnut",
+   "technique": "beveled seat frame",
+   "status": "built",
+   "dimensionsM": [
+    0.44,
+    0.042,
+    0.42
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "dust_cover"
+     }
+    ]
+   }
+  },
+  {
+   "name": "seat_cushion",
+   "level": "A",
+   "material": "chair_linen",
+   "technique": "sculpted cushion",
+   "status": "built",
+   "dimensionsM": [
+    0.432,
+    0.05,
+    0.4079
+   ],
+   "triangles": 432,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "seat_frame"
+     }
+    ]
+   }
+  },
+  {
+   "name": "dust_cover",
+   "level": "A",
+   "material": "chair_dust_black",
+   "technique": "thin black dust plate",
+   "status": "built",
+   "dimensionsM": [
+    0.41,
+    0.004,
+    0.39
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "corner_block_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "apron_front",
+   "level": "A",
+   "material": "chair_walnut",
+   "technique": "beveled apron rail",
+   "status": "built",
+   "dimensionsM": [
+    0.38,
+    0.072,
+    0.022
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "seat_frame"
+     }
+    ]
+   }
+  },
+  {
+   "name": "apron_back",
+   "level": "A",
+   "material": "chair_walnut",
+   "technique": "beveled apron rail",
+   "status": "built",
+   "dimensionsM": [
+    0.38,
+    0.072,
+    0.022
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "seat_frame"
+     }
+    ]
+   }
+  },
+  {
+   "name": "apron_left",
+   "level": "A",
+   "material": "chair_walnut",
+   "technique": "beveled apron rail",
+   "status": "built",
+   "dimensionsM": [
+    0.022,
+    0.072,
+    0.336
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "seat_frame"
+     }
+    ]
+   }
+  },
+  {
+   "name": "apron_right",
+   "level": "A",
+   "material": "chair_walnut",
+   "technique": "beveled apron rail",
+   "status": "built",
+   "dimensionsM": [
+    0.022,
+    0.072,
+    0.336
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "seat_frame"
+     }
+    ]
+   }
+  },
+  {
+   "name": "leg_front_l",
+   "level": "A",
+   "material": "chair_walnut_leg",
+   "technique": "turned, tapered lathe profile",
+   "status": "built",
+   "dimensionsM": [
+    0.047,
+    0.399,
+    0.047
+   ],
+   "triangles": 256,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "seat_frame"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ferrule_front_l",
+   "level": "A",
+   "material": "chair_brass",
+   "technique": "brass lathe ferrule",
+   "status": "built",
+   "dimensionsM": [
+    0.0456,
+    0.05,
+    0.0456
+   ],
+   "triangles": 128,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "leg_front_l"
+     }
+    ]
+   }
+  },
+  {
+   "name": "leg_front_r",
+   "level": "A",
+   "material": "chair_walnut_leg",
+   "technique": "turned, tapered lathe profile",
+   "status": "built",
+   "dimensionsM": [
+    0.047,
+    0.399,
+    0.047
+   ],
+   "triangles": 256,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "seat_frame"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ferrule_front_r",
+   "level": "A",
+   "material": "chair_brass",
+   "technique": "brass lathe ferrule",
+   "status": "built",
+   "dimensionsM": [
+    0.0456,
+    0.05,
+    0.0456
+   ],
+   "triangles": 128,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "leg_front_r"
+     }
+    ]
+   }
+  },
+  {
+   "name": "post_rear_l",
+   "level": "A",
+   "material": "chair_walnut_leg",
+   "technique": "swept tapered post with a rake",
+   "status": "built",
+   "dimensionsM": [
+    0.0478,
+    0.8834,
+    0.0671
+   ],
+   "triangles": 196,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "seat_frame"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ferrule_rear_l",
+   "level": "A",
+   "material": "chair_brass",
+   "technique": "brass lathe ferrule",
+   "status": "built",
+   "dimensionsM": [
+    0.0492,
+    0.05,
+    0.0492
+   ],
+   "triangles": 128,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_rear_l"
+     }
+    ]
+   }
+  },
+  {
+   "name": "post_rear_r",
+   "level": "A",
+   "material": "chair_walnut_leg",
+   "technique": "swept tapered post with a rake",
+   "status": "built",
+   "dimensionsM": [
+    0.0478,
+    0.8834,
+    0.0671
+   ],
+   "triangles": 196,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "seat_frame"
+     }
+    ]
+   }
+  },
+  {
+   "name": "ferrule_rear_r",
+   "level": "A",
+   "material": "chair_brass",
+   "technique": "brass lathe ferrule",
+   "status": "built",
+   "dimensionsM": [
+    0.0492,
+    0.05,
+    0.0492
+   ],
+   "triangles": 128,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_rear_r"
+     }
+    ]
+   }
+  },
+  {
+   "name": "back_panel",
+   "level": "A",
+   "material": "chair_linen",
+   "technique": "sculpted upholstered pad",
+   "status": "built",
+   "dimensionsM": [
+    0.372,
+    0.29,
+    0.056
+   ],
+   "triangles": 560,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_rear_l"
+     }
+    ]
+   }
+  },
+  {
+   "name": "top_rail",
+   "level": "A",
+   "material": "chair_walnut",
+   "technique": "swept curved rail",
+   "status": "built",
+   "dimensionsM": [
+    0.3958,
+    0.0421,
+    0.042
+   ],
+   "triangles": 140,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_rear_l"
+     }
+    ]
+   }
+  },
+  {
+   "name": "back_lower_rail",
+   "level": "A",
+   "material": "chair_walnut",
+   "technique": "beveled rail under the pad",
+   "status": "built",
+   "dimensionsM": [
+    0.372,
+    0.028,
+    0.036
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_rear_l"
+     }
+    ]
+   }
+  },
+  {
+   "name": "stretcher_front",
+   "level": "A",
+   "material": "chair_walnut",
+   "technique": "beveled stretcher rail",
+   "status": "built",
+   "dimensionsM": [
+    0.38,
+    0.024,
+    0.02
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "leg_front_l"
+     }
+    ]
+   }
+  },
+  {
+   "name": "stretcher_back",
+   "level": "A",
+   "material": "chair_walnut",
+   "technique": "beveled stretcher rail",
+   "status": "built",
+   "dimensionsM": [
+    0.38,
+    0.024,
+    0.02
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_rear_l"
+     }
+    ]
+   }
+  },
+  {
+   "name": "stretcher_left",
+   "level": "A",
+   "material": "chair_walnut",
+   "technique": "beveled stretcher rail",
+   "status": "built",
+   "dimensionsM": [
+    0.02,
+    0.024,
+    0.342
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "leg_front_l"
+     }
+    ]
+   }
+  },
+  {
+   "name": "stretcher_right",
+   "level": "A",
+   "material": "chair_walnut",
+   "technique": "beveled stretcher rail",
+   "status": "built",
+   "dimensionsM": [
+    0.02,
+    0.024,
+    0.342
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "leg_front_r"
+     }
+    ]
+   }
+  },
+  {
+   "name": "corner_block_1",
+   "level": "A",
+   "material": "chair_walnut",
+   "technique": "rotated corner block under the top",
+   "status": "built",
+   "dimensionsM": [
+    0.1054,
+    0.026,
+    0.1054
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "dust_cover"
+     }
+    ]
+   }
+  },
+  {
+   "name": "corner_block_2",
+   "level": "A",
+   "material": "chair_walnut",
+   "technique": "rotated corner block under the top",
+   "status": "built",
+   "dimensionsM": [
+    0.1054,
+    0.026,
+    0.1054
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "dust_cover"
+     }
+    ]
+   }
+  },
+  {
+   "name": "corner_block_3",
+   "level": "A",
+   "material": "chair_walnut",
+   "technique": "rotated corner block under the top",
+   "status": "built",
+   "dimensionsM": [
+    0.1054,
+    0.026,
+    0.1054
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "dust_cover"
+     }
+    ]
+   }
+  },
+  {
+   "name": "corner_block_4",
+   "level": "A",
+   "material": "chair_walnut",
+   "technique": "rotated corner block under the top",
+   "status": "built",
+   "dimensionsM": [
+    0.1054,
+    0.026,
+    0.1054
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "dust_cover"
+     }
+    ]
+   }
+  }
+ ],
+ "intentionalIntersections": [
+  {
+   "parts": [
+    "apron_front",
+    "leg_front_l"
+   ],
+   "reason": "aprons and stretchers are tenoned into the legs and rear posts"
+  },
+  {
+   "parts": [
+    "apron_front",
+    "leg_front_r"
+   ],
+   "reason": "aprons and stretchers are tenoned into the legs and rear posts"
+  },
+  {
+   "parts": [
+    "apron_left",
+    "leg_front_l"
+   ],
+   "reason": "aprons and stretchers are tenoned into the legs and rear posts"
+  },
+  {
+   "parts": [
+    "apron_right",
+    "leg_front_r"
+   ],
+   "reason": "aprons and stretchers are tenoned into the legs and rear posts"
+  },
+  {
+   "parts": [
+    "post_rear_r",
+    "stretcher_back"
+   ],
+   "reason": "aprons and stretchers are tenoned into the legs and rear posts"
+  },
+  {
+   "parts": [
+    "apron_front",
+    "dust_cover"
+   ],
+   "reason": "dust cover is stapled under the seat frame between the aprons"
+  },
+  {
+   "parts": [
+    "apron_back",
+    "dust_cover"
+   ],
+   "reason": "dust cover is stapled under the seat frame between the aprons"
+  },
+  {
+   "parts": [
+    "apron_left",
+    "dust_cover"
+   ],
+   "reason": "dust cover is stapled under the seat frame between the aprons"
+  },
+  {
+   "parts": [
+    "apron_right",
+    "dust_cover"
+   ],
+   "reason": "dust cover is stapled under the seat frame between the aprons"
+  },
+  {
+   "parts": [
+    "corner_block_1",
+    "leg_front_l"
+   ],
+   "reason": "corner blocks are glued into the seat corners"
+  },
+  {
+   "parts": [
+    "corner_block_2",
+    "leg_front_r"
+   ],
+   "reason": "corner blocks are glued into the seat corners"
+  },
+  {
+   "parts": [
+    "back_panel",
+    "post_rear_r"
+   ],
+   "reason": "back pad and its lower rail are clamped between the posts under the curved top rail"
+  },
+  {
+   "parts": [
+    "back_lower_rail",
+    "back_panel"
+   ],
+   "reason": "back pad and its lower rail are clamped between the posts under the curved top rail"
+  },
+  {
+   "parts": [
+    "back_lower_rail",
+    "post_rear_r"
+   ],
+   "reason": "back pad and its lower rail are clamped between the posts under the curved top rail"
+  },
+  {
+   "parts": [
+    "post_rear_r",
+    "top_rail"
+   ],
+   "reason": "back pad and its lower rail are clamped between the posts under the curved top rail"
+  }
+ ]
+}

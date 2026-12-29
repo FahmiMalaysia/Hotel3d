@@ -1,0 +1,99 @@
+{
+  "reference": "docs/ref/aircond_unit_sixview.png",
+  "render": "docs/pilot4/sixview/aircond_unit.png",
+  "views": [
+    {
+      "view": "front",
+      "silhouetteIoU": 0.7781,
+      "referencePixels": [
+        581,
+        433
+      ],
+      "renderPixels": [
+        322,
+        108
+      ],
+      "aspectErrorPct": 122.2,
+      "mirroredMatch": false
+    },
+    {
+      "view": "rear",
+      "silhouetteIoU": 0.7001,
+      "referencePixels": [
+        581,
+        433
+      ],
+      "renderPixels": [
+        322,
+        108
+      ],
+      "aspectErrorPct": 122.2,
+      "mirroredMatch": false
+    },
+    {
+      "view": "left",
+      "silhouetteIoU": 0.5382,
+      "referencePixels": [
+        581,
+        433
+      ],
+      "renderPixels": [
+        304,
+        322
+      ],
+      "aspectErrorPct": 29.64,
+      "mirroredMatch": false
+    },
+    {
+      "view": "right",
+      "silhouetteIoU": 0.4923,
+      "referencePixels": [
+        581,
+        433
+      ],
+      "renderPixels": [
+        304,
+        322
+      ],
+      "aspectErrorPct": 29.64,
+      "mirroredMatch": false
+    },
+    {
+      "view": "top",
+      "silhouetteIoU": 0.6529,
+      "referencePixels": [
+        581,
+        433
+      ],
+      "renderPixels": [
+        322,
+        102
+      ],
+      "aspectErrorPct": 135.27,
+      "mirroredMatch": false
+    },
+    {
+      "view": "bottom",
+      "silhouetteIoU": 0.6747,
+      "referencePixels": [
+        581,
+        433
+      ],
+      "renderPixels": [
+        322,
+        102
+      ],
+      "aspectErrorPct": 135.27,
+      "mirroredMatch": false
+    }
+  ],
+  "meanIoU": 0.6394,
+  "minIoU": 0.4923,
+  "maxAspectErrorPct": 135.27,
+  "images": {
+    "sideBySide": "docs/pilot4/review/aircond_unit/comparison_side_by_side.png",
+    "overlay": "docs/pilot4/review/aircond_unit/comparison_overlay.png",
+    "diff": "docs/pilot4/review/aircond_unit/comparison_diff.png"
+  },
+  "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+}

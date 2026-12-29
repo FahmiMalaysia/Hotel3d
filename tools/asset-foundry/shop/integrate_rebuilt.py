@@ -39,6 +39,16 @@ REBUILT = {
     "mikro_ketuhar": "docs/ref/mikro_ketuhar_sixview.png",
     "laptop_kerja": "docs/ref/laptop_kerja_sixview.png",
     "lukisan_dinding": "docs/ref/lukisan_dinding_sixview.png",
+    "aircond_unit": "docs/ref/aircond_unit_sixview.png",
+    "meja_tulis": "docs/ref/meja_tulis_sixview.png",
+    "kerusi_kayu": "docs/ref/kerusi_kayu_sixview.png",
+    "rak_kayu": "docs/ref/rak_kayu_sixview.png",
+}
+
+# shop ids that are also used outside the shop catalogue: the same rebuilt indoor unit is the
+# room wall air conditioner (`public/assets/models/aircond.glb`), so both files stay identical.
+ALSO_COPY = {
+    "aircond_unit": ["public/assets/models/aircond.glb"],
 }
 
 
@@ -96,6 +106,8 @@ def main() -> int:
               f"kb={len(data) / 1024.0:7.2f} sha={sha}")
         if not args.check:
             shutil.copy2(src, GLB_DIR / f"{item_id}.glb")
+            for extra in ALSO_COPY.get(item_id, []):
+                shutil.copy2(src, ROOT / extra)
 
     if problems:
         print("problems:")

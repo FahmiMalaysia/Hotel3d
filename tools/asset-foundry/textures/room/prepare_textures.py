@@ -61,6 +61,9 @@ def main() -> None:
         dict(src="quartz_white.png", dst="quartz_fine.png", crop=(760, 760), out_size=(512, 512),
              brightness=1.02, contrast=1.0),
     ]
+    # oak veneer for the shelf boards / desk top: warm, fine horizontal grain
+    jobs.append(dict(src="oak_veneer_src.png", dst="oak_veneer.png", crop=(900, 700),
+                     out_size=(384, 384), brightness=1.0, contrast=1.0, saturation=1.0))
     # framed-art print: keep the whole landscape, it is looked at square-on
     jobs.append(dict(src="art_landscape_src.png", dst="art_landscape.png", crop=(1400, 980),
                      out_size=(384, 269), brightness=1.02, contrast=1.0, saturation=1.02))

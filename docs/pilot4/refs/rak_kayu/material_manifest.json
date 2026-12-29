@@ -1,0 +1,104 @@
+{
+ "asset": "rak_kayu",
+ "textureBudgetKB": 600,
+ "materials": {
+  "shelf_walnut": {
+   "preset": "wood",
+   "albedo": "textures/room/walnut_satin_vertical.png",
+   "maxDim": 256,
+   "jpegQuality": 84,
+   "roughness": 0.46,
+   "metallic": 0.0,
+   "regions": [
+    "post_1",
+    "post_2",
+    "post_3",
+    "post_4",
+    "back_batten_1",
+    "back_batten_2",
+    "back_batten_3",
+    "back_batten_4",
+    "plinth_rail"
+   ],
+   "baseColor": [
+    178,
+    150,
+    132,
+    255
+   ]
+  },
+  "shelf_black_cap": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.7,
+   "metallic": 0.0,
+   "regions": [
+    "post_cap_1",
+    "foot_1",
+    "post_cap_2",
+    "foot_2",
+    "post_cap_3",
+    "foot_3",
+    "post_cap_4",
+    "foot_4"
+   ],
+   "baseColor": [
+    30,
+    30,
+    32,
+    255
+   ]
+  },
+  "shelf_oak": {
+   "preset": "wood",
+   "albedo": "textures/room/oak_veneer.png",
+   "maxDim": 384,
+   "jpegQuality": 86,
+   "roughness": 0.44,
+   "metallic": 0.0,
+   "regions": [
+    "base_slab",
+    "shelf_1",
+    "shelf_2",
+    "shelf_3",
+    "top_cap"
+   ],
+   "baseColor": [
+    236,
+    222,
+    206,
+    255
+   ]
+  },
+  "shelf_back_cream": {
+   "preset": "paint",
+   "albedo": "textures/room/linen_cream.png",
+   "maxDim": 256,
+   "jpegQuality": 82,
+   "roughness": 0.74,
+   "metallic": 0.0,
+   "regions": [
+    "back_panel"
+   ],
+   "baseColor": [
+    235,
+    228,
+    212,
+    255
+   ]
+  },
+  "shelf_screw": {
+   "preset": "metal",
+   "albedo": "textures/room/brass_satin.png",
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.36,
+   "metallic": 0.82,
+   "regions": [
+    "batten_screws"
+   ]
+  }
+ }
+}

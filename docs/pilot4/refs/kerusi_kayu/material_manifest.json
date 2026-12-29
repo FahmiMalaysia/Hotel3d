@@ -1,0 +1,106 @@
+{
+ "asset": "kerusi_kayu",
+ "textureBudgetKB": 600,
+ "materials": {
+  "chair_walnut": {
+   "preset": "wood",
+   "albedo": "textures/room/walnut_satin.png",
+   "maxDim": 512,
+   "jpegQuality": 86,
+   "roughness": 0.44,
+   "metallic": 0.0,
+   "regions": [
+    "seat_frame",
+    "apron_front",
+    "apron_back",
+    "apron_left",
+    "apron_right",
+    "top_rail",
+    "back_lower_rail",
+    "stretcher_front",
+    "stretcher_back",
+    "stretcher_left",
+    "stretcher_right",
+    "corner_block_1",
+    "corner_block_2",
+    "corner_block_3",
+    "corner_block_4"
+   ],
+   "baseColor": [
+    196,
+    168,
+    150,
+    255
+   ]
+  },
+  "chair_linen": {
+   "preset": "fabric",
+   "albedo": "textures/room/linen_taupe.png",
+   "maxDim": 256,
+   "jpegQuality": 84,
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "regions": [
+    "seat_cushion",
+    "back_panel"
+   ],
+   "baseColor": [
+    214,
+    200,
+    184,
+    255
+   ]
+  },
+  "chair_dust_black": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.88,
+   "metallic": 0.0,
+   "regions": [
+    "dust_cover"
+   ],
+   "baseColor": [
+    28,
+    28,
+    30,
+    255
+   ]
+  },
+  "chair_walnut_leg": {
+   "preset": "wood",
+   "albedo": "textures/room/walnut_satin_vertical.png",
+   "maxDim": 256,
+   "jpegQuality": 84,
+   "roughness": 0.46,
+   "metallic": 0.0,
+   "regions": [
+    "leg_front_l",
+    "leg_front_r",
+    "post_rear_l",
+    "post_rear_r"
+   ],
+   "baseColor": [
+    190,
+    162,
+    144,
+    255
+   ]
+  },
+  "chair_brass": {
+   "preset": "metal",
+   "albedo": "textures/room/brass_satin.png",
+   "maxDim": 192,
+   "jpegQuality": 82,
+   "roughness": 0.26,
+   "metallic": 0.94,
+   "regions": [
+    "ferrule_front_l",
+    "ferrule_front_r",
+    "ferrule_rear_l",
+    "ferrule_rear_r"
+   ]
+  }
+ }
+}

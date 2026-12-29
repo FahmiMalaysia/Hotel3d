@@ -1,0 +1,164 @@
+{
+ "asset": "aircond_unit",
+ "textureBudgetKB": 600,
+ "materials": {
+  "ac_abs_white": {
+   "preset": "paint",
+   "albedo": "textures/pilot/abs_plastic_white.png",
+   "maxDim": 256,
+   "jpegQuality": 84,
+   "roughness": 0.34,
+   "metallic": 0.0,
+   "regions": [
+    "body",
+    "rear_recess"
+   ],
+   "baseColor": [
+    246,
+    246,
+    243,
+    255
+   ]
+  },
+  "ac_dark_plastic": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.52,
+   "metallic": 0.0,
+   "regions": [
+    "intake_grille",
+    "louver_frame",
+    "outlet_mouth",
+    "cable_clamp"
+   ],
+   "baseColor": [
+    30,
+    32,
+    34,
+    255
+   ]
+  },
+  "ac_abs_shell": {
+   "preset": "paint",
+   "albedo": "textures/pilot/abs_plastic_white.png",
+   "maxDim": 256,
+   "jpegQuality": 84,
+   "roughness": 0.44,
+   "metallic": 0.0,
+   "regions": [
+    "intake_lip",
+    "intake_edge",
+    "louver_divider",
+    "outlet_hinge",
+    "tray_lip",
+    "rear_plate",
+    "pipe_duct",
+    "pipe_cover"
+   ],
+   "baseColor": [
+    233,
+    234,
+    231,
+    255
+   ]
+  },
+  "ac_flap_white": {
+   "preset": "paint",
+   "albedo": "textures/pilot/abs_plastic_white.png",
+   "maxDim": 256,
+   "jpegQuality": 84,
+   "roughness": 0.28,
+   "metallic": 0.0,
+   "regions": [
+    "louver_left",
+    "louver_right",
+    "outlet_flap",
+    "display_keys"
+   ],
+   "baseColor": [
+    250,
+    250,
+    248,
+    255
+   ]
+  },
+  "ac_display_glass": {
+   "preset": "glass",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.08,
+   "metallic": 0.0,
+   "regions": [
+    "display_panel"
+   ],
+   "baseColor": [
+    16,
+    34,
+    30,
+    255
+   ]
+  },
+  "ac_display_face": {
+   "preset": "glass",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.14,
+   "metallic": 0.0,
+   "regions": [
+    "display_face"
+   ],
+   "baseColor": [
+    34,
+    214,
+    168,
+    255
+   ]
+  },
+  "ac_alu_badge": {
+   "preset": "metal",
+   "albedo": "textures/pilot/brushed_alu.png",
+   "maxDim": 256,
+   "jpegQuality": 84,
+   "roughness": 0.3,
+   "metallic": 0.88,
+   "regions": [
+    "brand_badge"
+   ]
+  },
+  "ac_steel": {
+   "preset": "metal",
+   "albedo": "textures/room/chrome_satin.png",
+   "maxDim": 192,
+   "jpegQuality": 82,
+   "roughness": 0.28,
+   "metallic": 0.92,
+   "regions": [
+    "wall_bracket_l",
+    "wall_bracket_r",
+    "bracket_screws"
+   ]
+  },
+  "ac_hose_white": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.62,
+   "metallic": 0.0,
+   "regions": [
+    "drain_stub",
+    "drain_hose"
+   ],
+   "baseColor": [
+    228,
+    228,
+    224,
+    255
+   ]
+  }
+ }
+}

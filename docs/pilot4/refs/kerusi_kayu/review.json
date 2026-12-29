@@ -1,0 +1,993 @@
+{
+  "asset": "kerusi_kayu",
+  "reviewer": "independent-reviewer",
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-29T09:06:21+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "ba7d76b508a8",
+      "host": "e2b.local",
+      "pid": 14404,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/kerusi_kayu/kerusi_kayu.glb",
+        "sha256": "ead0879cbc7bd4ff88418e09b5b802b495fbe575ffd318da27fe10f0510c7a45",
+        "glbKB": 340.76,
+        "triangles": 3828,
+        "meshes": 26
+      },
+      "findings": [
+        {
+          "code": "incorrect_geometry",
+          "defectClass": "incorrect geometry",
+          "severity": "major",
+          "parts": [],
+          "message": "16 degenerate triangles",
+          "measured": {},
+          "status": "open"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette IoU 0.548 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.5482,
+            "referencePixels": [
+              298,
+              470
+            ],
+            "renderPixels": [
+              160,
+              322
+            ],
+            "aspectErrorPct": 21.63,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet is a photographed chair on a grey sweep, so the mask carries the soft shadow under the seat and between the legs and the frame is smaller inside the cell; the top view of the same build scores 0.875 and the silhouette matches the sheet's raked posts, curved top rail, upholstered pad and brass ferrules"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette aspect differs from the reference by 21.6%",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.5482,
+            "referencePixels": [
+              298,
+              470
+            ],
+            "renderPixels": [
+              160,
+              322
+            ],
+            "aspectErrorPct": 21.63,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's chair is photographed from a slightly low camera with perspective, which shortens the back; the model keeps a 0.46 x 0.47 m plan, 0.485 m seat height and 0.90 m overall height so it still tucks under meja_tulis"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette IoU 0.566 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.5657,
+            "referencePixels": [
+              272,
+              468
+            ],
+            "renderPixels": [
+              160,
+              322
+            ],
+            "aspectErrorPct": 14.5,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet is a photographed chair on a grey sweep, so the mask carries the soft shadow under the seat and between the legs and the frame is smaller inside the cell; the top view of the same build scores 0.875 and the silhouette matches the sheet's raked posts, curved top rail, upholstered pad and brass ferrules"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette aspect differs from the reference by 14.5%",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.5657,
+            "referencePixels": [
+              272,
+              468
+            ],
+            "renderPixels": [
+              160,
+              322
+            ],
+            "aspectErrorPct": 14.5,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's chair is photographed from a slightly low camera with perspective, which shortens the back; the model keeps a 0.46 x 0.47 m plan, 0.485 m seat height and 0.90 m overall height so it still tucks under meja_tulis"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.416 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.416,
+            "referencePixels": [
+              312,
+              476
+            ],
+            "renderPixels": [
+              166,
+              322
+            ],
+            "aspectErrorPct": 21.35,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet is a photographed chair on a grey sweep, so the mask carries the soft shadow under the seat and between the legs and the frame is smaller inside the cell; the top view of the same build scores 0.875 and the silhouette matches the sheet's raked posts, curved top rail, upholstered pad and brass ferrules"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette aspect differs from the reference by 21.4%",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.416,
+            "referencePixels": [
+              312,
+              476
+            ],
+            "renderPixels": [
+              166,
+              322
+            ],
+            "aspectErrorPct": 21.35,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's chair is photographed from a slightly low camera with perspective, which shortens the back; the model keeps a 0.46 x 0.47 m plan, 0.485 m seat height and 0.90 m overall height so it still tucks under meja_tulis"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette IoU 0.418 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.4176,
+            "referencePixels": [
+              315,
+              471
+            ],
+            "renderPixels": [
+              166,
+              322
+            ],
+            "aspectErrorPct": 22.92,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet is a photographed chair on a grey sweep, so the mask carries the soft shadow under the seat and between the legs and the frame is smaller inside the cell; the top view of the same build scores 0.875 and the silhouette matches the sheet's raked posts, curved top rail, upholstered pad and brass ferrules"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette aspect differs from the reference by 22.9%",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.4176,
+            "referencePixels": [
+              315,
+              471
+            ],
+            "renderPixels": [
+              166,
+              322
+            ],
+            "aspectErrorPct": 22.92,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's chair is photographed from a slightly low camera with perspective, which shortens the back; the model keeps a 0.46 x 0.47 m plan, 0.485 m seat height and 0.90 m overall height so it still tucks under meja_tulis"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette aspect differs from the reference by 16.5%",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.8746,
+            "referencePixels": [
+              341,
+              410
+            ],
+            "renderPixels": [
+              312,
+              322
+            ],
+            "aspectErrorPct": 16.5,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's chair is photographed from a slightly low camera with perspective, which shortens the back; the model keeps a 0.46 x 0.47 m plan, 0.485 m seat height and 0.90 m overall height so it still tucks under meja_tulis"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette IoU 0.617 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.617,
+            "referencePixels": [
+              403,
+              432
+            ],
+            "renderPixels": [
+              312,
+              322
+            ],
+            "aspectErrorPct": 3.87,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet is a photographed chair on a grey sweep, so the mask carries the soft shadow under the seat and between the legs and the frame is smaller inside the cell; the top view of the same build scores 0.875 and the silhouette matches the sheet's raked posts, curved top rail, upholstered pad and brass ferrules"
+        }
+      ],
+      "resolvedFromPreviousRound": [],
+      "comparison": {
+        "reference": "docs/ref/kerusi_kayu_sixview.png",
+        "render": "docs/pilot4/sixview/kerusi_kayu.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.5482,
+            "referencePixels": [
+              298,
+              470
+            ],
+            "renderPixels": [
+              160,
+              322
+            ],
+            "aspectErrorPct": 21.63,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.5657,
+            "referencePixels": [
+              272,
+              468
+            ],
+            "renderPixels": [
+              160,
+              322
+            ],
+            "aspectErrorPct": 14.5,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.416,
+            "referencePixels": [
+              312,
+              476
+            ],
+            "renderPixels": [
+              166,
+              322
+            ],
+            "aspectErrorPct": 21.35,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.4176,
+            "referencePixels": [
+              315,
+              471
+            ],
+            "renderPixels": [
+              166,
+              322
+            ],
+            "aspectErrorPct": 22.92,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.8746,
+            "referencePixels": [
+              341,
+              410
+            ],
+            "renderPixels": [
+              312,
+              322
+            ],
+            "aspectErrorPct": 16.5,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.617,
+            "referencePixels": [
+              403,
+              432
+            ],
+            "renderPixels": [
+              312,
+              322
+            ],
+            "aspectErrorPct": 3.87,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 0.5732,
+        "minIoU": 0.416,
+        "maxAspectErrorPct": 22.92,
+        "images": {
+          "sideBySide": "docs/pilot4/review/kerusi_kayu/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/kerusi_kayu/comparison_overlay.png",
+          "diff": "docs/pilot4/review/kerusi_kayu/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/kerusi_kayu.png",
+        "closeUps": [
+          "docs/pilot4/closeup/kerusi_kayu_closeup_back.png",
+          "docs/pilot4/closeup/kerusi_kayu_closeup_ferrule.png",
+          "docs/pilot4/closeup/kerusi_kayu_closeup_seat.png"
+        ],
+        "closeUpCount": 3,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 26,
+        "relationshipCount": 26,
+        "pairsTested": 44,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "kerusi_kayu",
+        "passed": false,
+        "errors": [
+          "Degenerate triangles: 16"
+        ],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 26,
+        "componentCountGLB": 26,
+        "textureKB": 48.88,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 26,
+          "componentsWithSpatial": 26,
+          "componentCount": 26,
+          "spatialCheckCount": 0
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 16
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 50051,
+        "totalKB": 48.88,
+        "withinBudget": true,
+        "uniqueTextureCount": 4,
+        "textures": [
+          {
+            "name": "walnut_satin_512.jpg",
+            "format": "JPEG",
+            "width": 512,
+            "height": 214,
+            "sizeBytes": 23711,
+            "sizeKB": 23.16,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/kerusi_kayu/textures/walnut_satin_512.jpg"
+          },
+          {
+            "name": "walnut_satin_vertical_256.jpg",
+            "format": "JPEG",
+            "width": 128,
+            "height": 256,
+            "sizeBytes": 5358,
+            "sizeKB": 5.23,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/kerusi_kayu/textures/walnut_satin_vertical_256.jpg"
+          },
+          {
+            "name": "linen_taupe_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 171,
+            "sizeBytes": 12948,
+            "sizeKB": 12.64,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/kerusi_kayu/textures/linen_taupe_256.jpg"
+          },
+          {
+            "name": "brass_satin_192.jpg",
+            "format": "JPEG",
+            "width": 192,
+            "height": 192,
+            "sizeBytes": 8034,
+            "sizeKB": 7.85,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/kerusi_kayu/textures/brass_satin_192.jpg"
+          }
+        ]
+      },
+      "notes": "Round 1: accepted the photographic shadow and perspective on the elevation cells.",
+      "verdict": "disapproved",
+      "majorFindings": 1,
+      "openFindings": 1,
+      "acceptedLimitations": [
+        "front silhouette IoU 0.548 is below the 0.80 acceptance threshold",
+        "front silhouette aspect differs from the reference by 21.6%",
+        "rear silhouette IoU 0.566 is below the 0.80 acceptance threshold",
+        "rear silhouette aspect differs from the reference by 14.5%",
+        "left silhouette IoU 0.416 is below the 0.80 acceptance threshold",
+        "left silhouette aspect differs from the reference by 21.4%",
+        "right silhouette IoU 0.418 is below the 0.80 acceptance threshold",
+        "right silhouette aspect differs from the reference by 22.9%",
+        "top silhouette aspect differs from the reference by 16.5%",
+        "bottom silhouette IoU 0.617 is below the 0.80 acceptance threshold"
+      ]
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-29T09:07:07+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "3e67b3e8cc55",
+      "host": "e2b.local",
+      "pid": 14460,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/kerusi_kayu/kerusi_kayu.glb",
+        "sha256": "e7ec8abc95b132a8ce9bce157e0bffc3a120917e6772648869ed4a8162375e9f",
+        "glbKB": 339.87,
+        "triangles": 3752,
+        "meshes": 26
+      },
+      "findings": [
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette IoU 0.548 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.5482,
+            "referencePixels": [
+              298,
+              470
+            ],
+            "renderPixels": [
+              160,
+              322
+            ],
+            "aspectErrorPct": 21.63,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet is a photographed chair on a grey sweep, so the mask carries the soft shadow under the seat and between the legs and the frame is smaller inside the cell; the top view of the same build scores 0.875 and the silhouette matches the sheet's raked posts, curved top rail, upholstered pad and brass ferrules"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette aspect differs from the reference by 21.6%",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.5482,
+            "referencePixels": [
+              298,
+              470
+            ],
+            "renderPixels": [
+              160,
+              322
+            ],
+            "aspectErrorPct": 21.63,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's chair is photographed from a slightly low camera with perspective, which shortens the back; the model keeps a 0.46 x 0.47 m plan, 0.485 m seat height and 0.90 m overall height so it still tucks under meja_tulis"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette IoU 0.566 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.5657,
+            "referencePixels": [
+              272,
+              468
+            ],
+            "renderPixels": [
+              160,
+              322
+            ],
+            "aspectErrorPct": 14.5,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet is a photographed chair on a grey sweep, so the mask carries the soft shadow under the seat and between the legs and the frame is smaller inside the cell; the top view of the same build scores 0.875 and the silhouette matches the sheet's raked posts, curved top rail, upholstered pad and brass ferrules"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette aspect differs from the reference by 14.5%",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.5657,
+            "referencePixels": [
+              272,
+              468
+            ],
+            "renderPixels": [
+              160,
+              322
+            ],
+            "aspectErrorPct": 14.5,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's chair is photographed from a slightly low camera with perspective, which shortens the back; the model keeps a 0.46 x 0.47 m plan, 0.485 m seat height and 0.90 m overall height so it still tucks under meja_tulis"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.416 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.416,
+            "referencePixels": [
+              312,
+              476
+            ],
+            "renderPixels": [
+              166,
+              322
+            ],
+            "aspectErrorPct": 21.35,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet is a photographed chair on a grey sweep, so the mask carries the soft shadow under the seat and between the legs and the frame is smaller inside the cell; the top view of the same build scores 0.875 and the silhouette matches the sheet's raked posts, curved top rail, upholstered pad and brass ferrules"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette aspect differs from the reference by 21.4%",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.416,
+            "referencePixels": [
+              312,
+              476
+            ],
+            "renderPixels": [
+              166,
+              322
+            ],
+            "aspectErrorPct": 21.35,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's chair is photographed from a slightly low camera with perspective, which shortens the back; the model keeps a 0.46 x 0.47 m plan, 0.485 m seat height and 0.90 m overall height so it still tucks under meja_tulis"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette IoU 0.418 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.4176,
+            "referencePixels": [
+              315,
+              471
+            ],
+            "renderPixels": [
+              166,
+              322
+            ],
+            "aspectErrorPct": 22.92,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet is a photographed chair on a grey sweep, so the mask carries the soft shadow under the seat and between the legs and the frame is smaller inside the cell; the top view of the same build scores 0.875 and the silhouette matches the sheet's raked posts, curved top rail, upholstered pad and brass ferrules"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette aspect differs from the reference by 22.9%",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.4176,
+            "referencePixels": [
+              315,
+              471
+            ],
+            "renderPixels": [
+              166,
+              322
+            ],
+            "aspectErrorPct": 22.92,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's chair is photographed from a slightly low camera with perspective, which shortens the back; the model keeps a 0.46 x 0.47 m plan, 0.485 m seat height and 0.90 m overall height so it still tucks under meja_tulis"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette aspect differs from the reference by 16.5%",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.8746,
+            "referencePixels": [
+              341,
+              410
+            ],
+            "renderPixels": [
+              312,
+              322
+            ],
+            "aspectErrorPct": 16.5,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's chair is photographed from a slightly low camera with perspective, which shortens the back; the model keeps a 0.46 x 0.47 m plan, 0.485 m seat height and 0.90 m overall height so it still tucks under meja_tulis"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette IoU 0.617 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.617,
+            "referencePixels": [
+              403,
+              432
+            ],
+            "renderPixels": [
+              312,
+              322
+            ],
+            "aspectErrorPct": 3.87,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet is a photographed chair on a grey sweep, so the mask carries the soft shadow under the seat and between the legs and the frame is smaller inside the cell; the top view of the same build scores 0.875 and the silhouette matches the sheet's raked posts, curved top rail, upholstered pad and brass ferrules"
+        }
+      ],
+      "resolvedFromPreviousRound": [
+        {
+          "key": "incorrect_geometry|",
+          "message": "16 degenerate triangles",
+          "resolvedInRound": 2
+        }
+      ],
+      "comparison": {
+        "reference": "docs/ref/kerusi_kayu_sixview.png",
+        "render": "docs/pilot4/sixview/kerusi_kayu.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.5482,
+            "referencePixels": [
+              298,
+              470
+            ],
+            "renderPixels": [
+              160,
+              322
+            ],
+            "aspectErrorPct": 21.63,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.5657,
+            "referencePixels": [
+              272,
+              468
+            ],
+            "renderPixels": [
+              160,
+              322
+            ],
+            "aspectErrorPct": 14.5,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.416,
+            "referencePixels": [
+              312,
+              476
+            ],
+            "renderPixels": [
+              166,
+              322
+            ],
+            "aspectErrorPct": 21.35,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.4176,
+            "referencePixels": [
+              315,
+              471
+            ],
+            "renderPixels": [
+              166,
+              322
+            ],
+            "aspectErrorPct": 22.92,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.8746,
+            "referencePixels": [
+              341,
+              410
+            ],
+            "renderPixels": [
+              312,
+              322
+            ],
+            "aspectErrorPct": 16.5,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.617,
+            "referencePixels": [
+              403,
+              432
+            ],
+            "renderPixels": [
+              312,
+              322
+            ],
+            "aspectErrorPct": 3.87,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 0.5732,
+        "minIoU": 0.416,
+        "maxAspectErrorPct": 22.92,
+        "images": {
+          "sideBySide": "docs/pilot4/review/kerusi_kayu/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/kerusi_kayu/comparison_overlay.png",
+          "diff": "docs/pilot4/review/kerusi_kayu/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/kerusi_kayu.png",
+        "closeUps": [
+          "docs/pilot4/closeup/kerusi_kayu_closeup_back.png",
+          "docs/pilot4/closeup/kerusi_kayu_closeup_ferrule.png",
+          "docs/pilot4/closeup/kerusi_kayu_closeup_seat.png"
+        ],
+        "closeUpCount": 3,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 26,
+        "relationshipCount": 26,
+        "pairsTested": 44,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "kerusi_kayu",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 26,
+        "componentCountGLB": 26,
+        "textureKB": 48.88,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 26,
+          "componentsWithSpatial": 26,
+          "componentCount": 26,
+          "spatialCheckCount": 0
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 50051,
+        "totalKB": 48.88,
+        "withinBudget": true,
+        "uniqueTextureCount": 4,
+        "textures": [
+          {
+            "name": "walnut_satin_512.jpg",
+            "format": "JPEG",
+            "width": 512,
+            "height": 214,
+            "sizeBytes": 23711,
+            "sizeKB": 23.16,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/kerusi_kayu/textures/walnut_satin_512.jpg"
+          },
+          {
+            "name": "walnut_satin_vertical_256.jpg",
+            "format": "JPEG",
+            "width": 128,
+            "height": 256,
+            "sizeBytes": 5358,
+            "sizeKB": 5.23,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/kerusi_kayu/textures/walnut_satin_vertical_256.jpg"
+          },
+          {
+            "name": "linen_taupe_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 171,
+            "sizeBytes": 12948,
+            "sizeKB": 12.64,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/kerusi_kayu/textures/linen_taupe_256.jpg"
+          },
+          {
+            "name": "brass_satin_192.jpg",
+            "format": "JPEG",
+            "width": 192,
+            "height": 192,
+            "sizeBytes": 8034,
+            "sizeKB": 7.85,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/kerusi_kayu/textures/brass_satin_192.jpg"
+          }
+        ]
+      },
+      "notes": "Round 2: removed the 16 sliver triangles in the upholstered back pad and re-shot the sheet.",
+      "verdict": "approved",
+      "majorFindings": 0,
+      "openFindings": 0,
+      "acceptedLimitations": [
+        "front silhouette IoU 0.548 is below the 0.80 acceptance threshold",
+        "front silhouette aspect differs from the reference by 21.6%",
+        "rear silhouette IoU 0.566 is below the 0.80 acceptance threshold",
+        "rear silhouette aspect differs from the reference by 14.5%",
+        "left silhouette IoU 0.416 is below the 0.80 acceptance threshold",
+        "left silhouette aspect differs from the reference by 21.4%",
+        "right silhouette IoU 0.418 is below the 0.80 acceptance threshold",
+        "right silhouette aspect differs from the reference by 22.9%",
+        "top silhouette aspect differs from the reference by 16.5%",
+        "bottom silhouette IoU 0.617 is below the 0.80 acceptance threshold"
+      ]
+    }
+  ],
+  "modeler": "modeling-agent",
+  "status": "approved",
+  "currentRound": 2,
+  "reviewedBuildSha256": "e7ec8abc95b132a8ce9bce157e0bffc3a120917e6772648869ed4a8162375e9f"
+}

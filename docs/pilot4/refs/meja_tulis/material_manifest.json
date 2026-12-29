@@ -1,0 +1,109 @@
+{
+ "asset": "meja_tulis",
+ "textureBudgetKB": 600,
+ "materials": {
+  "desk_mahogany": {
+   "preset": "wood",
+   "albedo": "textures/room/walnut_satin.png",
+   "maxDim": 512,
+   "jpegQuality": 86,
+   "roughness": 0.42,
+   "metallic": 0.0,
+   "regions": [
+    "top",
+    "top_mould",
+    "apron_front",
+    "apron_back",
+    "apron_left",
+    "apron_right",
+    "drawer_face_left",
+    "drawer_face_right",
+    "side_rail_left",
+    "side_rail_right"
+   ],
+   "baseColor": [
+    238,
+    214,
+    198,
+    255
+   ]
+  },
+  "desk_gap_black": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.72,
+   "metallic": 0.0,
+   "regions": [
+    "drawer_gap"
+   ],
+   "baseColor": [
+    24,
+    20,
+    18,
+    255
+   ]
+  },
+  "desk_brass": {
+   "preset": "metal",
+   "albedo": "textures/room/brass_satin.png",
+   "maxDim": 256,
+   "jpegQuality": 84,
+   "roughness": 0.26,
+   "metallic": 0.94,
+   "regions": [
+    "drawer_pull_left",
+    "drawer_keyhole_left",
+    "drawer_pull_right",
+    "drawer_keyhole_right",
+    "ferrule_1",
+    "ferrule_2",
+    "ferrule_3",
+    "ferrule_4"
+   ]
+  },
+  "desk_inner_wood": {
+   "preset": "wood",
+   "albedo": "textures/room/walnut_grain.png",
+   "maxDim": 256,
+   "jpegQuality": 82,
+   "roughness": 0.62,
+   "metallic": 0.0,
+   "regions": [
+    "drawer_box_left",
+    "drawer_box_right",
+    "corner_block_1",
+    "corner_block_2",
+    "corner_block_3",
+    "corner_block_4"
+   ],
+   "baseColor": [
+    166,
+    146,
+    134,
+    255
+   ]
+  },
+  "desk_leg_wood": {
+   "preset": "wood",
+   "albedo": "textures/room/walnut_satin_vertical.png",
+   "maxDim": 256,
+   "jpegQuality": 84,
+   "roughness": 0.44,
+   "metallic": 0.0,
+   "regions": [
+    "leg_1",
+    "leg_2",
+    "leg_3",
+    "leg_4"
+   ],
+   "baseColor": [
+    228,
+    202,
+    186,
+    255
+   ]
+  }
+ }
+}
