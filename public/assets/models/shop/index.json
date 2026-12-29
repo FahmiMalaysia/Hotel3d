@@ -34,12 +34,13 @@
       "kind": "bed_bunk",
       "category": "katil",
       "glb": "assets/models/shop/katil_bunk.glb",
-      "triangles": 14480,
-      "meshes": 41,
-      "kb": 569.77,
+      "triangles": 15056,
+      "meshes": 44,
+      "kb": 2050.99,
       "grounded": true,
       "uvs": true,
-      "invertedFaces": 0
+      "invertedFaces": 0,
+      "userFixed": "2026-12-29 Model3d.zip katilDouble.glb"
     },
     "lukisan_dinding": {
       "id": "lukisan_dinding",

@@ -13,7 +13,7 @@ export interface ShopModelEntry {
 export const SHOP_MODELS: Record<string, ShopModelEntry> = {
   katil_single: { id: 'katil_single', label: "Katil Bujang", kind: 'bed_single', category: 'katil', glb: '/assets/models/shop/katil_single.glb', triangles: 10240 },
   katil_queen: { id: 'katil_queen', label: "Katil Queen", kind: 'bed_queen', category: 'katil', glb: '/assets/models/shop/katil_queen.glb', triangles: 2336 },
-  katil_bunk: { id: 'katil_bunk', label: "Katil Dua Tingkat", kind: 'bed_bunk', category: 'katil', glb: '/assets/models/shop/katil_bunk.glb', triangles: 14480 },
+  katil_bunk: { id: 'katil_bunk', label: "Katil Dua Tingkat", kind: 'bed_bunk', category: 'katil', glb: '/assets/models/shop/katil_bunk.glb', triangles: 15056 },
   lukisan_dinding: { id: 'lukisan_dinding', label: "Gambar Hiasan Dinding", kind: 'painting', category: 'hiasan', glb: '/assets/models/shop/lukisan_dinding.glb', triangles: 3520 },
   pokok_hiasan: { id: 'pokok_hiasan', label: "Pokok Pasu Hiasan", kind: 'plant', category: 'hiasan', glb: '/assets/models/shop/pokok_hiasan.glb', triangles: 1572 },
   karpet_lantai: { id: 'karpet_lantai', label: "Karpet Bilik", kind: 'rug', category: 'hiasan', glb: '/assets/models/shop/karpet_lantai.glb', triangles: 832 },

@@ -4,6 +4,7 @@
 
 **BEFORE creating, modifying, or replacing ANY 3D model in this repository, you MUST read:**
 
+0. `docs/asset-ledger.md` — what already exists (never rebuild an existing object twice)
 1. `tools/asset-foundry/MODELING_STANDARD.md`
 2. `tools/asset-foundry/TECHNIQUES.md`
 3. `tools/asset-foundry/MODEL_QUALITY_CHECKLIST.md`
@@ -21,6 +22,39 @@ Key non-negotiable constraints:
 - Never omit small visible components (Level B/C details) simply because they are small.
 - Keep combined unique texture payload `<= 600 KB` per asset.
 - Always run `tools/asset-foundry/tests/test_foundry.py` and `manifest_validator.py` before marking any model complete.
+
+## MANDATORY ASSET LEDGER — READ THIS BEFORE MODELLING ANYTHING
+
+**`docs/asset-ledger.md` is the list of every 3D asset this project already has. Read it first,
+every session, before you create a single mesh.** It is generated from the repository itself:
+
+```
+python3 tools/asset-foundry/tools/asset_ledger.py          # rewrite the ledger
+python3 tools/asset-foundry/tools/asset_ledger.py --check  # fail if it is stale
+```
+
+It lists, for every room and shop asset: the file, the engine kind, real dimensions, part count,
+file size, which script built it, and its status. It also lists the assets that were **built but
+never shipped** and the objects that were **built twice**.
+
+Rules that follow from it:
+
+1. **Never build the same object twice.** The chair and the desk were rebuilt from scratch as shop
+   items (`kerusi_kayu`, `meja_tulis`) while a room version (`chair.glb`, `desk.glb`) already
+   existed. Before starting, search the ledger for the object: if it exists, upgrade the existing
+   file / extend the existing script instead of starting a parallel asset under a new name.
+2. **Re-run the ledger after shipping a model** (`asset_ledger.py`) so the next session sees it.
+3. **Room assets are not shop assets.** `public/assets/models/*.glb` are loaded by
+   `HotelEngine.ts` → `glbMap` with the room's own placement transform; `public/assets/models/shop/*.glb`
+   are the shop items. One object may legitimately exist in both places (e.g. the aircon: the shop
+   box and the wall unit share one identical file) — record that in the ledger instead of forking.
+4. **Files supplied or fixed by the project owner are the final authority.** They currently are
+   `chair.glb`, `table_lamp.glb`, `sink.glb`, `toilet.glb`, `shop/katil_bunk.glb` and
+   `shop/katil_single.glb` (from `Model3d.zip` on `main`). Never regenerate, "improve" or overwrite
+   them; if a rebuild would change one, stop and ask. They are marked `user-fixed` in the ledger.
+5. **Built but not shipped is not done.** An asset that exists only under
+   `tools/asset-foundry/out/` is invisible to the game. Either ship it (`integrate_rebuilt.py` for
+   shop ids, a copy + `glbMap` entry for room assets) or record in the ledger why it is parked.
 
 ## MANDATORY VERIFICATION WORKFLOW (per-model, no shortcuts)
 

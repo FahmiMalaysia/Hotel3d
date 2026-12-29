@@ -35,6 +35,10 @@ REBUILT = {
     "aircond_unit", "meja_tulis", "kerusi_kayu", "rak_kayu",
 }
 
+# Files the project owner fixed by hand (see docs/asset-ledger.md). These are the authority:
+# a full shop rebuild must never overwrite them.
+USER_FIXED = {"katil_bunk", "katil_single"}
+
 SPEC_DIR = FOUNDRY / "specs" / "shop"
 OUT_DIR = FOUNDRY / "out" / "shop"
 GLB_DIR = ROOT / "public" / "assets" / "models" / "shop"
@@ -584,9 +588,10 @@ def main() -> int:
     args = ap.parse_args()
 
     only = [s for s in args.only.split(",") if s]
-    ids = [i for i in SPECS if (not only or i in only) and i not in REBUILT]
+    ids = [i for i in SPECS if (not only or i in only) and i not in REBUILT and i not in USER_FIXED]
     if not only:
         print(f"skipping {len(REBUILT)} reference-rebuilt ids: {', '.join(sorted(REBUILT))}")
+        print(f"skipping {len(USER_FIXED)} owner-fixed ids: {', '.join(sorted(USER_FIXED))}")
     SPEC_DIR.mkdir(parents=True, exist_ok=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     GLB_DIR.mkdir(parents=True, exist_ok=True)
