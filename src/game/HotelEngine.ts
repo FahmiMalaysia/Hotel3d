@@ -146,6 +146,7 @@ export class HotelEngine {
   private npcActions = new Map<string, THREE.AnimationAction>();
   private npcReady = false;
   private npcClipName = 'idle';
+  private npcWantClip = 'idle';
   private npcPathIndex = 0;
   private npcPauseTimer = 0;
   private npcPauseClip = '';
@@ -159,6 +160,11 @@ export class HotelEngine {
   private npcLastError = '';
   private npcMixerTime = -1;
   private npcWarpDone = false;
+  // Guest cast (the user's own rigged models). One walks in per stay.
+  private readonly guestTemplates = new Map<string, { template: THREE.Group; animations: THREE.AnimationClip[] }>();
+  private readonly guestOrder = ['guest_tourist', 'guest_businessman', 'guest_woman_casual', 'guest_woman_dress'];
+  private guestCursor = 0;
+  private guestName = '';
   // Full reception journey, matched to the floor plan:
   //   street -> entrance door -> lobby counter -> (long check-in) -> hallway
   //   -> Bilik 1 door -> inside the room -> door closes -> rest -> door opens
@@ -370,7 +376,10 @@ export class HotelEngine {
       aircond: '/assets/models/aircond.glb',
       counter_pc: '/assets/models/counter_pc.glb',
       human_character: '/assets/models/human_character.glb',
-      myth_npc: '/assets/models/myth_npc.glb',
+      guest_businessman: '/assets/models/guest_businessman.glb',
+      guest_tourist: '/assets/models/guest_tourist.glb',
+      guest_woman_casual: '/assets/models/guest_woman_casual.glb',
+      guest_woman_dress: '/assets/models/guest_woman_dress.glb',
     };
     const glbEntries = Object.entries(glbMap);
     this.qaGlbTotal = glbEntries.length;
@@ -388,7 +397,7 @@ export class HotelEngine {
           });
           this.glbTemplates.set(kind, root);
           if (kind === 'bed_queen') this.customBedTemplate = root;
-          if (kind === 'myth_npc') this.setupNpc(root, gltf.animations || []);
+          if (kind.startsWith('guest_')) this.registerGuest(kind, root, gltf.animations || []);
           this.qaGlbLoaded += 1;
           this.syncWorldFromState();
           this.publishQAState();
@@ -2476,6 +2485,46 @@ export class HotelEngine {
   }
 
   /** Instantiate the skinned Myth NPC + its animation mixer. */
+  /** Clip names in the guest GLBs are 'Idle' / 'Walk'; the journey asks for
+   *  lowercase keys and for a couple of clips the guests do not have. */
+  private normaliseGuestClips(animations: THREE.AnimationClip[]): THREE.AnimationClip[] {
+    const out: THREE.AnimationClip[] = [];
+    const seen = new Set<string>();
+    for (const clip of animations) {
+      const name = clip.name.toLowerCase();
+      if (seen.has(name)) continue;
+      seen.add(name);
+      out.push(clip);
+    }
+    return out;
+  }
+
+  private registerGuest(kind: string, template: THREE.Group, animations: THREE.AnimationClip[]): void {
+    this.guestTemplates.set(kind, { template, animations: this.normaliseGuestClips(animations) });
+    // First guest on the wire becomes the walker immediately.
+    if (!this.npcReady) this.equipGuest(kind);
+  }
+
+  private equipGuest(kind: string): void {
+    const entry = this.guestTemplates.get(kind);
+    if (!entry) return;
+    this.guestName = kind;
+    this.setupNpc(entry.template, entry.animations);
+  }
+
+  /** Next guest walks in on the following stay. */
+  private nextGuest(): void {
+    if (this.guestTemplates.size < 2) return;
+    for (let i = 0; i < this.guestOrder.length; i += 1) {
+      this.guestCursor = (this.guestCursor + 1) % this.guestOrder.length;
+      const name = this.guestOrder[this.guestCursor];
+      if (this.guestTemplates.has(name)) {
+        this.equipGuest(name);
+        return;
+      }
+    }
+  }
+
   private setupNpc(template: THREE.Group, animations: THREE.AnimationClip[]): void {
     while (this.npcGroup.children.length > 0) this.npcGroup.remove(this.npcGroup.children[0]);
     const instance = cloneSkinned(template) as THREE.Group;
@@ -2518,15 +2567,24 @@ export class HotelEngine {
     const firstClip = this.npcActions.has('idle') ? 'idle' : [...this.npcActions.keys()][0];
     if (firstClip) this.playNpcClip(firstClip, 0);
     console.info(
-      `[npc] Myth NPC ready: ${animations.length} clips (${[...this.npcActions.keys()].join(', ')}), ` +
-        `${this.npcBoneCount} bones, ${this.npcTriangles} tris`
+      `[npc] guest ready: ${this.guestName} - ${animations.length} clips ` +
+        `(${[...this.npcActions.keys()].join(', ')}), ${this.npcBoneCount} bones, ${this.npcTriangles} tris`
     );
   }
 
   private playNpcClip(name: string, fade = 0.22): void {
     if (!this.npcReady) return;
-    const next = this.npcActions.get(name);
-    if (!next || this.npcClipName === name) return;
+    // The guest rigs ship Idle + Walk only: greet/enter poses reuse those
+    // clips instead of freezing the walker mid-stride.
+    const resolved = this.npcActions.has(name)
+      ? name
+      : this.npcActions.has('idle')
+        ? 'idle'
+        : [...this.npcActions.keys()][0];
+    this.npcWantClip = name;
+    if (this.npcClipName === resolved) return;
+    const next = this.npcActions.get(resolved);
+    if (!next) return;
     const prev = this.npcActions.get(this.npcClipName);
     next.reset();
     next.enabled = true;
@@ -2535,7 +2593,7 @@ export class HotelEngine {
     next.play();
     if (prev && prev !== next && fade > 0) next.crossFadeFrom(prev, fade, true);
     else prev?.stop();
-    this.npcClipName = name;
+    this.npcClipName = resolved;
   }
 
   /** Waypoint walker: walk -> pause/greet -> push through the door -> rest inside. */
@@ -2564,8 +2622,8 @@ export class HotelEngine {
     if (!this.npcReady || !this.npcMixer) return;
 
     const qaPatrol = this.qaConfig.enabled && this.qaConfig.npcMode === 'patrol';
-    const qaShowcase = this.qaConfig.enabled && this.qaConfig.target === 'myth_npc' && !qaPatrol;
-    if (this.qaConfig.enabled && this.qaConfig.target === 'myth_npc') {
+    const qaShowcase = this.qaConfig.enabled && this.qaConfig.target === 'guest_npc' && !qaPatrol;
+    if (this.qaConfig.enabled && this.qaConfig.target === 'guest_npc') {
       // keep the inspection dummy out of the NPC beauty shots
       this.humanDummyGroup.visible = false;
     }
@@ -2607,6 +2665,7 @@ export class HotelEngine {
       if (this.npcPauseTimer <= 0) {
         this.npcPauseClip = '';
         this.npcPathIndex = (this.npcPathIndex + 1) % this.npcPath.length;
+        if (this.npcPathIndex === 0 && !this.qaConfig.enabled) this.nextGuest();
         this.playNpcClip('walk');
       }
       this.npcMixer.update(dt);
@@ -2657,7 +2716,7 @@ export class HotelEngine {
     switch (targetId) {
       case 'human_character':
         return this.humanDummyGroup;
-      case 'myth_npc':
+      case 'guest_npc':
         return this.npcGroup;
       case 'sofa':
         return this.lobbySofaGroup;
@@ -2805,7 +2864,7 @@ export class HotelEngine {
           simFrames: this.simFrames,
           npcUpdateCalls: this.npcUpdateCalls,
           mixerTime: Number(this.npcMixerTime.toFixed(3)),
-          showcase: this.qaConfig.enabled && this.qaConfig.target === 'myth_npc',
+          showcase: this.qaConfig.enabled && this.qaConfig.target === 'guest_npc',
           forcedClip: this.qaConfig.npcClip,
           lastError: this.npcLastError,
         },

@@ -113,7 +113,7 @@ function publishResults(request, status, extra = {}) {
 function capture(request) {
   const env = {
     ...process.env,
-    QA_TARGETS: (request.targets || ['myth_npc']).join(','),
+    QA_TARGETS: (request.targets || ['guest_npc']).join(','),
     QA_VIEWS: (request.views || ['medium', 'close']).join(','),
     QA_NPC_CLIP: request.npcClip || '',
     QA_NPC_MODE: request.npcMode || '',

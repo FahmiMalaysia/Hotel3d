@@ -1,4 +1,4 @@
-export type QATargetId = 'human_character' | 'myth_npc' | 'sofa' | 'counter_pc' | 'shower' | 'aircond';
+export type QATargetId = 'human_character' | 'guest_npc' | 'sofa' | 'counter_pc' | 'shower' | 'aircond';
 export type QAViewId = 'wide' | 'medium' | 'close' | 'gameplay';
 
 export interface QACameraView {
@@ -40,20 +40,20 @@ export const QA_TARGETS: Record<QATargetId, QATargetSpec> = {
       gameplay: { offset: [1.4, 1.62, 3.0], lookAtOffset: [-0.2, 1.1, 0.0], fov: 65 },
     },
   },
-  myth_npc: {
-    id: 'myth_npc',
-    label: 'Myth NPC (Bunian Kecil) — animated mythological wanderer',
-    requiredGlb: 'myth_npc',
+  guest_npc: {
+    id: 'guest_npc',
+    label: 'Hotel guest — the user\'s rigged walk-in characters',
+    requiredGlb: 'guest_tourist',
     supportedViews: ['wide', 'medium', 'close', 'gameplay'],
     views: {
       // Wide: whole creature with the lobby behind it
-      wide: { offset: [0.0, 1.35, 3.05], lookAtOffset: [0.0, 0.52, 0.0], fov: 55 },
+      wide: { offset: [0.0, 1.55, 3.60], lookAtOffset: [0.0, 0.92, 0.0], fov: 55 },
       // Medium: full body head-to-toe
-      medium: { offset: [0.0, 0.86, 1.78], lookAtOffset: [0.0, 0.50, 0.0], fov: 48 },
+      medium: { offset: [0.0, 1.10, 2.60], lookAtOffset: [0.0, 0.92, 0.0], fov: 48 },
       // Close: head / eyes / horns detail
-      close: { offset: [0.0, 0.80, 0.86], lookAtOffset: [0.0, 0.74, 0.0], fov: 40 },
+      close: { offset: [0.0, 1.58, 1.05], lookAtOffset: [0.0, 1.52, 0.0], fov: 40 },
       // Gameplay: player eye height walking up to the NPC
-      gameplay: { offset: [1.45, 1.58, 2.45], lookAtOffset: [0.0, 0.55, 0.0], fov: 65 },
+      gameplay: { offset: [1.45, 1.62, 2.60], lookAtOffset: [0.0, 1.05, 0.0], fov: 65 },
     },
   },
   sofa: {

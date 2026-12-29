@@ -2,7 +2,7 @@
   "id": "req-0009",
   "action": "capture",
   "targets": [
-    "myth_npc"
+    "guest_npc"
   ],
   "views": [
     "wide",

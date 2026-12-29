@@ -40,7 +40,7 @@ function startServer() {
   });
 }
 
-const rawTargets = process.env.QA_TARGETS || 'myth_npc';
+const rawTargets = process.env.QA_TARGETS || 'guest_npc';
 const targets = rawTargets.split(',').map((s) => s.trim()).filter(Boolean);
 const rawViews = process.env.QA_VIEWS || 'wide,medium,close';
 const views = rawViews.split(',').map((s) => s.trim()).filter(Boolean);
@@ -216,7 +216,7 @@ try {
         } else if (!qa.targetFound || !qa.targetApplied) {
           viewResult.failureReason = `Target not resolved or camera not applied`;
         } else {
-          if (target === 'myth_npc') {
+          if (target === 'guest_npc') {
             const before = await settledNpc(page);
             await page.waitForTimeout(400);
             const after = await settledNpc(page);
@@ -253,13 +253,13 @@ try {
   }
 
   // ---- Myth NPC clip strip: prove every animation clip plays in-engine ----
-  if (targets.includes('myth_npc') && !forcedClip) {
+  if (targets.includes('guest_npc') && !forcedClip) {
     report.npcClips = { status: 'passed', clips: {} };
     for (const clipName of ['idle', 'walk', 'wave', 'enter']) {
       for (const view of ['medium']) {
         currentErrors = [];
-        const filename = `myth_npc__clip_${clipName}__${view}.png`;
-        const url = `${baseUrl}/?qa=1&target=myth_npc&view=${view}&npcClip=${clipName}`;
+        const filename = `guest_npc__clip_${clipName}__${view}.png`;
+        const url = `${baseUrl}/?qa=1&target=guest_npc&view=${view}&npcClip=${clipName}`;
         const entry = { url, status: 'failed', screenshot: null, anim: null, failureReason: null };
         try {
           await page.goto(url, { waitUntil: 'domcontentloaded', timeout: READY_TIMEOUT_MS });
@@ -288,7 +288,7 @@ try {
         }
         report.npcClips.clips[`${clipName}__${view}`] = entry;
         console.log(
-          `[${entry.status.toUpperCase()}] myth_npc clip ${clipName} (${view}) -> ${entry.screenshot || entry.failureReason}`
+          `[${entry.status.toUpperCase()}] guest_npc clip ${clipName} (${view}) -> ${entry.screenshot || entry.failureReason}`
         );
       }
     }

@@ -18,7 +18,7 @@ screenshot (~4 min per look). It now runs as a long-lived server instead.
 {
   "id": "req-0002",          // must change for every capture
   "action": "capture",       // or "stop"
-  "targets": ["myth_npc"],   // any id from src/game/qaTargets.ts
+  "targets": ["guest_npc"],   // any id from src/game/qaTargets.ts
   "views": ["wide", "medium", "close"],
   "npcClip": "",             // optional: idle | walk | wave | enter
   "timeoutMs": 45000
