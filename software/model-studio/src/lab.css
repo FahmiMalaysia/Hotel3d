@@ -1,0 +1,130 @@
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  background: #14161a;
+  color: #e5e7eb;
+}
+
+.lab {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 296px;
+}
+
+.lab-viewport {
+  position: relative;
+  overflow: hidden;
+}
+
+.lab-viewport canvas {
+  display: block;
+}
+
+.lab-panel {
+  background: #14161a;
+  border-left: 1px solid #2b2f38;
+  padding: 12px;
+  overflow-y: auto;
+  font-size: 12px;
+}
+
+.lab-panel header h1 {
+  font-size: 14px;
+  margin: 0 0 2px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.lab-panel header p {
+  margin: 0 0 8px;
+  color: #8b93a1;
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.lab-panel section {
+  border-top: 1px solid #2b2f38;
+  padding: 8px 0;
+}
+
+.lab-panel section > label {
+  display: block;
+  color: #9ca3af;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.lab-panel input[type='range'] {
+  width: 100%;
+  margin: 2px 0 6px;
+  accent-color: #4f9cf9;
+}
+
+.lab-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.lab-chip {
+  background: #1d2026;
+  color: #d5d9e0;
+  border: 1px solid #333944;
+  border-radius: 4px;
+  padding: 3px 7px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.lab-chip:hover {
+  border-color: #4f9cf9;
+}
+
+.lab-chip.is-on {
+  background: #1b3a5c;
+  border-color: #4f9cf9;
+  color: #dceaff;
+}
+
+.lab-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid #3a4150;
+  cursor: pointer;
+}
+
+.lab-swatch.is-on {
+  outline: 2px solid #4f9cf9;
+  outline-offset: 1px;
+}
+
+.lab-dim {
+  color: #7d8593;
+  font-size: 11px;
+}
+
+.lab-panel footer {
+  border-top: 1px solid #2b2f38;
+  padding-top: 8px;
+  color: #7d8593;
+  font-size: 10.5px;
+  line-height: 1.45;
+}
+
+.lab-panel footer code {
+  color: #a9c3e6;
+}
