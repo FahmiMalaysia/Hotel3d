@@ -1,9 +1,14 @@
 {
-  "id": "req-0007",
+  "id": "req-0008",
   "action": "capture",
-  "targets": ["myth_npc"],
-  "views": ["wide", "medium"],
+  "targets": [
+    "myth_npc"
+  ],
+  "views": [
+    "wide",
+    "medium"
+  ],
   "npcMode": "patrol",
   "npcWarp": 6,
-  "note": "journey: guest standing at the counter mid check-in"
+  "note": "journey: guest at the reception desk (check-in)"
 }
