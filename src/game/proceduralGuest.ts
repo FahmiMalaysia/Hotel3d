@@ -30,6 +30,7 @@ const smooth = (t: number) => {
   return t * t * (3 - 2 * t);
 };
 
+const GUEST_HEIGHT = 1.78;
 const L1 = 0.62;
 const L2 = 0.58;
 const SOLE = 0.16;
@@ -191,6 +192,19 @@ export class ProceduralGuest {
       this.body.add(hip);
       this.legs.push({ hip, knee, ankle });
     }
+
+    // The prototype this came from was modelled at ~3.5 m tall (its world was
+    // scaled ~2x), which made the guest tower over the 2.17 m doors. Normalise
+    // once, here: 1.78 m tall and soles exactly on y = 0, so the guest's eyes
+    // land at the player's POV eye height (EYE_HEIGHT = 1.62 m).
+    this.root.updateMatrixWorld(true);
+    const raw = new THREE.Box3().setFromObject(this.root);
+    const rawHeight = Math.max(0.001, raw.max.y - raw.min.y);
+    this.root.scale.setScalar(GUEST_HEIGHT / rawHeight);
+    this.root.updateMatrixWorld(true);
+    const scaled = new THREE.Box3().setFromObject(this.root);
+    this.root.position.y -= scaled.min.y;
+
   }
 
   private legIK(leg: { hip: THREE.Group; knee: THREE.Group; ankle: THREE.Group }, z: number, y: number, hipY: number, pitch: number) {
