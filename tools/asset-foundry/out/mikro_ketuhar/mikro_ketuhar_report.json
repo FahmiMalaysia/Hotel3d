@@ -1,0 +1,2860 @@
+{
+  "model": "mikro_ketuhar",
+  "script": "/home/user/Hotel3d/tools/asset-foundry/models/mikro_ketuhar.py",
+  "glb": "/home/user/Hotel3d/tools/asset-foundry/out/mikro_ketuhar/mikro_ketuhar.glb",
+  "buildId": "bb770151abb8",
+  "glbSha256": "4af11c476ffa4e4e8ac0841ddbe3fe85f732ba1503f06d5b4f8c02281ea3c645",
+  "builtBy": "modeling-agent",
+  "componentManifest": "/home/user/Hotel3d/docs/pilot4/refs/mikro_ketuhar/component_manifest.json",
+  "qa": {
+    "meshCount": 51,
+    "totalVertices": 2857,
+    "totalTriangles": 5296,
+    "dimensionsM": [
+      0.52,
+      0.317,
+      0.4204
+    ],
+    "boundingBoxMin": [
+      -0.26,
+      0.0,
+      -0.2019
+    ],
+    "boundingBoxMax": [
+      0.26,
+      0.317,
+      0.2185
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 224,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 25,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "microwave_steel",
+      "microwave_black_plastic",
+      "microwave_glass",
+      "microwave_chrome",
+      "microwave_display"
+    ],
+    "glbSizeBytes": 126096,
+    "glbSizeKB": 123.14,
+    "parts": [
+      {
+        "name": "cabinet",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "microwave_steel",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.52,
+          0.305,
+          0.36
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.056974,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "base_recess",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.48,
+          0.01,
+          0.31
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.00148,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_1",
+        "vertices": 95,
+        "triangles": 144,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.022,
+          0.012,
+          0.0217
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 44,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_2",
+        "vertices": 95,
+        "triangles": 144,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.022,
+          0.012,
+          0.0217
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 44,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_3",
+        "vertices": 95,
+        "triangles": 144,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.022,
+          0.012,
+          0.0217
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 44,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_4",
+        "vertices": 95,
+        "triangles": 144,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.022,
+          0.012,
+          0.0217
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 44,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_rail_left",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.032,
+          0.272,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000168,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_rail_right",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.032,
+          0.272,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000168,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_rail_top",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.4,
+          0.034,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000265,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_rail_bottom",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.4,
+          0.034,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000265,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_glass",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "microwave_glass",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.338,
+          0.206,
+          0.005
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000346,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_mesh_v_1",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_mesh_v_2",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_mesh_v_3",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_mesh_v_4",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_mesh_v_5",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_mesh_v_6",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_mesh_v_7",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_mesh_v_8",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_mesh_v_9",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_mesh_v_10",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_mesh_v_11",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_mesh_h_1",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.332,
+          0.0022,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_mesh_h_2",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.332,
+          0.0022,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_mesh_h_3",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.332,
+          0.0022,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_mesh_h_4",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.332,
+          0.0022,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_mesh_h_5",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.332,
+          0.0022,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_mesh_h_6",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.332,
+          0.0022,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_mesh_h_7",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.332,
+          0.0022,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_handle",
+        "vertices": 105,
+        "triangles": 160,
+        "material": "microwave_chrome",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.017,
+          0.204,
+          0.017
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 48,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "handle_standoff_1",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "microwave_chrome",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.012,
+          0.012,
+          0.026
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "handle_standoff_2",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "microwave_chrome",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.012,
+          0.012,
+          0.026
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "control_column",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.086,
+          0.272,
+          0.014
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000321,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "control_display",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "microwave_display",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.058,
+          0.018,
+          0.004
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 4e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "control_button_1",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.056,
+          0.015,
+          0.006
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 5e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "control_button_2",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.056,
+          0.015,
+          0.006
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 5e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "control_button_3",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.056,
+          0.015,
+          0.006
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 5e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "control_button_4",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.056,
+          0.015,
+          0.006
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 5e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "control_button_5",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.056,
+          0.015,
+          0.006
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 5e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "control_button_6",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.056,
+          0.015,
+          0.006
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 5e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_release",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.02,
+          0.052,
+          0.01
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 9e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "rear_panel",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.49,
+          0.265,
+          0.01
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.001289,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "rear_louvre_1",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.14,
+          0.008,
+          0.004
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 4e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "rear_louvre_2",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.14,
+          0.008,
+          0.004
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 4e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "rear_louvre_3",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.14,
+          0.008,
+          0.004
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 4e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "rear_louvre_4",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.14,
+          0.008,
+          0.004
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 4e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "rear_louvre_5",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.14,
+          0.008,
+          0.004
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 4e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "power_cord",
+        "vertices": 42,
+        "triangles": 80,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0743,
+          0.044,
+          0.0671
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 5e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 62.52,
+        "inwardFacingPct": 37.48,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "cord_plug",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.03,
+          0.02,
+          0.044
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2.3e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "top_seam",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "microwave_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.5,
+          0.0025,
+          0.004
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 4e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "brand_plate",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "microwave_chrome",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.058,
+          0.012,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 9214,
+    "totalKB": 9.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 2,
+    "textures": [
+      {
+        "name": "chrome_brushed_256.jpg",
+        "format": "JPEG",
+        "width": 256,
+        "height": 171,
+        "sizeBytes": 4597,
+        "sizeKB": 4.49,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/mikro_ketuhar/textures/chrome_brushed_256.jpg"
+      },
+      {
+        "name": "chrome_satin_192.jpg",
+        "format": "JPEG",
+        "width": 192,
+        "height": 192,
+        "sizeBytes": 4617,
+        "sizeKB": 4.51,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/mikro_ketuhar/textures/chrome_satin_192.jpg"
+      }
+    ]
+  },
+  "spatial": {
+    "asset": "mikro_ketuhar",
+    "parts": 51,
+    "relationshipCount": 51,
+    "declaredContacts": 50,
+    "declaredClearances": 0,
+    "allowedIntersections": 0,
+    "pairsTested": 141,
+    "suppressedIntersections": [],
+    "envelopes": [],
+    "findings": [
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "base_recess",
+          "cabinet"
+        ],
+        "target": "cabinet",
+        "message": "base_recess and cabinet intersect by 23.3 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.02328
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "base_recess",
+          "cord_plug"
+        ],
+        "target": "cord_plug",
+        "message": "base_recess and cord_plug intersect by 70.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.07063
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "base_recess",
+          "foot_2"
+        ],
+        "target": "foot_2",
+        "message": "base_recess and foot_2 intersect by 36.9 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.03693
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "base_recess",
+          "foot_3"
+        ],
+        "target": "foot_3",
+        "message": "base_recess and foot_3 intersect by 36.9 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.03693
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "base_recess",
+          "foot_4"
+        ],
+        "target": "foot_4",
+        "message": "base_recess and foot_4 intersect by 36.9 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.03693
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "brand_plate",
+          "door_rail_top"
+        ],
+        "target": "door_rail_top",
+        "message": "brand_plate and door_rail_top intersect by 92.2 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.09216
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "cabinet",
+          "door_rail_top"
+        ],
+        "target": "door_rail_top",
+        "message": "cabinet and door_rail_top intersect by 106.2 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.10623
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "control_button_6",
+          "control_column"
+        ],
+        "target": "control_column",
+        "message": "control_button_6 and control_column intersect by 72.7 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.07267
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_glass",
+          "door_mesh_v_1"
+        ],
+        "target": "door_mesh_v_1",
+        "message": "door_glass and door_mesh_v_1 intersect by 16.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.01663
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_glass",
+          "door_mesh_v_10"
+        ],
+        "target": "door_mesh_v_10",
+        "message": "door_glass and door_mesh_v_10 intersect by 47.0 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.04701
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_glass",
+          "door_mesh_v_11"
+        ],
+        "target": "door_mesh_v_11",
+        "message": "door_glass and door_mesh_v_11 intersect by 16.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.01663
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_glass",
+          "door_mesh_v_2"
+        ],
+        "target": "door_mesh_v_2",
+        "message": "door_glass and door_mesh_v_2 intersect by 47.0 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.04701
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_glass",
+          "door_mesh_v_3"
+        ],
+        "target": "door_mesh_v_3",
+        "message": "door_glass and door_mesh_v_3 intersect by 77.4 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.07741
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_glass",
+          "door_mesh_v_4"
+        ],
+        "target": "door_mesh_v_4",
+        "message": "door_glass and door_mesh_v_4 intersect by 62.0 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.06199
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_glass",
+          "door_mesh_v_5"
+        ],
+        "target": "door_mesh_v_5",
+        "message": "door_glass and door_mesh_v_5 intersect by 31.7 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.03168
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_glass",
+          "door_mesh_v_6"
+        ],
+        "target": "door_mesh_v_6",
+        "message": "door_glass and door_mesh_v_6 intersect by 3.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.00357
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_glass",
+          "door_mesh_v_7"
+        ],
+        "target": "door_mesh_v_7",
+        "message": "door_glass and door_mesh_v_7 intersect by 31.7 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.03168
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_glass",
+          "door_mesh_v_8"
+        ],
+        "target": "door_mesh_v_8",
+        "message": "door_glass and door_mesh_v_8 intersect by 62.0 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.06199
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_glass",
+          "door_mesh_v_9"
+        ],
+        "target": "door_mesh_v_9",
+        "message": "door_glass and door_mesh_v_9 intersect by 77.4 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.07741
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_glass",
+          "door_rail_left"
+        ],
+        "target": "door_rail_left",
+        "message": "door_glass and door_rail_left intersect by 30.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.03058
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_glass",
+          "door_rail_right"
+        ],
+        "target": "door_rail_right",
+        "message": "door_glass and door_rail_right intersect by 30.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.03058
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_mesh_h_1",
+          "door_mesh_v_6"
+        ],
+        "target": "door_mesh_v_6",
+        "message": "door_mesh_h_1 and door_mesh_v_6 intersect by 5.7 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.00572
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_mesh_h_2",
+          "door_mesh_v_6"
+        ],
+        "target": "door_mesh_v_6",
+        "message": "door_mesh_h_2 and door_mesh_v_6 intersect by 37.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.03762
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_mesh_h_3",
+          "door_mesh_v_6"
+        ],
+        "target": "door_mesh_v_6",
+        "message": "door_mesh_h_3 and door_mesh_v_6 intersect by 69.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.06961
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_mesh_h_4",
+          "door_mesh_v_6"
+        ],
+        "target": "door_mesh_v_6",
+        "message": "door_mesh_h_4 and door_mesh_v_6 intersect by 99.4 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.09941
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_mesh_h_5",
+          "door_mesh_v_6"
+        ],
+        "target": "door_mesh_v_6",
+        "message": "door_mesh_h_5 and door_mesh_v_6 intersect by 69.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.06961
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_mesh_h_6",
+          "door_mesh_v_6"
+        ],
+        "target": "door_mesh_v_6",
+        "message": "door_mesh_h_6 and door_mesh_v_6 intersect by 37.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.03762
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_mesh_h_7",
+          "door_mesh_v_6"
+        ],
+        "target": "door_mesh_v_6",
+        "message": "door_mesh_h_7 and door_mesh_v_6 intersect by 5.7 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.00572
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_rail_bottom",
+          "door_rail_left"
+        ],
+        "target": "door_rail_left",
+        "message": "door_rail_bottom and door_rail_left intersect by 30.3 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.03026
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_rail_bottom",
+          "door_rail_right"
+        ],
+        "target": "door_rail_right",
+        "message": "door_rail_bottom and door_rail_right intersect by 30.3 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.03026
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_rail_left",
+          "door_rail_top"
+        ],
+        "target": "door_rail_top",
+        "message": "door_rail_left and door_rail_top intersect by 30.3 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.03026
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "door_rail_right",
+          "door_rail_top"
+        ],
+        "target": "door_rail_top",
+        "message": "door_rail_right and door_rail_top intersect by 30.3 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.03026
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "power_cord",
+          "rear_panel"
+        ],
+        "target": "rear_panel",
+        "message": "power_cord and rear_panel intersect by 64.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.0646
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      }
+    ],
+    "majorFindings": 33,
+    "byDefectClass": {
+      "incorrect positioning": 33
+    },
+    "passed": false,
+    "tolerances": {
+      "contactM": 0.004,
+      "penetrationM": 0.0015,
+      "floatingM": 0.006,
+      "groundM": 0.002
+    },
+    "componentTable": [
+      {
+        "name": "base_recess",
+        "declared": true,
+        "min": [
+          -0.24,
+          0.009,
+          -0.155
+        ],
+        "max": [
+          0.24,
+          0.019,
+          0.155
+        ],
+        "dimensionsM": [
+          0.48,
+          0.01,
+          0.31
+        ],
+        "grounded": false
+      },
+      {
+        "name": "brand_plate",
+        "declared": true,
+        "min": [
+          -0.194,
+          0.298,
+          0.18
+        ],
+        "max": [
+          -0.136,
+          0.31,
+          0.182
+        ],
+        "dimensionsM": [
+          0.058,
+          0.012,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "cabinet",
+        "declared": true,
+        "min": [
+          -0.26,
+          0.012,
+          -0.18
+        ],
+        "max": [
+          0.26,
+          0.317,
+          0.18
+        ],
+        "dimensionsM": [
+          0.52,
+          0.305,
+          0.36
+        ],
+        "grounded": false
+      },
+      {
+        "name": "control_button_1",
+        "declared": true,
+        "min": [
+          0.189,
+          0.219,
+          0.19
+        ],
+        "max": [
+          0.245,
+          0.234,
+          0.196
+        ],
+        "dimensionsM": [
+          0.056,
+          0.015,
+          0.006
+        ],
+        "grounded": false
+      },
+      {
+        "name": "control_button_2",
+        "declared": true,
+        "min": [
+          0.189,
+          0.193,
+          0.19
+        ],
+        "max": [
+          0.245,
+          0.208,
+          0.196
+        ],
+        "dimensionsM": [
+          0.056,
+          0.015,
+          0.006
+        ],
+        "grounded": false
+      },
+      {
+        "name": "control_button_3",
+        "declared": true,
+        "min": [
+          0.189,
+          0.167,
+          0.19
+        ],
+        "max": [
+          0.245,
+          0.182,
+          0.196
+        ],
+        "dimensionsM": [
+          0.056,
+          0.015,
+          0.006
+        ],
+        "grounded": false
+      },
+      {
+        "name": "control_button_4",
+        "declared": true,
+        "min": [
+          0.189,
+          0.141,
+          0.19
+        ],
+        "max": [
+          0.245,
+          0.156,
+          0.196
+        ],
+        "dimensionsM": [
+          0.056,
+          0.015,
+          0.006
+        ],
+        "grounded": false
+      },
+      {
+        "name": "control_button_5",
+        "declared": true,
+        "min": [
+          0.189,
+          0.115,
+          0.19
+        ],
+        "max": [
+          0.245,
+          0.13,
+          0.196
+        ],
+        "dimensionsM": [
+          0.056,
+          0.015,
+          0.006
+        ],
+        "grounded": false
+      },
+      {
+        "name": "control_button_6",
+        "declared": true,
+        "min": [
+          0.189,
+          0.089,
+          0.19
+        ],
+        "max": [
+          0.245,
+          0.104,
+          0.196
+        ],
+        "dimensionsM": [
+          0.056,
+          0.015,
+          0.006
+        ],
+        "grounded": false
+      },
+      {
+        "name": "control_column",
+        "declared": true,
+        "min": [
+          0.174,
+          0.0285,
+          0.178
+        ],
+        "max": [
+          0.26,
+          0.3005,
+          0.192
+        ],
+        "dimensionsM": [
+          0.086,
+          0.272,
+          0.014
+        ],
+        "grounded": false
+      },
+      {
+        "name": "control_display",
+        "declared": true,
+        "min": [
+          0.188,
+          0.2535,
+          0.191
+        ],
+        "max": [
+          0.246,
+          0.2715,
+          0.195
+        ],
+        "dimensionsM": [
+          0.058,
+          0.018,
+          0.004
+        ],
+        "grounded": false
+      },
+      {
+        "name": "cord_plug",
+        "declared": true,
+        "min": [
+          0.223,
+          0.0,
+          -0.126
+        ],
+        "max": [
+          0.253,
+          0.02,
+          -0.082
+        ],
+        "dimensionsM": [
+          0.03,
+          0.02,
+          0.044
+        ],
+        "grounded": true
+      },
+      {
+        "name": "door_glass",
+        "declared": true,
+        "min": [
+          -0.214,
+          0.0615,
+          0.1905
+        ],
+        "max": [
+          0.124,
+          0.2675,
+          0.1955
+        ],
+        "dimensionsM": [
+          0.338,
+          0.206,
+          0.005
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_handle",
+        "declared": true,
+        "min": [
+          0.1225,
+          0.0625,
+          0.2015
+        ],
+        "max": [
+          0.1395,
+          0.2665,
+          0.2185
+        ],
+        "dimensionsM": [
+          0.017,
+          0.204,
+          0.017
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_mesh_h_1",
+        "declared": true,
+        "min": [
+          -0.211,
+          0.0674,
+          0.1948
+        ],
+        "max": [
+          0.121,
+          0.0696,
+          0.1968
+        ],
+        "dimensionsM": [
+          0.332,
+          0.0022,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_mesh_h_2",
+        "declared": true,
+        "min": [
+          -0.211,
+          0.0994,
+          0.1948
+        ],
+        "max": [
+          0.121,
+          0.1016,
+          0.1968
+        ],
+        "dimensionsM": [
+          0.332,
+          0.0022,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_mesh_h_3",
+        "declared": true,
+        "min": [
+          -0.211,
+          0.1314,
+          0.1948
+        ],
+        "max": [
+          0.121,
+          0.1336,
+          0.1968
+        ],
+        "dimensionsM": [
+          0.332,
+          0.0022,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_mesh_h_4",
+        "declared": true,
+        "min": [
+          -0.211,
+          0.1634,
+          0.1948
+        ],
+        "max": [
+          0.121,
+          0.1656,
+          0.1968
+        ],
+        "dimensionsM": [
+          0.332,
+          0.0022,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_mesh_h_5",
+        "declared": true,
+        "min": [
+          -0.211,
+          0.1954,
+          0.1948
+        ],
+        "max": [
+          0.121,
+          0.1976,
+          0.1968
+        ],
+        "dimensionsM": [
+          0.332,
+          0.0022,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_mesh_h_6",
+        "declared": true,
+        "min": [
+          -0.211,
+          0.2274,
+          0.1948
+        ],
+        "max": [
+          0.121,
+          0.2296,
+          0.1968
+        ],
+        "dimensionsM": [
+          0.332,
+          0.0022,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_mesh_h_7",
+        "declared": true,
+        "min": [
+          -0.211,
+          0.2594,
+          0.1948
+        ],
+        "max": [
+          0.121,
+          0.2616,
+          0.1968
+        ],
+        "dimensionsM": [
+          0.332,
+          0.0022,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_mesh_v_1",
+        "declared": true,
+        "min": [
+          -0.1981,
+          0.0635,
+          0.1948
+        ],
+        "max": [
+          -0.1959,
+          0.2655,
+          0.1968
+        ],
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_mesh_v_10",
+        "declared": true,
+        "min": [
+          0.0755,
+          0.0635,
+          0.1948
+        ],
+        "max": [
+          0.0777,
+          0.2655,
+          0.1968
+        ],
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_mesh_v_11",
+        "declared": true,
+        "min": [
+          0.1059,
+          0.0635,
+          0.1948
+        ],
+        "max": [
+          0.1081,
+          0.2655,
+          0.1968
+        ],
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_mesh_v_2",
+        "declared": true,
+        "min": [
+          -0.1677,
+          0.0635,
+          0.1948
+        ],
+        "max": [
+          -0.1655,
+          0.2655,
+          0.1968
+        ],
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_mesh_v_3",
+        "declared": true,
+        "min": [
+          -0.1373,
+          0.0635,
+          0.1948
+        ],
+        "max": [
+          -0.1351,
+          0.2655,
+          0.1968
+        ],
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_mesh_v_4",
+        "declared": true,
+        "min": [
+          -0.1069,
+          0.0635,
+          0.1948
+        ],
+        "max": [
+          -0.1047,
+          0.2655,
+          0.1968
+        ],
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_mesh_v_5",
+        "declared": true,
+        "min": [
+          -0.0765,
+          0.0635,
+          0.1948
+        ],
+        "max": [
+          -0.0743,
+          0.2655,
+          0.1968
+        ],
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_mesh_v_6",
+        "declared": true,
+        "min": [
+          -0.0461,
+          0.0635,
+          0.1948
+        ],
+        "max": [
+          -0.0439,
+          0.2655,
+          0.1968
+        ],
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_mesh_v_7",
+        "declared": true,
+        "min": [
+          -0.0157,
+          0.0635,
+          0.1948
+        ],
+        "max": [
+          -0.0135,
+          0.2655,
+          0.1968
+        ],
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_mesh_v_8",
+        "declared": true,
+        "min": [
+          0.0147,
+          0.0635,
+          0.1948
+        ],
+        "max": [
+          0.0169,
+          0.2655,
+          0.1968
+        ],
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_mesh_v_9",
+        "declared": true,
+        "min": [
+          0.0451,
+          0.0635,
+          0.1948
+        ],
+        "max": [
+          0.0473,
+          0.2655,
+          0.1968
+        ],
+        "dimensionsM": [
+          0.0022,
+          0.202,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_rail_bottom",
+        "declared": true,
+        "min": [
+          -0.245,
+          0.0285,
+          0.178
+        ],
+        "max": [
+          0.155,
+          0.0625,
+          0.198
+        ],
+        "dimensionsM": [
+          0.4,
+          0.034,
+          0.02
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_rail_left",
+        "declared": true,
+        "min": [
+          -0.245,
+          0.0285,
+          0.178
+        ],
+        "max": [
+          -0.213,
+          0.3005,
+          0.198
+        ],
+        "dimensionsM": [
+          0.032,
+          0.272,
+          0.02
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_rail_right",
+        "declared": true,
+        "min": [
+          0.123,
+          0.0285,
+          0.178
+        ],
+        "max": [
+          0.155,
+          0.3005,
+          0.198
+        ],
+        "dimensionsM": [
+          0.032,
+          0.272,
+          0.02
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_rail_top",
+        "declared": true,
+        "min": [
+          -0.245,
+          0.2665,
+          0.178
+        ],
+        "max": [
+          0.155,
+          0.3005,
+          0.198
+        ],
+        "dimensionsM": [
+          0.4,
+          0.034,
+          0.02
+        ],
+        "grounded": false
+      },
+      {
+        "name": "door_release",
+        "declared": true,
+        "min": [
+          0.207,
+          0.0385,
+          0.186
+        ],
+        "max": [
+          0.227,
+          0.0905,
+          0.196
+        ],
+        "dimensionsM": [
+          0.02,
+          0.052,
+          0.01
+        ],
+        "grounded": false
+      },
+      {
+        "name": "foot_1",
+        "declared": true,
+        "min": [
+          -0.226,
+          0.0,
+          -0.1458
+        ],
+        "max": [
+          -0.204,
+          0.012,
+          -0.1242
+        ],
+        "dimensionsM": [
+          0.022,
+          0.012,
+          0.0217
+        ],
+        "grounded": true
+      },
+      {
+        "name": "foot_2",
+        "declared": true,
+        "min": [
+          -0.226,
+          0.0,
+          0.1242
+        ],
+        "max": [
+          -0.204,
+          0.012,
+          0.1458
+        ],
+        "dimensionsM": [
+          0.022,
+          0.012,
+          0.0217
+        ],
+        "grounded": true
+      },
+      {
+        "name": "foot_3",
+        "declared": true,
+        "min": [
+          0.204,
+          0.0,
+          -0.1458
+        ],
+        "max": [
+          0.226,
+          0.012,
+          -0.1242
+        ],
+        "dimensionsM": [
+          0.022,
+          0.012,
+          0.0217
+        ],
+        "grounded": true
+      },
+      {
+        "name": "foot_4",
+        "declared": true,
+        "min": [
+          0.204,
+          0.0,
+          0.1242
+        ],
+        "max": [
+          0.226,
+          0.012,
+          0.1458
+        ],
+        "dimensionsM": [
+          0.022,
+          0.012,
+          0.0217
+        ],
+        "grounded": true
+      },
+      {
+        "name": "handle_standoff_1",
+        "declared": true,
+        "min": [
+          0.125,
+          0.0725,
+          0.185
+        ],
+        "max": [
+          0.137,
+          0.0845,
+          0.211
+        ],
+        "dimensionsM": [
+          0.012,
+          0.012,
+          0.026
+        ],
+        "grounded": false
+      },
+      {
+        "name": "handle_standoff_2",
+        "declared": true,
+        "min": [
+          0.125,
+          0.2445,
+          0.185
+        ],
+        "max": [
+          0.137,
+          0.2565,
+          0.211
+        ],
+        "dimensionsM": [
+          0.012,
+          0.012,
+          0.026
+        ],
+        "grounded": false
+      },
+      {
+        "name": "power_cord",
+        "declared": true,
+        "min": [
+          0.1775,
+          0.0012,
+          -0.2019
+        ],
+        "max": [
+          0.2518,
+          0.0451,
+          -0.1348
+        ],
+        "dimensionsM": [
+          0.0743,
+          0.044,
+          0.0671
+        ],
+        "grounded": true
+      },
+      {
+        "name": "rear_louvre_1",
+        "declared": true,
+        "min": [
+          -0.07,
+          0.2805,
+          -0.19
+        ],
+        "max": [
+          0.07,
+          0.2885,
+          -0.186
+        ],
+        "dimensionsM": [
+          0.14,
+          0.008,
+          0.004
+        ],
+        "grounded": false
+      },
+      {
+        "name": "rear_louvre_2",
+        "declared": true,
+        "min": [
+          -0.07,
+          0.2605,
+          -0.19
+        ],
+        "max": [
+          0.07,
+          0.2685,
+          -0.186
+        ],
+        "dimensionsM": [
+          0.14,
+          0.008,
+          0.004
+        ],
+        "grounded": false
+      },
+      {
+        "name": "rear_louvre_3",
+        "declared": true,
+        "min": [
+          -0.07,
+          0.2405,
+          -0.19
+        ],
+        "max": [
+          0.07,
+          0.2485,
+          -0.186
+        ],
+        "dimensionsM": [
+          0.14,
+          0.008,
+          0.004
+        ],
+        "grounded": false
+      },
+      {
+        "name": "rear_louvre_4",
+        "declared": true,
+        "min": [
+          -0.07,
+          0.2205,
+          -0.19
+        ],
+        "max": [
+          0.07,
+          0.2285,
+          -0.186
+        ],
+        "dimensionsM": [
+          0.14,
+          0.008,
+          0.004
+        ],
+        "grounded": false
+      },
+      {
+        "name": "rear_louvre_5",
+        "declared": true,
+        "min": [
+          -0.07,
+          0.2005,
+          -0.19
+        ],
+        "max": [
+          0.07,
+          0.2085,
+          -0.186
+        ],
+        "dimensionsM": [
+          0.14,
+          0.008,
+          0.004
+        ],
+        "grounded": false
+      },
+      {
+        "name": "rear_panel",
+        "declared": true,
+        "min": [
+          -0.245,
+          0.032,
+          -0.187
+        ],
+        "max": [
+          0.245,
+          0.297,
+          -0.177
+        ],
+        "dimensionsM": [
+          0.49,
+          0.265,
+          0.01
+        ],
+        "grounded": false
+      },
+      {
+        "name": "top_seam",
+        "declared": true,
+        "min": [
+          -0.25,
+          0.3117,
+          0.148
+        ],
+        "max": [
+          0.25,
+          0.3142,
+          0.152
+        ],
+        "dimensionsM": [
+          0.5,
+          0.0025,
+          0.004
+        ],
+        "grounded": false
+      }
+    ]
+  },
+  "renders": {}
+}

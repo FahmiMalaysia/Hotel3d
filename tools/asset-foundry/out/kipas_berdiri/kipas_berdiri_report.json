@@ -1,0 +1,2115 @@
+{
+  "model": "kipas_berdiri",
+  "script": "/home/user/Hotel3d/tools/asset-foundry/models/kipas_berdiri.py",
+  "glb": "/home/user/Hotel3d/tools/asset-foundry/out/kipas_berdiri/kipas_berdiri.glb",
+  "buildId": "59fd7498665f",
+  "glbSha256": "e000aa27ef4c8ef423d21da7381ff7cbaa8d4b04442873fcc45a6d1f3632b011",
+  "builtBy": "modeling-agent",
+  "componentManifest": "/home/user/Hotel3d/docs/pilot4/refs/kipas_berdiri/component_manifest.json",
+  "qa": {
+    "meshCount": 47,
+    "totalVertices": 6070,
+    "totalTriangles": 11140,
+    "dimensionsM": [
+      0.698,
+      1.369,
+      0.42
+    ],
+    "boundingBoxMin": [
+      -0.349,
+      0.0,
+      -0.21
+    ],
+    "boundingBoxMax": [
+      0.349,
+      1.369,
+      0.21
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 888,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 80,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "fan_base_abs",
+      "fan_black_plastic",
+      "fan_chrome",
+      "fan_shell_white",
+      "fan_blade_pa",
+      "fan_steel_wire"
+    ],
+    "glbSizeBytes": 224052,
+    "glbSizeKB": 218.8,
+    "parts": [
+      {
+        "name": "base",
+        "vertices": 450,
+        "triangles": 792,
+        "material": "fan_base_abs",
+        "hasUV": true,
+        "duplicateVerts": 10,
+        "dimensionsM": [
+          0.42,
+          0.068,
+          0.42
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 106,
+        "frontFacingPct": 99.14,
+        "inwardFacingPct": 0.86,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "base_pad_ring",
+        "vertices": 216,
+        "triangles": 432,
+        "material": "fan_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.383,
+          0.0095,
+          0.383
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 9.1e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 67.37,
+        "inwardFacingPct": 32.63,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "base_hub_cap",
+        "vertices": 145,
+        "triangles": 224,
+        "material": "fan_chrome",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.076,
+          0.016,
+          0.076
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 64,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "pole_lower",
+        "vertices": 100,
+        "triangles": 144,
+        "material": "fan_shell_white",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.034,
+          0.576,
+          0.034
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 54,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "pole_collar",
+        "vertices": 174,
+        "triangles": 280,
+        "material": "fan_shell_white",
+        "hasUV": true,
+        "duplicateVerts": 6,
+        "dimensionsM": [
+          0.051,
+          0.062,
+          0.051
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 66,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "collar_screw",
+        "vertices": 114,
+        "triangles": 180,
+        "material": "fan_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 6,
+        "dimensionsM": [
+          0.016,
+          0.022,
+          0.0217
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 46,
+        "frontFacingPct": 68.95,
+        "inwardFacingPct": 31.05,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "pole_upper",
+        "vertices": 100,
+        "triangles": 144,
+        "material": "fan_shell_white",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.025,
+          0.37,
+          0.025
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 54,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "tilt_joint",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "fan_shell_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.062,
+          0.09,
+          0.062
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000306,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "pole_socket",
+        "vertices": 125,
+        "triangles": 192,
+        "material": "fan_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.046,
+          0.038,
+          0.046
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 56,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "motor_can",
+        "vertices": 245,
+        "triangles": 408,
+        "material": "fan_shell_white",
+        "hasUV": true,
+        "duplicateVerts": 7,
+        "dimensionsM": [
+          0.118,
+          0.1175,
+          0.118
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 80,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "motor_rear_cap",
+        "vertices": 155,
+        "triangles": 240,
+        "material": "fan_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.09,
+          0.0895,
+          0.03
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 68,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "motor_fin_1",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "fan_shell_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.118,
+          0.118,
+          0.0035
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 4.8e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "motor_fin_2",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "fan_shell_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.118,
+          0.118,
+          0.0035
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 4.8e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "motor_fin_3",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "fan_shell_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.118,
+          0.118,
+          0.0035
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 4.8e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "tilt_knob",
+        "vertices": 150,
+        "triangles": 240,
+        "material": "fan_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 6,
+        "dimensionsM": [
+          0.022,
+          0.038,
+          0.038
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 58,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "tilt_knob_r",
+        "vertices": 150,
+        "triangles": 240,
+        "material": "fan_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 6,
+        "dimensionsM": [
+          0.022,
+          0.038,
+          0.038
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 58,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "speed_button_1",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "fan_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.013,
+          0.008,
+          0.014
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "speed_button_2",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "fan_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.013,
+          0.008,
+          0.014
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "speed_button_3",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "fan_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.013,
+          0.008,
+          0.014
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "oscillation_knob",
+        "vertices": 95,
+        "triangles": 144,
+        "material": "fan_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.02,
+          0.018,
+          0.0197
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 44,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "blade_hub",
+        "vertices": 174,
+        "triangles": 280,
+        "material": "fan_chrome",
+        "hasUV": true,
+        "duplicateVerts": 6,
+        "dimensionsM": [
+          0.076,
+          0.076,
+          0.044
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 66,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "blade_1",
+        "vertices": 110,
+        "triangles": 216,
+        "material": "fan_blade_pa",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.2121,
+          0.2406,
+          0.0597
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000164,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 58.28,
+        "inwardFacingPct": 41.72,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "blade_2",
+        "vertices": 110,
+        "triangles": 216,
+        "material": "fan_blade_pa",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.1797,
+          0.2728,
+          0.0597
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000164,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 58.28,
+        "inwardFacingPct": 41.72,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "blade_3",
+        "vertices": 110,
+        "triangles": 216,
+        "material": "fan_blade_pa",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.2664,
+          0.1517,
+          0.0597
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000164,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 58.28,
+        "inwardFacingPct": 41.72,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_ring_front_1",
+        "vertices": 200,
+        "triangles": 400,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.1264,
+          0.1264,
+          0.0061
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 9e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 41.42,
+        "inwardFacingPct": 58.58,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_ring_front_2",
+        "vertices": 200,
+        "triangles": 400,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.2304,
+          0.2304,
+          0.0061
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1.7e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 40.77,
+        "inwardFacingPct": 59.23,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_ring_front_3",
+        "vertices": 200,
+        "triangles": 400,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.3344,
+          0.3344,
+          0.0061
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2.5e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 40.53,
+        "inwardFacingPct": 59.47,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_ring_front_4",
+        "vertices": 200,
+        "triangles": 400,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.4384,
+          0.4384,
+          0.0061
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3.3e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 40.41,
+        "inwardFacingPct": 59.59,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_ring_front_5",
+        "vertices": 200,
+        "triangles": 400,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.5304,
+          0.5304,
+          0.0061
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 4e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 40.34,
+        "inwardFacingPct": 59.66,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_ring_front_6",
+        "vertices": 200,
+        "triangles": 400,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.6104,
+          0.6104,
+          0.0061
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 4.6e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 40.3,
+        "inwardFacingPct": 59.7,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_ring_front_7",
+        "vertices": 200,
+        "triangles": 400,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.6784,
+          0.6784,
+          0.0061
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 5.1e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 40.27,
+        "inwardFacingPct": 59.73,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_spoke_front_1",
+        "vertices": 58,
+        "triangles": 112,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.2414,
+          0.1427,
+          0.0683
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 7e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 64.99,
+        "inwardFacingPct": 35.01,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_spoke_front_2",
+        "vertices": 58,
+        "triangles": 112,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.006,
+          0.2763,
+          0.0683
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 7e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 67.01,
+        "inwardFacingPct": 32.99,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_spoke_front_3",
+        "vertices": 58,
+        "triangles": 112,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.2414,
+          0.1427,
+          0.0683
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 7e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 64.99,
+        "inwardFacingPct": 35.01,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_spoke_front_4",
+        "vertices": 58,
+        "triangles": 112,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.2414,
+          0.1427,
+          0.0683
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 7e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 64.99,
+        "inwardFacingPct": 35.01,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_spoke_front_5",
+        "vertices": 58,
+        "triangles": 112,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.006,
+          0.2763,
+          0.0683
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 7e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 67.01,
+        "inwardFacingPct": 32.99,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_spoke_front_6",
+        "vertices": 58,
+        "triangles": 112,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.2414,
+          0.1427,
+          0.0683
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 7e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 64.99,
+        "inwardFacingPct": 35.01,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_band",
+        "vertices": 288,
+        "triangles": 576,
+        "material": "fan_chrome",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.698,
+          0.698,
+          0.0191
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000666,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 67.46,
+        "inwardFacingPct": 32.54,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_ring_rear_1",
+        "vertices": 180,
+        "triangles": 360,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.2356,
+          0.2356,
+          0.0053
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1.3e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 40.66,
+        "inwardFacingPct": 59.34,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_ring_rear_2",
+        "vertices": 180,
+        "triangles": 360,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.4156,
+          0.4156,
+          0.0053
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2.4e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 40.38,
+        "inwardFacingPct": 59.62,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_ring_rear_3",
+        "vertices": 180,
+        "triangles": 360,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.5956,
+          0.5956,
+          0.0053
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3.4e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 40.27,
+        "inwardFacingPct": 59.73,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_spoke_rear_1",
+        "vertices": 42,
+        "triangles": 80,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.1843,
+          0.1843,
+          0.0116
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 6e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_spoke_rear_2",
+        "vertices": 42,
+        "triangles": 80,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.1843,
+          0.1843,
+          0.0116
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 6e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_spoke_rear_3",
+        "vertices": 42,
+        "triangles": 80,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.1843,
+          0.1843,
+          0.0116
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 6e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_spoke_rear_4",
+        "vertices": 42,
+        "triangles": 80,
+        "material": "fan_steel_wire",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.1843,
+          0.1843,
+          0.0116
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 6e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_badge",
+        "vertices": 155,
+        "triangles": 240,
+        "material": "fan_chrome",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.076,
+          0.0756,
+          0.015
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 68,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_brand_plate",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "fan_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.04,
+          0.01,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 4597,
+    "totalKB": 4.49,
+    "withinBudget": true,
+    "uniqueTextureCount": 1,
+    "textures": [
+      {
+        "name": "chrome_brushed_256.jpg",
+        "format": "JPEG",
+        "width": 256,
+        "height": 171,
+        "sizeBytes": 4597,
+        "sizeKB": 4.49,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/kipas_berdiri/textures/chrome_brushed_256.jpg"
+      }
+    ]
+  },
+  "spatial": {
+    "asset": "kipas_berdiri",
+    "parts": 47,
+    "relationshipCount": 47,
+    "declaredContacts": 45,
+    "declaredClearances": 0,
+    "allowedIntersections": 18,
+    "pairsTested": 114,
+    "suppressedIntersections": [],
+    "envelopes": [],
+    "findings": [],
+    "majorFindings": 0,
+    "byDefectClass": {},
+    "passed": true,
+    "tolerances": {
+      "contactM": 0.004,
+      "penetrationM": 0.0015,
+      "floatingM": 0.006,
+      "groundM": 0.002
+    },
+    "componentTable": [
+      {
+        "name": "base",
+        "declared": true,
+        "min": [
+          -0.21,
+          0.0,
+          -0.21
+        ],
+        "max": [
+          0.21,
+          0.068,
+          0.21
+        ],
+        "dimensionsM": [
+          0.42,
+          0.068,
+          0.42
+        ],
+        "grounded": true
+      },
+      {
+        "name": "base_hub_cap",
+        "declared": true,
+        "min": [
+          -0.038,
+          0.064,
+          -0.038
+        ],
+        "max": [
+          0.038,
+          0.08,
+          0.038
+        ],
+        "dimensionsM": [
+          0.076,
+          0.016,
+          0.076
+        ],
+        "grounded": false
+      },
+      {
+        "name": "base_pad_ring",
+        "declared": true,
+        "min": [
+          -0.1915,
+          0.0007,
+          -0.1915
+        ],
+        "max": [
+          0.1915,
+          0.0103,
+          0.1915
+        ],
+        "dimensionsM": [
+          0.383,
+          0.0095,
+          0.383
+        ],
+        "grounded": true
+      },
+      {
+        "name": "blade_1",
+        "declared": true,
+        "min": [
+          -0.1847,
+          1.075,
+          -0.0291
+        ],
+        "max": [
+          0.0274,
+          1.3156,
+          0.0306
+        ],
+        "dimensionsM": [
+          0.2121,
+          0.2406,
+          0.0597
+        ],
+        "grounded": false
+      },
+      {
+        "name": "blade_2",
+        "declared": true,
+        "min": [
+          -0.2168,
+          0.7382,
+          -0.0291
+        ],
+        "max": [
+          -0.0371,
+          1.011,
+          0.0306
+        ],
+        "dimensionsM": [
+          0.1797,
+          0.2728,
+          0.0597
+        ],
+        "grounded": false
+      },
+      {
+        "name": "blade_3",
+        "declared": true,
+        "min": [
+          0.037,
+          0.9064,
+          -0.0291
+        ],
+        "max": [
+          0.3034,
+          1.0581,
+          0.0306
+        ],
+        "dimensionsM": [
+          0.2664,
+          0.1517,
+          0.0597
+        ],
+        "grounded": false
+      },
+      {
+        "name": "blade_hub",
+        "declared": true,
+        "min": [
+          -0.038,
+          0.982,
+          -0.034
+        ],
+        "max": [
+          0.038,
+          1.058,
+          0.01
+        ],
+        "dimensionsM": [
+          0.076,
+          0.076,
+          0.044
+        ],
+        "grounded": false
+      },
+      {
+        "name": "collar_screw",
+        "declared": true,
+        "min": [
+          0.024,
+          0.603,
+          -0.0108
+        ],
+        "max": [
+          0.04,
+          0.625,
+          0.0108
+        ],
+        "dimensionsM": [
+          0.016,
+          0.022,
+          0.0217
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_badge",
+        "declared": true,
+        "min": [
+          -0.038,
+          0.9822,
+          0.088
+        ],
+        "max": [
+          0.038,
+          1.0578,
+          0.103
+        ],
+        "dimensionsM": [
+          0.076,
+          0.0756,
+          0.015
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_band",
+        "declared": true,
+        "min": [
+          -0.349,
+          0.671,
+          -0.0035
+        ],
+        "max": [
+          0.349,
+          1.369,
+          0.0155
+        ],
+        "dimensionsM": [
+          0.698,
+          0.698,
+          0.0191
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_brand_plate",
+        "declared": true,
+        "min": [
+          -0.02,
+          0.993,
+          0.102
+        ],
+        "max": [
+          0.02,
+          1.003,
+          0.104
+        ],
+        "dimensionsM": [
+          0.04,
+          0.01,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_ring_front_1",
+        "declared": true,
+        "min": [
+          -0.0632,
+          0.9568,
+          0.0847
+        ],
+        "max": [
+          0.0632,
+          1.0832,
+          0.0908
+        ],
+        "dimensionsM": [
+          0.1264,
+          0.1264,
+          0.0061
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_ring_front_2",
+        "declared": true,
+        "min": [
+          -0.1152,
+          0.9048,
+          0.0791
+        ],
+        "max": [
+          0.1152,
+          1.1352,
+          0.0852
+        ],
+        "dimensionsM": [
+          0.2304,
+          0.2304,
+          0.0061
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_ring_front_3",
+        "declared": true,
+        "min": [
+          -0.1672,
+          0.8528,
+          0.0702
+        ],
+        "max": [
+          0.1672,
+          1.1872,
+          0.0763
+        ],
+        "dimensionsM": [
+          0.3344,
+          0.3344,
+          0.0061
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_ring_front_4",
+        "declared": true,
+        "min": [
+          -0.2192,
+          0.8008,
+          0.0579
+        ],
+        "max": [
+          0.2192,
+          1.2392,
+          0.064
+        ],
+        "dimensionsM": [
+          0.4384,
+          0.4384,
+          0.0061
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_ring_front_5",
+        "declared": true,
+        "min": [
+          -0.2652,
+          0.7548,
+          0.0442
+        ],
+        "max": [
+          0.2652,
+          1.2852,
+          0.0503
+        ],
+        "dimensionsM": [
+          0.5304,
+          0.5304,
+          0.0061
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_ring_front_6",
+        "declared": true,
+        "min": [
+          -0.3052,
+          0.7148,
+          0.0302
+        ],
+        "max": [
+          0.3052,
+          1.3252,
+          0.0362
+        ],
+        "dimensionsM": [
+          0.6104,
+          0.6104,
+          0.0061
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_ring_front_7",
+        "declared": true,
+        "min": [
+          -0.3392,
+          0.6808,
+          0.0166
+        ],
+        "max": [
+          0.3392,
+          1.3592,
+          0.0227
+        ],
+        "dimensionsM": [
+          0.6784,
+          0.6784,
+          0.0061
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_ring_rear_1",
+        "declared": true,
+        "min": [
+          -0.1178,
+          0.9022,
+          -0.0347
+        ],
+        "max": [
+          0.1178,
+          1.1378,
+          -0.0293
+        ],
+        "dimensionsM": [
+          0.2356,
+          0.2356,
+          0.0053
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_ring_rear_2",
+        "declared": true,
+        "min": [
+          -0.2078,
+          0.8122,
+          -0.0387
+        ],
+        "max": [
+          0.2078,
+          1.2278,
+          -0.0333
+        ],
+        "dimensionsM": [
+          0.4156,
+          0.4156,
+          0.0053
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_ring_rear_3",
+        "declared": true,
+        "min": [
+          -0.2978,
+          0.7222,
+          -0.0327
+        ],
+        "max": [
+          0.2978,
+          1.3178,
+          -0.0273
+        ],
+        "dimensionsM": [
+          0.5956,
+          0.5956,
+          0.0053
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_spoke_front_1",
+        "declared": true,
+        "min": [
+          0.0375,
+          1.0399,
+          0.0244
+        ],
+        "max": [
+          0.2788,
+          1.1826,
+          0.0927
+        ],
+        "dimensionsM": [
+          0.2414,
+          0.1427,
+          0.0683
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_spoke_front_2",
+        "declared": true,
+        "min": [
+          -0.003,
+          1.0647,
+          0.0244
+        ],
+        "max": [
+          0.003,
+          1.341,
+          0.0927
+        ],
+        "dimensionsM": [
+          0.006,
+          0.2763,
+          0.0683
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_spoke_front_3",
+        "declared": true,
+        "min": [
+          -0.2788,
+          1.0399,
+          0.0244
+        ],
+        "max": [
+          -0.0375,
+          1.1826,
+          0.0927
+        ],
+        "dimensionsM": [
+          0.2414,
+          0.1427,
+          0.0683
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_spoke_front_4",
+        "declared": true,
+        "min": [
+          -0.2788,
+          0.8574,
+          0.0244
+        ],
+        "max": [
+          -0.0375,
+          1.0001,
+          0.0927
+        ],
+        "dimensionsM": [
+          0.2414,
+          0.1427,
+          0.0683
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_spoke_front_5",
+        "declared": true,
+        "min": [
+          -0.003,
+          0.699,
+          0.0244
+        ],
+        "max": [
+          0.003,
+          0.9753,
+          0.0927
+        ],
+        "dimensionsM": [
+          0.006,
+          0.2763,
+          0.0683
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_spoke_front_6",
+        "declared": true,
+        "min": [
+          0.0375,
+          0.8574,
+          0.0244
+        ],
+        "max": [
+          0.2788,
+          1.0001,
+          0.0927
+        ],
+        "dimensionsM": [
+          0.2414,
+          0.1427,
+          0.0683
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_spoke_rear_1",
+        "declared": true,
+        "min": [
+          0.0369,
+          1.0569,
+          -0.0488
+        ],
+        "max": [
+          0.2212,
+          1.2412,
+          -0.0372
+        ],
+        "dimensionsM": [
+          0.1843,
+          0.1843,
+          0.0116
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_spoke_rear_2",
+        "declared": true,
+        "min": [
+          -0.2212,
+          1.0569,
+          -0.0488
+        ],
+        "max": [
+          -0.0369,
+          1.2412,
+          -0.0372
+        ],
+        "dimensionsM": [
+          0.1843,
+          0.1843,
+          0.0116
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_spoke_rear_3",
+        "declared": true,
+        "min": [
+          -0.2212,
+          0.7988,
+          -0.0488
+        ],
+        "max": [
+          -0.0369,
+          0.9831,
+          -0.0372
+        ],
+        "dimensionsM": [
+          0.1843,
+          0.1843,
+          0.0116
+        ],
+        "grounded": false
+      },
+      {
+        "name": "guard_spoke_rear_4",
+        "declared": true,
+        "min": [
+          0.0369,
+          0.7988,
+          -0.0488
+        ],
+        "max": [
+          0.2212,
+          0.9831,
+          -0.0372
+        ],
+        "dimensionsM": [
+          0.1843,
+          0.1843,
+          0.0116
+        ],
+        "grounded": false
+      },
+      {
+        "name": "motor_can",
+        "declared": true,
+        "min": [
+          -0.059,
+          0.9613,
+          -0.128
+        ],
+        "max": [
+          0.059,
+          1.0787,
+          -0.01
+        ],
+        "dimensionsM": [
+          0.118,
+          0.1175,
+          0.118
+        ],
+        "grounded": false
+      },
+      {
+        "name": "motor_fin_1",
+        "declared": true,
+        "min": [
+          -0.059,
+          0.961,
+          -0.0798
+        ],
+        "max": [
+          0.059,
+          1.079,
+          -0.0763
+        ],
+        "dimensionsM": [
+          0.118,
+          0.118,
+          0.0035
+        ],
+        "grounded": false
+      },
+      {
+        "name": "motor_fin_2",
+        "declared": true,
+        "min": [
+          -0.059,
+          0.961,
+          -0.0918
+        ],
+        "max": [
+          0.059,
+          1.079,
+          -0.0882
+        ],
+        "dimensionsM": [
+          0.118,
+          0.118,
+          0.0035
+        ],
+        "grounded": false
+      },
+      {
+        "name": "motor_fin_3",
+        "declared": true,
+        "min": [
+          -0.059,
+          0.961,
+          -0.1037
+        ],
+        "max": [
+          0.059,
+          1.079,
+          -0.1002
+        ],
+        "dimensionsM": [
+          0.118,
+          0.118,
+          0.0035
+        ],
+        "grounded": false
+      },
+      {
+        "name": "motor_rear_cap",
+        "declared": true,
+        "min": [
+          -0.045,
+          0.9752,
+          -0.126
+        ],
+        "max": [
+          0.045,
+          1.0648,
+          -0.096
+        ],
+        "dimensionsM": [
+          0.09,
+          0.0895,
+          0.03
+        ],
+        "grounded": false
+      },
+      {
+        "name": "oscillation_knob",
+        "declared": true,
+        "min": [
+          -0.01,
+          1.07,
+          -0.1278
+        ],
+        "max": [
+          0.01,
+          1.088,
+          -0.1082
+        ],
+        "dimensionsM": [
+          0.02,
+          0.018,
+          0.0197
+        ],
+        "grounded": false
+      },
+      {
+        "name": "pole_collar",
+        "declared": true,
+        "min": [
+          -0.0255,
+          0.59,
+          -0.0255
+        ],
+        "max": [
+          0.0255,
+          0.652,
+          0.0255
+        ],
+        "dimensionsM": [
+          0.051,
+          0.062,
+          0.051
+        ],
+        "grounded": false
+      },
+      {
+        "name": "pole_lower",
+        "declared": true,
+        "min": [
+          -0.017,
+          0.054,
+          -0.017
+        ],
+        "max": [
+          0.017,
+          0.63,
+          0.017
+        ],
+        "dimensionsM": [
+          0.034,
+          0.576,
+          0.034
+        ],
+        "grounded": false
+      },
+      {
+        "name": "pole_socket",
+        "declared": true,
+        "min": [
+          -0.023,
+          0.902,
+          -0.023
+        ],
+        "max": [
+          0.023,
+          0.94,
+          0.023
+        ],
+        "dimensionsM": [
+          0.046,
+          0.038,
+          0.046
+        ],
+        "grounded": false
+      },
+      {
+        "name": "pole_upper",
+        "declared": true,
+        "min": [
+          -0.0125,
+          0.62,
+          -0.0125
+        ],
+        "max": [
+          0.0125,
+          0.99,
+          0.0125
+        ],
+        "dimensionsM": [
+          0.025,
+          0.37,
+          0.025
+        ],
+        "grounded": false
+      },
+      {
+        "name": "speed_button_1",
+        "declared": true,
+        "min": [
+          -0.0065,
+          1.068,
+          -0.027
+        ],
+        "max": [
+          0.0065,
+          1.076,
+          -0.013
+        ],
+        "dimensionsM": [
+          0.013,
+          0.008,
+          0.014
+        ],
+        "grounded": false
+      },
+      {
+        "name": "speed_button_2",
+        "declared": true,
+        "min": [
+          -0.0065,
+          1.068,
+          -0.047
+        ],
+        "max": [
+          0.0065,
+          1.076,
+          -0.033
+        ],
+        "dimensionsM": [
+          0.013,
+          0.008,
+          0.014
+        ],
+        "grounded": false
+      },
+      {
+        "name": "speed_button_3",
+        "declared": true,
+        "min": [
+          -0.0065,
+          1.068,
+          -0.067
+        ],
+        "max": [
+          0.0065,
+          1.076,
+          -0.053
+        ],
+        "dimensionsM": [
+          0.013,
+          0.008,
+          0.014
+        ],
+        "grounded": false
+      },
+      {
+        "name": "tilt_joint",
+        "declared": true,
+        "min": [
+          -0.031,
+          0.885,
+          -0.061
+        ],
+        "max": [
+          0.031,
+          0.975,
+          0.001
+        ],
+        "dimensionsM": [
+          0.062,
+          0.09,
+          0.062
+        ],
+        "grounded": false
+      },
+      {
+        "name": "tilt_knob",
+        "declared": true,
+        "min": [
+          0.032,
+          0.997,
+          -0.049
+        ],
+        "max": [
+          0.054,
+          1.035,
+          -0.011
+        ],
+        "dimensionsM": [
+          0.022,
+          0.038,
+          0.038
+        ],
+        "grounded": false
+      },
+      {
+        "name": "tilt_knob_r",
+        "declared": true,
+        "min": [
+          -0.054,
+          0.997,
+          -0.049
+        ],
+        "max": [
+          -0.032,
+          1.035,
+          -0.011
+        ],
+        "dimensionsM": [
+          0.022,
+          0.038,
+          0.038
+        ],
+        "grounded": false
+      }
+    ]
+  },
+  "renders": {}
+}

@@ -1,0 +1,1435 @@
+{
+  "model": "cerek_elektrik",
+  "script": "/home/user/Hotel3d/tools/asset-foundry/models/cerek_elektrik.py",
+  "glb": "/home/user/Hotel3d/tools/asset-foundry/out/cerek_elektrik/cerek_elektrik.glb",
+  "buildId": "9ff1bb6d0d49",
+  "glbSha256": "65abb6e8930352d5a5e010b668939d8da8d3f13e0d33cc282680c923dcf8ad1c",
+  "builtBy": "modeling-agent",
+  "componentManifest": "/home/user/Hotel3d/docs/pilot4/refs/cerek_elektrik/component_manifest.json",
+  "qa": {
+    "meshCount": 26,
+    "totalVertices": 3163,
+    "totalTriangles": 5512,
+    "dimensionsM": [
+      0.2266,
+      0.261,
+      0.2454
+    ],
+    "boundingBoxMin": [
+      -0.1286,
+      0.0,
+      -0.1529
+    ],
+    "boundingBoxMax": [
+      0.098,
+      0.261,
+      0.0925
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 726,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 49,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "kettle_white_plastic",
+      "kettle_black_plastic",
+      "kettle_steel",
+      "kettle_water_window",
+      "kettle_switch_amber"
+    ],
+    "glbSizeBytes": 142028,
+    "glbSizeKB": 138.7,
+    "parts": [
+      {
+        "name": "power_base",
+        "vertices": 392,
+        "triangles": 672,
+        "material": "kettle_white_plastic",
+        "hasUV": true,
+        "duplicateVerts": 8,
+        "dimensionsM": [
+          0.185,
+          0.012,
+          0.185
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 110,
+        "frontFacingPct": 96.39,
+        "inwardFacingPct": 3.61,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "base_connector",
+        "vertices": 145,
+        "triangles": 224,
+        "material": "kettle_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.042,
+          0.01,
+          0.042
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 64,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "base_slot_1",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "kettle_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.03,
+          0.003,
+          0.0227
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "base_slot_2",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "kettle_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.01,
+          0.003,
+          0.03
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "base_slot_3",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "kettle_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.03,
+          0.003,
+          0.0227
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "base_slot_4",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "kettle_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.03,
+          0.003,
+          0.0227
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "base_slot_5",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "kettle_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.01,
+          0.003,
+          0.03
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "base_slot_6",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "kettle_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.03,
+          0.003,
+          0.0227
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "power_cord",
+        "vertices": 42,
+        "triangles": 80,
+        "material": "kettle_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0452,
+          0.0075,
+          0.083
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 62.17,
+        "inwardFacingPct": 37.83,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "lower_shell",
+        "vertices": 294,
+        "triangles": 480,
+        "material": "kettle_white_plastic",
+        "hasUV": true,
+        "duplicateVerts": 6,
+        "dimensionsM": [
+          0.155,
+          0.082,
+          0.155
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 106,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "body",
+        "vertices": 513,
+        "triangles": 896,
+        "material": "kettle_steel",
+        "hasUV": true,
+        "duplicateVerts": 9,
+        "dimensionsM": [
+          0.1566,
+          0.144,
+          0.1566
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 128,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "body_rim",
+        "vertices": 245,
+        "triangles": 384,
+        "material": "kettle_steel",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.131,
+          0.006,
+          0.131
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 104,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "lid",
+        "vertices": 294,
+        "triangles": 480,
+        "material": "kettle_steel",
+        "hasUV": true,
+        "duplicateVerts": 6,
+        "dimensionsM": [
+          0.123,
+          0.022,
+          0.123
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 106,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "lid_knob",
+        "vertices": 145,
+        "triangles": 224,
+        "material": "kettle_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.03,
+          0.015,
+          0.03
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 64,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "lid_hinge",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "kettle_steel",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.03,
+          0.008,
+          0.012
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "spout",
+        "vertices": 66,
+        "triangles": 128,
+        "material": "kettle_steel",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0561,
+          0.0666,
+          0.052
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 5.9e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "spout_lip",
+        "vertices": 95,
+        "triangles": 144,
+        "material": "kettle_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.024,
+          0.007,
+          0.0236
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 44,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "handle",
+        "vertices": 86,
+        "triangles": 168,
+        "material": "kettle_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0571,
+          0.1414,
+          0.026
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 8.2e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 80.48,
+        "inwardFacingPct": 19.52,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "handle_pad_1",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "kettle_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.014,
+          0.024,
+          0.03
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 9e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "handle_pad_2",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "kettle_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.014,
+          0.024,
+          0.03
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 9e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "water_window",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "kettle_water_window",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.006,
+          0.062,
+          0.03
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1.1e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "level_mark_1",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "kettle_white_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.004,
+          0.003,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.0,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "level_mark_2",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "kettle_white_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.004,
+          0.003,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.0,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "switch_body",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "kettle_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.014,
+          0.02,
+          0.012
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "switch_rocker",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "kettle_switch_amber",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.008,
+          0.01,
+          0.008
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "spout_filter",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "kettle_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.004,
+          0.03,
+          0.03
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 4e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 4597,
+    "totalKB": 4.49,
+    "withinBudget": true,
+    "uniqueTextureCount": 1,
+    "textures": [
+      {
+        "name": "chrome_brushed_256.jpg",
+        "format": "JPEG",
+        "width": 256,
+        "height": 171,
+        "sizeBytes": 4597,
+        "sizeKB": 4.49,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/cerek_elektrik/textures/chrome_brushed_256.jpg"
+      }
+    ]
+  },
+  "spatial": {
+    "asset": "cerek_elektrik",
+    "parts": 26,
+    "relationshipCount": 26,
+    "declaredContacts": 25,
+    "declaredClearances": 0,
+    "allowedIntersections": 0,
+    "pairsTested": 40,
+    "suppressedIntersections": [],
+    "envelopes": [],
+    "findings": [
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "body",
+          "handle"
+        ],
+        "target": "handle",
+        "message": "body and handle intersect by 6.5 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.00652
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "body_rim",
+          "lid_hinge"
+        ],
+        "target": "lid_hinge",
+        "message": "body_rim and lid_hinge intersect by 5.9 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.00593
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "handle",
+          "handle_pad_1"
+        ],
+        "target": "handle_pad_1",
+        "message": "handle and handle_pad_1 intersect by 12.2 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.01217
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "handle",
+          "handle_pad_2"
+        ],
+        "target": "handle_pad_2",
+        "message": "handle and handle_pad_2 intersect by 12.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.01265
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "handle",
+          "level_mark_2"
+        ],
+        "target": "level_mark_2",
+        "message": "handle and level_mark_2 intersect by 2.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.00264
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "handle",
+          "water_window"
+        ],
+        "target": "water_window",
+        "message": "handle and water_window intersect by 10.2 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.01023
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "handle_pad_2",
+          "level_mark_2"
+        ],
+        "target": "level_mark_2",
+        "message": "handle_pad_2 and level_mark_2 intersect by 5.3 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.00532
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "handle_pad_2",
+          "water_window"
+        ],
+        "target": "water_window",
+        "message": "handle_pad_2 and water_window intersect by 11.2 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.01118
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "lid",
+          "lid_hinge"
+        ],
+        "target": "lid_hinge",
+        "message": "lid and lid_hinge intersect by 5.4 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.00539
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "lower_shell",
+          "water_window"
+        ],
+        "target": "water_window",
+        "message": "lower_shell and water_window intersect by 7.3 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.00728
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "power_base",
+          "power_cord"
+        ],
+        "target": "power_cord",
+        "message": "power_base and power_cord intersect by 12.3 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.01232
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "spout",
+          "spout_filter"
+        ],
+        "target": "spout_filter",
+        "message": "spout and spout_filter intersect by 12.9 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.01293
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "switch_body",
+          "switch_rocker"
+        ],
+        "target": "switch_rocker",
+        "message": "switch_body and switch_rocker intersect by 7.1 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.00707
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      }
+    ],
+    "majorFindings": 13,
+    "byDefectClass": {
+      "incorrect positioning": 13
+    },
+    "passed": false,
+    "tolerances": {
+      "contactM": 0.004,
+      "penetrationM": 0.0015,
+      "floatingM": 0.006,
+      "groundM": 0.002
+    },
+    "componentTable": [
+      {
+        "name": "base_connector",
+        "declared": true,
+        "min": [
+          -0.021,
+          0.001,
+          -0.021
+        ],
+        "max": [
+          0.021,
+          0.011,
+          0.021
+        ],
+        "dimensionsM": [
+          0.042,
+          0.01,
+          0.042
+        ],
+        "grounded": true
+      },
+      {
+        "name": "base_slot_1",
+        "declared": true,
+        "min": [
+          0.0352,
+          0.0,
+          0.0177
+        ],
+        "max": [
+          0.0652,
+          0.003,
+          0.0403
+        ],
+        "dimensionsM": [
+          0.03,
+          0.003,
+          0.0227
+        ],
+        "grounded": true
+      },
+      {
+        "name": "base_slot_2",
+        "declared": true,
+        "min": [
+          -0.005,
+          0.0,
+          0.043
+        ],
+        "max": [
+          0.005,
+          0.003,
+          0.073
+        ],
+        "dimensionsM": [
+          0.01,
+          0.003,
+          0.03
+        ],
+        "grounded": true
+      },
+      {
+        "name": "base_slot_3",
+        "declared": true,
+        "min": [
+          -0.0652,
+          0.0,
+          0.0177
+        ],
+        "max": [
+          -0.0352,
+          0.003,
+          0.0403
+        ],
+        "dimensionsM": [
+          0.03,
+          0.003,
+          0.0227
+        ],
+        "grounded": true
+      },
+      {
+        "name": "base_slot_4",
+        "declared": true,
+        "min": [
+          -0.0652,
+          0.0,
+          -0.0403
+        ],
+        "max": [
+          -0.0352,
+          0.003,
+          -0.0177
+        ],
+        "dimensionsM": [
+          0.03,
+          0.003,
+          0.0227
+        ],
+        "grounded": true
+      },
+      {
+        "name": "base_slot_5",
+        "declared": true,
+        "min": [
+          -0.005,
+          0.0,
+          -0.073
+        ],
+        "max": [
+          0.005,
+          0.003,
+          -0.043
+        ],
+        "dimensionsM": [
+          0.01,
+          0.003,
+          0.03
+        ],
+        "grounded": true
+      },
+      {
+        "name": "base_slot_6",
+        "declared": true,
+        "min": [
+          0.0352,
+          0.0,
+          -0.0403
+        ],
+        "max": [
+          0.0652,
+          0.003,
+          -0.0177
+        ],
+        "dimensionsM": [
+          0.03,
+          0.003,
+          0.0227
+        ],
+        "grounded": true
+      },
+      {
+        "name": "body",
+        "declared": true,
+        "min": [
+          -0.0783,
+          0.082,
+          -0.0783
+        ],
+        "max": [
+          0.0783,
+          0.226,
+          0.0783
+        ],
+        "dimensionsM": [
+          0.1566,
+          0.144,
+          0.1566
+        ],
+        "grounded": false
+      },
+      {
+        "name": "body_rim",
+        "declared": true,
+        "min": [
+          -0.0655,
+          0.222,
+          -0.0655
+        ],
+        "max": [
+          0.0655,
+          0.228,
+          0.0655
+        ],
+        "dimensionsM": [
+          0.131,
+          0.006,
+          0.131
+        ],
+        "grounded": false
+      },
+      {
+        "name": "handle",
+        "declared": true,
+        "min": [
+          -0.1286,
+          0.0193,
+          -0.013
+        ],
+        "max": [
+          -0.0715,
+          0.1607,
+          0.013
+        ],
+        "dimensionsM": [
+          0.0571,
+          0.1414,
+          0.026
+        ],
+        "grounded": false
+      },
+      {
+        "name": "handle_pad_1",
+        "declared": true,
+        "min": [
+          -0.0825,
+          0.018,
+          -0.015
+        ],
+        "max": [
+          -0.0685,
+          0.042,
+          0.015
+        ],
+        "dimensionsM": [
+          0.014,
+          0.024,
+          0.03
+        ],
+        "grounded": false
+      },
+      {
+        "name": "handle_pad_2",
+        "declared": true,
+        "min": [
+          -0.0825,
+          0.138,
+          -0.015
+        ],
+        "max": [
+          -0.0685,
+          0.162,
+          0.015
+        ],
+        "dimensionsM": [
+          0.014,
+          0.024,
+          0.03
+        ],
+        "grounded": false
+      },
+      {
+        "name": "level_mark_1",
+        "declared": true,
+        "min": [
+          -0.0735,
+          0.0965,
+          -0.01
+        ],
+        "max": [
+          -0.0695,
+          0.0995,
+          0.01
+        ],
+        "dimensionsM": [
+          0.004,
+          0.003,
+          0.02
+        ],
+        "grounded": false
+      },
+      {
+        "name": "level_mark_2",
+        "declared": true,
+        "min": [
+          -0.0735,
+          0.1385,
+          -0.01
+        ],
+        "max": [
+          -0.0695,
+          0.1415,
+          0.01
+        ],
+        "dimensionsM": [
+          0.004,
+          0.003,
+          0.02
+        ],
+        "grounded": false
+      },
+      {
+        "name": "lid",
+        "declared": true,
+        "min": [
+          -0.0615,
+          0.226,
+          -0.0615
+        ],
+        "max": [
+          0.0615,
+          0.248,
+          0.0615
+        ],
+        "dimensionsM": [
+          0.123,
+          0.022,
+          0.123
+        ],
+        "grounded": false
+      },
+      {
+        "name": "lid_hinge",
+        "declared": true,
+        "min": [
+          -0.015,
+          0.224,
+          -0.0635
+        ],
+        "max": [
+          0.015,
+          0.232,
+          -0.0515
+        ],
+        "dimensionsM": [
+          0.03,
+          0.008,
+          0.012
+        ],
+        "grounded": false
+      },
+      {
+        "name": "lid_knob",
+        "declared": true,
+        "min": [
+          -0.015,
+          0.246,
+          -0.015
+        ],
+        "max": [
+          0.015,
+          0.261,
+          0.015
+        ],
+        "dimensionsM": [
+          0.03,
+          0.015,
+          0.03
+        ],
+        "grounded": false
+      },
+      {
+        "name": "lower_shell",
+        "declared": true,
+        "min": [
+          -0.0775,
+          0.012,
+          -0.0775
+        ],
+        "max": [
+          0.0775,
+          0.094,
+          0.0775
+        ],
+        "dimensionsM": [
+          0.155,
+          0.082,
+          0.155
+        ],
+        "grounded": false
+      },
+      {
+        "name": "power_base",
+        "declared": true,
+        "min": [
+          -0.0925,
+          0.0,
+          -0.0925
+        ],
+        "max": [
+          0.0925,
+          0.012,
+          0.0925
+        ],
+        "dimensionsM": [
+          0.185,
+          0.012,
+          0.185
+        ],
+        "grounded": true
+      },
+      {
+        "name": "power_cord",
+        "declared": true,
+        "min": [
+          -0.0034,
+          0.0008,
+          -0.1529
+        ],
+        "max": [
+          0.0418,
+          0.0082,
+          -0.0699
+        ],
+        "dimensionsM": [
+          0.0452,
+          0.0075,
+          0.083
+        ],
+        "grounded": true
+      },
+      {
+        "name": "spout",
+        "declared": true,
+        "min": [
+          0.0403,
+          0.1471,
+          -0.026
+        ],
+        "max": [
+          0.0964,
+          0.2137,
+          0.026
+        ],
+        "dimensionsM": [
+          0.0561,
+          0.0666,
+          0.052
+        ],
+        "grounded": false
+      },
+      {
+        "name": "spout_filter",
+        "declared": true,
+        "min": [
+          0.0615,
+          0.171,
+          -0.015
+        ],
+        "max": [
+          0.0655,
+          0.201,
+          0.015
+        ],
+        "dimensionsM": [
+          0.004,
+          0.03,
+          0.03
+        ],
+        "grounded": false
+      },
+      {
+        "name": "spout_lip",
+        "declared": true,
+        "min": [
+          0.074,
+          0.21,
+          -0.0118
+        ],
+        "max": [
+          0.098,
+          0.217,
+          0.0118
+        ],
+        "dimensionsM": [
+          0.024,
+          0.007,
+          0.0236
+        ],
+        "grounded": false
+      },
+      {
+        "name": "switch_body",
+        "declared": true,
+        "min": [
+          -0.0825,
+          0.048,
+          0.014
+        ],
+        "max": [
+          -0.0685,
+          0.068,
+          0.026
+        ],
+        "dimensionsM": [
+          0.014,
+          0.02,
+          0.012
+        ],
+        "grounded": false
+      },
+      {
+        "name": "switch_rocker",
+        "declared": true,
+        "min": [
+          -0.0855,
+          0.053,
+          0.016
+        ],
+        "max": [
+          -0.0775,
+          0.063,
+          0.024
+        ],
+        "dimensionsM": [
+          0.008,
+          0.01,
+          0.008
+        ],
+        "grounded": false
+      },
+      {
+        "name": "water_window",
+        "declared": true,
+        "min": [
+          -0.0765,
+          0.087,
+          -0.015
+        ],
+        "max": [
+          -0.0705,
+          0.149,
+          0.015
+        ],
+        "dimensionsM": [
+          0.006,
+          0.062,
+          0.03
+        ],
+        "grounded": false
+      }
+    ]
+  },
+  "renders": {}
+}

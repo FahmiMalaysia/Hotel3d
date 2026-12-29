@@ -1,0 +1,1143 @@
+{
+  "model": "laptop_kerja",
+  "script": "/home/user/Hotel3d/tools/asset-foundry/models/laptop_kerja.py",
+  "glb": "/home/user/Hotel3d/tools/asset-foundry/out/laptop_kerja/laptop_kerja.glb",
+  "buildId": "eadcc83afd3d",
+  "glbSha256": "485fd82ef1db674c64616ba59254c513762437824249c15dc024a5d35d92b097",
+  "builtBy": "modeling-agent",
+  "componentManifest": "/home/user/Hotel3d/docs/pilot4/refs/laptop_kerja/component_manifest.json",
+  "qa": {
+    "meshCount": 23,
+    "totalVertices": 5025,
+    "totalTriangles": 9424,
+    "dimensionsM": [
+      0.3365,
+      0.2447,
+      0.2723
+    ],
+    "boundingBoxMin": [
+      -0.1682,
+      0.0,
+      -0.1563
+    ],
+    "boundingBoxMax": [
+      0.1682,
+      0.2447,
+      0.116
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 238,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 29,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "laptop_aluminium",
+      "laptop_keycaps",
+      "laptop_black_plastic",
+      "laptop_hinge_chrome",
+      "laptop_display",
+      "laptop_rubber"
+    ],
+    "glbSizeBytes": 213280,
+    "glbSizeKB": 208.28,
+    "parts": [
+      {
+        "name": "chassis",
+        "vertices": 62,
+        "triangles": 120,
+        "material": "laptop_aluminium",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.335,
+          0.016,
+          0.232
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.001219,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "keyboard_well",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "laptop_aluminium",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.3,
+          0.0025,
+          0.104
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 7.7e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "keycaps",
+        "vertices": 3500,
+        "triangles": 6720,
+        "material": "laptop_keycaps",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.29,
+          0.0038,
+          0.089
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 5.5e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 79.6,
+        "inwardFacingPct": 20.4,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "spacebar",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "laptop_keycaps",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.096,
+          0.0038,
+          0.013
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 5e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "trackpad_gap",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "laptop_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.106,
+          0.001,
+          0.066
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 7e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "trackpad",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "laptop_aluminium",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.102,
+          0.0012,
+          0.062
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 8e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "hinge_barrel",
+        "vertices": 105,
+        "triangles": 160,
+        "material": "laptop_hinge_chrome",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.305,
+          0.0136,
+          0.0136
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 48,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "lid",
+        "vertices": 42,
+        "triangles": 80,
+        "material": "laptop_aluminium",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.335,
+          0.2285,
+          0.0478
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000612,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "screen_bezel",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "laptop_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.32,
+          0.209,
+          0.0402
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.00027,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "screen",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "laptop_display",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.3,
+          0.1833,
+          0.0345
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000139,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "camera_dot",
+        "vertices": 52,
+        "triangles": 72,
+        "material": "laptop_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.0036,
+          0.0018,
+          0.0038
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 30,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_1",
+        "vertices": 85,
+        "triangles": 128,
+        "material": "laptop_rubber",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.015,
+          0.0022,
+          0.015
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 40,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_2",
+        "vertices": 85,
+        "triangles": 128,
+        "material": "laptop_rubber",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.015,
+          0.0022,
+          0.015
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 40,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_3",
+        "vertices": 85,
+        "triangles": 128,
+        "material": "laptop_rubber",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.015,
+          0.0022,
+          0.015
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 40,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_4",
+        "vertices": 85,
+        "triangles": 128,
+        "material": "laptop_rubber",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.015,
+          0.0022,
+          0.015
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 40,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "port_usbc_1",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "laptop_hinge_chrome",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0035,
+          0.0055,
+          0.011
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.0,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "port_usbc_2",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "laptop_hinge_chrome",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0035,
+          0.0055,
+          0.011
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.0,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "port_jack",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "laptop_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0035,
+          0.0035,
+          0.0035
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.0,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "port_hdmi",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "laptop_hinge_chrome",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0035,
+          0.0045,
+          0.015
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.0,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "port_usba",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "laptop_hinge_chrome",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0035,
+          0.0038,
+          0.013
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.0,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "rear_vents",
+        "vertices": 306,
+        "triangles": 576,
+        "material": "laptop_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.126,
+          0.0018,
+          0.002
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.0,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 91.29,
+        "inwardFacingPct": 8.71,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "underside_vent",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "laptop_black_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.15,
+          0.0016,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 5e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "deck_brand",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "laptop_hinge_chrome",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.032,
+          0.0008,
+          0.008
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.0,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "spatial": {
+    "asset": "laptop_kerja",
+    "parts": 23,
+    "relationshipCount": 23,
+    "declaredContacts": 22,
+    "declaredClearances": 0,
+    "allowedIntersections": 0,
+    "pairsTested": 26,
+    "suppressedIntersections": [],
+    "envelopes": [],
+    "findings": [
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "camera_dot",
+          "screen_bezel"
+        ],
+        "target": "screen_bezel",
+        "message": "camera_dot and screen_bezel intersect by 102.2 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.1022
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "hinge_barrel",
+          "lid"
+        ],
+        "target": "lid",
+        "message": "hinge_barrel and lid intersect by 9.8 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.00985
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "screen",
+          "screen_bezel"
+        ],
+        "target": "screen_bezel",
+        "message": "screen and screen_bezel intersect by 15.4 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.01544
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "trackpad",
+          "trackpad_gap"
+        ],
+        "target": "trackpad_gap",
+        "message": "trackpad and trackpad_gap intersect by 3.0 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.00304
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      }
+    ],
+    "majorFindings": 4,
+    "byDefectClass": {
+      "incorrect positioning": 4
+    },
+    "passed": false,
+    "tolerances": {
+      "contactM": 0.004,
+      "penetrationM": 0.0015,
+      "floatingM": 0.006,
+      "groundM": 0.002
+    },
+    "componentTable": [
+      {
+        "name": "camera_dot",
+        "declared": true,
+        "min": [
+          -0.0018,
+          0.2317,
+          -0.1424
+        ],
+        "max": [
+          0.0018,
+          0.2335,
+          -0.1386
+        ],
+        "dimensionsM": [
+          0.0036,
+          0.0018,
+          0.0038
+        ],
+        "grounded": false
+      },
+      {
+        "name": "chassis",
+        "declared": true,
+        "min": [
+          -0.1675,
+          0.0,
+          -0.116
+        ],
+        "max": [
+          0.1675,
+          0.016,
+          0.116
+        ],
+        "dimensionsM": [
+          0.335,
+          0.016,
+          0.232
+        ],
+        "grounded": true
+      },
+      {
+        "name": "deck_brand",
+        "declared": true,
+        "min": [
+          -0.016,
+          0.0158,
+          0.108
+        ],
+        "max": [
+          0.016,
+          0.0166,
+          0.116
+        ],
+        "dimensionsM": [
+          0.032,
+          0.0008,
+          0.008
+        ],
+        "grounded": false
+      },
+      {
+        "name": "foot_1",
+        "declared": true,
+        "min": [
+          -0.145,
+          0.0,
+          -0.0935
+        ],
+        "max": [
+          -0.13,
+          0.0022,
+          -0.0785
+        ],
+        "dimensionsM": [
+          0.015,
+          0.0022,
+          0.015
+        ],
+        "grounded": true
+      },
+      {
+        "name": "foot_2",
+        "declared": true,
+        "min": [
+          -0.145,
+          0.0,
+          0.0785
+        ],
+        "max": [
+          -0.13,
+          0.0022,
+          0.0935
+        ],
+        "dimensionsM": [
+          0.015,
+          0.0022,
+          0.015
+        ],
+        "grounded": true
+      },
+      {
+        "name": "foot_3",
+        "declared": true,
+        "min": [
+          0.13,
+          0.0,
+          -0.0935
+        ],
+        "max": [
+          0.145,
+          0.0022,
+          -0.0785
+        ],
+        "dimensionsM": [
+          0.015,
+          0.0022,
+          0.015
+        ],
+        "grounded": true
+      },
+      {
+        "name": "foot_4",
+        "declared": true,
+        "min": [
+          0.13,
+          0.0,
+          0.0785
+        ],
+        "max": [
+          0.145,
+          0.0022,
+          0.0935
+        ],
+        "dimensionsM": [
+          0.015,
+          0.0022,
+          0.015
+        ],
+        "grounded": true
+      },
+      {
+        "name": "hinge_barrel",
+        "declared": true,
+        "min": [
+          -0.1525,
+          0.0072,
+          -0.1188
+        ],
+        "max": [
+          0.1525,
+          0.0208,
+          -0.1052
+        ],
+        "dimensionsM": [
+          0.305,
+          0.0136,
+          0.0136
+        ],
+        "grounded": false
+      },
+      {
+        "name": "keyboard_well",
+        "declared": true,
+        "min": [
+          -0.15,
+          0.013,
+          -0.1
+        ],
+        "max": [
+          0.15,
+          0.0154,
+          0.004
+        ],
+        "dimensionsM": [
+          0.3,
+          0.0025,
+          0.104
+        ],
+        "grounded": false
+      },
+      {
+        "name": "keycaps",
+        "declared": true,
+        "min": [
+          -0.145,
+          0.0157,
+          -0.0925
+        ],
+        "max": [
+          0.145,
+          0.0195,
+          -0.0035
+        ],
+        "dimensionsM": [
+          0.29,
+          0.0038,
+          0.089
+        ],
+        "grounded": false
+      },
+      {
+        "name": "lid",
+        "declared": true,
+        "min": [
+          -0.1675,
+          0.016,
+          -0.1563
+        ],
+        "max": [
+          0.1675,
+          0.2445,
+          -0.1085
+        ],
+        "dimensionsM": [
+          0.335,
+          0.2285,
+          0.0478
+        ],
+        "grounded": false
+      },
+      {
+        "name": "port_hdmi",
+        "declared": true,
+        "min": [
+          0.1647,
+          0.0052,
+          -0.0275
+        ],
+        "max": [
+          0.1682,
+          0.0098,
+          -0.0125
+        ],
+        "dimensionsM": [
+          0.0035,
+          0.0045,
+          0.015
+        ],
+        "grounded": false
+      },
+      {
+        "name": "port_jack",
+        "declared": true,
+        "min": [
+          -0.1682,
+          0.0058,
+          -0.0897
+        ],
+        "max": [
+          -0.1647,
+          0.0093,
+          -0.0862
+        ],
+        "dimensionsM": [
+          0.0035,
+          0.0035,
+          0.0035
+        ],
+        "grounded": false
+      },
+      {
+        "name": "port_usba",
+        "declared": true,
+        "min": [
+          0.1647,
+          0.0056,
+          0.0135
+        ],
+        "max": [
+          0.1682,
+          0.0094,
+          0.0265
+        ],
+        "dimensionsM": [
+          0.0035,
+          0.0038,
+          0.013
+        ],
+        "grounded": false
+      },
+      {
+        "name": "port_usbc_1",
+        "declared": true,
+        "min": [
+          -0.1682,
+          0.0047,
+          -0.0655
+        ],
+        "max": [
+          -0.1647,
+          0.0103,
+          -0.0545
+        ],
+        "dimensionsM": [
+          0.0035,
+          0.0055,
+          0.011
+        ],
+        "grounded": false
+      },
+      {
+        "name": "port_usbc_2",
+        "declared": true,
+        "min": [
+          -0.1682,
+          0.0047,
+          -0.0455
+        ],
+        "max": [
+          -0.1647,
+          0.0103,
+          -0.0345
+        ],
+        "dimensionsM": [
+          0.0035,
+          0.0055,
+          0.011
+        ],
+        "grounded": false
+      },
+      {
+        "name": "rear_vents",
+        "declared": true,
+        "min": [
+          -0.063,
+          0.0136,
+          -0.113
+        ],
+        "max": [
+          0.063,
+          0.0154,
+          -0.111
+        ],
+        "dimensionsM": [
+          0.126,
+          0.0018,
+          0.002
+        ],
+        "grounded": false
+      },
+      {
+        "name": "screen",
+        "declared": true,
+        "min": [
+          -0.15,
+          0.0407,
+          -0.1411
+        ],
+        "max": [
+          0.15,
+          0.2241,
+          -0.1066
+        ],
+        "dimensionsM": [
+          0.3,
+          0.1833,
+          0.0345
+        ],
+        "grounded": false
+      },
+      {
+        "name": "screen_bezel",
+        "declared": true,
+        "min": [
+          -0.16,
+          0.0275,
+          -0.1464
+        ],
+        "max": [
+          0.16,
+          0.2365,
+          -0.1062
+        ],
+        "dimensionsM": [
+          0.32,
+          0.209,
+          0.0402
+        ],
+        "grounded": false
+      },
+      {
+        "name": "spacebar",
+        "declared": true,
+        "min": [
+          -0.048,
+          0.0157,
+          0.0035
+        ],
+        "max": [
+          0.048,
+          0.0195,
+          0.0165
+        ],
+        "dimensionsM": [
+          0.096,
+          0.0038,
+          0.013
+        ],
+        "grounded": false
+      },
+      {
+        "name": "trackpad",
+        "declared": true,
+        "min": [
+          -0.051,
+          0.0159,
+          0.037
+        ],
+        "max": [
+          0.051,
+          0.0171,
+          0.099
+        ],
+        "dimensionsM": [
+          0.102,
+          0.0012,
+          0.062
+        ],
+        "grounded": false
+      },
+      {
+        "name": "trackpad_gap",
+        "declared": true,
+        "min": [
+          -0.053,
+          0.0156,
+          0.035
+        ],
+        "max": [
+          0.053,
+          0.0166,
+          0.101
+        ],
+        "dimensionsM": [
+          0.106,
+          0.001,
+          0.066
+        ],
+        "grounded": false
+      },
+      {
+        "name": "underside_vent",
+        "declared": true,
+        "min": [
+          -0.075,
+          -0.0002,
+          0.02
+        ],
+        "max": [
+          0.075,
+          0.0014,
+          0.04
+        ],
+        "dimensionsM": [
+          0.15,
+          0.0016,
+          0.02
+        ],
+        "grounded": true
+      }
+    ]
+  },
+  "renders": {}
+}

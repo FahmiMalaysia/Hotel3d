@@ -1,0 +1,1613 @@
+{
+  "model": "aircond_unit",
+  "script": "/home/user/Hotel3d/tools/asset-foundry/models/aircond_unit.py",
+  "glb": "/home/user/Hotel3d/tools/asset-foundry/out/aircond_unit/aircond_unit.glb",
+  "buildId": "ff712d4aeff6",
+  "glbSha256": "a73e8123b4b10f466bfc00ec8dc8ee9a986aa04829bf016c9452da7699b4bf36",
+  "builtBy": "modeling-agent",
+  "componentManifest": "/home/user/Hotel3d/docs/pilot4/refs/aircond_unit/component_manifest.json",
+  "qa": {
+    "meshCount": 26,
+    "totalVertices": 2060,
+    "totalTriangles": 3776,
+    "dimensionsM": [
+      0.882,
+      0.2828,
+      0.2677
+    ],
+    "boundingBoxMin": [
+      -0.441,
+      -0.0,
+      -0.133
+    ],
+    "boundingBoxMax": [
+      0.441,
+      0.2828,
+      0.1347
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 154,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 20,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "ac_abs_white",
+      "ac_dark_plastic",
+      "ac_abs_shell",
+      "ac_flap_white",
+      "ac_display_glass",
+      "ac_display_face",
+      "ac_alu_badge",
+      "ac_steel",
+      "ac_hose_white"
+    ],
+    "glbSizeBytes": 142164,
+    "glbSizeKB": 138.83,
+    "parts": [
+      {
+        "name": "body",
+        "vertices": 146,
+        "triangles": 288,
+        "material": "ac_abs_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.882,
+          0.282,
+          0.212
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.050004,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "intake_grille",
+        "vertices": 408,
+        "triangles": 768,
+        "material": "ac_dark_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.74,
+          0.0074,
+          0.1241
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000143,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 68.56,
+        "inwardFacingPct": 31.44,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "intake_lip",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "ac_abs_shell",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.762,
+          0.0055,
+          0.009
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3.6e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "intake_edge",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "ac_abs_shell",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.762,
+          0.0055,
+          0.008
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3.1e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "louver_frame",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "ac_dark_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.58,
+          0.078,
+          0.004
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000178,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "louver_left",
+        "vertices": 136,
+        "triangles": 256,
+        "material": "ac_flap_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.305,
+          0.0624,
+          0.0113
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 8.6e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 60.83,
+        "inwardFacingPct": 39.17,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "louver_right",
+        "vertices": 136,
+        "triangles": 256,
+        "material": "ac_flap_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.215,
+          0.0624,
+          0.0113
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 6.1e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 61.11,
+        "inwardFacingPct": 38.89,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "louver_divider",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "ac_abs_shell",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.011,
+          0.072,
+          0.004
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "outlet_mouth",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "ac_dark_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.772,
+          0.046,
+          0.004
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.00014,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "outlet_hinge",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "ac_abs_shell",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.79,
+          0.0085,
+          0.009
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 5.8e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "outlet_flap",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "ac_flap_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.784,
+          0.0502,
+          0.0198
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000407,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "tray_lip",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "ac_abs_shell",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.804,
+          0.0105,
+          0.008
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 6.4e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "display_panel",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "ac_display_glass",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.086,
+          0.046,
+          0.0028
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1.1e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "display_face",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "ac_display_face",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.058,
+          0.022,
+          0.0016
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "display_keys",
+        "vertices": 102,
+        "triangles": 192,
+        "material": "ac_flap_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0585,
+          0.0042,
+          0.0016
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.0,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 95.29,
+        "inwardFacingPct": 4.71,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "brand_badge",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "ac_alu_badge",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.098,
+          0.0135,
+          0.0028
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 4e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "rear_plate",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "ac_abs_shell",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.856,
+          0.252,
+          0.01
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.002144,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "rear_recess",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "ac_abs_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.3,
+          0.104,
+          0.006
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000184,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "wall_bracket_l",
+        "vertices": 68,
+        "triangles": 128,
+        "material": "ac_steel",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.058,
+          0.225,
+          0.019
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 8.7e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 93.26,
+        "inwardFacingPct": 6.74,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "wall_bracket_r",
+        "vertices": 68,
+        "triangles": 128,
+        "material": "ac_steel",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.058,
+          0.225,
+          0.019
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 8.7e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 93.26,
+        "inwardFacingPct": 6.74,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "bracket_screws",
+        "vertices": 208,
+        "triangles": 288,
+        "material": "ac_steel",
+        "hasUV": true,
+        "duplicateVerts": 16,
+        "dimensionsM": [
+          0.5844,
+          0.1764,
+          0.0034
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 120,
+        "frontFacingPct": 72.47,
+        "inwardFacingPct": 27.53,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "cable_clamp",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "ac_dark_plastic",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.034,
+          0.02,
+          0.013
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 8e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "pipe_duct",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "ac_abs_shell",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.11,
+          0.03,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 6.4e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "drain_stub",
+        "vertices": 60,
+        "triangles": 84,
+        "material": "ac_hose_white",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.0224,
+          0.0218,
+          0.04
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 34,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "drain_hose",
+        "vertices": 72,
+        "triangles": 140,
+        "material": "ac_hose_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0796,
+          0.0388,
+          0.0434
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 87.28,
+        "inwardFacingPct": 12.72,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "pipe_cover",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "ac_abs_shell",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.048,
+          0.026,
+          0.0055
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 7e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 13965,
+    "totalKB": 13.64,
+    "withinBudget": true,
+    "uniqueTextureCount": 3,
+    "textures": [
+      {
+        "name": "abs_plastic_white_256.jpg",
+        "format": "JPEG",
+        "width": 256,
+        "height": 256,
+        "sizeBytes": 3676,
+        "sizeKB": 3.59,
+        "shared": true,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/aircond_unit/textures/abs_plastic_white_256.jpg"
+      },
+      {
+        "name": "brushed_alu_256.jpg",
+        "format": "JPEG",
+        "width": 256,
+        "height": 256,
+        "sizeBytes": 5672,
+        "sizeKB": 5.54,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/aircond_unit/textures/brushed_alu_256.jpg"
+      },
+      {
+        "name": "chrome_satin_192.jpg",
+        "format": "JPEG",
+        "width": 192,
+        "height": 192,
+        "sizeBytes": 4617,
+        "sizeKB": 4.51,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/aircond_unit/textures/chrome_satin_192.jpg"
+      }
+    ]
+  },
+  "spatial": {
+    "asset": "aircond_unit",
+    "parts": 26,
+    "relationshipCount": 26,
+    "declaredContacts": 25,
+    "declaredClearances": 0,
+    "allowedIntersections": 0,
+    "pairsTested": 43,
+    "suppressedIntersections": [],
+    "envelopes": [],
+    "findings": [
+      {
+        "code": "relationship_mismatch",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "louver_frame",
+          "display_keys"
+        ],
+        "target": "display_keys",
+        "message": "louver_frame is declared rests_on display_keys but their footprints do not overlap",
+        "measured": {
+          "xzOverlapArea": 0.0
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "gap_between_connected",
+        "defectClass": "incorrect structural connection",
+        "severity": "major",
+        "parts": [
+          "display_face",
+          "louver_frame"
+        ],
+        "target": "louver_frame",
+        "message": "display_face is declared attached_to louver_frame but there is a 38.0 mm gap between them",
+        "measured": {
+          "aabbGap": 0.038
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "gap_between_connected",
+        "defectClass": "incorrect structural connection",
+        "severity": "major",
+        "parts": [
+          "display_keys",
+          "louver_frame"
+        ],
+        "target": "louver_frame",
+        "message": "display_keys is declared attached_to louver_frame but there is a 37.8 mm gap between them",
+        "measured": {
+          "aabbGap": 0.03775
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "gap_between_connected",
+        "defectClass": "incorrect structural connection",
+        "severity": "major",
+        "parts": [
+          "brand_badge",
+          "louver_frame"
+        ],
+        "target": "louver_frame",
+        "message": "brand_badge is declared attached_to louver_frame but there is a 5.8 mm gap between them",
+        "measured": {
+          "aabbGap": 0.00575
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "body",
+          "louver_frame"
+        ],
+        "target": "louver_frame",
+        "message": "body and louver_frame intersect by 145.1 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.14507
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "body",
+          "outlet_hinge"
+        ],
+        "target": "outlet_hinge",
+        "message": "body and outlet_hinge intersect by 29.2 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.02922
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "bracket_screws",
+          "rear_plate"
+        ],
+        "target": "rear_plate",
+        "message": "bracket_screws and rear_plate intersect by 151.0 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.15101
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "bracket_screws",
+          "wall_bracket_l"
+        ],
+        "target": "wall_bracket_l",
+        "message": "bracket_screws and wall_bracket_l intersect by 30.3 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.03028
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "bracket_screws",
+          "wall_bracket_r"
+        ],
+        "target": "wall_bracket_r",
+        "message": "bracket_screws and wall_bracket_r intersect by 30.3 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.03028
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "cable_clamp",
+          "rear_plate"
+        ],
+        "target": "rear_plate",
+        "message": "cable_clamp and rear_plate intersect by 125.1 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.12506
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "display_face",
+          "display_panel"
+        ],
+        "target": "display_panel",
+        "message": "display_face and display_panel intersect by 21.9 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.0219
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "display_keys",
+          "display_panel"
+        ],
+        "target": "display_panel",
+        "message": "display_keys and display_panel intersect by 21.3 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.02132
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "drain_stub",
+          "rear_plate"
+        ],
+        "target": "rear_plate",
+        "message": "drain_stub and rear_plate intersect by 87.7 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.08766
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "intake_grille",
+          "intake_lip"
+        ],
+        "target": "intake_lip",
+        "message": "intake_grille and intake_lip intersect by 10.1 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.0101
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "louver_divider",
+          "louver_frame"
+        ],
+        "target": "louver_frame",
+        "message": "louver_divider and louver_frame intersect by 6.8 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.0068
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "louver_frame",
+          "louver_left"
+        ],
+        "target": "louver_left",
+        "message": "louver_frame and louver_left intersect by 131.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.13165
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "louver_frame",
+          "louver_right"
+        ],
+        "target": "louver_right",
+        "message": "louver_frame and louver_right intersect by 120.1 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.12013
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "pipe_cover",
+          "rear_plate"
+        ],
+        "target": "rear_plate",
+        "message": "pipe_cover and rear_plate intersect by 94.4 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.09444
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "pipe_duct",
+          "rear_plate"
+        ],
+        "target": "rear_plate",
+        "message": "pipe_duct and rear_plate intersect by 192.5 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.19253
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "rear_plate",
+          "rear_recess"
+        ],
+        "target": "rear_recess",
+        "message": "rear_plate and rear_recess intersect by 221.9 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.22188
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "rear_plate",
+          "wall_bracket_l"
+        ],
+        "target": "wall_bracket_l",
+        "message": "rear_plate and wall_bracket_l intersect by 169.0 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.16904
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "rear_plate",
+          "wall_bracket_r"
+        ],
+        "target": "wall_bracket_r",
+        "message": "rear_plate and wall_bracket_r intersect by 169.0 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.16904
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      }
+    ],
+    "majorFindings": 22,
+    "byDefectClass": {
+      "incorrect positioning": 19,
+      "incorrect structural connection": 3
+    },
+    "passed": false,
+    "tolerances": {
+      "contactM": 0.004,
+      "penetrationM": 0.0015,
+      "floatingM": 0.006,
+      "groundM": 0.002
+    },
+    "componentTable": [
+      {
+        "name": "body",
+        "declared": true,
+        "min": [
+          -0.441,
+          -0.001,
+          -0.095
+        ],
+        "max": [
+          0.441,
+          0.281,
+          0.117
+        ],
+        "dimensionsM": [
+          0.882,
+          0.282,
+          0.212
+        ],
+        "grounded": true
+      },
+      {
+        "name": "bracket_screws",
+        "declared": true,
+        "min": [
+          -0.2922,
+          0.0518,
+          -0.091
+        ],
+        "max": [
+          0.2922,
+          0.2282,
+          -0.0876
+        ],
+        "dimensionsM": [
+          0.5844,
+          0.1764,
+          0.0034
+        ],
+        "grounded": false
+      },
+      {
+        "name": "brand_badge",
+        "declared": true,
+        "min": [
+          -0.351,
+          0.1382,
+          0.1172
+        ],
+        "max": [
+          -0.253,
+          0.1517,
+          0.12
+        ],
+        "dimensionsM": [
+          0.098,
+          0.0135,
+          0.0028
+        ],
+        "grounded": false
+      },
+      {
+        "name": "cable_clamp",
+        "declared": true,
+        "min": [
+          0.088,
+          0.024,
+          -0.0925
+        ],
+        "max": [
+          0.122,
+          0.044,
+          -0.0795
+        ],
+        "dimensionsM": [
+          0.034,
+          0.02,
+          0.013
+        ],
+        "grounded": false
+      },
+      {
+        "name": "display_face",
+        "declared": true,
+        "min": [
+          0.283,
+          0.167,
+          0.118
+        ],
+        "max": [
+          0.341,
+          0.189,
+          0.1196
+        ],
+        "dimensionsM": [
+          0.058,
+          0.022,
+          0.0016
+        ],
+        "grounded": false
+      },
+      {
+        "name": "display_keys",
+        "declared": true,
+        "min": [
+          0.2828,
+          0.1539,
+          0.1176
+        ],
+        "max": [
+          0.3413,
+          0.1581,
+          0.1192
+        ],
+        "dimensionsM": [
+          0.0585,
+          0.0042,
+          0.0016
+        ],
+        "grounded": false
+      },
+      {
+        "name": "display_panel",
+        "declared": true,
+        "min": [
+          0.269,
+          0.149,
+          0.1162
+        ],
+        "max": [
+          0.355,
+          0.195,
+          0.119
+        ],
+        "dimensionsM": [
+          0.086,
+          0.046,
+          0.0028
+        ],
+        "grounded": false
+      },
+      {
+        "name": "drain_hose",
+        "declared": true,
+        "min": [
+          -0.4282,
+          0.0075,
+          -0.0848
+        ],
+        "max": [
+          -0.3486,
+          0.0462,
+          -0.0414
+        ],
+        "dimensionsM": [
+          0.0796,
+          0.0388,
+          0.0434
+        ],
+        "grounded": false
+      },
+      {
+        "name": "drain_stub",
+        "declared": true,
+        "min": [
+          -0.3632,
+          0.0291,
+          -0.133
+        ],
+        "max": [
+          -0.3408,
+          0.0509,
+          -0.093
+        ],
+        "dimensionsM": [
+          0.0224,
+          0.0218,
+          0.04
+        ],
+        "grounded": false
+      },
+      {
+        "name": "intake_edge",
+        "declared": true,
+        "min": [
+          -0.381,
+          0.2726,
+          0.049
+        ],
+        "max": [
+          0.381,
+          0.2781,
+          0.057
+        ],
+        "dimensionsM": [
+          0.762,
+          0.0055,
+          0.008
+        ],
+        "grounded": false
+      },
+      {
+        "name": "intake_grille",
+        "declared": true,
+        "min": [
+          -0.37,
+          0.2741,
+          -0.0721
+        ],
+        "max": [
+          0.37,
+          0.2815,
+          0.052
+        ],
+        "dimensionsM": [
+          0.74,
+          0.0074,
+          0.1241
+        ],
+        "grounded": false
+      },
+      {
+        "name": "intake_lip",
+        "declared": true,
+        "min": [
+          -0.381,
+          0.2763,
+          -0.081
+        ],
+        "max": [
+          0.381,
+          0.2818,
+          -0.072
+        ],
+        "dimensionsM": [
+          0.762,
+          0.0055,
+          0.009
+        ],
+        "grounded": false
+      },
+      {
+        "name": "louver_divider",
+        "declared": true,
+        "min": [
+          -0.0505,
+          0.1605,
+          0.1166
+        ],
+        "max": [
+          -0.0395,
+          0.2325,
+          0.1206
+        ],
+        "dimensionsM": [
+          0.011,
+          0.072,
+          0.004
+        ],
+        "grounded": false
+      },
+      {
+        "name": "louver_frame",
+        "declared": true,
+        "min": [
+          -0.335,
+          0.1575,
+          0.1156
+        ],
+        "max": [
+          0.245,
+          0.2355,
+          0.1196
+        ],
+        "dimensionsM": [
+          0.58,
+          0.078,
+          0.004
+        ],
+        "grounded": false
+      },
+      {
+        "name": "louver_left",
+        "declared": true,
+        "min": [
+          -0.325,
+          0.1646,
+          0.1152
+        ],
+        "max": [
+          -0.02,
+          0.2269,
+          0.1264
+        ],
+        "dimensionsM": [
+          0.305,
+          0.0624,
+          0.0113
+        ],
+        "grounded": false
+      },
+      {
+        "name": "louver_right",
+        "declared": true,
+        "min": [
+          0.02,
+          0.1646,
+          0.1152
+        ],
+        "max": [
+          0.235,
+          0.2269,
+          0.1264
+        ],
+        "dimensionsM": [
+          0.215,
+          0.0624,
+          0.0113
+        ],
+        "grounded": false
+      },
+      {
+        "name": "outlet_flap",
+        "declared": true,
+        "min": [
+          -0.392,
+          0.0349,
+          0.1149
+        ],
+        "max": [
+          0.392,
+          0.0851,
+          0.1347
+        ],
+        "dimensionsM": [
+          0.784,
+          0.0502,
+          0.0198
+        ],
+        "grounded": false
+      },
+      {
+        "name": "outlet_hinge",
+        "declared": true,
+        "min": [
+          -0.395,
+          0.0812,
+          0.1167
+        ],
+        "max": [
+          0.395,
+          0.0897,
+          0.1257
+        ],
+        "dimensionsM": [
+          0.79,
+          0.0085,
+          0.009
+        ],
+        "grounded": false
+      },
+      {
+        "name": "outlet_mouth",
+        "declared": true,
+        "min": [
+          -0.386,
+          0.0345,
+          0.1156
+        ],
+        "max": [
+          0.386,
+          0.0805,
+          0.1196
+        ],
+        "dimensionsM": [
+          0.772,
+          0.046,
+          0.004
+        ],
+        "grounded": false
+      },
+      {
+        "name": "pipe_cover",
+        "declared": true,
+        "min": [
+          0.334,
+          0.017,
+          -0.0909
+        ],
+        "max": [
+          0.382,
+          0.043,
+          -0.0855
+        ],
+        "dimensionsM": [
+          0.048,
+          0.026,
+          0.0055
+        ],
+        "grounded": false
+      },
+      {
+        "name": "pipe_duct",
+        "declared": true,
+        "min": [
+          0.135,
+          0.015,
+          -0.0975
+        ],
+        "max": [
+          0.245,
+          0.045,
+          -0.0775
+        ],
+        "dimensionsM": [
+          0.11,
+          0.03,
+          0.02
+        ],
+        "grounded": false
+      },
+      {
+        "name": "rear_plate",
+        "declared": true,
+        "min": [
+          -0.428,
+          0.014,
+          -0.095
+        ],
+        "max": [
+          0.428,
+          0.266,
+          -0.085
+        ],
+        "dimensionsM": [
+          0.856,
+          0.252,
+          0.01
+        ],
+        "grounded": false
+      },
+      {
+        "name": "rear_recess",
+        "declared": true,
+        "min": [
+          -0.2,
+          0.108,
+          -0.0882
+        ],
+        "max": [
+          0.1,
+          0.212,
+          -0.0822
+        ],
+        "dimensionsM": [
+          0.3,
+          0.104,
+          0.006
+        ],
+        "grounded": false
+      },
+      {
+        "name": "tray_lip",
+        "declared": true,
+        "min": [
+          -0.402,
+          0.0022,
+          0.11
+        ],
+        "max": [
+          0.402,
+          0.0127,
+          0.118
+        ],
+        "dimensionsM": [
+          0.804,
+          0.0105,
+          0.008
+        ],
+        "grounded": false
+      },
+      {
+        "name": "wall_bracket_l",
+        "declared": true,
+        "min": [
+          -0.315,
+          0.034,
+          -0.1094
+        ],
+        "max": [
+          -0.257,
+          0.259,
+          -0.0904
+        ],
+        "dimensionsM": [
+          0.058,
+          0.225,
+          0.019
+        ],
+        "grounded": false
+      },
+      {
+        "name": "wall_bracket_r",
+        "declared": true,
+        "min": [
+          0.257,
+          0.034,
+          -0.1094
+        ],
+        "max": [
+          0.315,
+          0.259,
+          -0.0904
+        ],
+        "dimensionsM": [
+          0.058,
+          0.225,
+          0.019
+        ],
+        "grounded": false
+      }
+    ]
+  },
+  "renders": {}
+}

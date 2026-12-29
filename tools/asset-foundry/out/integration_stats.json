@@ -1,0 +1,44 @@
+{
+ "public/assets/models/table_lamp.glb": {
+  "triangles": 5116,
+  "meshes": 17,
+  "kb": 305.0,
+  "grounded": true,
+  "sha256": "15e5a8e72ee3"
+ },
+ "public/assets/models/toilet.glb": {
+  "triangles": 7920,
+  "meshes": 15,
+  "kb": 292.21,
+  "grounded": true,
+  "sha256": "386166b5901b"
+ },
+ "public/assets/models/shop/katil_single.glb": {
+  "triangles": 10240,
+  "meshes": 29,
+  "kb": 696.76,
+  "grounded": true,
+  "sha256": "969e55fda905"
+ },
+ "public/assets/models/shop/katil_bunk.glb": {
+  "triangles": 14480,
+  "meshes": 41,
+  "kb": 569.77,
+  "grounded": true,
+  "sha256": "69ddd11fd135"
+ },
+ "public/assets/models/shop/lampu_meja.glb": {
+  "triangles": 5116,
+  "meshes": 17,
+  "kb": 305.0,
+  "grounded": true,
+  "sha256": "15e5a8e72ee3"
+ },
+ "public/assets/models/shop/tandas_baru.glb": {
+  "triangles": 7920,
+  "meshes": 15,
+  "kb": 292.21,
+  "grounded": true,
+  "sha256": "386166b5901b"
+ }
+}

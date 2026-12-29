@@ -1,0 +1,746 @@
+{
+  "model": "toilet",
+  "script": "/home/user/Hotel3d/tools/asset-foundry/models/toilet.py",
+  "glb": "/home/user/Hotel3d/tools/asset-foundry/out/toilet/toilet.glb",
+  "buildId": "8fe07834ad98",
+  "glbSha256": "386166b5901b1e8cf5a1c13c502081a70523e6fd2af7d71a6abc2984973e76dc",
+  "builtBy": "modeling-agent",
+  "componentManifest": "/home/user/Hotel3d/docs/pilot4/refs/toilet/component_manifest.json",
+  "qa": {
+    "meshCount": 15,
+    "totalVertices": 4143,
+    "totalTriangles": 7920,
+    "dimensionsM": [
+      0.422,
+      0.762,
+      0.657
+    ],
+    "boundingBoxMin": [
+      -0.199,
+      0.0,
+      -0.3705
+    ],
+    "boundingBoxMax": [
+      0.223,
+      0.762,
+      0.2865
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 316,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 55,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "vitreous_china",
+      "seat_polypropylene",
+      "chrome_fittings"
+    ],
+    "glbSizeBytes": 299228,
+    "glbSizeKB": 292.21,
+    "parts": [
+      {
+        "name": "pan_body",
+        "vertices": 2298,
+        "triangles": 4592,
+        "material": "vitreous_china",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.37,
+          0.4,
+          0.6288
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.050134,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "rim_band",
+        "vertices": 170,
+        "triangles": 336,
+        "material": "vitreous_china",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.376,
+          0.012,
+          0.6365
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.002452,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "seat_ring",
+        "vertices": 170,
+        "triangles": 336,
+        "material": "seat_polypropylene",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.374,
+          0.028,
+          0.4608
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.004115,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "seat_lid",
+        "vertices": 170,
+        "triangles": 336,
+        "material": "seat_polypropylene",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.369,
+          0.012,
+          0.4579
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.001704,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "seat_hinge",
+        "vertices": 125,
+        "triangles": 192,
+        "material": "chrome_fittings",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.078,
+          0.026,
+          0.026
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 56,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "cistern",
+        "vertices": 162,
+        "triangles": 320,
+        "material": "vitreous_china",
+        "hasUV": true,
+        "duplicateVerts": 12,
+        "dimensionsM": [
+          0.39,
+          0.33,
+          0.175
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.022438,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "cistern_lid",
+        "vertices": 162,
+        "triangles": 320,
+        "material": "vitreous_china",
+        "hasUV": true,
+        "duplicateVerts": 16,
+        "dimensionsM": [
+          0.398,
+          0.022,
+          0.183
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.001582,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "flush_button",
+        "vertices": 165,
+        "triangles": 256,
+        "material": "chrome_fittings",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.06,
+          0.009,
+          0.06
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 72,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "cistern_waist",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "vitreous_china",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.215,
+          0.048,
+          0.052
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000517,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "inlet_valve",
+        "vertices": 125,
+        "triangles": 192,
+        "material": "chrome_fittings",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.041,
+          0.09,
+          0.041
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 56,
+        "frontFacingPct": 94.81,
+        "inwardFacingPct": 5.19,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "waste_connector",
+        "vertices": 203,
+        "triangles": 336,
+        "material": "chrome_fittings",
+        "hasUV": true,
+        "duplicateVerts": 7,
+        "dimensionsM": [
+          0.048,
+          0.064,
+          0.064
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 68,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "under_rib_1",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "vitreous_china",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.024,
+          0.018,
+          0.28
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000115,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "under_rib_2",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "vitreous_china",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.024,
+          0.018,
+          0.28
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000115,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "under_rib_3",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "vitreous_china",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.024,
+          0.018,
+          0.28
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000115,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "outlet_spigot",
+        "vertices": 145,
+        "triangles": 224,
+        "material": "vitreous_china",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.1,
+          0.03,
+          0.1
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 64,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 26173,
+    "totalKB": 25.56,
+    "withinBudget": true,
+    "uniqueTextureCount": 2,
+    "textures": [
+      {
+        "name": "ceramic_glaze_256.jpg",
+        "format": "JPEG",
+        "width": 256,
+        "height": 256,
+        "sizeBytes": 16815,
+        "sizeKB": 16.42,
+        "shared": true,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/toilet/textures/ceramic_glaze_256.jpg"
+      },
+      {
+        "name": "chrome_satin_256.jpg",
+        "format": "JPEG",
+        "width": 256,
+        "height": 256,
+        "sizeBytes": 9358,
+        "sizeKB": 9.14,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/toilet/textures/chrome_satin_256.jpg"
+      }
+    ]
+  },
+  "spatial": {
+    "asset": "toilet",
+    "parts": 15,
+    "relationshipCount": 21,
+    "declaredContacts": 15,
+    "declaredClearances": 0,
+    "allowedIntersections": 14,
+    "pairsTested": 6,
+    "suppressedIntersections": [],
+    "envelopes": [],
+    "findings": [],
+    "majorFindings": 0,
+    "byDefectClass": {},
+    "passed": true,
+    "tolerances": {
+      "contactM": 0.004,
+      "penetrationM": 0.0015,
+      "floatingM": 0.006,
+      "groundM": 0.002
+    },
+    "componentTable": [
+      {
+        "name": "cistern",
+        "declared": true,
+        "min": [
+          -0.195,
+          0.404,
+          -0.3665
+        ],
+        "max": [
+          0.195,
+          0.734,
+          -0.1915
+        ],
+        "dimensionsM": [
+          0.39,
+          0.33,
+          0.175
+        ],
+        "grounded": false
+      },
+      {
+        "name": "cistern_lid",
+        "declared": true,
+        "min": [
+          -0.199,
+          0.732,
+          -0.3705
+        ],
+        "max": [
+          0.199,
+          0.754,
+          -0.1875
+        ],
+        "dimensionsM": [
+          0.398,
+          0.022,
+          0.183
+        ],
+        "grounded": false
+      },
+      {
+        "name": "cistern_waist",
+        "declared": true,
+        "min": [
+          -0.1075,
+          0.358,
+          -0.2425
+        ],
+        "max": [
+          0.1075,
+          0.406,
+          -0.1905
+        ],
+        "dimensionsM": [
+          0.215,
+          0.048,
+          0.052
+        ],
+        "grounded": false
+      },
+      {
+        "name": "flush_button",
+        "declared": true,
+        "min": [
+          -0.03,
+          0.753,
+          -0.321
+        ],
+        "max": [
+          0.03,
+          0.762,
+          -0.261
+        ],
+        "dimensionsM": [
+          0.06,
+          0.009,
+          0.06
+        ],
+        "grounded": false
+      },
+      {
+        "name": "inlet_valve",
+        "declared": true,
+        "min": [
+          -0.1755,
+          0.346,
+          -0.3115
+        ],
+        "max": [
+          -0.1345,
+          0.436,
+          -0.2705
+        ],
+        "dimensionsM": [
+          0.041,
+          0.09,
+          0.041
+        ],
+        "grounded": false
+      },
+      {
+        "name": "outlet_spigot",
+        "declared": true,
+        "min": [
+          -0.05,
+          0.0,
+          -0.13
+        ],
+        "max": [
+          0.05,
+          0.03,
+          -0.03
+        ],
+        "dimensionsM": [
+          0.1,
+          0.03,
+          0.1
+        ],
+        "grounded": true
+      },
+      {
+        "name": "pan_body",
+        "declared": true,
+        "min": [
+          -0.185,
+          0.0,
+          -0.3463
+        ],
+        "max": [
+          0.185,
+          0.4,
+          0.2825
+        ],
+        "dimensionsM": [
+          0.37,
+          0.4,
+          0.6288
+        ],
+        "grounded": true
+      },
+      {
+        "name": "rim_band",
+        "declared": true,
+        "min": [
+          -0.188,
+          0.388,
+          -0.35
+        ],
+        "max": [
+          0.188,
+          0.4,
+          0.2865
+        ],
+        "dimensionsM": [
+          0.376,
+          0.012,
+          0.6365
+        ],
+        "grounded": false
+      },
+      {
+        "name": "seat_hinge",
+        "declared": true,
+        "min": [
+          -0.14,
+          0.403,
+          -0.181
+        ],
+        "max": [
+          -0.062,
+          0.429,
+          -0.155
+        ],
+        "dimensionsM": [
+          0.078,
+          0.026,
+          0.026
+        ],
+        "grounded": false
+      },
+      {
+        "name": "seat_lid",
+        "declared": true,
+        "min": [
+          -0.1845,
+          0.424,
+          -0.1894
+        ],
+        "max": [
+          0.1845,
+          0.436,
+          0.2685
+        ],
+        "dimensionsM": [
+          0.369,
+          0.012,
+          0.4579
+        ],
+        "grounded": false
+      },
+      {
+        "name": "seat_ring",
+        "declared": true,
+        "min": [
+          -0.187,
+          0.4,
+          -0.1908
+        ],
+        "max": [
+          0.187,
+          0.428,
+          0.27
+        ],
+        "dimensionsM": [
+          0.374,
+          0.028,
+          0.4608
+        ],
+        "grounded": false
+      },
+      {
+        "name": "under_rib_1",
+        "declared": true,
+        "min": [
+          -0.08,
+          0.003,
+          -0.126
+        ],
+        "max": [
+          -0.056,
+          0.021,
+          0.154
+        ],
+        "dimensionsM": [
+          0.024,
+          0.018,
+          0.28
+        ],
+        "grounded": false
+      },
+      {
+        "name": "under_rib_2",
+        "declared": true,
+        "min": [
+          -0.012,
+          0.003,
+          -0.126
+        ],
+        "max": [
+          0.012,
+          0.021,
+          0.154
+        ],
+        "dimensionsM": [
+          0.024,
+          0.018,
+          0.28
+        ],
+        "grounded": false
+      },
+      {
+        "name": "under_rib_3",
+        "declared": true,
+        "min": [
+          0.056,
+          0.003,
+          -0.126
+        ],
+        "max": [
+          0.08,
+          0.021,
+          0.154
+        ],
+        "dimensionsM": [
+          0.024,
+          0.018,
+          0.28
+        ],
+        "grounded": false
+      },
+      {
+        "name": "waste_connector",
+        "declared": true,
+        "min": [
+          0.175,
+          0.243,
+          -0.107
+        ],
+        "max": [
+          0.223,
+          0.307,
+          -0.043
+        ],
+        "dimensionsM": [
+          0.048,
+          0.064,
+          0.064
+        ],
+        "grounded": false
+      }
+    ]
+  },
+  "renders": {}
+}

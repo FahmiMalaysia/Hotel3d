@@ -1,0 +1,1567 @@
+{
+  "model": "rak_kayu",
+  "script": "/home/user/Hotel3d/tools/asset-foundry/models/rak_kayu.py",
+  "glb": "/home/user/Hotel3d/tools/asset-foundry/out/rak_kayu/rak_kayu.glb",
+  "buildId": "a1d87c00e67f",
+  "glbSha256": "1cc503e395ec8d7647ee1f1b0d75940c7d325d787fad2de043126ed8bcef458e",
+  "builtBy": "modeling-agent",
+  "componentManifest": "/home/user/Hotel3d/docs/pilot4/refs/rak_kayu/component_manifest.json",
+  "qa": {
+    "meshCount": 24,
+    "totalVertices": 1550,
+    "totalTriangles": 2752,
+    "dimensionsM": [
+      0.844,
+      1.502,
+      0.404
+    ],
+    "boundingBoxMin": [
+      -0.422,
+      0.0,
+      -0.202
+    ],
+    "boundingBoxMax": [
+      0.422,
+      1.502,
+      0.202
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 240,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 32,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "shelf_walnut",
+      "shelf_black_cap",
+      "shelf_oak",
+      "shelf_back_cream",
+      "shelf_screw"
+    ],
+    "glbSizeBytes": 393852,
+    "glbSizeKB": 384.62,
+    "parts": [
+      {
+        "name": "post_1",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_walnut",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.046,
+          1.5,
+          0.046
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.003136,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "post_cap_1",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_black_cap",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.05,
+          0.016,
+          0.05
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3.9e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_1",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_black_cap",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.04,
+          0.018,
+          0.04
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2.8e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "post_2",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_walnut",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.046,
+          1.5,
+          0.046
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.003136,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "post_cap_2",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_black_cap",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.05,
+          0.016,
+          0.05
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3.9e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_2",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_black_cap",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.04,
+          0.018,
+          0.04
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2.8e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "post_3",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_walnut",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.046,
+          1.5,
+          0.046
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.003136,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "post_cap_3",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_black_cap",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.05,
+          0.016,
+          0.05
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3.9e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_3",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_black_cap",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.04,
+          0.018,
+          0.04
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2.8e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "post_4",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_walnut",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.046,
+          1.5,
+          0.046
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.003136,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "post_cap_4",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_black_cap",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.05,
+          0.016,
+          0.05
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3.9e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_4",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_black_cap",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.04,
+          0.018,
+          0.04
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2.8e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "base_slab",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_oak",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.76,
+          0.028,
+          0.34
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.007219,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "shelf_1",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_oak",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.76,
+          0.028,
+          0.34
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.007219,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "shelf_2",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_oak",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.76,
+          0.028,
+          0.34
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.007219,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "shelf_3",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_oak",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.76,
+          0.028,
+          0.34
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.007219,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "top_cap",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_oak",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.76,
+          0.028,
+          0.34
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.007219,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "back_panel",
+        "vertices": 34,
+        "triangles": 64,
+        "material": "shelf_back_cream",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.768,
+          1.41,
+          0.01
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.010802,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "back_batten_1",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_walnut",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.744,
+          0.03,
+          0.013
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000284,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "back_batten_2",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_walnut",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.744,
+          0.03,
+          0.013
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000284,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "back_batten_3",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_walnut",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.744,
+          0.03,
+          0.013
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000284,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "back_batten_4",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_walnut",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.744,
+          0.03,
+          0.013
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000284,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "batten_screws",
+        "vertices": 416,
+        "triangles": 576,
+        "material": "shelf_screw",
+        "hasUV": true,
+        "duplicateVerts": 32,
+        "dimensionsM": [
+          0.731,
+          1.091,
+          0.0028
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 240,
+        "frontFacingPct": 67.59,
+        "inwardFacingPct": 32.41,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "plinth_rail",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "shelf_walnut",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.76,
+          0.052,
+          0.018
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000702,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 62021,
+    "totalKB": 60.57,
+    "withinBudget": true,
+    "uniqueTextureCount": 4,
+    "textures": [
+      {
+        "name": "walnut_satin_vertical_256.jpg",
+        "format": "JPEG",
+        "width": 128,
+        "height": 256,
+        "sizeBytes": 5358,
+        "sizeKB": 5.23,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/rak_kayu/textures/walnut_satin_vertical_256.jpg"
+      },
+      {
+        "name": "oak_veneer_384.jpg",
+        "format": "JPEG",
+        "width": 384,
+        "height": 384,
+        "sizeBytes": 30944,
+        "sizeKB": 30.22,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/rak_kayu/textures/oak_veneer_384.jpg"
+      },
+      {
+        "name": "linen_cream_256.jpg",
+        "format": "JPEG",
+        "width": 256,
+        "height": 256,
+        "sizeBytes": 22262,
+        "sizeKB": 21.74,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/rak_kayu/textures/linen_cream_256.jpg"
+      },
+      {
+        "name": "brass_satin_128.jpg",
+        "format": "JPEG",
+        "width": 128,
+        "height": 128,
+        "sizeBytes": 3457,
+        "sizeKB": 3.38,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/rak_kayu/textures/brass_satin_128.jpg"
+      }
+    ]
+  },
+  "spatial": {
+    "asset": "rak_kayu",
+    "parts": 24,
+    "relationshipCount": 24,
+    "declaredContacts": 20,
+    "declaredClearances": 0,
+    "allowedIntersections": 0,
+    "pairsTested": 42,
+    "suppressedIntersections": [],
+    "envelopes": [],
+    "findings": [
+      {
+        "code": "gap_between_connected",
+        "defectClass": "incorrect structural connection",
+        "severity": "major",
+        "parts": [
+          "batten_screws",
+          "post_3"
+        ],
+        "target": "post_3",
+        "message": "batten_screws is declared attached_to post_3 but there is a 8.5 mm gap between them",
+        "measured": {
+          "aabbGap": 0.0085
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "back_panel",
+          "post_4"
+        ],
+        "target": "post_4",
+        "message": "back_panel and post_4 intersect by 48.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.04858
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "base_slab",
+          "post_2"
+        ],
+        "target": "post_2",
+        "message": "base_slab and post_2 intersect by 114.9 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.11488
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "base_slab",
+          "post_3"
+        ],
+        "target": "post_3",
+        "message": "base_slab and post_3 intersect by 114.9 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.11488
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "base_slab",
+          "post_4"
+        ],
+        "target": "post_4",
+        "message": "base_slab and post_4 intersect by 114.9 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.11488
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "foot_1",
+          "plinth_rail"
+        ],
+        "target": "plinth_rail",
+        "message": "foot_1 and plinth_rail intersect by 14.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.01458
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "foot_2",
+          "plinth_rail"
+        ],
+        "target": "plinth_rail",
+        "message": "foot_2 and plinth_rail intersect by 16.7 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.01669
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "plinth_rail",
+          "post_2"
+        ],
+        "target": "post_2",
+        "message": "plinth_rail and post_2 intersect by 60.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.0606
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "post_2",
+          "shelf_1"
+        ],
+        "target": "shelf_1",
+        "message": "post_2 and shelf_1 intersect by 464.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.46459
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "post_2",
+          "shelf_2"
+        ],
+        "target": "shelf_2",
+        "message": "post_2 and shelf_2 intersect by 696.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.69656
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "post_2",
+          "shelf_3"
+        ],
+        "target": "shelf_3",
+        "message": "post_2 and shelf_3 intersect by 336.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.33663
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "post_2",
+          "top_cap"
+        ],
+        "target": "top_cap",
+        "message": "post_2 and top_cap intersect by 24.5 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.02448
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "post_3",
+          "shelf_1"
+        ],
+        "target": "shelf_1",
+        "message": "post_3 and shelf_1 intersect by 464.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.46459
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "post_3",
+          "shelf_2"
+        ],
+        "target": "shelf_2",
+        "message": "post_3 and shelf_2 intersect by 696.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.69656
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "post_3",
+          "shelf_3"
+        ],
+        "target": "shelf_3",
+        "message": "post_3 and shelf_3 intersect by 336.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.33663
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "post_3",
+          "top_cap"
+        ],
+        "target": "top_cap",
+        "message": "post_3 and top_cap intersect by 24.5 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.02448
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "post_4",
+          "shelf_1"
+        ],
+        "target": "shelf_1",
+        "message": "post_4 and shelf_1 intersect by 464.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.46459
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "post_4",
+          "shelf_2"
+        ],
+        "target": "shelf_2",
+        "message": "post_4 and shelf_2 intersect by 696.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.69656
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "post_4",
+          "shelf_3"
+        ],
+        "target": "shelf_3",
+        "message": "post_4 and shelf_3 intersect by 336.6 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.33663
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "post_4",
+          "top_cap"
+        ],
+        "target": "top_cap",
+        "message": "post_4 and top_cap intersect by 24.5 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.02448
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "post_cap_1",
+          "top_cap"
+        ],
+        "target": "top_cap",
+        "message": "post_cap_1 and top_cap intersect by 18.5 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.01845
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "post_cap_2",
+          "top_cap"
+        ],
+        "target": "top_cap",
+        "message": "post_cap_2 and top_cap intersect by 18.5 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.01845
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "post_cap_3",
+          "top_cap"
+        ],
+        "target": "top_cap",
+        "message": "post_cap_3 and top_cap intersect by 18.5 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.01845
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      },
+      {
+        "code": "unintended_intersection",
+        "defectClass": "incorrect positioning",
+        "severity": "major",
+        "parts": [
+          "post_cap_4",
+          "top_cap"
+        ],
+        "target": "top_cap",
+        "message": "post_cap_4 and top_cap intersect by 18.5 mm without a declared relationship",
+        "measured": {
+          "penetrationDepth": 0.01845
+        },
+        "reference": "",
+        "checkId": null,
+        "status": "open"
+      }
+    ],
+    "majorFindings": 24,
+    "byDefectClass": {
+      "incorrect structural connection": 1,
+      "incorrect positioning": 23
+    },
+    "passed": false,
+    "tolerances": {
+      "contactM": 0.004,
+      "penetrationM": 0.0015,
+      "floatingM": 0.006,
+      "groundM": 0.002
+    },
+    "componentTable": [
+      {
+        "name": "back_batten_1",
+        "declared": true,
+        "min": [
+          -0.372,
+          0.2,
+          -0.193
+        ],
+        "max": [
+          0.372,
+          0.23,
+          -0.18
+        ],
+        "dimensionsM": [
+          0.744,
+          0.03,
+          0.013
+        ],
+        "grounded": false
+      },
+      {
+        "name": "back_batten_2",
+        "declared": true,
+        "min": [
+          -0.372,
+          0.56,
+          -0.193
+        ],
+        "max": [
+          0.372,
+          0.59,
+          -0.18
+        ],
+        "dimensionsM": [
+          0.744,
+          0.03,
+          0.013
+        ],
+        "grounded": false
+      },
+      {
+        "name": "back_batten_3",
+        "declared": true,
+        "min": [
+          -0.372,
+          0.92,
+          -0.193
+        ],
+        "max": [
+          0.372,
+          0.95,
+          -0.18
+        ],
+        "dimensionsM": [
+          0.744,
+          0.03,
+          0.013
+        ],
+        "grounded": false
+      },
+      {
+        "name": "back_batten_4",
+        "declared": true,
+        "min": [
+          -0.372,
+          1.28,
+          -0.193
+        ],
+        "max": [
+          0.372,
+          1.31,
+          -0.18
+        ],
+        "dimensionsM": [
+          0.744,
+          0.03,
+          0.013
+        ],
+        "grounded": false
+      },
+      {
+        "name": "back_panel",
+        "declared": true,
+        "min": [
+          -0.384,
+          0.045,
+          -0.183
+        ],
+        "max": [
+          0.384,
+          1.455,
+          -0.173
+        ],
+        "dimensionsM": [
+          0.768,
+          1.41,
+          0.01
+        ],
+        "grounded": false
+      },
+      {
+        "name": "base_slab",
+        "declared": true,
+        "min": [
+          -0.38,
+          0.09,
+          -0.17
+        ],
+        "max": [
+          0.38,
+          0.118,
+          0.17
+        ],
+        "dimensionsM": [
+          0.76,
+          0.028,
+          0.34
+        ],
+        "grounded": false
+      },
+      {
+        "name": "batten_screws",
+        "declared": true,
+        "min": [
+          -0.3655,
+          0.2095,
+          -0.1968
+        ],
+        "max": [
+          0.3655,
+          1.3005,
+          -0.194
+        ],
+        "dimensionsM": [
+          0.731,
+          1.091,
+          0.0028
+        ],
+        "grounded": false
+      },
+      {
+        "name": "foot_1",
+        "declared": true,
+        "min": [
+          -0.417,
+          0.0,
+          0.157
+        ],
+        "max": [
+          -0.377,
+          0.018,
+          0.197
+        ],
+        "dimensionsM": [
+          0.04,
+          0.018,
+          0.04
+        ],
+        "grounded": true
+      },
+      {
+        "name": "foot_2",
+        "declared": true,
+        "min": [
+          0.377,
+          0.0,
+          0.157
+        ],
+        "max": [
+          0.417,
+          0.018,
+          0.197
+        ],
+        "dimensionsM": [
+          0.04,
+          0.018,
+          0.04
+        ],
+        "grounded": true
+      },
+      {
+        "name": "foot_3",
+        "declared": true,
+        "min": [
+          -0.417,
+          0.0,
+          -0.197
+        ],
+        "max": [
+          -0.377,
+          0.018,
+          -0.157
+        ],
+        "dimensionsM": [
+          0.04,
+          0.018,
+          0.04
+        ],
+        "grounded": true
+      },
+      {
+        "name": "foot_4",
+        "declared": true,
+        "min": [
+          0.377,
+          0.0,
+          -0.197
+        ],
+        "max": [
+          0.417,
+          0.018,
+          -0.157
+        ],
+        "dimensionsM": [
+          0.04,
+          0.018,
+          0.04
+        ],
+        "grounded": true
+      },
+      {
+        "name": "plinth_rail",
+        "declared": true,
+        "min": [
+          -0.38,
+          0.01,
+          0.158
+        ],
+        "max": [
+          0.38,
+          0.062,
+          0.176
+        ],
+        "dimensionsM": [
+          0.76,
+          0.052,
+          0.018
+        ],
+        "grounded": false
+      },
+      {
+        "name": "post_1",
+        "declared": true,
+        "min": [
+          -0.42,
+          0.0,
+          0.154
+        ],
+        "max": [
+          -0.374,
+          1.5,
+          0.2
+        ],
+        "dimensionsM": [
+          0.046,
+          1.5,
+          0.046
+        ],
+        "grounded": true
+      },
+      {
+        "name": "post_2",
+        "declared": true,
+        "min": [
+          0.374,
+          0.0,
+          0.154
+        ],
+        "max": [
+          0.42,
+          1.5,
+          0.2
+        ],
+        "dimensionsM": [
+          0.046,
+          1.5,
+          0.046
+        ],
+        "grounded": true
+      },
+      {
+        "name": "post_3",
+        "declared": true,
+        "min": [
+          -0.42,
+          0.0,
+          -0.2
+        ],
+        "max": [
+          -0.374,
+          1.5,
+          -0.154
+        ],
+        "dimensionsM": [
+          0.046,
+          1.5,
+          0.046
+        ],
+        "grounded": true
+      },
+      {
+        "name": "post_4",
+        "declared": true,
+        "min": [
+          0.374,
+          0.0,
+          -0.2
+        ],
+        "max": [
+          0.42,
+          1.5,
+          -0.154
+        ],
+        "dimensionsM": [
+          0.046,
+          1.5,
+          0.046
+        ],
+        "grounded": true
+      },
+      {
+        "name": "post_cap_1",
+        "declared": true,
+        "min": [
+          -0.422,
+          1.486,
+          0.152
+        ],
+        "max": [
+          -0.372,
+          1.502,
+          0.202
+        ],
+        "dimensionsM": [
+          0.05,
+          0.016,
+          0.05
+        ],
+        "grounded": false
+      },
+      {
+        "name": "post_cap_2",
+        "declared": true,
+        "min": [
+          0.372,
+          1.486,
+          0.152
+        ],
+        "max": [
+          0.422,
+          1.502,
+          0.202
+        ],
+        "dimensionsM": [
+          0.05,
+          0.016,
+          0.05
+        ],
+        "grounded": false
+      },
+      {
+        "name": "post_cap_3",
+        "declared": true,
+        "min": [
+          -0.422,
+          1.486,
+          -0.202
+        ],
+        "max": [
+          -0.372,
+          1.502,
+          -0.152
+        ],
+        "dimensionsM": [
+          0.05,
+          0.016,
+          0.05
+        ],
+        "grounded": false
+      },
+      {
+        "name": "post_cap_4",
+        "declared": true,
+        "min": [
+          0.372,
+          1.486,
+          -0.202
+        ],
+        "max": [
+          0.422,
+          1.502,
+          -0.152
+        ],
+        "dimensionsM": [
+          0.05,
+          0.016,
+          0.05
+        ],
+        "grounded": false
+      },
+      {
+        "name": "shelf_1",
+        "declared": true,
+        "min": [
+          -0.38,
+          0.44,
+          -0.17
+        ],
+        "max": [
+          0.38,
+          0.468,
+          0.17
+        ],
+        "dimensionsM": [
+          0.76,
+          0.028,
+          0.34
+        ],
+        "grounded": false
+      },
+      {
+        "name": "shelf_2",
+        "declared": true,
+        "min": [
+          -0.38,
+          0.8,
+          -0.17
+        ],
+        "max": [
+          0.38,
+          0.828,
+          0.17
+        ],
+        "dimensionsM": [
+          0.76,
+          0.028,
+          0.34
+        ],
+        "grounded": false
+      },
+      {
+        "name": "shelf_3",
+        "declared": true,
+        "min": [
+          -0.38,
+          1.16,
+          -0.17
+        ],
+        "max": [
+          0.38,
+          1.188,
+          0.17
+        ],
+        "dimensionsM": [
+          0.76,
+          0.028,
+          0.34
+        ],
+        "grounded": false
+      },
+      {
+        "name": "top_cap",
+        "declared": true,
+        "min": [
+          -0.38,
+          1.474,
+          -0.17
+        ],
+        "max": [
+          0.38,
+          1.502,
+          0.17
+        ],
+        "dimensionsM": [
+          0.76,
+          0.028,
+          0.34
+        ],
+        "grounded": false
+      }
+    ]
+  },
+  "renders": {}
+}
