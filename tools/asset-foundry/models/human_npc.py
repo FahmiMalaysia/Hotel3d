@@ -543,6 +543,31 @@ def paint(verts: np.ndarray, faces: np.ndarray, prims: Sequence[Prim], owner: np
 # --------------------------------------------------------------------------
 # mesh
 # --------------------------------------------------------------------------
+def _smooth_mesh(mesh: trimesh.Trimesh, iterations: int = 3, keep_sharp_above: float = 1.44) -> None:
+    """Laplacian smoothing that leaves the head alone.
+
+    The face is the one place where marching-cubes smoothing destroys detail
+    (eyes collapse, the jawline rounds off), so vertices above the neck keep
+    their shape while the body still gets soft, organic limbs.
+    """
+    V = np.asarray(mesh.vertices, dtype=np.float64)
+    F = np.asarray(mesh.faces)
+    e = np.vstack([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
+    e = np.unique(np.sort(e, axis=1), axis=0)
+    deg = np.bincount(e.ravel(), minlength=len(V)).astype(np.float64)
+    deg[deg == 0] = 1.0
+    sharp = V[:, 1] > keep_sharp_above
+    for _ in range(iterations):
+        acc = np.zeros_like(V)
+        np.add.at(acc, e[:, 0], V[e[:, 1]])
+        np.add.at(acc, e[:, 1], V[e[:, 0]])
+        avg = acc / deg[:, None]
+        Vnew = 0.55 * V + 0.45 * avg
+        Vnew[sharp] = V[sharp]
+        V = Vnew
+    mesh.vertices = V
+
+
 def build_mesh(voxel: float = 0.0052, smooth_iters: int = 3, bounds=None):
     prims = build_primitives()
     if bounds is None:
@@ -592,8 +617,7 @@ def build_mesh(voxel: float = 0.0052, smooth_iters: int = 3, bounds=None):
         mesh = trimesh.Trimesh(vertices=np.vstack(vs), faces=np.vstack(fs), process=False)
     else:
         mesh = keep[0]
-    trimesh.smoothing.filter_laplacian(mesh, lamb=0.35, iterations=smooth_iters)
-    trimesh.smoothing.filter_humphrey(mesh, alpha=0.10, beta=0.45, iterations=2)
+    _smooth_mesh(mesh, iterations=smooth_iters, keep_sharp_above=1.44)
     mesh.fix_normals()
     mesh.remove_unreferenced_vertices()
     return np.asarray(mesh.vertices, np.float64), np.asarray(mesh.faces, np.int64)
