@@ -45,7 +45,7 @@ const targets = rawTargets.split(',').map((s) => s.trim()).filter(Boolean);
 const rawViews = process.env.QA_VIEWS || 'wide,medium,close';
 const views = rawViews.split(',').map((s) => s.trim()).filter(Boolean);
 const READY_TIMEOUT_MS = Number(process.env.QA_TIMEOUT_MS || 45000);
-// Optional: force one animation clip for every shot (?npcClip=walk|wave|enter|idle)
+// Optional: force one animation clip for every shot (?npcClip=walk|idle)
 const forcedClip = (process.env.QA_NPC_CLIP || '').trim();
 const npcMode = (process.env.QA_NPC_MODE || '').trim();
 const npcWarp = (process.env.QA_NPC_WARP || '').trim();
@@ -98,7 +98,8 @@ function checkNpcAnimation(before, after, expectedClip = null) {
   const fail = (reason) => ({ ok: false, reason });
   if (!before || !after) return fail('no NPC animation telemetry exposed');
   if (!before.present) return fail('NPC not instantiated in the scene');
-  const required = ['idle', 'walk', 'wave', 'enter'];
+  // The user's guest rigs ship Idle + Walk; greet/enter reuse those.
+  const required = ['idle', 'walk'];
   const missing = required.filter((c) => !before.clipNames?.includes(c));
   if (missing.length) return fail(`missing animation clips: ${missing.join(',')}`);
   if (expectedClip && before.clip !== expectedClip) {

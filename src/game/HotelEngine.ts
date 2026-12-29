@@ -2494,6 +2494,7 @@ export class HotelEngine {
       const name = clip.name.toLowerCase();
       if (seen.has(name)) continue;
       seen.add(name);
+      clip.name = name; // 'Idle' -> 'idle', 'Walk' -> 'walk'
       out.push(clip);
     }
     return out;
