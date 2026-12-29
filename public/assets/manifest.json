@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "hashAlgorithm": "sha256",
-  "assetCount": 57,
-  "totalBytes": 21306576,
+  "assetCount": 38,
+  "totalBytes": 15221959,
   "assets": {
     "models/aircond.glb": {
       "path": "models/aircond.glb",
@@ -46,20 +46,6 @@
       "sha256": "3cd503d398c3fc72b5a5d38e8c193137ca23fa3689ac98d367cf7dcb5b2eea35",
       "mimeType": "model/gltf-binary"
     },
-    "models/human_character.glb": {
-      "path": "models/human_character.glb",
-      "url": "/assets/models/human_character.glb",
-      "sizeBytes": 607880,
-      "sha256": "4cf683a50a10d31af0b6efca72bb4b1ec89d0e9acaae2575dbaff1d45b184e48",
-      "mimeType": "model/gltf-binary"
-    },
-    "models/mirror.glb": {
-      "path": "models/mirror.glb",
-      "url": "/assets/models/mirror.glb",
-      "sizeBytes": 8436,
-      "sha256": "e17ac9d259a953ac243595bc02f4d5edf59b4009f64ee1ba002dd3db47b6b285",
-      "mimeType": "model/gltf-binary"
-    },
     "models/painting.glb": {
       "path": "models/painting.glb",
       "url": "/assets/models/painting.glb",
@@ -67,25 +53,11 @@
       "sha256": "a4d0cd3c0b71a63409bbb55c98e282dd565ec51f8a1c996e94666aa0a595452d",
       "mimeType": "model/gltf-binary"
     },
-    "models/shop/aircond_unit.glb": {
-      "path": "models/shop/aircond_unit.glb",
-      "url": "/assets/models/shop/aircond_unit.glb",
-      "sizeBytes": 142164,
-      "sha256": "a73e8123b4b10f466bfc00ec8dc8ee9a986aa04829bf016c9452da7699b4bf36",
-      "mimeType": "model/gltf-binary"
-    },
     "models/shop/almari_baju.glb": {
       "path": "models/shop/almari_baju.glb",
       "url": "/assets/models/shop/almari_baju.glb",
       "sizeBytes": 330896,
       "sha256": "1901ba8e649a76d1e6c87cf70788c2b1b6dbe685b26c073fa6becc9445cb9490",
-      "mimeType": "model/gltf-binary"
-    },
-    "models/shop/cadar_baru.glb": {
-      "path": "models/shop/cadar_baru.glb",
-      "url": "/assets/models/shop/cadar_baru.glb",
-      "sizeBytes": 19492,
-      "sha256": "e05b397203e30ed197a1ae0f0f1319dd056bf457555296fac1ac8f05fa27b6c2",
       "mimeType": "model/gltf-binary"
     },
     "models/shop/cat_biru.glb": {
@@ -123,18 +95,11 @@
       "sha256": "03ae865ede190a106163abcdc32561e170ae35fe777094e1035d6e03c810216a",
       "mimeType": "model/gltf-binary"
     },
-    "models/shop/cermin_ganti.glb": {
-      "path": "models/shop/cermin_ganti.glb",
-      "url": "/assets/models/shop/cermin_ganti.glb",
-      "sizeBytes": 17580,
-      "sha256": "27a905b03c97f5b5d8992367a51d530a63beb0eb54954158e330bf6e82cefa9f",
-      "mimeType": "model/gltf-binary"
-    },
     "models/shop/index.json": {
       "path": "models/shop/index.json",
       "url": "/assets/models/shop/index.json",
-      "sizeBytes": 14873,
-      "sha256": "99dae720591755209fbf41cb95ecb77c1d53a8632d8ccb9dfd0d4f89904783f1",
+      "sizeBytes": 10376,
+      "sha256": "219a4fd2e67a309fdd72268ef7731ea3474052b8f39d9444ddf3fd266b1167db",
       "mimeType": "application/json"
     },
     "models/shop/karpet_lantai.glb": {
@@ -142,20 +107,6 @@
       "url": "/assets/models/shop/karpet_lantai.glb",
       "sizeBytes": 18808,
       "sha256": "491155696e07a28c36e406bcac9b6d78a46dc8a91d66f92c6dc61611069c5e94",
-      "mimeType": "model/gltf-binary"
-    },
-    "models/shop/katil_bunk.glb": {
-      "path": "models/shop/katil_bunk.glb",
-      "url": "/assets/models/shop/katil_bunk.glb",
-      "sizeBytes": 2100216,
-      "sha256": "8a1ccad89e282f4cd4767c2f2c911fd840e94912f3c88356a9ffeb696172f946",
-      "mimeType": "model/gltf-binary"
-    },
-    "models/shop/katil_queen.glb": {
-      "path": "models/shop/katil_queen.glb",
-      "url": "/assets/models/shop/katil_queen.glb",
-      "sizeBytes": 39568,
-      "sha256": "8555b8160f105865e0c0320a17b8ae162d4f8b49f06cf0b49da73210549a97f0",
       "mimeType": "model/gltf-binary"
     },
     "models/shop/katil_single.glb": {
@@ -170,13 +121,6 @@
       "url": "/assets/models/shop/kipas_berdiri.glb",
       "sizeBytes": 224052,
       "sha256": "e000aa27ef4c8ef423d21da7381ff7cbaa8d4b04442873fcc45a6d1f3632b011",
-      "mimeType": "model/gltf-binary"
-    },
-    "models/shop/lampu_meja.glb": {
-      "path": "models/shop/lampu_meja.glb",
-      "url": "/assets/models/shop/lampu_meja.glb",
-      "sizeBytes": 312316,
-      "sha256": "15e5a8e72ee367a5f6c32df22d8f36065e2dada02d6957a6d57119ac66986d42",
       "mimeType": "model/gltf-binary"
     },
     "models/shop/lampu_siling.glb": {
@@ -200,13 +144,6 @@
       "sha256": "69293c691961c3727b5214b9d884aca94142af558bd5a3b61763045565ba335a",
       "mimeType": "model/gltf-binary"
     },
-    "models/shop/meja_sisi.glb": {
-      "path": "models/shop/meja_sisi.glb",
-      "url": "/assets/models/shop/meja_sisi.glb",
-      "sizeBytes": 21264,
-      "sha256": "dc7b5db6291d38dc5e61837bf1b528be7b11ff465277463acc3c36ea5ed7d4c8",
-      "mimeType": "model/gltf-binary"
-    },
     "models/shop/mentol_led.glb": {
       "path": "models/shop/mentol_led.glb",
       "url": "/assets/models/shop/mentol_led.glb",
@@ -219,20 +156,6 @@
       "url": "/assets/models/shop/mikro_ketuhar.glb",
       "sizeBytes": 126096,
       "sha256": "4af11c476ffa4e4e8ac0841ddbe3fe85f732ba1503f06d5b4f8c02281ea3c645",
-      "mimeType": "model/gltf-binary"
-    },
-    "models/shop/pancuran_baru.glb": {
-      "path": "models/shop/pancuran_baru.glb",
-      "url": "/assets/models/shop/pancuran_baru.glb",
-      "sizeBytes": 22852,
-      "sha256": "86532c1d6455da094f35dd2432d0ee259b252d62ede152c26b2cfd13deeac5f5",
-      "mimeType": "model/gltf-binary"
-    },
-    "models/shop/pc_bilik_khas.glb": {
-      "path": "models/shop/pc_bilik_khas.glb",
-      "url": "/assets/models/shop/pc_bilik_khas.glb",
-      "sizeBytes": 29748,
-      "sha256": "69918acf04d6539f53cc69d47f7959f2ba53d17b342ebe57fb26095b6dc4ec97",
       "mimeType": "model/gltf-binary"
     },
     "models/shop/penggera_asap.glb": {
@@ -256,13 +179,6 @@
       "sha256": "19beae683d3a9efb2cdf738aa133fe13d1ff38d507fc86d7935c6eb383bc775f",
       "mimeType": "model/gltf-binary"
     },
-    "models/shop/pokok_hiasan.glb": {
-      "path": "models/shop/pokok_hiasan.glb",
-      "url": "/assets/models/shop/pokok_hiasan.glb",
-      "sizeBytes": 33012,
-      "sha256": "7f128cb1bbe3baf9ba10b51a8fa7b22527b0e761128bd3d9c218e9a3d34c2735",
-      "mimeType": "model/gltf-binary"
-    },
     "models/shop/rak_kayu.glb": {
       "path": "models/shop/rak_kayu.glb",
       "url": "/assets/models/shop/rak_kayu.glb",
@@ -277,53 +193,11 @@
       "sha256": "34886af0e97322f4a69a64992d08283b23cb866e4e26658bb4593498bcc77e2e",
       "mimeType": "model/gltf-binary"
     },
-    "models/shop/selimut_tebal.glb": {
-      "path": "models/shop/selimut_tebal.glb",
-      "url": "/assets/models/shop/selimut_tebal.glb",
-      "sizeBytes": 38240,
-      "sha256": "a058b269a0d9cfe4ac98e1432f2ebbdb388b28602a8394911c9f763de46bb564",
-      "mimeType": "model/gltf-binary"
-    },
-    "models/shop/set_bantal.glb": {
-      "path": "models/shop/set_bantal.glb",
-      "url": "/assets/models/shop/set_bantal.glb",
-      "sizeBytes": 16484,
-      "sha256": "058b568800ff66297cb4475a444587e0ea74d342e23b1a75850d5898766cda37",
-      "mimeType": "model/gltf-binary"
-    },
     "models/shop/set_mop_penyapu.glb": {
       "path": "models/shop/set_mop_penyapu.glb",
       "url": "/assets/models/shop/set_mop_penyapu.glb",
       "sizeBytes": 18868,
       "sha256": "643c96250e3faa3536057f4f6dfacfff016c176ffe08405a0976302ceb1a39e0",
-      "mimeType": "model/gltf-binary"
-    },
-    "models/shop/set_tuala.glb": {
-      "path": "models/shop/set_tuala.glb",
-      "url": "/assets/models/shop/set_tuala.glb",
-      "sizeBytes": 21804,
-      "sha256": "8e3fbc22cdbc812388dc6b4cb63e0ef1ef0516fd8a311d29e407aef007720d76",
-      "mimeType": "model/gltf-binary"
-    },
-    "models/shop/sinki_baru.glb": {
-      "path": "models/shop/sinki_baru.glb",
-      "url": "/assets/models/shop/sinki_baru.glb",
-      "sizeBytes": 23268,
-      "sha256": "667ed79cd7cedf138e324b82a103398622a33fa785a6050bed7424a8ddbfd6f1",
-      "mimeType": "model/gltf-binary"
-    },
-    "models/shop/suis_dinding.glb": {
-      "path": "models/shop/suis_dinding.glb",
-      "url": "/assets/models/shop/suis_dinding.glb",
-      "sizeBytes": 179736,
-      "sha256": "753dae63fce5d25ac83f0786b56c4d3e1f08b432ddce1710d9aefa9ed9729fa2",
-      "mimeType": "model/gltf-binary"
-    },
-    "models/shop/tandas_baru.glb": {
-      "path": "models/shop/tandas_baru.glb",
-      "url": "/assets/models/shop/tandas_baru.glb",
-      "sizeBytes": 299228,
-      "sha256": "386166b5901b1e8cf5a1c13c502081a70523e6fd2af7d71a6abc2984973e76dc",
       "mimeType": "model/gltf-binary"
     },
     "models/shop/tv_led.glb": {
@@ -338,13 +212,6 @@
       "url": "/assets/models/shower.glb",
       "sizeBytes": 204724,
       "sha256": "ab555ff6dc1f9b1ff7a4ac5c4a6b6aeb2f66a39d7b3be23634f7f5d5e83d83e0",
-      "mimeType": "model/gltf-binary"
-    },
-    "models/sink.glb": {
-      "path": "models/sink.glb",
-      "url": "/assets/models/sink.glb",
-      "sizeBytes": 2146832,
-      "sha256": "cac5d6e8485793b6cbdba27ec78c193ae23a49511bfe6fe007a203d9cb8ed1ba",
       "mimeType": "model/gltf-binary"
     },
     "models/sofa.glb": {

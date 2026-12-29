@@ -77,8 +77,8 @@ test('purchasing an item deducts RM and spawns a sized box in Tempat kotak', () 
   assert.ok(state.deliveryBoxes[0].z >= 2.2 && state.deliveryBoxes[0].z <= 7.6);
 
   // Too expensive item fails cleanly
-  const expensive = purchaseShopItem(state, 'pc_bilik_khas');
-  const secondExpensive = purchaseShopItem(state, 'pc_bilik_khas');
+  const expensive = purchaseShopItem(state, 'almari_baju');
+  const secondExpensive = purchaseShopItem(state, 'almari_baju');
   assert.equal(expensive.ok, true);
   assert.equal(secondExpensive.ok, false);
 });

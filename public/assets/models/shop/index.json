@@ -1,6 +1,6 @@
 {
   "generated": "tools/asset-foundry/shop/build_shop.py",
-  "count": 39,
+  "count": 25,
   "items": {
     "katil_single": {
       "id": "katil_single",
@@ -14,33 +14,6 @@
       "grounded": true,
       "uvs": true,
       "invertedFaces": 0
-    },
-    "katil_queen": {
-      "id": "katil_queen",
-      "label": "Katil Queen",
-      "kind": "bed_queen",
-      "category": "katil",
-      "glb": "assets/models/shop/katil_queen.glb",
-      "triangles": 2336,
-      "meshes": 12,
-      "kb": 38.64,
-      "grounded": true,
-      "uvs": true,
-      "invertedFaces": 0
-    },
-    "katil_bunk": {
-      "id": "katil_bunk",
-      "label": "Katil Dua Tingkat",
-      "kind": "bed_bunk",
-      "category": "katil",
-      "glb": "assets/models/shop/katil_bunk.glb",
-      "triangles": 15056,
-      "meshes": 44,
-      "kb": 2050.99,
-      "grounded": true,
-      "uvs": true,
-      "invertedFaces": 0,
-      "userFixed": "2026-12-29 Model3d.zip katilDouble.glb"
     },
     "lukisan_dinding": {
       "id": "lukisan_dinding",
@@ -60,19 +33,6 @@
         "sha256": "69293c691961"
       }
     },
-    "pokok_hiasan": {
-      "id": "pokok_hiasan",
-      "label": "Pokok Pasu Hiasan",
-      "kind": "plant",
-      "category": "hiasan",
-      "glb": "assets/models/shop/pokok_hiasan.glb",
-      "triangles": 1572,
-      "meshes": 7,
-      "kb": 32.24,
-      "grounded": true,
-      "uvs": true,
-      "invertedFaces": 0
-    },
     "karpet_lantai": {
       "id": "karpet_lantai",
       "label": "Karpet Bilik",
@@ -86,44 +46,19 @@
       "uvs": true,
       "invertedFaces": 0
     },
-    "sinki_baru": {
-      "id": "sinki_baru",
-      "label": "Sinki Bilik Air",
-      "kind": "sink",
-      "category": "bilik_air",
-      "glb": "assets/models/shop/sinki_baru.glb",
-      "triangles": 1056,
-      "meshes": 7,
-      "kb": 22.72,
-      "grounded": true,
-      "uvs": true,
-      "invertedFaces": 0
-    },
     "tandas_baru": {
       "id": "tandas_baru",
       "label": "Mangkuk Tandas",
       "kind": "toilet",
       "category": "bilik_air",
-      "glb": "assets/models/shop/tandas_baru.glb",
+      "glb": "assets/models/toilet.glb",
       "triangles": 7920,
       "meshes": 15,
       "kb": 292.21,
       "grounded": true,
       "uvs": true,
-      "invertedFaces": 0
-    },
-    "pancuran_baru": {
-      "id": "pancuran_baru",
-      "label": "Pancuran Mandian",
-      "kind": "shower",
-      "category": "bilik_air",
-      "glb": "assets/models/shop/pancuran_baru.glb",
-      "triangles": 912,
-      "meshes": 7,
-      "kb": 22.32,
-      "grounded": true,
-      "uvs": true,
-      "invertedFaces": 0
+      "invertedFaces": 0,
+      "sharedWith": "assets/models/toilet.glb (fail bilik yang sama, tiada pendua)"
     },
     "cermin_bilik_air": {
       "id": "cermin_bilik_air",
@@ -166,19 +101,6 @@
       "invertedFaces": 0,
       "sharedWith": "assets/models/chair.glb (model bilik yang sama, tiada pendua)"
     },
-    "meja_sisi": {
-      "id": "meja_sisi",
-      "label": "Meja Sisi Katil",
-      "kind": "bedside_table",
-      "category": "perabot",
-      "glb": "assets/models/shop/meja_sisi.glb",
-      "triangles": 1416,
-      "meshes": 8,
-      "kb": 20.77,
-      "grounded": true,
-      "uvs": true,
-      "invertedFaces": 0
-    },
     "almari_baju": {
       "id": "almari_baju",
       "label": "Almari Pakaian",
@@ -215,58 +137,6 @@
         "sha256": "1cc503e395ec"
       }
     },
-    "cadar_baru": {
-      "id": "cadar_baru",
-      "label": "Cadar Kapas",
-      "kind": "bedsheet",
-      "category": "tekstil",
-      "glb": "assets/models/shop/cadar_baru.glb",
-      "triangles": 1152,
-      "meshes": 4,
-      "kb": 19.04,
-      "grounded": true,
-      "uvs": true,
-      "invertedFaces": 0
-    },
-    "set_bantal": {
-      "id": "set_bantal",
-      "label": "Set Bantal Empuk",
-      "kind": "pillow_set",
-      "category": "tekstil",
-      "glb": "assets/models/shop/set_bantal.glb",
-      "triangles": 800,
-      "meshes": 3,
-      "kb": 16.1,
-      "grounded": true,
-      "uvs": true,
-      "invertedFaces": 0
-    },
-    "selimut_tebal": {
-      "id": "selimut_tebal",
-      "label": "Selimut Hotel",
-      "kind": "blanket",
-      "category": "tekstil",
-      "glb": "assets/models/shop/selimut_tebal.glb",
-      "triangles": 1608,
-      "meshes": 2,
-      "kb": 37.34,
-      "grounded": true,
-      "uvs": true,
-      "invertedFaces": 0
-    },
-    "set_tuala": {
-      "id": "set_tuala",
-      "label": "Set Tuala Mandi",
-      "kind": "towel_set",
-      "category": "tekstil",
-      "glb": "assets/models/shop/set_tuala.glb",
-      "triangles": 928,
-      "meshes": 4,
-      "kb": 21.29,
-      "grounded": true,
-      "uvs": true,
-      "invertedFaces": 0
-    },
     "mentol_led": {
       "id": "mentol_led",
       "label": "Mentol Lampu LED",
@@ -289,19 +159,6 @@
       "triangles": 1188,
       "meshes": 9,
       "kb": 286.96,
-      "grounded": true,
-      "uvs": true,
-      "invertedFaces": 0
-    },
-    "lampu_meja": {
-      "id": "lampu_meja",
-      "label": "Lampu Meja",
-      "kind": "table_lamp",
-      "category": "pencahayaan",
-      "glb": "assets/models/shop/lampu_meja.glb",
-      "triangles": 5116,
-      "meshes": 17,
-      "kb": 305.0,
       "grounded": true,
       "uvs": true,
       "invertedFaces": 0
@@ -345,25 +202,12 @@
       "uvs": true,
       "invertedFaces": 0
     },
-    "cermin_ganti": {
-      "id": "cermin_ganti",
-      "label": "Cermin Ganti (Anti Pecah)",
-      "kind": "mirror_replace",
-      "category": "pembaikan",
-      "glb": "assets/models/shop/cermin_ganti.glb",
-      "triangles": 1152,
-      "meshes": 6,
-      "kb": 17.17,
-      "grounded": true,
-      "uvs": true,
-      "invertedFaces": 0
-    },
     "aircond_unit": {
       "id": "aircond_unit",
       "label": "Aircond Inverter 1.0HP",
       "kind": "aircond",
       "category": "pendingin",
-      "glb": "assets/models/shop/aircond_unit.glb",
+      "glb": "assets/models/aircond.glb",
       "triangles": 3776,
       "meshes": 26,
       "kb": 138.83,
@@ -374,20 +218,8 @@
         "pipeline": "tools/asset-foundry/models",
         "referenceSheet": "docs/ref/aircond_unit_sixview.png",
         "sha256": "a73e8123b4b1"
-      }
-    },
-    "suis_dinding": {
-      "id": "suis_dinding",
-      "label": "Suis & Soket Baharu",
-      "kind": "wall_switch",
-      "category": "elektrik",
-      "glb": "assets/models/shop/suis_dinding.glb",
-      "triangles": 1800,
-      "meshes": 13,
-      "kb": 175.52,
-      "grounded": true,
-      "uvs": true,
-      "invertedFaces": 0
+      },
+      "sharedWith": "assets/models/aircond.glb (fail bilik yang sama, tiada pendua)"
     },
     "kipas_berdiri": {
       "id": "kipas_berdiri",
@@ -478,19 +310,6 @@
         "referenceSheet": "docs/ref/tv_led_sixview.png",
         "sha256": "ede65b458fbc"
       }
-    },
-    "pc_bilik_khas": {
-      "id": "pc_bilik_khas",
-      "label": "Set PC Meja",
-      "kind": "pc_setup",
-      "category": "teknologi",
-      "glb": "assets/models/shop/pc_bilik_khas.glb",
-      "triangles": 1632,
-      "meshes": 8,
-      "kb": 29.05,
-      "grounded": true,
-      "uvs": true,
-      "invertedFaces": 0
     },
     "laptop_kerja": {
       "id": "laptop_kerja",

@@ -11,7 +11,6 @@ export const SHOP_CATEGORIES: ShopCategoryMeta[] = [
   { id: 'hiasan', label: 'Hiasan' },
   { id: 'bilik_air', label: 'Bilik air' },
   { id: 'perabot', label: 'Perabot' },
-  { id: 'tekstil', label: 'Tekstil' },
   { id: 'pencahayaan', label: 'Pencahayaan' },
   { id: 'pembaikan', label: 'Pembaikan' },
   { id: 'pendingin', label: 'Pendingin' },
@@ -37,30 +36,6 @@ export const SHOP_ITEMS: ShopItemDef[] = [
     bedSizeLabel: 'Bujang',
     description: 'Muat 1 tetamu. Sesuai untuk bilik asas.',
   },
-  {
-    id: 'katil_queen',
-    name: 'Katil Queen',
-    category: 'katil',
-    kind: 'bed_queen',
-    price: 320,
-    qualityPoints: 34,
-    boxSize: 'large',
-    bedCapacity: 2,
-    bedSizeLabel: 'Queen',
-    description: 'Muat 2 tetamu. Nilai sewa lebih tinggi.',
-  },
-  {
-    id: 'katil_bunk',
-    name: 'Katil Dua Tingkat',
-    category: 'katil',
-    kind: 'bed_bunk',
-    price: 290,
-    qualityPoints: 28,
-    boxSize: 'large',
-    bedCapacity: 2,
-    bedSizeLabel: 'Dua Tingkat',
-    description: 'Muat 2 tetamu, jimat ruang bilik.',
-  },
 
   // Hiasan
   {
@@ -72,16 +47,6 @@ export const SHOP_ITEMS: ShopItemDef[] = [
     qualityPoints: 10,
     boxSize: 'small',
     description: 'Menambah seri suasana bilik.',
-  },
-  {
-    id: 'pokok_hiasan',
-    name: 'Pokok Pasu Hiasan',
-    category: 'hiasan',
-    kind: 'plant',
-    price: 45,
-    qualityPoints: 8,
-    boxSize: 'medium',
-    description: 'Suasana segar dan menenangkan.',
   },
   {
     id: 'karpet_lantai',
@@ -96,16 +61,6 @@ export const SHOP_ITEMS: ShopItemDef[] = [
 
   // Bilik air
   {
-    id: 'sinki_baru',
-    name: 'Sinki Bilik Air',
-    category: 'bilik_air',
-    kind: 'sink',
-    price: 110,
-    qualityPoints: 12,
-    boxSize: 'medium',
-    description: 'Kemudahan asas bilik air.',
-  },
-  {
     id: 'tandas_baru',
     name: 'Mangkuk Tandas',
     category: 'bilik_air',
@@ -114,16 +69,6 @@ export const SHOP_ITEMS: ShopItemDef[] = [
     qualityPoints: 14,
     boxSize: 'medium',
     description: 'Wajib ada untuk bilik kosong.',
-  },
-  {
-    id: 'pancuran_baru',
-    name: 'Pancuran Mandian',
-    category: 'bilik_air',
-    kind: 'shower',
-    price: 125,
-    qualityPoints: 13,
-    boxSize: 'medium',
-    description: 'Set pancuran air dan kaca.',
   },
   {
     id: 'cermin_bilik_air',
@@ -158,16 +103,6 @@ export const SHOP_ITEMS: ShopItemDef[] = [
     description: 'Pasangan terbaik dengan meja.',
   },
   {
-    id: 'meja_sisi',
-    name: 'Meja Sisi Katil',
-    category: 'perabot',
-    kind: 'bedside_table',
-    price: 50,
-    qualityPoints: 7,
-    boxSize: 'small',
-    description: 'Letak di sebelah katil untuk lampu meja.',
-  },
-  {
     id: 'almari_baju',
     name: 'Almari Pakaian',
     category: 'perabot',
@@ -189,46 +124,6 @@ export const SHOP_ITEMS: ShopItemDef[] = [
   },
 
   // Tekstil
-  {
-    id: 'cadar_baru',
-    name: 'Cadar Kapas',
-    category: 'tekstil',
-    kind: 'bedsheet',
-    price: 35,
-    qualityPoints: 6,
-    boxSize: 'small',
-    description: 'Tukar cadar lama kepada lebih kemas.',
-  },
-  {
-    id: 'set_bantal',
-    name: 'Set Bantal Empuk',
-    category: 'tekstil',
-    kind: 'pillow_set',
-    price: 30,
-    qualityPoints: 6,
-    boxSize: 'small',
-    description: 'Keselesaan tidur tambahan.',
-  },
-  {
-    id: 'selimut_tebal',
-    name: 'Selimut Hotel',
-    category: 'tekstil',
-    kind: 'blanket',
-    price: 40,
-    qualityPoints: 7,
-    boxSize: 'small',
-    description: 'Selimut putih bersih.',
-  },
-  {
-    id: 'set_tuala',
-    name: 'Set Tuala Mandi',
-    category: 'tekstil',
-    kind: 'towel_set',
-    price: 25,
-    qualityPoints: 5,
-    boxSize: 'small',
-    description: 'Tuala bersih untuk bilik air.',
-  },
 
   // Pencahayaan
   {
@@ -252,16 +147,6 @@ export const SHOP_ITEMS: ShopItemDef[] = [
     boxSize: 'small',
     isConsumable: true,
     description: 'Ganti lampu siling rosak terus berfungsi.',
-  },
-  {
-    id: 'lampu_meja',
-    name: 'Lampu Meja',
-    category: 'pencahayaan',
-    kind: 'table_lamp',
-    price: 40,
-    qualityPoints: 9,
-    boxSize: 'small',
-    description: 'Pencahayaan lembut tepi katil/meja.',
   },
 
   // Pembaikan
@@ -301,17 +186,6 @@ export const SHOP_ITEMS: ShopItemDef[] = [
     isConsumable: true,
     description: 'Warna segar untuk bilik rehat.',
   },
-  {
-    id: 'cermin_ganti',
-    name: 'Cermin Ganti (Anti Pecah)',
-    category: 'pembaikan',
-    kind: 'mirror_replace',
-    price: 70,
-    qualityPoints: 10,
-    boxSize: 'small',
-    isConsumable: true,
-    description: 'Ganti cermin yang pecah dengan duit.',
-  },
 
   // Pendingin
   {
@@ -327,17 +201,6 @@ export const SHOP_ITEMS: ShopItemDef[] = [
   },
 
   // Elektrik [cadangan]
-  {
-    id: 'suis_dinding',
-    name: 'Suis & Soket Baharu',
-    category: 'elektrik',
-    kind: 'wall_switch',
-    price: 30,
-    qualityPoints: 5,
-    boxSize: 'small',
-    suggested: true,
-    description: 'Kemasan elektrik dinding yang selamat.',
-  },
   {
     id: 'kipas_berdiri',
     name: 'Kipas Berdiri',
@@ -396,17 +259,6 @@ export const SHOP_ITEMS: ShopItemDef[] = [
     boxSize: 'medium',
     suggested: true,
     description: 'Hiburan utama untuk tetamu.',
-  },
-  {
-    id: 'pc_bilik_khas',
-    name: 'Set PC Meja',
-    category: 'teknologi',
-    kind: 'pc_setup',
-    price: 380,
-    qualityPoints: 30,
-    boxSize: 'medium',
-    suggested: true,
-    description: 'Sesuai untuk bina bilik khas jana duit.',
   },
   {
     id: 'laptop_kerja',

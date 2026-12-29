@@ -52,10 +52,11 @@ ALIASED = {
     "meja_tulis": "public/assets/models/desk.glb",
 }
 
-# shop ids that are also used outside the shop catalogue: the same rebuilt indoor unit is the
-# room wall air conditioner (`public/assets/models/aircond.glb`), so both files stay identical.
-ALSO_COPY = {
-    "aircond_unit": ["public/assets/models/aircond.glb"],
+# Shop ids whose shipped file lives in the ROOM folder instead of `models/shop/`. The catalogue
+# entry points at the room file, so only one copy of the model exists (the owner asked for the
+# duplicates to be deleted, not multiplied).
+ROOM_TARGET = {
+    "aircond_unit": "public/assets/models/aircond.glb",
 }
 
 
@@ -90,8 +91,11 @@ def main() -> int:
         data = src.read_bytes()
         sha = hashlib.sha256(data).hexdigest()[:12]
         entry = index["items"].setdefault(item_id, {"id": item_id})
+        room_target = ROOM_TARGET.get(item_id)
+        glb_rel = ("assets/" + room_target.split("public/assets/", 1)[1]) if room_target \
+            else f"assets/models/shop/{item_id}.glb"
         entry.update({
-            "glb": f"assets/models/shop/{item_id}.glb",
+            "glb": glb_rel,
             "triangles": qa["totalTriangles"],
             "meshes": qa["meshCount"],
             "kb": round(len(data) / 1024.0, 2),
@@ -112,9 +116,9 @@ def main() -> int:
         print(f"{item_id:18} tris={qa['totalTriangles']:6} meshes={qa['meshCount']:3} "
               f"kb={len(data) / 1024.0:7.2f} sha={sha}")
         if not args.check:
-            shutil.copy2(src, GLB_DIR / f"{item_id}.glb")
-            for extra in ALSO_COPY.get(item_id, []):
-                shutil.copy2(src, ROOT / extra)
+            dst = (ROOT / room_target) if room_target else (GLB_DIR / f"{item_id}.glb")
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(src, dst)
 
     if problems:
         print("problems:")

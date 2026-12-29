@@ -357,14 +357,11 @@ export class HotelEngine {
       desk: '/assets/models/desk.glb',
       chair: '/assets/models/chair.glb',
       painting: '/assets/models/painting.glb',
-      sink: '/assets/models/sink.glb',
-      mirror: '/assets/models/mirror.glb',
       toilet: '/assets/models/toilet.glb',
       shower: '/assets/models/shower.glb',
       sofa: '/assets/models/sofa.glb',
       aircond: '/assets/models/aircond.glb',
       counter_pc: '/assets/models/counter_pc.glb',
-      human_character: '/assets/models/human_character.glb',
     };
     const glbEntries = Object.entries(glbMap);
     this.qaGlbTotal = glbEntries.length;

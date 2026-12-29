@@ -140,22 +140,6 @@ SPECS: Dict[str, dict] = {}
 
 SPECS["katil_single"] = {"label": "Katil Bujang", "category": "katil", "kind": "bed_single",
                          "components": bed(1.08, 2.02, 1)}
-SPECS["katil_queen"] = {"label": "Katil Queen", "category": "katil", "kind": "bed_queen",
-                        "components": bed(1.62, 2.04, 2)}
-SPECS["katil_bunk"] = {"label": "Katil Dua Tingkat", "category": "katil", "kind": "bed_bunk",
-                       "components": [
-                           CYL("post_1", "metal_steel", 0.035, 0.035, 1.7, (-0.5, 0, -0.95), seg=12, level="B"),
-                           B("post_2", "metal_steel", (0.07, 1.7, 0.07), (0.5, 0.85, -0.95), level="B"),
-                           B("post_3", "metal_steel", (0.07, 1.7, 0.07), (-0.5, 0.85, 0.95), level="B"),
-                           B("post_4", "metal_steel", (0.07, 1.7, 0.07), (0.5, 0.85, 0.95), level="B"),
-                           B("deck_lower", "wood_dark", (1.06, 0.08, 1.96), (0, 0.34, 0), bevel=0.012),
-                           B("deck_upper", "wood_dark", (1.06, 0.08, 1.96), (0, 1.24, 0), bevel=0.012),
-                           CUSH("mattress_lower", "fabric_linen", (1.0, 0.16, 1.9), (0, 0.47, 0), roundness=0.28),
-                           CUSH("mattress_upper", "fabric_linen", (1.0, 0.16, 1.9), (0, 1.37, 0), roundness=0.28),
-                           B("ladder", "wood_oak", (0.34, 0.06, 0.06), (0.72, 0.9, 0.0), level="B", rot=(90, 0, 0)),
-                           CYL("guard_rail", "metal_steel", 0.018, 0.018, 0.94, (0.0, 1.36, -0.98), seg=10, level="C", rot=(0, 0, 90)),
-                       ]}
-
 # ----------------------------------------------------------------------------- decor
 SPECS["lukisan_dinding"] = {"label": "Gambar Hiasan Dinding", "category": "hiasan", "kind": "painting",
                             "components": [
@@ -166,18 +150,6 @@ SPECS["lukisan_dinding"] = {"label": "Gambar Hiasan Dinding", "category": "hiasa
                                 CYL("screw_l", "metal_steel", 0.008, 0.008, 0.012, (-0.4, 0.3, 0.02), seg=8, level="C", rot=(90, 0, 0)),
                                 CYL("screw_r", "metal_steel", 0.008, 0.008, 0.012, (0.4, 0.3, 0.02), seg=8, level="C", rot=(90, 0, 0)),
                             ]}
-SPECS["pokok_hiasan"] = {"label": "Pokok Pasu Hiasan", "category": "hiasan", "kind": "plant",
-                         "components": [
-                             {"name": "pot", "op": "lathe", "material": "ceramic_white", "segments": 24,
-                              "profile": [[0.0, 0.0], [0.16, 0.0], [0.19, 0.1], [0.22, 0.34], [0.2, 0.34], [0.0, 0.32]],
-                              "position": [0, 0, 0], "level": "A"},
-                             CYL("soil", "wood_dark", 0.19, 0.19, 0.03, (0, 0.3, 0), seg=20, level="C"),
-                             CYL("trunk", "wood_dark", 0.026, 0.034, 0.42, (0, 0.32, 0), seg=10, level="B"),
-                             CUSH("leaf_1", "foliage", (0.34, 0.05, 0.16), (0.12, 0.72, 0.02), roundness=0.45, level="B", rot=(0, 20, 12)),
-                             CUSH("leaf_2", "foliage", (0.34, 0.05, 0.16), (-0.13, 0.78, 0.0), roundness=0.45, level="B", rot=(0, -25, -10)),
-                             CUSH("leaf_3", "foliage", (0.3, 0.05, 0.15), (0.02, 0.95, 0.05), roundness=0.45, level="B", rot=(8, 40, 0)),
-                             CUSH("leaf_4", "foliage", (0.28, 0.05, 0.14), (-0.02, 0.62, -0.1), roundness=0.45, level="C", rot=(-14, -60, 0)),
-                         ]}
 SPECS["karpet_lantai"] = {"label": "Karpet Bilik", "category": "hiasan", "kind": "rug",
                           "components": [
                               CUSH("carpet", "fabric_sage", (1.6, 0.02, 2.2), (0, 0.01, 0), roundness=0.06),
@@ -186,16 +158,6 @@ SPECS["karpet_lantai"] = {"label": "Karpet Bilik", "category": "hiasan", "kind":
                           ]}
 
 # ----------------------------------------------------------------------------- bathroom
-SPECS["sinki_baru"] = {"label": "Sinki Bilik Air", "category": "bilik_air", "kind": "sink",
-                       "components": [
-                           B("basin", "ceramic_white", (0.56, 0.16, 0.42), (0, 0.82, 0), bevel=0.05),
-                           B("basin_inner", "ceramic_white", (0.44, 0.1, 0.3), (0, 0.9, 0), bevel=0.04, level="B"),
-                           CYL("pedestal", "ceramic_white", 0.09, 0.12, 0.8, (0, 0, 0), seg=18, level="A"),
-                           CYL("tap_body", "metal_steel", 0.022, 0.026, 0.14, (0, 0.9, -0.14), seg=14, level="B"),
-                           B("spout", "metal_steel", (0.03, 0.03, 0.14), (0, 1.04, -0.08), bevel=0.008, level="B"),
-                           CYL("drain", "metal_steel", 0.032, 0.032, 0.012, (0, 0.9, 0.05), seg=16, level="C"),
-                           B("lever", "metal_steel", (0.1, 0.02, 0.02), (0.05, 1.06, -0.14), bevel=0.006, level="C"),
-                       ]}
 SPECS["tandas_baru"] = {"label": "Mangkuk Tandas", "category": "bilik_air", "kind": "toilet",
                         "components": [
                             {"name": "bowl", "op": "lathe", "material": "ceramic_white", "segments": 24,
@@ -207,16 +169,6 @@ SPECS["tandas_baru"] = {"label": "Mangkuk Tandas", "category": "bilik_air", "kin
                             B("seat_hinge_l", "metal_steel", (0.04, 0.02, 0.06), (-0.16, 0.44, -0.16), level="C"),
                             B("seat_hinge_r", "metal_steel", (0.04, 0.02, 0.06), (0.16, 0.44, -0.16), level="C"),
                         ]}
-SPECS["pancuran_baru"] = {"label": "Pancuran Mandian", "category": "bilik_air", "kind": "shower",
-                          "components": [
-                              CYL("shower_head", "metal_steel", 0.11, 0.1, 0.035, (0, 1.98, 0.12), seg=24),
-                              CYL("head_face", "plastic_grey", 0.095, 0.095, 0.008, (0, 1.965, 0.12), seg=24, level="C"),
-                              B("arm", "metal_steel", (0.03, 0.03, 0.24), (0, 2.02, 0.0), bevel=0.008, level="B"),
-                              CYL("riser", "metal_steel", 0.016, 0.016, 0.9, (0, 1.1, -0.1), seg=12, level="B"),
-                              B("mixer_body", "metal_steel", (0.16, 0.09, 0.07), (0, 1.0, -0.08), bevel=0.02, level="B"),
-                              CYL("knob_l", "metal_brass", 0.028, 0.028, 0.03, (-0.09, 1.02, -0.05), seg=14, level="C", rot=(0, 0, 90)),
-                              CYL("knob_r", "metal_brass", 0.028, 0.028, 0.03, (0.09, 1.02, -0.05), seg=14, level="C", rot=(0, 0, 90)),
-                          ]}
 SPECS["cermin_bilik_air"] = {"label": "Cermin Dinding", "category": "bilik_air", "kind": "mirror",
                              "components": [
                                  B("frame", "metal_steel", (0.62, 0.82, 0.03), (0, 1.5, 0), bevel=0.01),
@@ -246,15 +198,6 @@ SPECS["kerusi_kayu"] = {"label": "Kerusi", "category": "perabot", "kind": "chair
                               for i, p in enumerate([(-0.2, 0.62, -0.2), (0.2, 0.62, -0.2)])],
                             B("top_rail", "wood_walnut", (0.44, 0.05, 0.05), (0, 0.98, -0.19), bevel=0.01, level="C"),
                         ]}
-SPECS["meja_sisi"] = {"label": "Meja Sisi Katil", "category": "perabot", "kind": "bedside_table",
-                      "components": [
-                          B("body", "wood_oak", (0.46, 0.5, 0.42), (0, 0.3, 0), bevel=0.014),
-                          B("top", "wood_walnut", (0.5, 0.035, 0.46), (0, 0.57, 0), bevel=0.008, level="B"),
-                          B("drawer", "wood_oak", (0.4, 0.16, 0.03), (0, 0.44, 0.21), bevel=0.008, level="B"),
-                          CYL("knob", "metal_brass", 0.018, 0.018, 0.022, (0, 0.44, 0.24), seg=12, level="C", rot=(90, 0, 0)),
-                          *[B(f"foot_{i+1}", "wood_dark", (0.05, 0.06, 0.05), p, level="C")
-                            for i, p in enumerate([(-0.19, 0.03, -0.17), (0.19, 0.03, -0.17), (-0.19, 0.03, 0.17), (0.19, 0.03, 0.17)])],
-                      ]}
 SPECS["almari_baju"] = {"label": "Almari Pakaian", "category": "perabot", "kind": "wardrobe",
                         "components": [
                             B("carcass", "wood_oak", (1.2, 2.0, 0.56), (0, 1.0, 0), bevel=0.018),
@@ -276,32 +219,6 @@ SPECS["rak_kayu"] = {"label": "Rak Barang", "category": "perabot", "kind": "shel
                      ]}
 
 # ----------------------------------------------------------------------------- textiles
-SPECS["cadar_baru"] = {"label": "Cadar Kapas", "category": "tekstil", "kind": "bedsheet",
-                       "components": [
-                           CUSH("sheet_layer_1", "fabric_linen", (0.5, 0.06, 0.36), (0, 0.03, 0), roundness=0.2),
-                           CUSH("sheet_layer_2", "fabric_cream", (0.5, 0.06, 0.36), (0, 0.09, 0), roundness=0.2, level="B"),
-                           CUSH("sheet_layer_3", "fabric_linen", (0.5, 0.06, 0.36), (0, 0.15, 0), roundness=0.2, level="B"),
-                           B("fold_band", "fabric_teal", (0.52, 0.05, 0.06), (0, 0.12, 0.16), bevel=0.01, level="C"),
-                       ]}
-SPECS["set_bantal"] = {"label": "Set Bantal Empuk", "category": "tekstil", "kind": "pillow_set",
-                       "components": [
-                           CUSH("pillow_1", "fabric_linen", (0.6, 0.18, 0.38), (0, 0.09, 0), roundness=0.42),
-                           CUSH("pillow_2", "fabric_linen", (0.6, 0.18, 0.38), (0, 0.27, 0.02), roundness=0.42, level="B"),
-                           B("tag", "fabric_cream", (0.07, 0.02, 0.04), (0.26, 0.36, 0.12), bevel=0.004, level="C"),
-                       ]}
-SPECS["selimut_tebal"] = {"label": "Selimut Hotel", "category": "tekstil", "kind": "blanket",
-                          "components": [
-                              DUVET("duvet", "fabric_teal", 1.5, 1.9, (0, 0.1, 0)),
-                              CUSH("fold_cuff", "fabric_linen", (1.5, 0.1, 0.3), (0, 0.16, -0.8), roundness=0.3, level="B"),
-                          ]}
-SPECS["set_tuala"] = {"label": "Set Tuala Mandi", "category": "tekstil", "kind": "towel_set",
-                      "components": [
-                          CUSH("towel_bath", "fabric_linen", (0.5, 0.07, 0.34), (0, 0.035, 0), roundness=0.18),
-                          CUSH("towel_hand", "fabric_cream", (0.36, 0.06, 0.26), (0, 0.1, 0), roundness=0.18, level="B"),
-                          CYL("towel_roll", "fabric_linen", 0.07, 0.07, 0.3, (0.3, 0.07, 0), seg=16, level="B", rot=(0, 0, 90)),
-                          B("band", "fabric_teal", (0.52, 0.02, 0.06), (0, 0.075, 0.12), bevel=0.004, level="C"),
-                      ]}
-
 # ----------------------------------------------------------------------------- lighting
 SPECS["mentol_led"] = {"label": "Mentol Lampu LED", "category": "pencahayaan", "kind": "lightbulb",
                        "components": [
@@ -329,17 +246,6 @@ SPECS["lampu_siling"] = {"label": "Lampu Siling Baharu", "category": "pencahayaa
                              *[CYL(f"screw_well_{i+1}", "metal_steel", 0.008, 0.008, 0.006, p, seg=10, level="C")
                                for i, p in enumerate([(-0.19, 0.112, 0), (0.19, 0.112, 0), (0, 0.112, 0.19)])],
                          ]}
-SPECS["lampu_meja"] = {"label": "Lampu Meja", "category": "pencahayaan", "kind": "table_lamp",
-                       "components": [
-                           CYL("base", "metal_brass", 0.11, 0.13, 0.03, (0, 0, 0), seg=22),
-                           CYL("stem", "metal_brass", 0.013, 0.016, 0.34, (0, 0.03, 0), seg=12, level="B"),
-                           {"name": "shade", "op": "lathe", "material": "fabric_cream", "segments": 24,
-                            "profile": [[0.0, 0.0], [0.16, 0.0], [0.1, 0.2], [0.0, 0.2]],
-                            "position": [0, 0.34, 0], "level": "A"},
-                           CYL("bulb", "fabric_cream", 0.035, 0.035, 0.05, (0, 0.42, 0), seg=14, level="C"),
-                           CYL("switch", "plastic_black", 0.012, 0.012, 0.02, (0, 0.02, 0.12), seg=10, level="C", rot=(90, 0, 0)),
-                       ]}
-
 # ----------------------------------------------------------------------------- paint tins
 def paint_tin(colour) -> List[dict]:
     return [
@@ -359,15 +265,6 @@ for item_id, label, colour in (("cat_putih_sage", "Cat Dinding Hijau Lembut", [1
                       "components": paint_tin(colour),
                       "extra_materials": {"paint_tin": {"preset": "paint", "baseColor": colour + [255]},
                                           "paint_label": {"preset": "fabric", "baseColor": [250, 250, 248, 255]}}}
-
-SPECS["cermin_ganti"] = {"label": "Cermin Ganti (Anti Pecah)", "category": "pembaikan", "kind": "mirror_replace",
-                         "components": [
-                             B("frame", "wood_dark", (0.66, 0.86, 0.032), (0, 1.4, 0), bevel=0.012),
-                             B("glass", "glass", (0.6, 0.8, 0.008), (0, 1.4, 0.024), level="A"),
-                             B("shatter_film", "plastic_grey", (0.62, 0.82, 0.004), (0, 1.4, -0.02), level="C"),
-                             *[B(f"clip_{i+1}", "metal_steel", (0.05, 0.02, 0.03), p, level="C")
-                               for i, p in enumerate([(-0.3, 1.0, 0.02), (0.3, 1.0, 0.02), (0, 1.79, 0.02)])],
-                         ]}
 
 # ----------------------------------------------------------------------------- appliances
 SPECS["aircond_unit"] = {"label": "Aircond Inverter 1.0HP", "category": "pendingin", "kind": "aircond",
@@ -390,28 +287,6 @@ SPECS["aircond_unit"] = {"label": "Aircond Inverter 1.0HP", "category": "pending
                              CYL("drain_pipe", "plastic_grey", 0.012, 0.012, 0.3, (-0.35, 1.8, 0.02), seg=12, level="C"),
                              CYL("screw_l", "metal_steel", 0.007, 0.007, 0.012, (-0.38, 2.04, 0.122), seg=8, level="C", rot=(90, 0, 0)),
                              CYL("screw_r", "metal_steel", 0.007, 0.007, 0.012, (0.38, 2.04, 0.122), seg=8, level="C", rot=(90, 0, 0)),
-                         ]}
-SPECS["suis_dinding"] = {"label": "Suis & Soket Baharu", "category": "elektrik", "kind": "wall_switch",
-                         "extra_materials": {
-                             "abs_white": {"preset": "fabric", "baseColor": [246, 246, 243, 255], "roughness": 0.4,
-                                           "albedo": "../../textures/pilot/abs_plastic_white.png", "max_dim": 512, "jpeg_quality": 82},
-                             "alu_badge": {"preset": "metal", "baseColor": [188, 192, 197, 255], "roughness": 0.32, "metallic": 0.85,
-                                           "albedo": "../../textures/pilot/brushed_alu.png", "max_dim": 256, "jpeg_quality": 80},
-                         },
-                         "components": [
-                             B("wall_box", "plastic_grey", (0.13, 0.13, 0.035), (0, 0.4, -0.02), bevel=0.004, level="C"),
-                             B("plate", "abs_white", (0.15, 0.15, 0.012), (0, 0.4, 0), bevel=0.005),
-                             B("switch_1_well", "abs_white", (0.05, 0.066, 0.004), (-0.035, 0.42, 0.008), level="C"),
-                             B("switch_1_rocker", "abs_white", (0.042, 0.056, 0.012), (-0.035, 0.421, 0.012), bevel=0.004, level="B", rot=(-8, 0, 0)),
-                             B("switch_2_well", "abs_white", (0.05, 0.066, 0.004), (0.035, 0.42, 0.008), level="C"),
-                             B("switch_2_rocker", "abs_white", (0.042, 0.056, 0.012), (0.035, 0.421, 0.012), bevel=0.004, level="B", rot=(-8, 0, 0)),
-                             B("socket_module", "abs_white", (0.09, 0.07, 0.01), (0, 0.35, 0.008), bevel=0.004, level="B"),
-                             *[CYL(f"socket_shutter_{i+1}", "plastic_grey", 0.008, 0.008, 0.004, p, seg=10, level="C")
-                               for i, p in enumerate([(-0.018, 0.35, 0.016), (0.018, 0.35, 0.016)])],
-                             CYL("led", "fabric_cream", 0.004, 0.004, 0.004, (0, 0.465, 0.012), seg=8, level="C"),
-                             B("label_strip", "alu_badge", (0.1, 0.012, 0.003), (0, 0.455, 0.01), level="C"),
-                             *[CYL(f"screw_{i+1}", "metal_steel", 0.005, 0.005, 0.006, p, seg=8, level="C")
-                               for i, p in enumerate([(-0.062, 0.462, 0.01), (0.062, 0.462, 0.01)])],
                          ]}
 SPECS["kipas_berdiri"] = {"label": "Kipas Berdiri", "category": "elektrik", "kind": "fan",
                           "components": [
@@ -466,17 +341,6 @@ SPECS["tv_led"] = {"label": 'TV Pintar 40"', "category": "teknologi", "kind": "t
                        CYL("led", "fabric_cream", 0.004, 0.004, 0.004, (0.42, 0.46, 0.02), seg=8, level="C"),
                        B("brand", "plastic_grey", (0.06, 0.012, 0.004), (0, 0.45, 0.018), level="C"),
                    ]}
-SPECS["pc_bilik_khas"] = {"label": "Set PC Meja", "category": "teknologi", "kind": "pc_setup",
-                          "components": [
-                              B("tower", "plastic_black", (0.2, 0.44, 0.42), (0.42, 0.22, 0), bevel=0.012),
-                              B("tower_glass", "glass", (0.008, 0.34, 0.34), (0.53, 0.24, 0), level="B"),
-                              B("monitor_panel", "screen", (0.56, 0.33, 0.025), (-0.1, 0.52, -0.02), bevel=0.005, level="A"),
-                              B("monitor_stand", "plastic_black", (0.08, 0.14, 0.06), (-0.1, 0.36, -0.02), level="B"),
-                              B("monitor_base", "plastic_black", (0.3, 0.015, 0.18), (-0.1, 0.3, -0.02), level="B"),
-                              B("keyboard", "plastic_black", (0.42, 0.02, 0.14), (-0.1, 0.31, 0.2), bevel=0.006, level="A"),
-                              CUSH("mouse", "plastic_black", (0.07, 0.035, 0.11), (0.16, 0.32, 0.2), roundness=0.45, level="B"),
-                              B("mousepad", "fabric_teal", (0.24, 0.006, 0.2), (0.16, 0.302, 0.2), level="C"),
-                          ]}
 SPECS["laptop_kerja"] = {"label": "Laptop Kerja", "category": "teknologi", "kind": "laptop",
                          "components": [
                              B("base", "metal_steel", (0.34, 0.018, 0.24), (0, 0.009, 0), bevel=0.004),
