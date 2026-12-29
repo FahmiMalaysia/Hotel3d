@@ -40,7 +40,6 @@ export function PerfPanel({ onClose }: PerfPanelProps) {
   const [quality, setQuality] = useState<QualityLevel>(perfMonitor.quality());
   const [hideRooms, setHideRooms] = useState(false);
   const [hideTransparent, setHideTransparent] = useState(false);
-  const [goldenHour, setGoldenHour] = useState(true);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -197,17 +196,6 @@ export function PerfPanel({ onClose }: PerfPanelProps) {
                 }}
               />
               Sorok bilik lain (kecuali bilik semasa)
-            </label>
-            <label className="flex items-center gap-2 text-[11px] text-stone-300 cursor-pointer">
-              <input
-                type="checkbox"
-                checked={goldenHour}
-                onChange={(e) => {
-                  setGoldenHour(e.target.checked);
-                  perfMonitor.setGoldenHour(e.target.checked);
-                }}
-              />
-              Golden hour (palet hangat + cahaya palsu)
             </label>
             <label className="flex items-center gap-2 text-[11px] text-stone-300 cursor-pointer">
               <input

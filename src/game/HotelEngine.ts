@@ -64,17 +64,6 @@ import {
   type TextureBundle,
 } from './textures';
 import {
-  applyGoldenGrade,
-  buildLightPools,
-  buildSunWash,
-  createVignette,
-  DAYLIGHT_PALETTE,
-  GOLDEN_PALETTE,
-  goldenUniforms,
-  gradeScene,
-  type GoldenPalette,
-} from './goldenHour';
-import {
   applyWorldSpaceUV,
   PbrSurfaceLibrary,
   SURFACE_LOAD_ORDER,
@@ -268,14 +257,6 @@ export class HotelEngine {
 
   // Lights & materials (RoomEnvironment + 1 Hemi + 1 Dir + optional player flashlight)
   private flashlight: THREE.SpotLight;
-  // Golden hour: rujukan lampu sedia ada (tiada lampu baharu ditambah)
-  private hemiLight: THREE.HemisphereLight | null = null;
-  private sunLight: THREE.DirectionalLight | null = null;
-  private goldenOn = true;
-  private goldenGroup: THREE.Group | null = null;
-  private lampPools: THREE.InstancedMesh | null = null;
-  private roomPoolIndex = new Map<RoomId, number>();
-  private vignetteEl: HTMLDivElement | null = null;
   private envRT: THREE.WebGLRenderTarget | null = null;
   /** Tekstur PBR termampat (lantai/dinding/siling) — dimuat berperingkat ikut zon. */
   private pbr = new PbrSurfaceLibrary();
@@ -485,22 +466,10 @@ export class HotelEngine {
     this.scene.add(this.messGroup);
     this.scene.add(this.boxesGroup);
 
-    this.goldenOn = (() => {
-      try {
-        return window.localStorage.getItem('hotel3d_golden_hour') !== '0';
-      } catch {
-        return true;
-      }
-    })();
-    this.buildLighting(this.goldenOn ? GOLDEN_PALETTE : DAYLIGHT_PALETTE);
+    this.buildLighting();
     this.buildArchitecture();
-    this.buildGoldenFakes();
     this.syncWorldFromState();
     this.initPbrSurfaces(maxAniso);
-
-    // Golden hour: palet + grade + sumber cahaya palsu + vignette CSS (kos GPU sifar)
-    this.vignetteEl = createVignette(this.container);
-    this.applyGoldenLook(this.goldenOn);
 
     if (!this.isSoftwareGl) {
       this.renderer.compile(this.scene, this.camera);
@@ -527,7 +496,6 @@ export class HotelEngine {
         return rooms[id]?.name ?? EXTRA_ZONES.find((zone) => String(zone.id) === id)?.label ?? id;
       },
       buildId: BUILD_ID,
-      setGoldenHour: (on: boolean) => this.setGoldenHour(on),
     });
 
     this.tick();
@@ -908,105 +876,15 @@ export class HotelEngine {
     });
   }
 
-  /**
-   * Dua lampu sahaja, bilangan tetap: 1 HemisphereLight + 1 DirectionalLight, castShadow
-   * sentiasa false. Golden hour dicapai dengan menukar WARNA/INTENSITI/Arah lampu ini,
-   * bukan dengan menambah lampu — kos shader kekal sama.
-   */
-  private buildLighting(palette: GoldenPalette): void {
-    const hemi = new THREE.HemisphereLight(palette.hemiSky, palette.hemiGround, palette.hemiIntensity);
+  private buildLighting(): void {
+    // Spec: HemisphereLight(0xfff4e6, 0x5a4a3a, 0.6) + DirectionalLight(0xfff1dd, 1.2), castShadow = false
+    const hemi = new THREE.HemisphereLight(0xfff4e6, 0x5a4a3a, 0.6);
     this.scene.add(hemi);
-    this.hemiLight = hemi;
 
-    const key = new THREE.DirectionalLight(palette.sunColor, palette.sunIntensity);
-    key.position.set(palette.sunPosition[0], palette.sunPosition[1], palette.sunPosition[2]);
+    const key = new THREE.DirectionalLight(0xfff1dd, 1.2);
+    key.position.set(-6, 12, 8);
     key.castShadow = false;
     this.scene.add(key);
-    this.sunLight = key;
-  }
-
-  /** Tukar palet siang <-> golden hour (tiada kompil semula shader, tiada lampu baharu). */
-  private applyGoldenLook(on: boolean): void {
-    const p = on ? GOLDEN_PALETTE : DAYLIGHT_PALETTE;
-    if (this.hemiLight) {
-      this.hemiLight.color.setHex(p.hemiSky);
-      this.hemiLight.groundColor.setHex(p.hemiGround);
-      this.hemiLight.intensity = p.hemiIntensity;
-    }
-    if (this.sunLight) {
-      this.sunLight.color.setHex(p.sunColor);
-      this.sunLight.intensity = p.sunIntensity;
-      this.sunLight.position.set(p.sunPosition[0], p.sunPosition[1], p.sunPosition[2]);
-    }
-    this.renderer.toneMappingExposure = p.exposure;
-    this.scene.environmentIntensity = p.envIntensity;
-    this.scene.background = new THREE.Color(p.background);
-    this.scene.fog = new THREE.Fog(p.fog, p.fogNear, p.fogFar);
-    // Satu tulisan nilai: semua bahan yang di-grade ikut serta-merta.
-    goldenUniforms.uGoldenOn.value = on ? 1 : 0;
-    if (this.goldenGroup) this.goldenGroup.visible = on;
-    if (this.vignetteEl) this.vignetteEl.style.display = on ? 'block' : 'none';
-    this.goldenOn = on;
-    this.renderer.render(this.scene, this.camera);
-  }
-
-  public setGoldenHour(on: boolean): void {
-    this.applyGoldenLook(on);
-    try {
-      window.localStorage.setItem('hotel3d_golden_hour', on ? '1' : '0');
-    } catch {
-      // localStorage boleh disekat — abaikan
-    }
-  }
-
-  public isGoldenHour(): boolean {
-    return this.goldenOn;
-  }
-
-  /**
-   * Sumber cahaya PALSU: kolam cahaya di lantai bawah setiap lekapan (satu InstancedMesh
-   * = satu draw call) dan limpahan matahari di pintu masuk kaca. Tiada PointLight,
-   * tiada bayang — cuma quad aditif.
-   */
-  private buildGoldenFakes(): void {
-    const group = new THREE.Group();
-    group.name = 'golden_fakes';
-    const glow = this.tex.lampGlow;
-
-    const spots: Array<{ x: number; z: number; radius: number; roomId?: RoomId }> = [
-      { x: -5.2, z: 3.0, radius: 2.4 },
-      { x: -2.2, z: 8.8, radius: 2.2 },
-      { x: -6.8, z: -4.8, radius: 2.0 },
-      { x: 2.2, z: -4.8, radius: 2.0 },
-      { x: 2.5, z: 4.9, radius: 1.8 },
-      { x: 4.5, z: 9.8, radius: 2.0 },
-    ];
-    ROOM_IDS.forEach((rid) => {
-      const z = ROOM_ZONES[rid];
-      this.roomPoolIndex.set(rid, spots.length);
-      spots.push({ x: (z.x1 + z.x2) / 2 - 0.35, z: (z.z1 + z.z2) / 2 + 0.35, radius: 1.9, roomId: rid });
-    });
-
-    const pools = buildLightPools(glow, spots, GOLDEN_PALETTE.lampGlow, 0.4);
-    // Warna per-instance: bilik yang lampunya rosak/mati jadi gelap tanpa draw call baharu.
-    const warm = new THREE.Color(0xffffff);
-    spots.forEach((_, index) => pools.setColorAt(index, warm));
-    if (pools.instanceColor) pools.instanceColor.needsUpdate = true;
-    this.lampPools = pools;
-    group.add(pools);
-
-    group.add(
-      buildSunWash(glow, {
-        x: -7.2,
-        z: 12,
-        width: 3.8,
-        depth: 6.5,
-        color: GOLDEN_PALETTE.sunWash,
-      })
-    );
-
-    this.scene.add(group);
-    this.goldenGroup = group;
   }
 
   private buildArchitecture(): void {
@@ -1709,14 +1587,9 @@ export class HotelEngine {
 
     // Semua mesh permukaan sudah wujud: beri UV ruang dunia sekali di sini.
     this.applySurfaceUVs();
-    // Grade "golden hour" disuntik ke shader bahan legap (tiada pass tambahan).
-    gradeScene(this.scene);
   }
 
   private syncWorldFromState(): void {
-    // Bahan prop/GLB baharu (dibina atau diklon selepas buildArchitecture) juga di-grade.
-    // Idempotent: bahan yang sudah di-grade dilangkau melalui userData.
-    gradeScene(this.scene);
     // 0. Replace legacy lobby sofa, counter PC, and room aircond placeholders with GLB models once loaded
     const sofaTpl = this.glbTemplates.get('sofa');
     if (sofaTpl && !this.lobbySofaGroup.userData.glbApplied) {
@@ -1775,17 +1648,6 @@ export class HotelEngine {
       if (lGroup) {
         while (lGroup.children.length > 0) lGroup.remove(lGroup.children[0]);
         lGroup.add(buildCeilingLight(r.hasCeilingBulb, r.lightBroken, this.tex.lampGlow));
-      }
-
-      // Kolam cahaya palsu di lantai: padam kalau lampu bilik mati (tanpa draw call baharu)
-      const poolIndex = this.roomPoolIndex.get(rid);
-      if (poolIndex !== undefined && this.lampPools) {
-        const lit = r.hasCeilingBulb && !r.lightBroken;
-        this.lampPools.setColorAt(
-          poolIndex,
-          lit ? new THREE.Color(0xffffff) : new THREE.Color(0x14100a)
-        );
-        if (this.lampPools.instanceColor) this.lampPools.instanceColor.needsUpdate = true;
       }
 
       const floorSlot = this.roomFloorSlots.get(rid);
@@ -3621,8 +3483,6 @@ export class HotelEngine {
     window.clearTimeout(this.frameId);
     this.unbindEvents();
     this.resizeObserver.disconnect();
-    this.vignetteEl?.remove();
-    this.vignetteEl = null;
     this.tex.dispose();
     this.pbr.dispose();
     perfMonitor.detach();

@@ -114,8 +114,6 @@ interface AttachContext {
   roomAt: (x: number, z: number) => string;
   roomLabel: (id: string) => string;
   buildId: string;
-  /** Golden hour on/off — ujian A/B tanpa mengubah kod. */
-  setGoldenHour?: (on: boolean) => void;
 }
 
 const MAX_SAMPLES = 240;
@@ -256,12 +254,6 @@ class PerfMonitor {
 
   setQuality(level: QualityLevel): void {
     this.qualitySet?.(level);
-    this.scan();
-  }
-
-  /** Ujian A/B: hidup/matikan golden hour (palet + grade + cahaya palsu). */
-  setGoldenHour(on: boolean): void {
-    this.ctx?.setGoldenHour?.(on);
     this.scan();
   }
 

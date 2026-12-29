@@ -17,7 +17,6 @@ Guna:
 from __future__ import annotations
 
 import json
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -74,48 +73,6 @@ def sample(tex: np.ndarray, u: np.ndarray, v: np.ndarray) -> np.ndarray:
     return (a * (1 - fx) + b * fx) * (1 - fy) + (c * (1 - fx) + d * fx) * fy
 
 
-def _srgb_to_linear(value: int) -> np.ndarray:
-    c = np.array([(value >> 16) & 255, (value >> 8) & 255, value & 255], dtype=np.float64) / 255.0
-    return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
-
-
-# Palet ini mesti sama dengan src/game/goldenHour.ts (disemak oleh npm run test:lighting).
-PALETTE_DAY = dict(
-    sun=_srgb_to_linear(0xfff1dd), sun_i=1.2, sun_pos=(-6.0, 12.0, 8.0),
-    hemi_sky=_srgb_to_linear(0xfff4e6), hemi_ground=_srgb_to_linear(0x5a4a3a), hemi_i=0.6,
-    ambient=0.13, ambient_up=0.12, exposure=1.0, grade=False,
-    lamp=_srgb_to_linear(0xfff2c8), sun_wash=_srgb_to_linear(0xfff2c8),
-)
-PALETTE_GOLDEN = dict(
-    sun=_srgb_to_linear(0xffb070), sun_i=1.8, sun_pos=(-17.0, 4.5, 15.0),
-    hemi_sky=_srgb_to_linear(0xffd6a3), hemi_ground=_srgb_to_linear(0x241811), hemi_i=0.50,
-    ambient=0.07, ambient_up=0.07, exposure=0.9, grade=True,
-    lamp=_srgb_to_linear(0xffc271), sun_wash=_srgb_to_linear(0xffd9a0),
-)
-
-# Kolam cahaya palsu (sama seperti HotelEngine.buildGoldenFakes) + limpahan pintu masuk.
-FAKE_POOLS = [(-5.2, 3.0, 2.4), (-2.2, 8.8, 2.2), (-6.8, -4.8, 2.0),
-              (2.2, -4.8, 2.0), (2.5, 4.9, 1.8), (4.5, 9.8, 2.0)]
-SUN_WASH = (-7.2, 12.0, 3.8, 6.5)
-
-
-def smoothstep(edge0: float, edge1: float, x: np.ndarray) -> np.ndarray:
-    t = np.clip((x - edge0) / max(1e-6, edge1 - edge0), 0.0, 1.0)
-    return t * t * (3.0 - 2.0 * t)
-
-
-def golden_grade(c: np.ndarray) -> np.ndarray:
-    """Sama seperti GRADE_GLSL dalam src/game/goldenHour.ts (ruang sRGB)."""
-    l = np.sum(c * np.array([0.2126, 0.7152, 0.0722]), axis=2, keepdims=True)
-    c = np.clip((c - 0.5) * 1.18 + 0.5, 0.0, 1.0) * 0.95 + 0.018
-    warm = np.array([1.10, 0.985, 0.82])
-    cool = np.array([0.93, 0.955, 1.03])
-    c = c * (cool + (warm - cool) * smoothstep(0.05, 0.62, l))
-    l2 = np.sum(c * np.array([0.2126, 0.7152, 0.0722]), axis=2, keepdims=True)
-    c = l2 + (c - l2) * (0.78 + 0.22 * smoothstep(0.0, 0.42, l2))
-    return np.clip(c, 0.0, 1.0)
-
-
 def aces(x: np.ndarray) -> np.ndarray:
     a, b, c, d, e = 0.59719, 0.07600, 0.02840, 0.43251, 0.01410
     return np.clip((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0)
@@ -130,7 +87,6 @@ def shade(
     normal_world: np.ndarray,
     mask: np.ndarray,
     is_ceiling: bool = False,
-    palette: dict = PALETTE_DAY,
 ) -> np.ndarray:
     # normal map (ruang tangen) -> ruang dunia
     n = (
@@ -140,14 +96,14 @@ def shade(
     )
     n /= np.maximum(1e-6, np.linalg.norm(n, axis=2, keepdims=True))
 
-    sky = palette["hemi_sky"] * palette["hemi_i"]
-    ground = palette["hemi_ground"] * palette["hemi_i"]
+    sky = np.array([1.0, 0.957, 0.902]) * 0.6
+    ground = np.array([0.353, 0.290, 0.227]) * 0.6
     up = np.clip(0.5 + 0.5 * n[..., 1:2], 0.0, 1.0)
     hemi = ground + (sky - ground) * up
 
-    light_dir = np.array(palette["sun_pos"], dtype=np.float64) * -1.0
+    light_dir = np.array([-6.0, 12.0, 8.0])
     light_dir /= np.linalg.norm(light_dir)
-    light_color = palette["sun"] * palette["sun_i"]
+    light_color = np.array([1.0, 0.945, 0.867]) * 1.2
     ndotl = np.clip(np.sum(n * light_dir, axis=2, keepdims=True), 0.0, 1.0)
 
     r = np.ones_like(ndotl) * 0.85 if rough is None else rough[..., None]
@@ -160,7 +116,7 @@ def shade(
     spec = (alpha**2 / np.maximum(np.pi * ((ndoth**2) * (alpha**2 - 1.0) + 1.0) ** 2, 1e-5)) * 0.25
 
     # persekitaran: anggaran RoomEnvironment (tulen lembut) + kilauan persekitaran
-    ambient = palette["ambient"] + palette["ambient_up"] * up
+    ambient = 0.13 + 0.12 * up
     env = 0.05 * (1.0 - r) ** 3
 
     color = albedo * (hemi / np.pi * 0.9 + light_color * ndotl / np.pi * 1.15 + ambient)
@@ -168,12 +124,11 @@ def shade(
     if is_ceiling:
         color = color + np.array([0.0268, 0.0202, 0.0141])
     color = color + spec * light_color * ndotl * 0.6 + env
-    color = aces(color * palette["exposure"])
+    color = aces(color * 1.0)
     return np.where(mask[..., None], color, 0.0)
 
 
-def render(floor_name: str, wall_name: str, ceil_name: str, out_file: Path, label: str,
-           palette: dict = PALETTE_DAY, fake_lights: bool = False, sun_wash: bool = False) -> None:
+def render(floor_name: str, wall_name: str, ceil_name: str, out_file: Path, label: str) -> None:
     idx = json.loads((PBR / "index.json").read_text())
     tiles = {s["name"]: s["tile_m"] for s in idx["sets"]}
     fl = load(floor_name)
@@ -203,7 +158,6 @@ def render(floor_name: str, wall_name: str, ceil_name: str, out_file: Path, labe
     huge = np.full((h, w), np.inf)
     best_t = huge.copy()
     color = np.zeros((h, w, 3))
-    floor_mask = np.zeros((h, w))
 
     rects = [
         # (titik, normal, nama set)
@@ -255,8 +209,6 @@ def render(floor_name: str, wall_name: str, ceil_name: str, out_file: Path, labe
                 tangent = np.broadcast_to(np.array([0.0, 0.0, -sign]), (h, w, 3))
                 bitangent = np.broadcast_to(np.array([0.0, 1.0, 0.0]), (h, w, 3))
 
-        if abs(nrm[1]) > 0.5 and nrm[1] > 0:
-            floor_mask = np.where(mask, 1.0, floor_mask)
         albedo, normal, rough = tex
         lit = shade(
             sample(albedo, u, v),
@@ -267,35 +219,12 @@ def render(floor_name: str, wall_name: str, ceil_name: str, out_file: Path, labe
             np.broadcast_to(nrm, (h, w, 3)),
             mask,
             is_ceiling=bool(nrm[1] < -0.5),
-            palette=palette,
         )
         color = np.where(mask[..., None], lit, color)
 
     # langit/horizon di luar bilik (jarang kelihatan) — kelabu gelap neutral
     color = np.where(np.isinf(best_t)[..., None], 0.04, color)
-
-    # Sumber cahaya PALSU (lukisan aditif, bukan lampu): kolam di lantai + limpahan pintu.
-    if fake_lights:
-        glow = np.zeros((h, w, 3))
-        for px_, pz_, radius in FAKE_POOLS:
-            dist = np.sqrt((hit[..., 0] - px_) ** 2 + (hit[..., 2] - pz_) ** 2)
-            falloff = np.exp(-(dist / radius) ** 2) * np.where(floor_mask, 1.0, 0.0)
-            glow += falloff[..., None] * palette["lamp"] * 0.30
-        if sun_wash:  # hanya lobi ada pintu masuk kaca
-            sx, sz, sw, sd = SUN_WASH
-            wash = ((np.abs(hit[..., 0] - sx) < sw / 2) & (hit[..., 2] < sz) & (hit[..., 2] > sz - sd)
-                    & (hit[..., 1] < 0.05))
-            glow += wash[..., None] * palette["sun_wash"] * 0.22
-        color = color + glow
-
     srgb = np.clip(color, 0.0, 1.0) ** (1 / 2.2)
-    if palette["grade"]:
-        srgb = golden_grade(srgb)
-        # vignette CSS (radial-gradient) ditiru di sini
-        vy, vx = np.mgrid[0:1:h * 1j, 0:1:w * 1j]
-        rad = np.sqrt(((vx - 0.52) / 0.56) ** 2 + ((vy - 0.45) / 0.56) ** 2)
-        shade_mask = 1.0 - 0.62 * smoothstep(0.55, 1.15, rad)
-        srgb = srgb * shade_mask[..., None]
     if SS > 1:
         srgb = srgb.reshape(H, SS, W, SS, 3).mean(axis=(1, 3))
     image = Image.fromarray((srgb * 255).astype(np.uint8), "RGB")
@@ -305,18 +234,10 @@ def render(floor_name: str, wall_name: str, ceil_name: str, out_file: Path, labe
 
 
 def main() -> int:
-    scenes = [
-        ("lantai_bilik", "dinding_bilik", "syiling_bilik", "bilik", "Bilik (kayu + plaster)"),
-        ("lantai_bilik_kotor", "dinding_bilik", "syiling_bilik", "bilik-kotor", "Bilik kotor"),
-        ("lantai_lobi", "dinding_lobi", "syiling_lobi", "lobi", "Lobi (batu + panel)"),
-        ("lantai_laluan", "dinding_laluan", "syiling_laluan", "laluan", "Laluan (jubin + blok)"),
-    ]
-    only_golden = "--golden-only" in sys.argv
-    for floor, wall, ceil, name, label in scenes:
-        if not only_golden:
-            render(floor, wall, ceil, OUT / f"{name}.png", f"{label} — siang")
-        render(floor, wall, ceil, OUT / f"{name}-golden.png", f"{label} — golden hour",
-               palette=PALETTE_GOLDEN, fake_lights=True, sun_wash=(name == "lobi"))
+    render("lantai_bilik", "dinding_bilik", "syiling_bilik", OUT / "bilik.png", "Bilik (kayu + plaster)")
+    render("lantai_bilik_kotor", "dinding_bilik", "syiling_bilik", OUT / "bilik-kotor.png", "Bilik kotor")
+    render("lantai_lobi", "dinding_lobi", "syiling_lobi", OUT / "lobi.png", "Lobi (batu + panel)")
+    render("lantai_laluan", "dinding_laluan", "syiling_laluan", OUT / "laluan.png", "Laluan (jubin + blok)")
     return 0
 
 
