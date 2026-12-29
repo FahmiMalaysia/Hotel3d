@@ -107,11 +107,15 @@ Production `https://hotel3d-game.vercel.app` was serving a build of `main` (`871
 
 | | |
 |---|---|
-| deployment | `dpl_5zBkjdirLjENKMi4Ni6rMCMR15z` (target `production`, `PROMOTED`) |
-| built from | `arena/6f9c3a7e-hotel3d` @ `7017aa1baa1602f17ccf1723524f623de1f3f201` |
-| preview it redeploys | `dpl_89TuxRNpfvxuvWtBu5AW68rfe8Uv` (auto-built on push) |
+| final deployment | `dpl_J6J9ZPus1DBxkhc1Qsh4i3npmJnE` (target `production`, `PROMOTED`, `READY`) |
+| built from | `arena/6f9c3a7e-hotel3d` @ `c34e4a6207ce9bbbc120d6b8b2eb6347e07e3600` |
+| first promotion | `dpl_5zBkjqdirLjENKMi4Ni6rMCMR15z` — redeploy of `dpl_89TuxRNpfvxuvWtBu5AW68rfe8Uv` @ `7017aa1`, the asset commit, made as soon as the owner's GLBs were pushed |
 | aliases | `hotel3d-game.vercel.app`, `hotel3d-game-zzfahmi499-4284.vercel.app`, `…-git-arena-6f9c3a7e-hotel3d-…` |
-| build | `npm install --legacy-peer-deps` → `npm run build` (vite) → `dist`, 32 s |
+| build | `npm install --legacy-peer-deps` → `npm run build` (vite) → `dist`, 21 s |
+| live build stamp | the title screen prints `build c34e4a6207ce` (`hotel3d_build_id`), i.e. the deployed commit |
+
+Commits after `c34e4a6` in this branch touch only `docs/` and the foundry build
+reports, which are not part of `dist`, so the deployed output equals the branch head.
 
 Verified live, not assumed: `GET https://hotel3d-game.vercel.app/assets/models/shop/index.json`
 returns `katil_bunk` with `"triangles": 15056, "meshes": 44, "kb": 2050.99,
