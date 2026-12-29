@@ -1,0 +1,271 @@
+{
+  "asset": "shop_kipas_berdiri",
+  "glb": "tools/asset-foundry/out/shop/kipas_berdiri/shop_kipas_berdiri.glb",
+  "mesh": {
+    "meshCount": 9,
+    "totalVertices": 850,
+    "totalTriangles": 1476,
+    "dimensionsM": [
+      0.68,
+      1.36,
+      0.4254
+    ],
+    "boundingBoxMin": [
+      -0.34,
+      0.0,
+      -0.21
+    ],
+    "boundingBoxMax": [
+      0.34,
+      1.36,
+      0.2154
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 196,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 32,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "plastic_black",
+      "metal_steel",
+      "plastic_grey"
+    ],
+    "glbSizeBytes": 30700,
+    "glbSizeKB": 29.98,
+    "parts": [
+      {
+        "name": "base",
+        "vertices": 100,
+        "triangles": 144,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.42,
+          0.04,
+          0.42
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 54,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "pole",
+        "vertices": 60,
+        "triangles": 84,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.04,
+          0.95,
+          0.039
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 34,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "motor",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.15,
+          0.14,
+          0.15
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.002783,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "blade_1",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.3,
+          0.012,
+          0.11
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000386,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "blade_2",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 8,
+        "dimensionsM": [
+          0.2413,
+          0.012,
+          0.3108
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000386,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "blade_3",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 8,
+        "dimensionsM": [
+          0.2413,
+          0.012,
+          0.3108
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000386,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_ring",
+        "vertices": 132,
+        "triangles": 192,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.68,
+          0.68,
+          0.012
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 70,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "hub",
+        "vertices": 68,
+        "triangles": 96,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.072,
+          0.072,
+          0.05
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 38,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "speed_buttons",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.08,
+          0.02,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2.3e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_kipas_berdiri",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 9,
+    "componentCountGLB": 9,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

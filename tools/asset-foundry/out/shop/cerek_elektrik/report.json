@@ -1,0 +1,224 @@
+{
+  "asset": "shop_cerek_elektrik",
+  "glb": "tools/asset-foundry/out/shop/cerek_elektrik/shop_cerek_elektrik.glb",
+  "mesh": {
+    "meshCount": 7,
+    "totalVertices": 664,
+    "totalTriangles": 1128,
+    "dimensionsM": [
+      0.22,
+      0.268,
+      0.211
+    ],
+    "boundingBoxMin": [
+      -0.105,
+      0.0,
+      -0.105
+    ],
+    "boundingBoxMax": [
+      0.115,
+      0.268,
+      0.106
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 180,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 18,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "plastic_black",
+      "metal_steel"
+    ],
+    "glbSizeBytes": 27900,
+    "glbSizeKB": 27.25,
+    "parts": [
+      {
+        "name": "base",
+        "vertices": 92,
+        "triangles": 132,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.19,
+          0.03,
+          0.1881
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 50,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "body",
+        "vertices": 150,
+        "triangles": 240,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 6,
+        "dimensionsM": [
+          0.21,
+          0.2,
+          0.21
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 58,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "lid",
+        "vertices": 84,
+        "triangles": 120,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.116,
+          0.022,
+          0.116
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 46,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "lid_knob",
+        "vertices": 44,
+        "triangles": 60,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.028,
+          0.018,
+          0.0266
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 26,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "handle",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.03,
+          0.14,
+          0.03
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000113,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "spout",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.026,
+          0.05,
+          0.07
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 8.2e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "switch",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.03,
+          0.02,
+          0.012
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 6e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_cerek_elektrik",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 7,
+    "componentCountGLB": 7,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

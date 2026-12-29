@@ -1,0 +1,272 @@
+{
+  "asset": "shop_peti_sejuk_mini",
+  "glb": "tools/asset-foundry/out/shop/peti_sejuk_mini/shop_peti_sejuk_mini.glb",
+  "mesh": {
+    "meshCount": 9,
+    "totalVertices": 828,
+    "totalTriangles": 1596,
+    "dimensionsM": [
+      0.5,
+      0.865,
+      0.5714
+    ],
+    "boundingBoxMin": [
+      -0.25,
+      0.0,
+      -0.26
+    ],
+    "boundingBoxMax": [
+      0.25,
+      0.865,
+      0.3114
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 26,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 4,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "plastic_white",
+      "plastic_grey",
+      "metal_steel",
+      "plastic_black"
+    ],
+    "glbSizeBytes": 23580,
+    "glbSizeKB": 23.03,
+    "parts": [
+      {
+        "name": "body",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.5,
+          0.85,
+          0.52
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.220209,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.48,
+          0.8,
+          0.04
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.015153,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_gasket",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.44,
+          0.76,
+          0.008
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.002658,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "handle",
+        "vertices": 44,
+        "triangles": 60,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.024,
+          0.28,
+          0.0228
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 26,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_1",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.05,
+          0.04,
+          0.05
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 8.7e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_2",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.05,
+          0.04,
+          0.05
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 8.7e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_3",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.05,
+          0.04,
+          0.05
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 8.7e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_4",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.05,
+          0.04,
+          0.05
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 8.7e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "brand_strip",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.3,
+          0.02,
+          0.006
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3.4e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_peti_sejuk_mini",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 9,
+    "componentCountGLB": 9,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

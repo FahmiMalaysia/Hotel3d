@@ -1,0 +1,185 @@
+{
+  "asset": "shop_cerek_elektrik",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "base",
+      "material": "plastic_black",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.095,
+          0.0
+        ],
+        [
+          0.09,
+          0.03
+        ],
+        [
+          0.0,
+          0.03
+        ]
+      ]
+    },
+    {
+      "name": "body",
+      "material": "metal_steel",
+      "level": "A",
+      "op": "lathe",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.03
+        ],
+        [
+          0.1,
+          0.03
+        ],
+        [
+          0.105,
+          0.09
+        ],
+        [
+          0.088,
+          0.2
+        ],
+        [
+          0.05,
+          0.23
+        ],
+        [
+          0.0,
+          0.23
+        ]
+      ]
+    },
+    {
+      "name": "lid",
+      "material": "plastic_black",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        0.23,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.058,
+          0.0
+        ],
+        [
+          0.052,
+          0.022
+        ],
+        [
+          0.0,
+          0.022
+        ]
+      ]
+    },
+    {
+      "name": "lid_knob",
+      "material": "plastic_black",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0,
+        0.25,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.014,
+          0.0
+        ],
+        [
+          0.014,
+          0.018
+        ],
+        [
+          0.0,
+          0.018
+        ]
+      ]
+    },
+    {
+      "name": "handle",
+      "material": "plastic_black",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0.1,
+        0.15,
+        0
+      ],
+      "size": [
+        0.03,
+        0.14,
+        0.03
+      ],
+      "profile": null
+    },
+    {
+      "name": "spout",
+      "material": "metal_steel",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        -0.09,
+        0.2,
+        0
+      ],
+      "size": [
+        0.026,
+        0.05,
+        0.07
+      ],
+      "profile": null
+    },
+    {
+      "name": "switch",
+      "material": "plastic_black",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.06,
+        0.1
+      ],
+      "size": [
+        0.03,
+        0.02,
+        0.012
+      ],
+      "profile": null
+    }
+  ]
+}

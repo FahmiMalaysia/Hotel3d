@@ -1,0 +1,34 @@
+{
+  "asset": "shop_cat_krim",
+  "materials": {
+    "metal_steel": {
+      "preset": "metal",
+      "baseColor": [
+        176,
+        182,
+        190,
+        255
+      ],
+      "roughness": 0.35,
+      "metallic": 0.9
+    },
+    "paint_label": {
+      "preset": "fabric",
+      "baseColor": [
+        250,
+        250,
+        248,
+        255
+      ]
+    },
+    "paint_tin": {
+      "preset": "paint",
+      "baseColor": [
+        237,
+        230,
+        216,
+        255
+      ]
+    }
+  }
+}

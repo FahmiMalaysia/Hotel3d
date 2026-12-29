@@ -1,0 +1,32 @@
+{
+  "asset": "shop_karpet_lantai",
+  "materials": {
+    "fabric_cream": {
+      "preset": "fabric",
+      "baseColor": [
+        236,
+        229,
+        214,
+        255
+      ]
+    },
+    "fabric_sage": {
+      "preset": "fabric",
+      "baseColor": [
+        156,
+        168,
+        146,
+        255
+      ]
+    },
+    "fabric_teal": {
+      "preset": "fabric",
+      "baseColor": [
+        74,
+        115,
+        101,
+        255
+      ]
+    }
+  }
+}

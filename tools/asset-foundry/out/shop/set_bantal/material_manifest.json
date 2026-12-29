@@ -1,0 +1,23 @@
+{
+  "asset": "shop_set_bantal",
+  "materials": {
+    "fabric_cream": {
+      "preset": "fabric",
+      "baseColor": [
+        236,
+        229,
+        214,
+        255
+      ]
+    },
+    "fabric_linen": {
+      "preset": "bedding",
+      "baseColor": [
+        244,
+        240,
+        232,
+        255
+      ]
+    }
+  }
+}

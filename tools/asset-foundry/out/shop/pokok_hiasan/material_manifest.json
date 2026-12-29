@@ -1,0 +1,33 @@
+{
+  "asset": "shop_pokok_hiasan",
+  "materials": {
+    "ceramic_white": {
+      "preset": "porcelain",
+      "baseColor": [
+        248,
+        248,
+        244,
+        255
+      ]
+    },
+    "foliage": {
+      "preset": "fabric",
+      "baseColor": [
+        72,
+        118,
+        74,
+        255
+      ],
+      "roughness": 0.8
+    },
+    "wood_dark": {
+      "preset": "wood",
+      "baseColor": [
+        79,
+        53,
+        32,
+        255
+      ]
+    }
+  }
+}

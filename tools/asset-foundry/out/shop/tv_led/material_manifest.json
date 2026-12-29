@@ -1,0 +1,44 @@
+{
+  "asset": "shop_tv_led",
+  "materials": {
+    "fabric_cream": {
+      "preset": "fabric",
+      "baseColor": [
+        236,
+        229,
+        214,
+        255
+      ]
+    },
+    "plastic_black": {
+      "preset": "fabric",
+      "baseColor": [
+        38,
+        40,
+        44,
+        255
+      ],
+      "roughness": 0.42
+    },
+    "plastic_grey": {
+      "preset": "fabric",
+      "baseColor": [
+        120,
+        124,
+        130,
+        255
+      ],
+      "roughness": 0.5
+    },
+    "screen": {
+      "preset": "fabric",
+      "baseColor": [
+        18,
+        20,
+        26,
+        255
+      ],
+      "roughness": 0.22
+    }
+  }
+}

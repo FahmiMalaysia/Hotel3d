@@ -296,12 +296,21 @@ SPECS["mentol_led"] = {"label": "Mentol Lampu LED", "category": "pencahayaan", "
                            CYL("led_pad", "fabric_cream", 0.024, 0.024, 0.004, (0, 0.032, 0), seg=16, level="C"),
                        ]}
 SPECS["lampu_siling"] = {"label": "Lampu Siling Baharu", "category": "pencahayaan", "kind": "ceiling_light",
+                         "extra_materials": {
+                             "abs_white": {"preset": "fabric", "baseColor": [246, 246, 243, 255], "roughness": 0.42,
+                                           "albedo": "../../textures/pilot/abs_plastic_white.png", "max_dim": 512, "jpeg_quality": 82},
+                             "diffuser_acrylic": {"preset": "glass", "baseColor": [250, 250, 246, 255], "roughness": 0.22,
+                                                  "albedo": "../../textures/pilot/acrylic_diffuser.png", "max_dim": 512, "jpeg_quality": 84},
+                         },
                          "components": [
-                             CYL("housing", "plastic_grey", 0.21, 0.22, 0.07, (0, 0.03, 0), seg=24),
-                             CYL("diffuser", "glass", 0.2, 0.2, 0.012, (0, 0.012, 0), seg=24, level="A"),
-                             CYL("rim", "metal_steel", 0.23, 0.23, 0.012, (0, 0.09, 0), seg=24, level="B"),
-                             *[CYL(f"screw_{i+1}", "metal_steel", 0.007, 0.007, 0.01, p, seg=8, level="C")
-                               for i, p in enumerate([(-0.16, 0.1, 0), (0.16, 0.1, 0), (0, 0.1, 0.16)])],
+                             CYL("mount_ring", "abs_white", 0.235, 0.235, 0.02, (0, 0.1, 0), seg=32, level="B"),
+                             CYL("housing", "abs_white", 0.215, 0.225, 0.07, (0, 0.03, 0), seg=32),
+                             CYL("rim", "abs_white", 0.232, 0.232, 0.014, (0, 0.092, 0), seg=32, level="B"),
+                             CYL("led_board", "fabric_cream", 0.19, 0.19, 0.008, (0, 0.024, 0), seg=28, level="C"),
+                             CYL("diffuser", "diffuser_acrylic", 0.2, 0.2, 0.012, (0, 0.012, 0), seg=32),
+                             CYL("cable_gland", "plastic_grey", 0.014, 0.014, 0.02, (0.18, 0.095, 0), seg=12, level="C"),
+                             *[CYL(f"screw_well_{i+1}", "metal_steel", 0.008, 0.008, 0.006, p, seg=10, level="C")
+                               for i, p in enumerate([(-0.19, 0.112, 0), (0.19, 0.112, 0), (0, 0.112, 0.19)])],
                          ]}
 SPECS["lampu_meja"] = {"label": "Lampu Meja", "category": "pencahayaan", "kind": "table_lamp",
                        "components": [
@@ -345,22 +354,47 @@ SPECS["cermin_ganti"] = {"label": "Cermin Ganti (Anti Pecah)", "category": "pemb
 
 # ----------------------------------------------------------------------------- appliances
 SPECS["aircond_unit"] = {"label": "Aircond Inverter 1.0HP", "category": "pendingin", "kind": "aircond",
+                         "extra_materials": {
+                             "abs_white": {"preset": "fabric", "baseColor": [246, 246, 243, 255], "roughness": 0.42,
+                                           "albedo": "../../textures/pilot/abs_plastic_white.png", "max_dim": 512, "jpeg_quality": 82},
+                             "alu_badge": {"preset": "metal", "baseColor": [188, 192, 197, 255], "roughness": 0.32, "metallic": 0.85,
+                                           "albedo": "../../textures/pilot/brushed_alu.png", "max_dim": 256, "jpeg_quality": 80},
+                         },
                          "components": [
-                             B("body", "plastic_white", (0.86, 0.28, 0.21), (0, 2.1, 0), bevel=0.03),
-                             B("front_panel", "plastic_white", (0.82, 0.2, 0.02), (0, 2.08, 0.11), bevel=0.012, level="B"),
-                             *[B(f"louver_{i+1}", "plastic_grey", (0.78, 0.018, 0.03), (0, 2.02 - i * 0.045, 0.12), level="C")
-                               for i in range(3)],
+                             B("body", "abs_white", (0.86, 0.28, 0.21), (0, 2.1, 0), bevel=0.03),
+                             B("front_panel", "abs_white", (0.82, 0.2, 0.02), (0, 2.08, 0.11), bevel=0.012, level="B"),
+                             *[B(f"louver_{i+1}", "abs_white", (0.78, 0.018, 0.03), (0, 2.02 - i * 0.045, 0.12), bevel=0.004, level="B")
+                               for i in range(5)],
+                             B("flap", "abs_white", (0.8, 0.05, 0.05), (0, 1.955, 0.115), bevel=0.012, level="B", rot=(18, 0, 0)),
                              B("display", "screen", (0.1, 0.03, 0.008), (0.3, 2.14, 0.12), level="C"),
-                             CYL("drain_pipe", "plastic_grey", 0.012, 0.012, 0.3, (-0.35, 1.8, 0.02), seg=10, level="C"),
+                             B("badge", "alu_badge", (0.16, 0.02, 0.004), (-0.24, 2.14, 0.122), level="C"),
+                             B("bracket_l", "metal_steel", (0.06, 0.2, 0.03), (-0.3, 2.1, -0.12), bevel=0.006, level="B"),
+                             B("bracket_r", "metal_steel", (0.06, 0.2, 0.03), (0.3, 2.1, -0.12), bevel=0.006, level="B"),
+                             CYL("drain_pipe", "plastic_grey", 0.012, 0.012, 0.3, (-0.35, 1.8, 0.02), seg=12, level="C"),
+                             CYL("screw_l", "metal_steel", 0.007, 0.007, 0.012, (-0.38, 2.04, 0.122), seg=8, level="C", rot=(90, 0, 0)),
+                             CYL("screw_r", "metal_steel", 0.007, 0.007, 0.012, (0.38, 2.04, 0.122), seg=8, level="C", rot=(90, 0, 0)),
                          ]}
 SPECS["suis_dinding"] = {"label": "Suis & Soket Baharu", "category": "elektrik", "kind": "wall_switch",
+                         "extra_materials": {
+                             "abs_white": {"preset": "fabric", "baseColor": [246, 246, 243, 255], "roughness": 0.4,
+                                           "albedo": "../../textures/pilot/abs_plastic_white.png", "max_dim": 512, "jpeg_quality": 82},
+                             "alu_badge": {"preset": "metal", "baseColor": [188, 192, 197, 255], "roughness": 0.32, "metallic": 0.85,
+                                           "albedo": "../../textures/pilot/brushed_alu.png", "max_dim": 256, "jpeg_quality": 80},
+                         },
                          "components": [
-                             B("plate", "plastic_white", (0.15, 0.15, 0.014), (0, 0.4, 0), bevel=0.006),
-                             B("switch_1", "plastic_white", (0.045, 0.06, 0.012), (-0.035, 0.42, 0.01), bevel=0.004, level="B"),
-                             B("switch_2", "plastic_white", (0.045, 0.06, 0.012), (0.035, 0.42, 0.01), bevel=0.004, level="B"),
-                             B("socket", "plastic_grey", (0.09, 0.07, 0.01), (0, 0.35, 0.012), bevel=0.004, level="B"),
+                             B("wall_box", "plastic_grey", (0.13, 0.13, 0.035), (0, 0.4, -0.02), bevel=0.004, level="C"),
+                             B("plate", "abs_white", (0.15, 0.15, 0.012), (0, 0.4, 0), bevel=0.005),
+                             B("switch_1_well", "abs_white", (0.05, 0.066, 0.004), (-0.035, 0.42, 0.008), level="C"),
+                             B("switch_1_rocker", "abs_white", (0.042, 0.056, 0.012), (-0.035, 0.421, 0.012), bevel=0.004, level="B", rot=(-8, 0, 0)),
+                             B("switch_2_well", "abs_white", (0.05, 0.066, 0.004), (0.035, 0.42, 0.008), level="C"),
+                             B("switch_2_rocker", "abs_white", (0.042, 0.056, 0.012), (0.035, 0.421, 0.012), bevel=0.004, level="B", rot=(-8, 0, 0)),
+                             B("socket_module", "abs_white", (0.09, 0.07, 0.01), (0, 0.35, 0.008), bevel=0.004, level="B"),
+                             *[CYL(f"socket_shutter_{i+1}", "plastic_grey", 0.008, 0.008, 0.004, p, seg=10, level="C")
+                               for i, p in enumerate([(-0.018, 0.35, 0.016), (0.018, 0.35, 0.016)])],
+                             CYL("led", "fabric_cream", 0.004, 0.004, 0.004, (0, 0.465, 0.012), seg=8, level="C"),
+                             B("label_strip", "alu_badge", (0.1, 0.012, 0.003), (0, 0.455, 0.01), level="C"),
                              *[CYL(f"screw_{i+1}", "metal_steel", 0.005, 0.005, 0.006, p, seg=8, level="C")
-                               for i, p in enumerate([(-0.06, 0.46, 0.01), (0.06, 0.46, 0.01)])],
+                               for i, p in enumerate([(-0.062, 0.462, 0.01), (0.062, 0.462, 0.01)])],
                          ]}
 SPECS["kipas_berdiri"] = {"label": "Kipas Berdiri", "category": "elektrik", "kind": "fan",
                           "components": [
@@ -456,12 +490,25 @@ SPECS["set_mop_penyapu"] = {"label": "Set Penyapu & Mop", "category": "pembersih
                                 B("mop_band", "plastic_grey", (0.11, 0.03, 0.11), (0.12, 0.13, 0), bevel=0.006, level="C"),
                             ]}
 SPECS["penggera_asap"] = {"label": "Penggera Asap", "category": "keselamatan", "kind": "smoke_alarm",
+                          "extra_materials": {
+                              "abs_white": {"preset": "fabric", "baseColor": [246, 246, 243, 255], "roughness": 0.4,
+                                            "albedo": "../../textures/pilot/abs_plastic_white.png", "max_dim": 512, "jpeg_quality": 82},
+                              "grille": {"preset": "fabric", "baseColor": [236, 236, 232, 255], "roughness": 0.55,
+                                         "albedo": "../../textures/pilot/grille_perf.png", "max_dim": 256, "jpeg_quality": 80},
+                          },
                           "components": [
-                              CYL("housing", "plastic_white", 0.055, 0.062, 0.035, (0, 0.05, 0), seg=24),
-                              CYL("mount_plate", "plastic_white", 0.058, 0.058, 0.008, (0, 0.088, 0), seg=24, level="B"),
-                              *[B(f"vent_{i+1}", "plastic_grey", (0.05, 0.008, 0.012), (0.012 * i - 0.012, 0.052, 0.058), level="C") for i in range(3)],
-                              CYL("led", "screen", 0.004, 0.004, 0.004, (0.03, 0.06, 0.05), seg=8, level="C"),
-                              CYL("test_button", "plastic_grey", 0.014, 0.014, 0.006, (-0.03, 0.048, 0.05), seg=12, level="C"),
+                              CYL("mount_plate", "abs_white", 0.062, 0.062, 0.008, (0, 0.092, 0), seg=32, level="B"),
+                              {"name": "housing_dome", "op": "lathe", "material": "abs_white", "segments": 32,
+                               "profile": [[0.0, 0.0], [0.062, 0.0], [0.062, 0.028], [0.06, 0.04], [0.055, 0.05],
+                                           [0.045, 0.058], [0.03, 0.062], [0.0, 0.064]],
+                               "position": [0, 0.02, 0], "level": "A"},
+                              CYL("grille_band", "grille", 0.0605, 0.0605, 0.014, (0, 0.028, 0), seg=32, level="B"),
+                              *[B(f"vent_{i+1}", "plastic_grey", (0.022, 0.005, 0.006),
+                                 (0.052 * __import__("math").sin(i * 1.0472), 0.045, 0.052 * __import__("math").cos(i * 1.0472)),
+                                 bevel=0.001, level="C", rot=(0, __import__("math").degrees(i * 1.0472), 0)) for i in range(6)],
+                              CYL("test_button", "abs_white", 0.015, 0.015, 0.007, (0.0, 0.082, 0.0), seg=16, level="C"),
+                              CYL("led", "screen", 0.004, 0.004, 0.004, (0.022, 0.084, 0.018), seg=8, level="C"),
+                              CYL("screw", "metal_steel", 0.005, 0.005, 0.006, (-0.026, 0.084, -0.02), seg=8, level="C"),
                           ]}
 SPECS["peti_selamat"] = {"label": "Peti Selamat Mini", "category": "keselamatan", "kind": "safe_box",
                          "components": [
@@ -583,7 +630,12 @@ def main() -> int:
             print(f"FAIL {item_id}: {exc}")
             failed.append(item_id)
 
-    (GLB_DIR / "index.json").write_text(json.dumps({
+    index_path = GLB_DIR / "index.json"
+    if only and index_path.exists():
+        previous = json.loads(index_path.read_text(encoding="utf-8")).get("items", {})
+        previous.update(index)
+        index = previous
+    index_path.write_text(json.dumps({
         "generated": "tools/asset-foundry/shop/build_shop.py",
         "count": len(index), "items": index,
     }, indent=2), encoding="utf-8")

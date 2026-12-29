@@ -1,0 +1,63 @@
+{
+  "asset": "shop_aircond_unit",
+  "materials": {
+    "abs_white": {
+      "preset": "fabric",
+      "baseColor": [
+        246,
+        246,
+        243,
+        255
+      ],
+      "roughness": 0.42,
+      "albedo": "../../textures/pilot/abs_plastic_white.png",
+      "max_dim": 512,
+      "jpeg_quality": 82
+    },
+    "alu_badge": {
+      "preset": "metal",
+      "baseColor": [
+        188,
+        192,
+        197,
+        255
+      ],
+      "roughness": 0.32,
+      "metallic": 0.85,
+      "albedo": "../../textures/pilot/brushed_alu.png",
+      "max_dim": 256,
+      "jpeg_quality": 80
+    },
+    "metal_steel": {
+      "preset": "metal",
+      "baseColor": [
+        176,
+        182,
+        190,
+        255
+      ],
+      "roughness": 0.35,
+      "metallic": 0.9
+    },
+    "plastic_grey": {
+      "preset": "fabric",
+      "baseColor": [
+        120,
+        124,
+        130,
+        255
+      ],
+      "roughness": 0.5
+    },
+    "screen": {
+      "preset": "fabric",
+      "baseColor": [
+        18,
+        20,
+        26,
+        255
+      ],
+      "roughness": 0.22
+    }
+  }
+}

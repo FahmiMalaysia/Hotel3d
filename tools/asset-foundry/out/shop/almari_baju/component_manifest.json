@@ -1,0 +1,168 @@
+{
+  "asset": "shop_almari_baju",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "carcass",
+      "material": "wood_oak",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        1.0,
+        0
+      ],
+      "size": [
+        1.2,
+        2.0,
+        0.56
+      ],
+      "profile": null
+    },
+    {
+      "name": "door_left",
+      "material": "wood_walnut",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        -0.3,
+        1.02,
+        0.29
+      ],
+      "size": [
+        0.58,
+        1.9,
+        0.04
+      ],
+      "profile": null
+    },
+    {
+      "name": "door_right",
+      "material": "wood_walnut",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0.3,
+        1.02,
+        0.29
+      ],
+      "size": [
+        0.58,
+        1.9,
+        0.04
+      ],
+      "profile": null
+    },
+    {
+      "name": "handle_l",
+      "material": "metal_brass",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        -0.06,
+        1.1,
+        0.33
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.014,
+          0.0
+        ],
+        [
+          0.014,
+          0.16
+        ],
+        [
+          0.0,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "handle_r",
+      "material": "metal_brass",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0.06,
+        1.1,
+        0.33
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.014,
+          0.0
+        ],
+        [
+          0.014,
+          0.16
+        ],
+        [
+          0.0,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "cornice",
+      "material": "wood_walnut",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        2.03,
+        0
+      ],
+      "size": [
+        1.26,
+        0.08,
+        0.62
+      ],
+      "profile": null
+    },
+    {
+      "name": "plinth_1",
+      "material": "wood_dark",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        -0.5,
+        0.03,
+        0
+      ],
+      "size": [
+        0.1,
+        0.06,
+        0.5
+      ],
+      "profile": null
+    },
+    {
+      "name": "plinth_2",
+      "material": "wood_dark",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0.5,
+        0.03,
+        0
+      ],
+      "size": [
+        0.1,
+        0.06,
+        0.5
+      ],
+      "profile": null
+    }
+  ]
+}

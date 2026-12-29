@@ -1,0 +1,32 @@
+{
+  "asset": "shop_rak_kayu",
+  "materials": {
+    "fabric_cream": {
+      "preset": "fabric",
+      "baseColor": [
+        236,
+        229,
+        214,
+        255
+      ]
+    },
+    "wood_dark": {
+      "preset": "wood",
+      "baseColor": [
+        79,
+        53,
+        32,
+        255
+      ]
+    },
+    "wood_oak": {
+      "preset": "wood",
+      "baseColor": [
+        150,
+        102,
+        61,
+        255
+      ]
+    }
+  }
+}

@@ -1,0 +1,294 @@
+{
+  "asset": "shop_lampu_siling",
+  "glb": "tools/asset-foundry/out/shop/lampu_siling/shop_lampu_siling.glb",
+  "mesh": {
+    "meshCount": 9,
+    "totalVertices": 828,
+    "totalTriangles": 1188,
+    "dimensionsM": [
+      0.47,
+      0.108,
+      0.47
+    ],
+    "boundingBoxMin": [
+      -0.235,
+      0.0,
+      -0.235
+    ],
+    "boundingBoxMax": [
+      0.235,
+      0.108,
+      0.235
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 450,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 36,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "abs_white",
+      "fabric_cream",
+      "diffuser_acrylic",
+      "plastic_grey",
+      "metal_steel"
+    ],
+    "glbSizeBytes": 293852,
+    "glbSizeKB": 286.96,
+    "parts": [
+      {
+        "name": "mount_ring",
+        "vertices": 132,
+        "triangles": 192,
+        "material": "abs_white",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.47,
+          0.02,
+          0.47
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 70,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "housing",
+        "vertices": 132,
+        "triangles": 192,
+        "material": "abs_white",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.45,
+          0.07,
+          0.45
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 70,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "rim",
+        "vertices": 132,
+        "triangles": 192,
+        "material": "abs_white",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.464,
+          0.014,
+          0.464
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 70,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "led_board",
+        "vertices": 116,
+        "triangles": 168,
+        "material": "fabric_cream",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.38,
+          0.008,
+          0.38
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 62,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "diffuser",
+        "vertices": 132,
+        "triangles": 192,
+        "material": "diffuser_acrylic",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.4,
+          0.012,
+          0.4
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 70,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "cable_gland",
+        "vertices": 52,
+        "triangles": 72,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.028,
+          0.02,
+          0.028
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 30,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "screw_well_1",
+        "vertices": 44,
+        "triangles": 60,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.016,
+          0.006,
+          0.0152
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 26,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "screw_well_2",
+        "vertices": 44,
+        "triangles": 60,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.016,
+          0.006,
+          0.0152
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 26,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "screw_well_3",
+        "vertices": 44,
+        "triangles": 60,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.016,
+          0.006,
+          0.0152
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 26,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 32375,
+    "totalKB": 31.62,
+    "withinBudget": true,
+    "uniqueTextureCount": 2,
+    "textures": [
+      {
+        "name": "abs_plastic_white_512.jpg",
+        "format": "JPEG",
+        "width": 512,
+        "height": 512,
+        "sizeBytes": 18689,
+        "sizeKB": 18.25,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/shop/lampu_siling/textures/abs_plastic_white_512.jpg"
+      },
+      {
+        "name": "acrylic_diffuser_512.jpg",
+        "format": "JPEG",
+        "width": 512,
+        "height": 512,
+        "sizeBytes": 13686,
+        "sizeKB": 13.37,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/shop/lampu_siling/textures/acrylic_diffuser_512.jpg"
+      }
+    ]
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_lampu_siling",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 9,
+    "componentCountGLB": 9,
+    "textureKB": 31.62,
+    "budgetKB": 600.0
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "asset": "shop_katil_bunk",
+  "glb": "tools/asset-foundry/out/shop/katil_bunk/shop_katil_bunk.glb",
+  "mesh": {
+    "meshCount": 10,
+    "totalVertices": 1058,
+    "totalTriangles": 1924,
+    "dimensionsM": [
+      1.83,
+      1.7,
+      1.9821
+    ],
+    "boundingBoxMin": [
+      -0.94,
+      0.0,
+      -0.9971
+    ],
+    "boundingBoxMax": [
+      0.89,
+      1.7,
+      0.985
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 160,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 64,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "metal_steel",
+      "wood_dark",
+      "fabric_linen",
+      "wood_oak"
+    ],
+    "glbSizeBytes": 32020,
+    "glbSizeKB": 31.27,
+    "parts": [
+      {
+        "name": "post_1",
+        "vertices": 52,
+        "triangles": 72,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.07,
+          1.7,
+          0.07
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 30,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "post_2",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.07,
+          1.7,
+          0.07
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.008119,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "post_3",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.07,
+          1.7,
+          0.07
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.008119,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "post_4",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.07,
+          1.7,
+          0.07
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.008119,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "deck_lower",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_dark",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.06,
+          0.08,
+          1.96
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.165763,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "deck_upper",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_dark",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.06,
+          0.08,
+          1.96
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.165763,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "mattress_lower",
+        "vertices": 187,
+        "triangles": 320,
+        "material": "fabric_linen",
+        "hasUV": true,
+        "duplicateVerts": 28,
+        "dimensionsM": [
+          1.0,
+          0.16,
+          1.9
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 52,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "mattress_upper",
+        "vertices": 187,
+        "triangles": 320,
+        "material": "fabric_linen",
+        "hasUV": true,
+        "duplicateVerts": 28,
+        "dimensionsM": [
+          1.0,
+          0.16,
+          1.9
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 52,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "ladder",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_oak",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.34,
+          0.06,
+          0.06
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.001179,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "guard_rail",
+        "vertices": 44,
+        "triangles": 60,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.94,
+          0.036,
+          0.0342
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 26,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_katil_bunk",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 10,
+    "componentCountGLB": 10,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

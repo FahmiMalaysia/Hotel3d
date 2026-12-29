@@ -1,0 +1,172 @@
+{
+  "asset": "shop_pokok_hiasan",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "pot",
+      "material": "ceramic_white",
+      "level": "A",
+      "op": "lathe",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.16,
+          0.0
+        ],
+        [
+          0.19,
+          0.1
+        ],
+        [
+          0.22,
+          0.34
+        ],
+        [
+          0.2,
+          0.34
+        ],
+        [
+          0.0,
+          0.32
+        ]
+      ]
+    },
+    {
+      "name": "soil",
+      "material": "wood_dark",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.19,
+          0.0
+        ],
+        [
+          0.19,
+          0.03
+        ],
+        [
+          0.0,
+          0.03
+        ]
+      ]
+    },
+    {
+      "name": "trunk",
+      "material": "wood_dark",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        0.32,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.034,
+          0.0
+        ],
+        [
+          0.026,
+          0.42
+        ],
+        [
+          0.0,
+          0.42
+        ]
+      ]
+    },
+    {
+      "name": "leaf_1",
+      "material": "foliage",
+      "level": "B",
+      "op": "sculpted_cushion",
+      "position": [
+        0.12,
+        0.72,
+        0.02
+      ],
+      "size": [
+        0.34,
+        0.05,
+        0.16
+      ],
+      "profile": null
+    },
+    {
+      "name": "leaf_2",
+      "material": "foliage",
+      "level": "B",
+      "op": "sculpted_cushion",
+      "position": [
+        -0.13,
+        0.78,
+        0.0
+      ],
+      "size": [
+        0.34,
+        0.05,
+        0.16
+      ],
+      "profile": null
+    },
+    {
+      "name": "leaf_3",
+      "material": "foliage",
+      "level": "B",
+      "op": "sculpted_cushion",
+      "position": [
+        0.02,
+        0.95,
+        0.05
+      ],
+      "size": [
+        0.3,
+        0.05,
+        0.15
+      ],
+      "profile": null
+    },
+    {
+      "name": "leaf_4",
+      "material": "foliage",
+      "level": "C",
+      "op": "sculpted_cushion",
+      "position": [
+        -0.02,
+        0.62,
+        -0.1
+      ],
+      "size": [
+        0.28,
+        0.05,
+        0.14
+      ],
+      "profile": null
+    }
+  ]
+}

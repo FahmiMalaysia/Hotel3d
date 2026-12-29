@@ -149,13 +149,39 @@
         255
       ],
       "roughness": 0.8
+    },
+    "abs_white": {
+      "preset": "fabric",
+      "baseColor": [
+        246,
+        246,
+        243,
+        255
+      ],
+      "roughness": 0.4,
+      "albedo": "../../textures/pilot/abs_plastic_white.png",
+      "max_dim": 512,
+      "jpeg_quality": 82
+    },
+    "grille": {
+      "preset": "fabric",
+      "baseColor": [
+        236,
+        236,
+        232,
+        255
+      ],
+      "roughness": 0.55,
+      "albedo": "../../textures/pilot/grille_perf.png",
+      "max_dim": 256,
+      "jpeg_quality": 80
     }
   },
   "components": [
     {
-      "name": "housing",
+      "name": "mount_plate",
       "op": "lathe",
-      "material": "plastic_white",
+      "material": "abs_white",
       "profile": [
         [
           0.0,
@@ -166,48 +192,94 @@
           0.0
         ],
         [
-          0.055,
-          0.035
+          0.062,
+          0.008
         ],
         [
           0.0,
-          0.035
+          0.008
         ]
       ],
-      "segments": 24,
+      "segments": 32,
       "position": [
         0,
-        0.05,
+        0.092,
         0
       ],
       "level": "B"
     },
     {
-      "name": "mount_plate",
+      "name": "housing_dome",
       "op": "lathe",
-      "material": "plastic_white",
+      "material": "abs_white",
+      "segments": 32,
       "profile": [
         [
           0.0,
           0.0
         ],
         [
-          0.058,
+          0.062,
           0.0
         ],
         [
-          0.058,
-          0.008
+          0.062,
+          0.028
+        ],
+        [
+          0.06,
+          0.04
+        ],
+        [
+          0.055,
+          0.05
+        ],
+        [
+          0.045,
+          0.058
+        ],
+        [
+          0.03,
+          0.062
         ],
         [
           0.0,
-          0.008
+          0.064
         ]
       ],
-      "segments": 24,
       "position": [
         0,
-        0.088,
+        0.02,
+        0
+      ],
+      "level": "A"
+    },
+    {
+      "name": "grille_band",
+      "op": "lathe",
+      "material": "grille",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0605,
+          0.0
+        ],
+        [
+          0.0605,
+          0.014
+        ],
+        [
+          0.0,
+          0.014
+        ]
+      ],
+      "segments": 32,
+      "position": [
+        0,
+        0.028,
         0
       ],
       "level": "B"
@@ -217,50 +289,161 @@
       "op": "beveled_box",
       "material": "plastic_grey",
       "size": [
-        0.05,
-        0.008,
-        0.012
+        0.022,
+        0.005,
+        0.006
       ],
       "position": [
-        -0.012,
-        0.052,
-        0.058
+        0.0,
+        0.045,
+        0.052
       ],
-      "bevel": 0.01,
-      "level": "C"
+      "bevel": 0.001,
+      "level": "C",
+      "rotation_deg": [
+        0,
+        0.0,
+        0
+      ]
     },
     {
       "name": "vent_2",
       "op": "beveled_box",
       "material": "plastic_grey",
       "size": [
-        0.05,
-        0.008,
-        0.012
+        0.022,
+        0.005,
+        0.006
       ],
       "position": [
-        0.0,
-        0.052,
-        0.058
+        0.04503338466554424,
+        0.045,
+        0.025999889722172376
       ],
-      "bevel": 0.01,
-      "level": "C"
+      "bevel": 0.001,
+      "level": "C",
+      "rotation_deg": [
+        0,
+        60.0001403060998,
+        0
+      ]
     },
     {
       "name": "vent_3",
       "op": "beveled_box",
       "material": "plastic_grey",
       "size": [
-        0.05,
-        0.008,
-        0.012
+        0.022,
+        0.005,
+        0.006
       ],
       "position": [
-        0.012,
-        0.052,
-        0.058
+        0.045033193658473795,
+        0.045,
+        -0.026000220555187505
       ],
-      "bevel": 0.01,
+      "bevel": 0.001,
+      "level": "C",
+      "rotation_deg": [
+        0,
+        120.0002806121996,
+        0
+      ]
+    },
+    {
+      "name": "vent_4",
+      "op": "beveled_box",
+      "material": "plastic_grey",
+      "size": [
+        0.022,
+        0.005,
+        0.006
+      ],
+      "position": [
+        -3.8201333072237386e-07,
+        0.045,
+        -0.05199999999859679
+      ],
+      "bevel": 0.001,
+      "level": "C",
+      "rotation_deg": [
+        0,
+        180.0004209182994,
+        0
+      ]
+    },
+    {
+      "name": "vent_5",
+      "op": "beveled_box",
+      "material": "plastic_grey",
+      "size": [
+        0.022,
+        0.005,
+        0.006
+      ],
+      "position": [
+        -0.04503357567018424,
+        0.045,
+        -0.025999558887754032
+      ],
+      "bevel": 0.001,
+      "level": "C",
+      "rotation_deg": [
+        0,
+        240.0005612243992,
+        0
+      ]
+    },
+    {
+      "name": "vent_6",
+      "op": "beveled_box",
+      "material": "plastic_grey",
+      "size": [
+        0.022,
+        0.005,
+        0.006
+      ],
+      "position": [
+        -0.04503300264897292,
+        0.045,
+        0.026000551386799426
+      ],
+      "bevel": 0.001,
+      "level": "C",
+      "rotation_deg": [
+        0,
+        300.00070153049904,
+        0
+      ]
+    },
+    {
+      "name": "test_button",
+      "op": "lathe",
+      "material": "abs_white",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.015,
+          0.0
+        ],
+        [
+          0.015,
+          0.007
+        ],
+        [
+          0.0,
+          0.007
+        ]
+      ],
+      "segments": 16,
+      "position": [
+        0.0,
+        0.082,
+        0.0
+      ],
       "level": "C"
     },
     {
@@ -287,27 +470,27 @@
       ],
       "segments": 8,
       "position": [
-        0.03,
-        0.06,
-        0.05
+        0.022,
+        0.084,
+        0.018
       ],
       "level": "C"
     },
     {
-      "name": "test_button",
+      "name": "screw",
       "op": "lathe",
-      "material": "plastic_grey",
+      "material": "metal_steel",
       "profile": [
         [
           0.0,
           0.0
         ],
         [
-          0.014,
+          0.005,
           0.0
         ],
         [
-          0.014,
+          0.005,
           0.006
         ],
         [
@@ -315,11 +498,11 @@
           0.006
         ]
       ],
-      "segments": 12,
+      "segments": 8,
       "position": [
-        -0.03,
-        0.048,
-        0.05
+        -0.026,
+        0.084,
+        -0.02
       ],
       "level": "C"
     }

@@ -1,0 +1,254 @@
+{
+  "asset": "shop_router_wifi",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "body",
+      "material": "plastic_black",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.03,
+        0
+      ],
+      "size": [
+        0.22,
+        0.05,
+        0.16
+      ],
+      "profile": null
+    },
+    {
+      "name": "antenna_1",
+      "material": "plastic_black",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        -0.09,
+        0.05,
+        -0.06
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.008,
+          0.0
+        ],
+        [
+          0.007,
+          0.16
+        ],
+        [
+          0.0,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "antenna_2",
+      "material": "plastic_black",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0.09,
+        0.05,
+        -0.06
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.008,
+          0.0
+        ],
+        [
+          0.007,
+          0.16
+        ],
+        [
+          0.0,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "antenna_3",
+      "material": "plastic_black",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        0.05,
+        -0.075
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.008,
+          0.0
+        ],
+        [
+          0.007,
+          0.16
+        ],
+        [
+          0.0,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "led_1",
+      "material": "fabric_cream",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        -0.05,
+        0.058,
+        0.05
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0035,
+          0.0
+        ],
+        [
+          0.0035,
+          0.004
+        ],
+        [
+          0.0,
+          0.004
+        ]
+      ]
+    },
+    {
+      "name": "led_2",
+      "material": "fabric_cream",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0,
+        0.058,
+        0.05
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0035,
+          0.0
+        ],
+        [
+          0.0035,
+          0.004
+        ],
+        [
+          0.0,
+          0.004
+        ]
+      ]
+    },
+    {
+      "name": "led_3",
+      "material": "fabric_cream",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0.05,
+        0.058,
+        0.05
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0035,
+          0.0
+        ],
+        [
+          0.0035,
+          0.004
+        ],
+        [
+          0.0,
+          0.004
+        ]
+      ]
+    },
+    {
+      "name": "ports",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.02,
+        0.08
+      ],
+      "size": [
+        0.12,
+        0.012,
+        0.02
+      ],
+      "profile": null
+    },
+    {
+      "name": "foot_1",
+      "material": "plastic_grey",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        -0.08,
+        0.005,
+        -0.05
+      ],
+      "size": [
+        0.02,
+        0.01,
+        0.02
+      ],
+      "profile": null
+    },
+    {
+      "name": "foot_2",
+      "material": "plastic_grey",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0.08,
+        0.005,
+        -0.05
+      ],
+      "size": [
+        0.02,
+        0.01,
+        0.02
+      ],
+      "profile": null
+    }
+  ]
+}

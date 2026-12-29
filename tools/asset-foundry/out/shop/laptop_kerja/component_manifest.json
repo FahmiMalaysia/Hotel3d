@@ -1,0 +1,108 @@
+{
+  "asset": "shop_laptop_kerja",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "base",
+      "material": "metal_steel",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.009,
+        0
+      ],
+      "size": [
+        0.34,
+        0.018,
+        0.24
+      ],
+      "profile": null
+    },
+    {
+      "name": "keyboard",
+      "material": "plastic_black",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.02,
+        -0.02
+      ],
+      "size": [
+        0.3,
+        0.006,
+        0.13
+      ],
+      "profile": null
+    },
+    {
+      "name": "trackpad",
+      "material": "plastic_grey",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.02,
+        0.07
+      ],
+      "size": [
+        0.1,
+        0.004,
+        0.07
+      ],
+      "profile": null
+    },
+    {
+      "name": "lid",
+      "material": "metal_steel",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.12,
+        -0.12
+      ],
+      "size": [
+        0.34,
+        0.22,
+        0.012
+      ],
+      "profile": null
+    },
+    {
+      "name": "screen",
+      "material": "screen",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.12,
+        -0.114
+      ],
+      "size": [
+        0.31,
+        0.19,
+        0.004
+      ],
+      "profile": null
+    },
+    {
+      "name": "hinge",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.02,
+        -0.118
+      ],
+      "size": [
+        0.3,
+        0.012,
+        0.012
+      ],
+      "profile": null
+    }
+  ]
+}

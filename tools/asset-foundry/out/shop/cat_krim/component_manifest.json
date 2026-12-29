@@ -1,0 +1,147 @@
+{
+  "asset": "shop_cat_krim",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "tin_body",
+      "material": "paint_tin",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.085,
+          0.0
+        ],
+        [
+          0.085,
+          0.16
+        ],
+        [
+          0.0,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "tin_lid",
+      "material": "metal_steel",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        0.16,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.09,
+          0.0
+        ],
+        [
+          0.09,
+          0.012
+        ],
+        [
+          0.0,
+          0.012
+        ]
+      ]
+    },
+    {
+      "name": "label_band",
+      "material": "paint_label",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.087,
+          0.0
+        ],
+        [
+          0.087,
+          0.06
+        ],
+        [
+          0.0,
+          0.06
+        ]
+      ]
+    },
+    {
+      "name": "bail_lug_l",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        -0.085,
+        0.15,
+        0
+      ],
+      "size": [
+        0.014,
+        0.03,
+        0.02
+      ],
+      "profile": null
+    },
+    {
+      "name": "bail_lug_r",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0.085,
+        0.15,
+        0
+      ],
+      "size": [
+        0.014,
+        0.03,
+        0.02
+      ],
+      "profile": null
+    },
+    {
+      "name": "bail_handle",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.2,
+        0
+      ],
+      "size": [
+        0.18,
+        0.008,
+        0.008
+      ],
+      "profile": null
+    }
+  ]
+}

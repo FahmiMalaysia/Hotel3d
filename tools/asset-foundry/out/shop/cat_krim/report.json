@@ -1,0 +1,202 @@
+{
+  "asset": "shop_cat_krim",
+  "glb": "tools/asset-foundry/out/shop/cat_krim/shop_cat_krim.glb",
+  "mesh": {
+    "meshCount": 6,
+    "totalVertices": 570,
+    "totalTriangles": 972,
+    "dimensionsM": [
+      0.184,
+      0.204,
+      0.1782
+    ],
+    "boundingBoxMin": [
+      -0.092,
+      0.0,
+      -0.0891
+    ],
+    "boundingBoxMax": [
+      0.092,
+      0.204,
+      0.0891
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 150,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 12,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "paint_tin",
+      "metal_steel",
+      "paint_label"
+    ],
+    "glbSizeBytes": 19188,
+    "glbSizeKB": 18.74,
+    "parts": [
+      {
+        "name": "tin_body",
+        "vertices": 92,
+        "triangles": 132,
+        "material": "paint_tin",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.17,
+          0.16,
+          0.1683
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 50,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "tin_lid",
+        "vertices": 92,
+        "triangles": 132,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.18,
+          0.012,
+          0.1782
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 50,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "label_band",
+        "vertices": 92,
+        "triangles": 132,
+        "material": "paint_label",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.174,
+          0.06,
+          0.1722
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 50,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "bail_lug_l",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.014,
+          0.03,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 6e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "bail_lug_r",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.014,
+          0.03,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 6e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "bail_handle",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.18,
+          0.008,
+          0.008
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 9e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_cat_krim",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 6,
+    "componentCountGLB": 6,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

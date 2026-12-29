@@ -1,0 +1,87 @@
+{
+  "asset": "shop_set_tuala",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "towel_bath",
+      "material": "fabric_linen",
+      "level": "B",
+      "op": "sculpted_cushion",
+      "position": [
+        0,
+        0.035,
+        0
+      ],
+      "size": [
+        0.5,
+        0.07,
+        0.34
+      ],
+      "profile": null
+    },
+    {
+      "name": "towel_hand",
+      "material": "fabric_cream",
+      "level": "B",
+      "op": "sculpted_cushion",
+      "position": [
+        0,
+        0.1,
+        0
+      ],
+      "size": [
+        0.36,
+        0.06,
+        0.26
+      ],
+      "profile": null
+    },
+    {
+      "name": "towel_roll",
+      "material": "fabric_linen",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0.3,
+        0.07,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.07,
+          0.0
+        ],
+        [
+          0.07,
+          0.3
+        ],
+        [
+          0.0,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "band",
+      "material": "fabric_teal",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.075,
+        0.12
+      ],
+      "size": [
+        0.52,
+        0.02,
+        0.06
+      ],
+      "profile": null
+    }
+  ]
+}

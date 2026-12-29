@@ -1,0 +1,134 @@
+{
+  "asset": "shop_mentol_led",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "globe",
+      "material": "ceramic_white",
+      "level": "A",
+      "op": "lathe",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.03
+        ],
+        [
+          0.03,
+          0.03
+        ],
+        [
+          0.045,
+          0.06
+        ],
+        [
+          0.045,
+          0.11
+        ],
+        [
+          0.028,
+          0.13
+        ],
+        [
+          0.0,
+          0.13
+        ]
+      ]
+    },
+    {
+      "name": "base",
+      "material": "metal_steel",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.018,
+          0.0
+        ],
+        [
+          0.018,
+          0.045
+        ],
+        [
+          0.0,
+          0.045
+        ]
+      ]
+    },
+    {
+      "name": "thread",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0,
+        0.014,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.017,
+          0.0
+        ],
+        [
+          0.017,
+          0.004
+        ],
+        [
+          0.0,
+          0.004
+        ]
+      ]
+    },
+    {
+      "name": "led_pad",
+      "material": "fabric_cream",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0,
+        0.032,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.024,
+          0.0
+        ],
+        [
+          0.024,
+          0.004
+        ],
+        [
+          0.0,
+          0.004
+        ]
+      ]
+    }
+  ]
+}

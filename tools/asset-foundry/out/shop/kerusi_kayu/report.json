@@ -1,0 +1,294 @@
+{
+  "asset": "shop_kerusi_kayu",
+  "glb": "tools/asset-foundry/out/shop/kerusi_kayu/shop_kerusi_kayu.glb",
+  "mesh": {
+    "meshCount": 10,
+    "totalVertices": 853,
+    "totalTriangles": 1520,
+    "dimensionsM": [
+      0.46,
+      1.005,
+      0.44
+    ],
+    "boundingBoxMin": [
+      -0.23,
+      0.0,
+      -0.22
+    ],
+    "boundingBoxMax": [
+      0.23,
+      1.005,
+      0.22
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 156,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 57,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "fabric_teal",
+      "wood_oak",
+      "wood_walnut"
+    ],
+    "glbSizeBytes": 28796,
+    "glbSizeKB": 28.12,
+    "parts": [
+      {
+        "name": "seat",
+        "vertices": 187,
+        "triangles": 320,
+        "material": "fabric_teal",
+        "hasUV": true,
+        "duplicateVerts": 41,
+        "dimensionsM": [
+          0.44,
+          0.08,
+          0.42
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 52,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "seat_base",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_oak",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.46,
+          0.05,
+          0.44
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.009985,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "leg_1",
+        "vertices": 44,
+        "triangles": 60,
+        "material": "wood_walnut",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.052,
+          0.39,
+          0.0495
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 26,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "leg_2",
+        "vertices": 44,
+        "triangles": 60,
+        "material": "wood_walnut",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.052,
+          0.39,
+          0.0495
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 26,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "leg_3",
+        "vertices": 44,
+        "triangles": 60,
+        "material": "wood_walnut",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.052,
+          0.39,
+          0.0495
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 26,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "leg_4",
+        "vertices": 44,
+        "triangles": 60,
+        "material": "wood_walnut",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.052,
+          0.39,
+          0.0495
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 26,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "back_panel",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "fabric_teal",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.4,
+          0.4,
+          0.06
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.009243,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "upright_1",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_walnut",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.04,
+          0.46,
+          0.04
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000697,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "upright_2",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_walnut",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.04,
+          0.46,
+          0.04
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000697,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "top_rail",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_walnut",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.44,
+          0.05,
+          0.05
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.001047,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_kerusi_kayu",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 10,
+    "componentCountGLB": 10,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

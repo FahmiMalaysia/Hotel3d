@@ -1,0 +1,248 @@
+{
+  "asset": "shop_mikro_ketuhar",
+  "glb": "tools/asset-foundry/out/shop/mikro_ketuhar/shop_mikro_ketuhar.glb",
+  "mesh": {
+    "meshCount": 8,
+    "totalVertices": 692,
+    "totalTriangles": 1296,
+    "dimensionsM": [
+      0.52,
+      0.32,
+      0.41
+    ],
+    "boundingBoxMin": [
+      -0.26,
+      0.0,
+      -0.18
+    ],
+    "boundingBoxMax": [
+      0.26,
+      0.32,
+      0.23
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 60,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 8,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "plastic_black",
+      "plastic_grey",
+      "glass"
+    ],
+    "glbSizeBytes": 21640,
+    "glbSizeKB": 21.13,
+    "parts": [
+      {
+        "name": "body",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.52,
+          0.3,
+          0.36
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.055924,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.36,
+          0.26,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.001829,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_glass",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "glass",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.3,
+          0.2,
+          0.006
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000356,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "control_panel",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.13,
+          0.26,
+          0.012
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000393,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "knob_top",
+        "vertices": 52,
+        "triangles": 72,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.04,
+          0.04,
+          0.02
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 30,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "knob_bottom",
+        "vertices": 52,
+        "triangles": 72,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.04,
+          0.04,
+          0.02
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 30,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_1",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.04,
+          0.02,
+          0.04
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2.5e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_2",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.04,
+          0.02,
+          0.04
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2.5e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_mikro_ketuhar",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 8,
+    "componentCountGLB": 8,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

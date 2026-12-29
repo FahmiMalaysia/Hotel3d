@@ -1,0 +1,33 @@
+{
+  "asset": "shop_lampu_meja",
+  "materials": {
+    "fabric_cream": {
+      "preset": "fabric",
+      "baseColor": [
+        236,
+        229,
+        214,
+        255
+      ]
+    },
+    "metal_brass": {
+      "preset": "metal",
+      "baseColor": [
+        200,
+        157,
+        84,
+        255
+      ]
+    },
+    "plastic_black": {
+      "preset": "fabric",
+      "baseColor": [
+        38,
+        40,
+        44,
+        255
+      ],
+      "roughness": 0.42
+    }
+  }
+}

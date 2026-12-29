@@ -1,0 +1,142 @@
+{
+  "asset": "shop_pc_bilik_khas",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "tower",
+      "material": "plastic_black",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0.42,
+        0.22,
+        0
+      ],
+      "size": [
+        0.2,
+        0.44,
+        0.42
+      ],
+      "profile": null
+    },
+    {
+      "name": "tower_glass",
+      "material": "glass",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0.53,
+        0.24,
+        0
+      ],
+      "size": [
+        0.008,
+        0.34,
+        0.34
+      ],
+      "profile": null
+    },
+    {
+      "name": "monitor_panel",
+      "material": "screen",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        -0.1,
+        0.52,
+        -0.02
+      ],
+      "size": [
+        0.56,
+        0.33,
+        0.025
+      ],
+      "profile": null
+    },
+    {
+      "name": "monitor_stand",
+      "material": "plastic_black",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        -0.1,
+        0.36,
+        -0.02
+      ],
+      "size": [
+        0.08,
+        0.14,
+        0.06
+      ],
+      "profile": null
+    },
+    {
+      "name": "monitor_base",
+      "material": "plastic_black",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        -0.1,
+        0.3,
+        -0.02
+      ],
+      "size": [
+        0.3,
+        0.015,
+        0.18
+      ],
+      "profile": null
+    },
+    {
+      "name": "keyboard",
+      "material": "plastic_black",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        -0.1,
+        0.31,
+        0.2
+      ],
+      "size": [
+        0.42,
+        0.02,
+        0.14
+      ],
+      "profile": null
+    },
+    {
+      "name": "mouse",
+      "material": "plastic_black",
+      "level": "B",
+      "op": "sculpted_cushion",
+      "position": [
+        0.16,
+        0.32,
+        0.2
+      ],
+      "size": [
+        0.07,
+        0.035,
+        0.11
+      ],
+      "profile": null
+    },
+    {
+      "name": "mousepad",
+      "material": "fabric_teal",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0.16,
+        0.302,
+        0.2
+      ],
+      "size": [
+        0.24,
+        0.006,
+        0.2
+      ],
+      "profile": null
+    }
+  ]
+}

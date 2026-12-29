@@ -1,0 +1,61 @@
+{
+  "asset": "shop_lampu_siling",
+  "materials": {
+    "abs_white": {
+      "preset": "fabric",
+      "baseColor": [
+        246,
+        246,
+        243,
+        255
+      ],
+      "roughness": 0.42,
+      "albedo": "../../textures/pilot/abs_plastic_white.png",
+      "max_dim": 512,
+      "jpeg_quality": 82
+    },
+    "diffuser_acrylic": {
+      "preset": "glass",
+      "baseColor": [
+        250,
+        250,
+        246,
+        255
+      ],
+      "roughness": 0.22,
+      "albedo": "../../textures/pilot/acrylic_diffuser.png",
+      "max_dim": 512,
+      "jpeg_quality": 84
+    },
+    "fabric_cream": {
+      "preset": "fabric",
+      "baseColor": [
+        236,
+        229,
+        214,
+        255
+      ]
+    },
+    "metal_steel": {
+      "preset": "metal",
+      "baseColor": [
+        176,
+        182,
+        190,
+        255
+      ],
+      "roughness": 0.35,
+      "metallic": 0.9
+    },
+    "plastic_grey": {
+      "preset": "fabric",
+      "baseColor": [
+        120,
+        124,
+        130,
+        255
+      ],
+      "roughness": 0.5
+    }
+  }
+}

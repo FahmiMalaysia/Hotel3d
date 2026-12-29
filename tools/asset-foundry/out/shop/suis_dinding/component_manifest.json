@@ -1,0 +1,292 @@
+{
+  "asset": "shop_suis_dinding",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "wall_box",
+      "material": "plastic_grey",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.4,
+        -0.02
+      ],
+      "size": [
+        0.13,
+        0.13,
+        0.035
+      ],
+      "profile": null
+    },
+    {
+      "name": "plate",
+      "material": "abs_white",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.4,
+        0
+      ],
+      "size": [
+        0.15,
+        0.15,
+        0.012
+      ],
+      "profile": null
+    },
+    {
+      "name": "switch_1_well",
+      "material": "abs_white",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        -0.035,
+        0.42,
+        0.008
+      ],
+      "size": [
+        0.05,
+        0.066,
+        0.004
+      ],
+      "profile": null
+    },
+    {
+      "name": "switch_1_rocker",
+      "material": "abs_white",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        -0.035,
+        0.421,
+        0.012
+      ],
+      "size": [
+        0.042,
+        0.056,
+        0.012
+      ],
+      "profile": null
+    },
+    {
+      "name": "switch_2_well",
+      "material": "abs_white",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0.035,
+        0.42,
+        0.008
+      ],
+      "size": [
+        0.05,
+        0.066,
+        0.004
+      ],
+      "profile": null
+    },
+    {
+      "name": "switch_2_rocker",
+      "material": "abs_white",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0.035,
+        0.421,
+        0.012
+      ],
+      "size": [
+        0.042,
+        0.056,
+        0.012
+      ],
+      "profile": null
+    },
+    {
+      "name": "socket_module",
+      "material": "abs_white",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.35,
+        0.008
+      ],
+      "size": [
+        0.09,
+        0.07,
+        0.01
+      ],
+      "profile": null
+    },
+    {
+      "name": "socket_shutter_1",
+      "material": "plastic_grey",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        -0.018,
+        0.35,
+        0.016
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.008,
+          0.0
+        ],
+        [
+          0.008,
+          0.004
+        ],
+        [
+          0.0,
+          0.004
+        ]
+      ]
+    },
+    {
+      "name": "socket_shutter_2",
+      "material": "plastic_grey",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0.018,
+        0.35,
+        0.016
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.008,
+          0.0
+        ],
+        [
+          0.008,
+          0.004
+        ],
+        [
+          0.0,
+          0.004
+        ]
+      ]
+    },
+    {
+      "name": "led",
+      "material": "fabric_cream",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0,
+        0.465,
+        0.012
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.004,
+          0.0
+        ],
+        [
+          0.004,
+          0.004
+        ],
+        [
+          0.0,
+          0.004
+        ]
+      ]
+    },
+    {
+      "name": "label_strip",
+      "material": "alu_badge",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.455,
+        0.01
+      ],
+      "size": [
+        0.1,
+        0.012,
+        0.003
+      ],
+      "profile": null
+    },
+    {
+      "name": "screw_1",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        -0.062,
+        0.462,
+        0.01
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.005,
+          0.0
+        ],
+        [
+          0.005,
+          0.006
+        ],
+        [
+          0.0,
+          0.006
+        ]
+      ]
+    },
+    {
+      "name": "screw_2",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0.062,
+        0.462,
+        0.01
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.005,
+          0.0
+        ],
+        [
+          0.005,
+          0.006
+        ],
+        [
+          0.0,
+          0.006
+        ]
+      ]
+    }
+  ]
+}

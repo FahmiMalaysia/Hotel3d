@@ -1,0 +1,300 @@
+{
+  "asset": "shop_aircond_unit",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "body",
+      "material": "abs_white",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        2.1,
+        0
+      ],
+      "size": [
+        0.86,
+        0.28,
+        0.21
+      ],
+      "profile": null
+    },
+    {
+      "name": "front_panel",
+      "material": "abs_white",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        2.08,
+        0.11
+      ],
+      "size": [
+        0.82,
+        0.2,
+        0.02
+      ],
+      "profile": null
+    },
+    {
+      "name": "louver_1",
+      "material": "abs_white",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        2.02,
+        0.12
+      ],
+      "size": [
+        0.78,
+        0.018,
+        0.03
+      ],
+      "profile": null
+    },
+    {
+      "name": "louver_2",
+      "material": "abs_white",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        1.975,
+        0.12
+      ],
+      "size": [
+        0.78,
+        0.018,
+        0.03
+      ],
+      "profile": null
+    },
+    {
+      "name": "louver_3",
+      "material": "abs_white",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        1.93,
+        0.12
+      ],
+      "size": [
+        0.78,
+        0.018,
+        0.03
+      ],
+      "profile": null
+    },
+    {
+      "name": "louver_4",
+      "material": "abs_white",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        1.885,
+        0.12
+      ],
+      "size": [
+        0.78,
+        0.018,
+        0.03
+      ],
+      "profile": null
+    },
+    {
+      "name": "louver_5",
+      "material": "abs_white",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        1.84,
+        0.12
+      ],
+      "size": [
+        0.78,
+        0.018,
+        0.03
+      ],
+      "profile": null
+    },
+    {
+      "name": "flap",
+      "material": "abs_white",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        1.955,
+        0.115
+      ],
+      "size": [
+        0.8,
+        0.05,
+        0.05
+      ],
+      "profile": null
+    },
+    {
+      "name": "display",
+      "material": "screen",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0.3,
+        2.14,
+        0.12
+      ],
+      "size": [
+        0.1,
+        0.03,
+        0.008
+      ],
+      "profile": null
+    },
+    {
+      "name": "badge",
+      "material": "alu_badge",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        -0.24,
+        2.14,
+        0.122
+      ],
+      "size": [
+        0.16,
+        0.02,
+        0.004
+      ],
+      "profile": null
+    },
+    {
+      "name": "bracket_l",
+      "material": "metal_steel",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        -0.3,
+        2.1,
+        -0.12
+      ],
+      "size": [
+        0.06,
+        0.2,
+        0.03
+      ],
+      "profile": null
+    },
+    {
+      "name": "bracket_r",
+      "material": "metal_steel",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0.3,
+        2.1,
+        -0.12
+      ],
+      "size": [
+        0.06,
+        0.2,
+        0.03
+      ],
+      "profile": null
+    },
+    {
+      "name": "drain_pipe",
+      "material": "plastic_grey",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        -0.35,
+        1.8,
+        0.02
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.012,
+          0.0
+        ],
+        [
+          0.012,
+          0.3
+        ],
+        [
+          0.0,
+          0.3
+        ]
+      ]
+    },
+    {
+      "name": "screw_l",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        -0.38,
+        2.04,
+        0.122
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.007,
+          0.0
+        ],
+        [
+          0.007,
+          0.012
+        ],
+        [
+          0.0,
+          0.012
+        ]
+      ]
+    },
+    {
+      "name": "screw_r",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0.38,
+        2.04,
+        0.122
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.007,
+          0.0
+        ],
+        [
+          0.007,
+          0.012
+        ],
+        [
+          0.0,
+          0.012
+        ]
+      ]
+    }
+  ]
+}

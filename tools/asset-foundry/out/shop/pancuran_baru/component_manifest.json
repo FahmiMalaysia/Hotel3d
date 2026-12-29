@@ -1,0 +1,190 @@
+{
+  "asset": "shop_pancuran_baru",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "shower_head",
+      "material": "metal_steel",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        1.98,
+        0.12
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.1,
+          0.0
+        ],
+        [
+          0.11,
+          0.035
+        ],
+        [
+          0.0,
+          0.035
+        ]
+      ]
+    },
+    {
+      "name": "head_face",
+      "material": "plastic_grey",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0,
+        1.965,
+        0.12
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.095,
+          0.0
+        ],
+        [
+          0.095,
+          0.008
+        ],
+        [
+          0.0,
+          0.008
+        ]
+      ]
+    },
+    {
+      "name": "arm",
+      "material": "metal_steel",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        2.02,
+        0.0
+      ],
+      "size": [
+        0.03,
+        0.03,
+        0.24
+      ],
+      "profile": null
+    },
+    {
+      "name": "riser",
+      "material": "metal_steel",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        1.1,
+        -0.1
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.016,
+          0.0
+        ],
+        [
+          0.016,
+          0.9
+        ],
+        [
+          0.0,
+          0.9
+        ]
+      ]
+    },
+    {
+      "name": "mixer_body",
+      "material": "metal_steel",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        1.0,
+        -0.08
+      ],
+      "size": [
+        0.16,
+        0.09,
+        0.07
+      ],
+      "profile": null
+    },
+    {
+      "name": "knob_l",
+      "material": "metal_brass",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        -0.09,
+        1.02,
+        -0.05
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.028,
+          0.0
+        ],
+        [
+          0.028,
+          0.03
+        ],
+        [
+          0.0,
+          0.03
+        ]
+      ]
+    },
+    {
+      "name": "knob_r",
+      "material": "metal_brass",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0.09,
+        1.02,
+        -0.05
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.028,
+          0.0
+        ],
+        [
+          0.028,
+          0.03
+        ],
+        [
+          0.0,
+          0.03
+        ]
+      ]
+    }
+  ]
+}

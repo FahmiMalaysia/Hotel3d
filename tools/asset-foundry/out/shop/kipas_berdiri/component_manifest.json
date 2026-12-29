@@ -1,0 +1,211 @@
+{
+  "asset": "shop_kipas_berdiri",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "base",
+      "material": "plastic_black",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.21,
+          0.0
+        ],
+        [
+          0.17,
+          0.04
+        ],
+        [
+          0.0,
+          0.04
+        ]
+      ]
+    },
+    {
+      "name": "pole",
+      "material": "metal_steel",
+      "level": "A",
+      "op": "lathe",
+      "position": [
+        0,
+        0.04,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.02,
+          0.0
+        ],
+        [
+          0.017,
+          0.95
+        ],
+        [
+          0.0,
+          0.95
+        ]
+      ]
+    },
+    {
+      "name": "motor",
+      "material": "plastic_black",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        1.02,
+        0
+      ],
+      "size": [
+        0.15,
+        0.14,
+        0.15
+      ],
+      "profile": null
+    },
+    {
+      "name": "blade_1",
+      "material": "plastic_grey",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        1.02,
+        0.06
+      ],
+      "size": [
+        0.3,
+        0.012,
+        0.11
+      ],
+      "profile": null
+    },
+    {
+      "name": "blade_2",
+      "material": "plastic_grey",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        1.02,
+        0.06
+      ],
+      "size": [
+        0.3,
+        0.012,
+        0.11
+      ],
+      "profile": null
+    },
+    {
+      "name": "blade_3",
+      "material": "plastic_grey",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        1.02,
+        0.06
+      ],
+      "size": [
+        0.3,
+        0.012,
+        0.11
+      ],
+      "profile": null
+    },
+    {
+      "name": "guard_ring",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0,
+        1.02,
+        0.05
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.34,
+          0.0
+        ],
+        [
+          0.34,
+          0.012
+        ],
+        [
+          0.0,
+          0.012
+        ]
+      ]
+    },
+    {
+      "name": "hub",
+      "material": "plastic_black",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0,
+        1.02,
+        0.07
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.036,
+          0.0
+        ],
+        [
+          0.036,
+          0.05
+        ],
+        [
+          0.0,
+          0.05
+        ]
+      ]
+    },
+    {
+      "name": "speed_buttons",
+      "material": "plastic_grey",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.98,
+        -0.09
+      ],
+      "size": [
+        0.08,
+        0.02,
+        0.02
+      ],
+      "profile": null
+    }
+  ]
+}

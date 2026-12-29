@@ -1,0 +1,249 @@
+{
+  "asset": "shop_almari_baju",
+  "glb": "tools/asset-foundry/out/shop/almari_baju/shop_almari_baju.glb",
+  "mesh": {
+    "meshCount": 8,
+    "totalVertices": 676,
+    "totalTriangles": 1272,
+    "dimensionsM": [
+      1.26,
+      2.07,
+      0.6533
+    ],
+    "boundingBoxMin": [
+      -0.63,
+      0.0,
+      -0.31
+    ],
+    "boundingBoxMax": [
+      0.63,
+      2.07,
+      0.3433
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 52,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 8,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "wood_oak",
+      "wood_walnut",
+      "metal_brass",
+      "wood_dark"
+    ],
+    "glbSizeBytes": 20288,
+    "glbSizeKB": 19.81,
+    "parts": [
+      {
+        "name": "carcass",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_oak",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.2,
+          2.0,
+          0.56
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1.342682,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_left",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_walnut",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.58,
+          1.9,
+          0.04
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.043673,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "door_right",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_walnut",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.58,
+          1.9,
+          0.04
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.043673,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "handle_l",
+        "vertices": 44,
+        "triangles": 60,
+        "material": "metal_brass",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.028,
+          0.16,
+          0.0266
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 26,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "handle_r",
+        "vertices": 44,
+        "triangles": 60,
+        "material": "metal_brass",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.028,
+          0.16,
+          0.0266
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 26,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "cornice",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_walnut",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.26,
+          0.08,
+          0.62
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.062114,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "plinth_1",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_dark",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.1,
+          0.06,
+          0.5
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.002935,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "plinth_2",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_dark",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.1,
+          0.06,
+          0.5
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.002935,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_almari_baju",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 8,
+    "componentCountGLB": 8,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

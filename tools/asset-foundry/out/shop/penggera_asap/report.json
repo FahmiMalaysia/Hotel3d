@@ -1,0 +1,363 @@
+{
+  "asset": "shop_penggera_asap",
+  "glb": "tools/asset-foundry/out/shop/penggera_asap/shop_penggera_asap.glb",
+  "mesh": {
+    "meshCount": 12,
+    "totalVertices": 1256,
+    "totalTriangles": 2176,
+    "dimensionsM": [
+      0.124,
+      0.08,
+      0.124
+    ],
+    "boundingBoxMin": [
+      -0.062,
+      0.0,
+      -0.062
+    ],
+    "boundingBoxMax": [
+      0.062,
+      0.08,
+      0.062
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 300,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 42,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "abs_white",
+      "grille",
+      "plastic_grey",
+      "screen",
+      "metal_steel"
+    ],
+    "glbSizeBytes": 221408,
+    "glbSizeKB": 216.22,
+    "parts": [
+      {
+        "name": "mount_plate",
+        "vertices": 132,
+        "triangles": 192,
+        "material": "abs_white",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.124,
+          0.008,
+          0.124
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 70,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "housing_dome",
+        "vertices": 264,
+        "triangles": 448,
+        "material": "abs_white",
+        "hasUV": true,
+        "duplicateVerts": 8,
+        "dimensionsM": [
+          0.124,
+          0.064,
+          0.124
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 78,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "grille_band",
+        "vertices": 132,
+        "triangles": 192,
+        "material": "grille",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.121,
+          0.014,
+          0.121
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 70,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "vent_1",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.022,
+          0.005,
+          0.006
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "vent_2",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.0154,
+          0.005,
+          0.0213
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "vent_3",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 6,
+        "dimensionsM": [
+          0.0154,
+          0.005,
+          0.0213
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "vent_4",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.022,
+          0.005,
+          0.006
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "vent_5",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.0154,
+          0.005,
+          0.0213
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "vent_6",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.0154,
+          0.005,
+          0.0213
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "test_button",
+        "vertices": 68,
+        "triangles": 96,
+        "material": "abs_white",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.03,
+          0.007,
+          0.03
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 38,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "led",
+        "vertices": 36,
+        "triangles": 48,
+        "material": "screen",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.008,
+          0.004,
+          0.008
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 22,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "screw",
+        "vertices": 36,
+        "triangles": 48,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.01,
+          0.006,
+          0.01
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 22,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 35577,
+    "totalKB": 34.74,
+    "withinBudget": true,
+    "uniqueTextureCount": 2,
+    "textures": [
+      {
+        "name": "abs_plastic_white_512.jpg",
+        "format": "JPEG",
+        "width": 512,
+        "height": 512,
+        "sizeBytes": 18689,
+        "sizeKB": 18.25,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/shop/penggera_asap/textures/abs_plastic_white_512.jpg"
+      },
+      {
+        "name": "grille_perf_256.jpg",
+        "format": "JPEG",
+        "width": 256,
+        "height": 256,
+        "sizeBytes": 16888,
+        "sizeKB": 16.49,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/shop/penggera_asap/textures/grille_perf_256.jpg"
+      }
+    ]
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_penggera_asap",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 12,
+    "componentCountGLB": 12,
+    "textureKB": 34.74,
+    "budgetKB": 600.0
+  }
+}

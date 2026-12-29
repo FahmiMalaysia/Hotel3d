@@ -1,0 +1,203 @@
+{
+  "asset": "shop_lukisan_dinding",
+  "glb": "tools/asset-foundry/out/shop/lukisan_dinding/shop_lukisan_dinding.glb",
+  "mesh": {
+    "meshCount": 6,
+    "totalVertices": 464,
+    "totalTriangles": 864,
+    "dimensionsM": [
+      0.86,
+      0.662,
+      0.064
+    ],
+    "boundingBoxMin": [
+      -0.43,
+      0.0,
+      -0.024
+    ],
+    "boundingBoxMax": [
+      0.43,
+      0.662,
+      0.04
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 44,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 8,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "wood_oak",
+      "fabric_cream",
+      "fabric_teal",
+      "metal_steel"
+    ],
+    "glbSizeBytes": 17224,
+    "glbSizeKB": 16.82,
+    "parts": [
+      {
+        "name": "frame",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_oak",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.86,
+          0.62,
+          0.035
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.018559,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "mat_board",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "fabric_cream",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.78,
+          0.54,
+          0.012
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.005032,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "canvas",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "fabric_teal",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.56,
+          0.36,
+          0.008
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.001604,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "hanging_wire",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.5,
+          0.008,
+          0.008
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2.5e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "screw_l",
+        "vertices": 36,
+        "triangles": 48,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.016,
+          0.016,
+          0.012
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 22,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "screw_r",
+        "vertices": 36,
+        "triangles": 48,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.016,
+          0.016,
+          0.012
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 22,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_lukisan_dinding",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 6,
+    "componentCountGLB": 6,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

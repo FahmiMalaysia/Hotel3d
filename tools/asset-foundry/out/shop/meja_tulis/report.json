@@ -1,0 +1,248 @@
+{
+  "asset": "shop_meja_tulis",
+  "glb": "tools/asset-foundry/out/shop/meja_tulis/shop_meja_tulis.glb",
+  "mesh": {
+    "meshCount": 8,
+    "totalVertices": 554,
+    "totalTriangles": 936,
+    "dimensionsM": [
+      1.26,
+      0.7675,
+      0.64
+    ],
+    "boundingBoxMin": [
+      -0.63,
+      0.0,
+      -0.32
+    ],
+    "boundingBoxMax": [
+      0.63,
+      0.7675,
+      0.32
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 150,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 20,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "wood_oak",
+      "wood_dark",
+      "metal_brass"
+    ],
+    "glbSizeBytes": 18384,
+    "glbSizeKB": 17.95,
+    "parts": [
+      {
+        "name": "top",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_oak",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.26,
+          0.055,
+          0.64
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.044072,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "leg_1",
+        "vertices": 52,
+        "triangles": 72,
+        "material": "wood_dark",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.06,
+          0.72,
+          0.06
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 30,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "leg_2",
+        "vertices": 52,
+        "triangles": 72,
+        "material": "wood_dark",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.06,
+          0.72,
+          0.06
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 30,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "leg_3",
+        "vertices": 52,
+        "triangles": 72,
+        "material": "wood_dark",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.06,
+          0.72,
+          0.06
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 30,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "leg_4",
+        "vertices": 52,
+        "triangles": 72,
+        "material": "wood_dark",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.06,
+          0.72,
+          0.06
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 30,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "apron",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_oak",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.18,
+          0.06,
+          0.52
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.036704,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "drawer",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_oak",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.4,
+          0.2,
+          0.54
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.043084,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "drawer_knob",
+        "vertices": 52,
+        "triangles": 72,
+        "material": "metal_brass",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.032,
+          0.032,
+          0.024
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 30,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_meja_tulis",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 8,
+    "componentCountGLB": 8,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

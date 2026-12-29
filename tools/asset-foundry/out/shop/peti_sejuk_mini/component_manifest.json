@@ -1,0 +1,172 @@
+{
+  "asset": "shop_peti_sejuk_mini",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "body",
+      "material": "plastic_white",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.44,
+        0
+      ],
+      "size": [
+        0.5,
+        0.85,
+        0.52
+      ],
+      "profile": null
+    },
+    {
+      "name": "door",
+      "material": "plastic_white",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.45,
+        0.27
+      ],
+      "size": [
+        0.48,
+        0.8,
+        0.04
+      ],
+      "profile": null
+    },
+    {
+      "name": "door_gasket",
+      "material": "plastic_grey",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.45,
+        0.25
+      ],
+      "size": [
+        0.44,
+        0.76,
+        0.008
+      ],
+      "profile": null
+    },
+    {
+      "name": "handle",
+      "material": "metal_steel",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0.19,
+        0.5,
+        0.3
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.012,
+          0.0
+        ],
+        [
+          0.012,
+          0.28
+        ],
+        [
+          0.0,
+          0.28
+        ]
+      ]
+    },
+    {
+      "name": "foot_1",
+      "material": "plastic_black",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        -0.19,
+        0.02,
+        -0.2
+      ],
+      "size": [
+        0.05,
+        0.04,
+        0.05
+      ],
+      "profile": null
+    },
+    {
+      "name": "foot_2",
+      "material": "plastic_black",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0.19,
+        0.02,
+        -0.2
+      ],
+      "size": [
+        0.05,
+        0.04,
+        0.05
+      ],
+      "profile": null
+    },
+    {
+      "name": "foot_3",
+      "material": "plastic_black",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        -0.19,
+        0.02,
+        0.2
+      ],
+      "size": [
+        0.05,
+        0.04,
+        0.05
+      ],
+      "profile": null
+    },
+    {
+      "name": "foot_4",
+      "material": "plastic_black",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0.19,
+        0.02,
+        0.2
+      ],
+      "size": [
+        0.05,
+        0.04,
+        0.05
+      ],
+      "profile": null
+    },
+    {
+      "name": "brand_strip",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.8,
+        0.29
+      ],
+      "size": [
+        0.3,
+        0.02,
+        0.006
+      ],
+      "profile": null
+    }
+  ]
+}

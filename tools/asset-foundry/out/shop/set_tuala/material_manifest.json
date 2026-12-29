@@ -1,0 +1,32 @@
+{
+  "asset": "shop_set_tuala",
+  "materials": {
+    "fabric_cream": {
+      "preset": "fabric",
+      "baseColor": [
+        236,
+        229,
+        214,
+        255
+      ]
+    },
+    "fabric_linen": {
+      "preset": "bedding",
+      "baseColor": [
+        244,
+        240,
+        232,
+        255
+      ]
+    },
+    "fabric_teal": {
+      "preset": "fabric",
+      "baseColor": [
+        74,
+        115,
+        101,
+        255
+      ]
+    }
+  }
+}

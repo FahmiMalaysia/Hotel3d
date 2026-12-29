@@ -1,0 +1,304 @@
+{
+  "asset": "shop_penggera_asap",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "mount_plate",
+      "material": "abs_white",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        0.092,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.062,
+          0.0
+        ],
+        [
+          0.062,
+          0.008
+        ],
+        [
+          0.0,
+          0.008
+        ]
+      ]
+    },
+    {
+      "name": "housing_dome",
+      "material": "abs_white",
+      "level": "A",
+      "op": "lathe",
+      "position": [
+        0,
+        0.02,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.062,
+          0.0
+        ],
+        [
+          0.062,
+          0.028
+        ],
+        [
+          0.06,
+          0.04
+        ],
+        [
+          0.055,
+          0.05
+        ],
+        [
+          0.045,
+          0.058
+        ],
+        [
+          0.03,
+          0.062
+        ],
+        [
+          0.0,
+          0.064
+        ]
+      ]
+    },
+    {
+      "name": "grille_band",
+      "material": "grille",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        0.028,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.0605,
+          0.0
+        ],
+        [
+          0.0605,
+          0.014
+        ],
+        [
+          0.0,
+          0.014
+        ]
+      ]
+    },
+    {
+      "name": "vent_1",
+      "material": "plastic_grey",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0.0,
+        0.045,
+        0.052
+      ],
+      "size": [
+        0.022,
+        0.005,
+        0.006
+      ],
+      "profile": null
+    },
+    {
+      "name": "vent_2",
+      "material": "plastic_grey",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0.04503338466554424,
+        0.045,
+        0.025999889722172376
+      ],
+      "size": [
+        0.022,
+        0.005,
+        0.006
+      ],
+      "profile": null
+    },
+    {
+      "name": "vent_3",
+      "material": "plastic_grey",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0.045033193658473795,
+        0.045,
+        -0.026000220555187505
+      ],
+      "size": [
+        0.022,
+        0.005,
+        0.006
+      ],
+      "profile": null
+    },
+    {
+      "name": "vent_4",
+      "material": "plastic_grey",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        -3.8201333072237386e-07,
+        0.045,
+        -0.05199999999859679
+      ],
+      "size": [
+        0.022,
+        0.005,
+        0.006
+      ],
+      "profile": null
+    },
+    {
+      "name": "vent_5",
+      "material": "plastic_grey",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        -0.04503357567018424,
+        0.045,
+        -0.025999558887754032
+      ],
+      "size": [
+        0.022,
+        0.005,
+        0.006
+      ],
+      "profile": null
+    },
+    {
+      "name": "vent_6",
+      "material": "plastic_grey",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        -0.04503300264897292,
+        0.045,
+        0.026000551386799426
+      ],
+      "size": [
+        0.022,
+        0.005,
+        0.006
+      ],
+      "profile": null
+    },
+    {
+      "name": "test_button",
+      "material": "abs_white",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0.0,
+        0.082,
+        0.0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.015,
+          0.0
+        ],
+        [
+          0.015,
+          0.007
+        ],
+        [
+          0.0,
+          0.007
+        ]
+      ]
+    },
+    {
+      "name": "led",
+      "material": "screen",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0.022,
+        0.084,
+        0.018
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.004,
+          0.0
+        ],
+        [
+          0.004,
+          0.004
+        ],
+        [
+          0.0,
+          0.004
+        ]
+      ]
+    },
+    {
+      "name": "screw",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        -0.026,
+        0.084,
+        -0.02
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.005,
+          0.0
+        ],
+        [
+          0.005,
+          0.006
+        ],
+        [
+          0.0,
+          0.006
+        ]
+      ]
+    }
+  ]
+}

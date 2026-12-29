@@ -1,0 +1,276 @@
+{
+  "asset": "shop_lampu_siling",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "mount_ring",
+      "material": "abs_white",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        0.1,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.235,
+          0.0
+        ],
+        [
+          0.235,
+          0.02
+        ],
+        [
+          0.0,
+          0.02
+        ]
+      ]
+    },
+    {
+      "name": "housing",
+      "material": "abs_white",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        0.03,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.225,
+          0.0
+        ],
+        [
+          0.215,
+          0.07
+        ],
+        [
+          0.0,
+          0.07
+        ]
+      ]
+    },
+    {
+      "name": "rim",
+      "material": "abs_white",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        0.092,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.232,
+          0.0
+        ],
+        [
+          0.232,
+          0.014
+        ],
+        [
+          0.0,
+          0.014
+        ]
+      ]
+    },
+    {
+      "name": "led_board",
+      "material": "fabric_cream",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0,
+        0.024,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.19,
+          0.0
+        ],
+        [
+          0.19,
+          0.008
+        ],
+        [
+          0.0,
+          0.008
+        ]
+      ]
+    },
+    {
+      "name": "diffuser",
+      "material": "diffuser_acrylic",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        0.012,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          0.2,
+          0.012
+        ],
+        [
+          0.0,
+          0.012
+        ]
+      ]
+    },
+    {
+      "name": "cable_gland",
+      "material": "plastic_grey",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0.18,
+        0.095,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.014,
+          0.0
+        ],
+        [
+          0.014,
+          0.02
+        ],
+        [
+          0.0,
+          0.02
+        ]
+      ]
+    },
+    {
+      "name": "screw_well_1",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        -0.19,
+        0.112,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.008,
+          0.0
+        ],
+        [
+          0.008,
+          0.006
+        ],
+        [
+          0.0,
+          0.006
+        ]
+      ]
+    },
+    {
+      "name": "screw_well_2",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0.19,
+        0.112,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.008,
+          0.0
+        ],
+        [
+          0.008,
+          0.006
+        ],
+        [
+          0.0,
+          0.006
+        ]
+      ]
+    },
+    {
+      "name": "screw_well_3",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0,
+        0.112,
+        0.19
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.008,
+          0.0
+        ],
+        [
+          0.008,
+          0.006
+        ],
+        [
+          0.0,
+          0.006
+        ]
+      ]
+    }
+  ]
+}

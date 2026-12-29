@@ -1,0 +1,295 @@
+{
+  "asset": "shop_router_wifi",
+  "glb": "tools/asset-foundry/out/shop/router_wifi/shop_router_wifi.glb",
+  "mesh": {
+    "meshCount": 10,
+    "totalVertices": 608,
+    "totalTriangles": 1056,
+    "dimensionsM": [
+      0.22,
+      0.21,
+      0.173
+    ],
+    "boundingBoxMin": [
+      -0.11,
+      0.0,
+      -0.083
+    ],
+    "boundingBoxMax": [
+      0.11,
+      0.21,
+      0.09
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 132,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 24,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "plastic_black",
+      "fabric_cream",
+      "metal_steel",
+      "plastic_grey"
+    ],
+    "glbSizeBytes": 19672,
+    "glbSizeKB": 19.21,
+    "parts": [
+      {
+        "name": "body",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.22,
+          0.05,
+          0.16
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.001718,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "antenna_1",
+        "vertices": 36,
+        "triangles": 48,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.016,
+          0.16,
+          0.016
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 22,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "antenna_2",
+        "vertices": 36,
+        "triangles": 48,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.016,
+          0.16,
+          0.016
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 22,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "antenna_3",
+        "vertices": 36,
+        "triangles": 48,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.016,
+          0.16,
+          0.016
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 22,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "led_1",
+        "vertices": 36,
+        "triangles": 48,
+        "material": "fabric_cream",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.007,
+          0.004,
+          0.007
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 22,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "led_2",
+        "vertices": 36,
+        "triangles": 48,
+        "material": "fabric_cream",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.007,
+          0.004,
+          0.007
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 22,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "led_3",
+        "vertices": 36,
+        "triangles": 48,
+        "material": "fabric_cream",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.007,
+          0.004,
+          0.007
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 22,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "ports",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.12,
+          0.012,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2.5e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_1",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.02,
+          0.01,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_2",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.02,
+          0.01,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_router_wifi",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 10,
+    "componentCountGLB": 10,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

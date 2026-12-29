@@ -1,0 +1,156 @@
+{
+  "asset": "shop_lampu_meja",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "base",
+      "material": "metal_brass",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.13,
+          0.0
+        ],
+        [
+          0.11,
+          0.03
+        ],
+        [
+          0.0,
+          0.03
+        ]
+      ]
+    },
+    {
+      "name": "stem",
+      "material": "metal_brass",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        0.03,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.016,
+          0.0
+        ],
+        [
+          0.013,
+          0.34
+        ],
+        [
+          0.0,
+          0.34
+        ]
+      ]
+    },
+    {
+      "name": "shade",
+      "material": "fabric_cream",
+      "level": "A",
+      "op": "lathe",
+      "position": [
+        0,
+        0.34,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.16,
+          0.0
+        ],
+        [
+          0.1,
+          0.2
+        ],
+        [
+          0.0,
+          0.2
+        ]
+      ]
+    },
+    {
+      "name": "bulb",
+      "material": "fabric_cream",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0,
+        0.42,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.035,
+          0.0
+        ],
+        [
+          0.035,
+          0.05
+        ],
+        [
+          0.0,
+          0.05
+        ]
+      ]
+    },
+    {
+      "name": "switch",
+      "material": "plastic_black",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0,
+        0.02,
+        0.12
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.012,
+          0.0
+        ],
+        [
+          0.012,
+          0.02
+        ],
+        [
+          0.0,
+          0.02
+        ]
+      ]
+    }
+  ]
+}

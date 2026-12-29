@@ -1,0 +1,36 @@
+{
+  "asset": "shop_kipas_berdiri",
+  "materials": {
+    "metal_steel": {
+      "preset": "metal",
+      "baseColor": [
+        176,
+        182,
+        190,
+        255
+      ],
+      "roughness": 0.35,
+      "metallic": 0.9
+    },
+    "plastic_black": {
+      "preset": "fabric",
+      "baseColor": [
+        38,
+        40,
+        44,
+        255
+      ],
+      "roughness": 0.42
+    },
+    "plastic_grey": {
+      "preset": "fabric",
+      "baseColor": [
+        120,
+        124,
+        130,
+        255
+      ],
+      "roughness": 0.5
+    }
+  }
+}

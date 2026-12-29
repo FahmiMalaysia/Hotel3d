@@ -1,0 +1,225 @@
+{
+  "asset": "shop_pokok_hiasan",
+  "glb": "tools/asset-foundry/out/shop/pokok_hiasan/shop_pokok_hiasan.glb",
+  "mesh": {
+    "meshCount": 7,
+    "totalVertices": 1026,
+    "totalTriangles": 1572,
+    "dimensionsM": [
+      0.5862,
+      0.9801,
+      0.459
+    ],
+    "boundingBoxMin": [
+      -0.298,
+      0.0,
+      -0.239
+    ],
+    "boundingBoxMax": [
+      0.2882,
+      0.9801,
+      0.22
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 450,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 178,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "ceramic_white",
+      "wood_dark",
+      "foliage"
+    ],
+    "glbSizeBytes": 33012,
+    "glbSizeKB": 32.24,
+    "parts": [
+      {
+        "name": "pot",
+        "vertices": 150,
+        "triangles": 240,
+        "material": "ceramic_white",
+        "hasUV": true,
+        "duplicateVerts": 6,
+        "dimensionsM": [
+          0.44,
+          0.34,
+          0.44
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 58,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "soil",
+        "vertices": 84,
+        "triangles": 120,
+        "material": "wood_dark",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.38,
+          0.03,
+          0.38
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 46,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "trunk",
+        "vertices": 44,
+        "triangles": 60,
+        "material": "wood_dark",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.068,
+          0.42,
+          0.0647
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 26,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "leaf_1",
+        "vertices": 187,
+        "triangles": 288,
+        "material": "foliage",
+        "hasUV": true,
+        "duplicateVerts": 41,
+        "dimensionsM": [
+          0.3363,
+          0.1012,
+          0.2281
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 80,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "leaf_2",
+        "vertices": 187,
+        "triangles": 288,
+        "material": "foliage",
+        "hasUV": true,
+        "duplicateVerts": 41,
+        "dimensionsM": [
+          0.3361,
+          0.0905,
+          0.247
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 80,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "leaf_3",
+        "vertices": 187,
+        "triangles": 288,
+        "material": "foliage",
+        "hasUV": true,
+        "duplicateVerts": 41,
+        "dimensionsM": [
+          0.2837,
+          0.0602,
+          0.2623
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 80,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "leaf_4",
+        "vertices": 187,
+        "triangles": 288,
+        "material": "foliage",
+        "hasUV": true,
+        "duplicateVerts": 41,
+        "dimensionsM": [
+          0.2205,
+          0.0692,
+          0.2781
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 80,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_pokok_hiasan",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 7,
+    "componentCountGLB": 7,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

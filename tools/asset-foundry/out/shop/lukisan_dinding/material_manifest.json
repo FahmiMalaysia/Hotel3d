@@ -1,0 +1,43 @@
+{
+  "asset": "shop_lukisan_dinding",
+  "materials": {
+    "fabric_cream": {
+      "preset": "fabric",
+      "baseColor": [
+        236,
+        229,
+        214,
+        255
+      ]
+    },
+    "fabric_teal": {
+      "preset": "fabric",
+      "baseColor": [
+        74,
+        115,
+        101,
+        255
+      ]
+    },
+    "metal_steel": {
+      "preset": "metal",
+      "baseColor": [
+        176,
+        182,
+        190,
+        255
+      ],
+      "roughness": 0.35,
+      "metallic": 0.9
+    },
+    "wood_oak": {
+      "preset": "wood",
+      "baseColor": [
+        150,
+        102,
+        61,
+        255
+      ]
+    }
+  }
+}

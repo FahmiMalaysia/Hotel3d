@@ -1,0 +1,386 @@
+{
+  "asset": "shop_suis_dinding",
+  "glb": "tools/asset-foundry/out/shop/suis_dinding/shop_suis_dinding.glb",
+  "mesh": {
+    "meshCount": 13,
+    "totalVertices": 980,
+    "totalTriangles": 1800,
+    "dimensionsM": [
+      0.15,
+      0.16,
+      0.0611
+    ],
+    "boundingBoxMin": [
+      -0.075,
+      0.0,
+      -0.0375
+    ],
+    "boundingBoxMax": [
+      0.075,
+      0.16,
+      0.0236
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 118,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 28,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "plastic_grey",
+      "abs_white",
+      "fabric_cream",
+      "alu_badge",
+      "metal_steel"
+    ],
+    "glbSizeBytes": 179736,
+    "glbSizeKB": 175.52,
+    "parts": [
+      {
+        "name": "wall_box",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.13,
+          0.13,
+          0.035
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000587,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "plate",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "abs_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.15,
+          0.15,
+          0.012
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000262,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "switch_1_well",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "abs_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.05,
+          0.066,
+          0.004
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1.3e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "switch_1_rocker",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "abs_white",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.042,
+          0.056,
+          0.0186
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2.6e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "switch_2_well",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "abs_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.05,
+          0.066,
+          0.004
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 1.3e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "switch_2_rocker",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "abs_white",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.042,
+          0.056,
+          0.0186
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2.6e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "socket_module",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "abs_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.09,
+          0.07,
+          0.01
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 6e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "socket_shutter_1",
+        "vertices": 44,
+        "triangles": 60,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.016,
+          0.004,
+          0.0152
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 26,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "socket_shutter_2",
+        "vertices": 44,
+        "triangles": 60,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.016,
+          0.004,
+          0.0152
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 26,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "led",
+        "vertices": 36,
+        "triangles": 48,
+        "material": "fabric_cream",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.008,
+          0.004,
+          0.008
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 22,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "label_strip",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "alu_badge",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.1,
+          0.012,
+          0.003
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "screw_1",
+        "vertices": 36,
+        "triangles": 48,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.01,
+          0.006,
+          0.01
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 22,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "screw_2",
+        "vertices": 36,
+        "triangles": 48,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.01,
+          0.006,
+          0.01
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 22,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 23946,
+    "totalKB": 23.38,
+    "withinBudget": true,
+    "uniqueTextureCount": 2,
+    "textures": [
+      {
+        "name": "abs_plastic_white_512.jpg",
+        "format": "JPEG",
+        "width": 512,
+        "height": 512,
+        "sizeBytes": 18689,
+        "sizeKB": 18.25,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/shop/suis_dinding/textures/abs_plastic_white_512.jpg"
+      },
+      {
+        "name": "brushed_alu_256.jpg",
+        "format": "JPEG",
+        "width": 256,
+        "height": 256,
+        "sizeBytes": 5257,
+        "sizeKB": 5.13,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/shop/suis_dinding/textures/brushed_alu_256.jpg"
+      }
+    ]
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_suis_dinding",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 13,
+    "componentCountGLB": 13,
+    "textureKB": 23.38,
+    "budgetKB": 600.0
+  }
+}

@@ -1,0 +1,224 @@
+{
+  "asset": "shop_sinki_baru",
+  "glb": "tools/asset-foundry/out/shop/sinki_baru/shop_sinki_baru.glb",
+  "mesh": {
+    "meshCount": 7,
+    "totalVertices": 596,
+    "totalTriangles": 1056,
+    "dimensionsM": [
+      0.56,
+      1.07,
+      0.42
+    ],
+    "boundingBoxMin": [
+      -0.28,
+      0.0,
+      -0.21
+    ],
+    "boundingBoxMax": [
+      0.28,
+      1.07,
+      0.21
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 114,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 12,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "ceramic_white",
+      "metal_steel"
+    ],
+    "glbSizeBytes": 23268,
+    "glbSizeKB": 22.72,
+    "parts": [
+      {
+        "name": "basin",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "ceramic_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.56,
+          0.16,
+          0.42
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.034946,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "basin_inner",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "ceramic_white",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.44,
+          0.1,
+          0.3
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.011948,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "pedestal",
+        "vertices": 76,
+        "triangles": 108,
+        "material": "ceramic_white",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.24,
+          0.8,
+          0.2364
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 42,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "tap_body",
+        "vertices": 60,
+        "triangles": 84,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.052,
+          0.14,
+          0.0507
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 34,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "spout",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.03,
+          0.03,
+          0.14
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000114,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "drain",
+        "vertices": 68,
+        "triangles": 96,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.064,
+          0.012,
+          0.064
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 38,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "lever",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.1,
+          0.02,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3.5e-05,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_sinki_baru",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 7,
+    "componentCountGLB": 7,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "asset": "shop_tv_led",
+  "glb": "tools/asset-foundry/out/shop/tv_led/shop_tv_led.glb",
+  "mesh": {
+    "meshCount": 6,
+    "totalVertices": 526,
+    "totalTriangles": 1008,
+    "dimensionsM": [
+      0.94,
+      0.67,
+      0.2
+    ],
+    "boundingBoxMin": [
+      -0.47,
+      0.0,
+      -0.13
+    ],
+    "boundingBoxMax": [
+      0.47,
+      0.67,
+      0.07
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 22,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 4,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "screen",
+      "plastic_black",
+      "fabric_cream",
+      "plastic_grey"
+    ],
+    "glbSizeBytes": 18980,
+    "glbSizeKB": 18.54,
+    "parts": [
+      {
+        "name": "screen",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "screen",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.9,
+          0.52,
+          0.03
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.013985,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "bezel",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.94,
+          0.56,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.010426,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "neck",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.1,
+          0.12,
+          0.06
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000702,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_black",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.44,
+          0.02,
+          0.2
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.001719,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "led",
+        "vertices": 36,
+        "triangles": 48,
+        "material": "fabric_cream",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.008,
+          0.004,
+          0.008
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 22,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "brand",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.06,
+          0.012,
+          0.004
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 3e-06,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_tv_led",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 6,
+    "componentCountGLB": 6,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

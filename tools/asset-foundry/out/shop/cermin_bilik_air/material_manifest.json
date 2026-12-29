@@ -1,0 +1,19 @@
+{
+  "asset": "shop_cermin_bilik_air",
+  "materials": {
+    "glass": {
+      "preset": "glass"
+    },
+    "metal_steel": {
+      "preset": "metal",
+      "baseColor": [
+        176,
+        182,
+        190,
+        255
+      ],
+      "roughness": 0.35,
+      "metallic": 0.9
+    }
+  }
+}

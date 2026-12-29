@@ -1,0 +1,159 @@
+{
+  "asset": "shop_rak_kayu",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "post_1",
+      "material": "wood_dark",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        -0.4,
+        0.75,
+        -0.18
+      ],
+      "size": [
+        0.05,
+        1.5,
+        0.05
+      ],
+      "profile": null
+    },
+    {
+      "name": "post_2",
+      "material": "wood_dark",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0.4,
+        0.75,
+        -0.18
+      ],
+      "size": [
+        0.05,
+        1.5,
+        0.05
+      ],
+      "profile": null
+    },
+    {
+      "name": "post_3",
+      "material": "wood_dark",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        -0.4,
+        0.75,
+        0.18
+      ],
+      "size": [
+        0.05,
+        1.5,
+        0.05
+      ],
+      "profile": null
+    },
+    {
+      "name": "post_4",
+      "material": "wood_dark",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0.4,
+        0.75,
+        0.18
+      ],
+      "size": [
+        0.05,
+        1.5,
+        0.05
+      ],
+      "profile": null
+    },
+    {
+      "name": "shelf_1",
+      "material": "wood_oak",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "size": [
+        0.84,
+        0.03,
+        0.4
+      ],
+      "profile": null
+    },
+    {
+      "name": "shelf_2",
+      "material": "wood_oak",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.66,
+        0
+      ],
+      "size": [
+        0.84,
+        0.03,
+        0.4
+      ],
+      "profile": null
+    },
+    {
+      "name": "shelf_3",
+      "material": "wood_oak",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        1.02,
+        0
+      ],
+      "size": [
+        0.84,
+        0.03,
+        0.4
+      ],
+      "profile": null
+    },
+    {
+      "name": "shelf_4",
+      "material": "wood_oak",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        1.38,
+        0
+      ],
+      "size": [
+        0.84,
+        0.03,
+        0.4
+      ],
+      "profile": null
+    },
+    {
+      "name": "back_panel",
+      "material": "fabric_cream",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.86,
+        -0.18
+      ],
+      "size": [
+        0.82,
+        1.44,
+        0.012
+      ],
+      "profile": null
+    }
+  ]
+}

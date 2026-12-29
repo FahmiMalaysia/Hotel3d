@@ -1,0 +1,207 @@
+{
+  "asset": "shop_meja_tulis",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "top",
+      "material": "wood_oak",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.74,
+        0
+      ],
+      "size": [
+        1.26,
+        0.055,
+        0.64
+      ],
+      "profile": null
+    },
+    {
+      "name": "leg_1",
+      "material": "wood_dark",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        -0.56,
+        0,
+        -0.24
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.03,
+          0.0
+        ],
+        [
+          0.024,
+          0.72
+        ],
+        [
+          0.0,
+          0.72
+        ]
+      ]
+    },
+    {
+      "name": "leg_2",
+      "material": "wood_dark",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0.56,
+        0,
+        -0.24
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.03,
+          0.0
+        ],
+        [
+          0.024,
+          0.72
+        ],
+        [
+          0.0,
+          0.72
+        ]
+      ]
+    },
+    {
+      "name": "leg_3",
+      "material": "wood_dark",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        -0.56,
+        0,
+        0.24
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.03,
+          0.0
+        ],
+        [
+          0.024,
+          0.72
+        ],
+        [
+          0.0,
+          0.72
+        ]
+      ]
+    },
+    {
+      "name": "leg_4",
+      "material": "wood_dark",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0.56,
+        0,
+        0.24
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.03,
+          0.0
+        ],
+        [
+          0.024,
+          0.72
+        ],
+        [
+          0.0,
+          0.72
+        ]
+      ]
+    },
+    {
+      "name": "apron",
+      "material": "wood_oak",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.69,
+        0
+      ],
+      "size": [
+        1.18,
+        0.06,
+        0.52
+      ],
+      "profile": null
+    },
+    {
+      "name": "drawer",
+      "material": "wood_oak",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0.36,
+        0.6,
+        0
+      ],
+      "size": [
+        0.4,
+        0.2,
+        0.54
+      ],
+      "profile": null
+    },
+    {
+      "name": "drawer_knob",
+      "material": "metal_brass",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0.36,
+        0.6,
+        0.29
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.016,
+          0.0
+        ],
+        [
+          0.016,
+          0.024
+        ],
+        [
+          0.0,
+          0.024
+        ]
+      ]
+    }
+  ]
+}

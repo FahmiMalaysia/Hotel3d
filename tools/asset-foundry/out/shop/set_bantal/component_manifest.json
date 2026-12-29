@@ -1,0 +1,57 @@
+{
+  "asset": "shop_set_bantal",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "pillow_1",
+      "material": "fabric_linen",
+      "level": "B",
+      "op": "sculpted_cushion",
+      "position": [
+        0,
+        0.09,
+        0
+      ],
+      "size": [
+        0.6,
+        0.18,
+        0.38
+      ],
+      "profile": null
+    },
+    {
+      "name": "pillow_2",
+      "material": "fabric_linen",
+      "level": "B",
+      "op": "sculpted_cushion",
+      "position": [
+        0,
+        0.27,
+        0.02
+      ],
+      "size": [
+        0.6,
+        0.18,
+        0.38
+      ],
+      "profile": null
+    },
+    {
+      "name": "tag",
+      "material": "fabric_cream",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0.26,
+        0.36,
+        0.12
+      ],
+      "size": [
+        0.07,
+        0.02,
+        0.04
+      ],
+      "profile": null
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "asset": "shop_pancuran_baru",
+  "glb": "tools/asset-foundry/out/shop/pancuran_baru/shop_pancuran_baru.glb",
+  "mesh": {
+    "meshCount": 7,
+    "totalVertices": 568,
+    "totalTriangles": 912,
+    "dimensionsM": [
+      0.23,
+      1.08,
+      0.35
+    ],
+    "boundingBoxMin": [
+      -0.12,
+      0.0,
+      -0.12
+    ],
+    "boundingBoxMax": [
+      0.11,
+      1.08,
+      0.23
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 206,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 20,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "metal_steel",
+      "plastic_grey",
+      "metal_brass"
+    ],
+    "glbSizeBytes": 22852,
+    "glbSizeKB": 22.32,
+    "parts": [
+      {
+        "name": "shower_head",
+        "vertices": 100,
+        "triangles": 144,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.22,
+          0.035,
+          0.22
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 54,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "head_face",
+        "vertices": 100,
+        "triangles": 144,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.19,
+          0.008,
+          0.19
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 54,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "arm",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.03,
+          0.03,
+          0.24
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000197,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "riser",
+        "vertices": 52,
+        "triangles": 72,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.032,
+          0.9,
+          0.032
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 30,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "mixer_body",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.16,
+          0.09,
+          0.07
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000889,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "knob_l",
+        "vertices": 60,
+        "triangles": 84,
+        "material": "metal_brass",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.03,
+          0.056,
+          0.0546
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 34,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "knob_r",
+        "vertices": 60,
+        "triangles": 84,
+        "material": "metal_brass",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.03,
+          0.056,
+          0.0546
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 34,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_pancuran_baru",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 7,
+    "componentCountGLB": 7,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

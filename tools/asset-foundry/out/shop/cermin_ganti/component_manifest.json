@@ -1,0 +1,108 @@
+{
+  "asset": "shop_cermin_ganti",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "frame",
+      "material": "wood_dark",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        1.4,
+        0
+      ],
+      "size": [
+        0.66,
+        0.86,
+        0.032
+      ],
+      "profile": null
+    },
+    {
+      "name": "glass",
+      "material": "glass",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        1.4,
+        0.024
+      ],
+      "size": [
+        0.6,
+        0.8,
+        0.008
+      ],
+      "profile": null
+    },
+    {
+      "name": "shatter_film",
+      "material": "plastic_grey",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0,
+        1.4,
+        -0.02
+      ],
+      "size": [
+        0.62,
+        0.82,
+        0.004
+      ],
+      "profile": null
+    },
+    {
+      "name": "clip_1",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        -0.3,
+        1.0,
+        0.02
+      ],
+      "size": [
+        0.05,
+        0.02,
+        0.03
+      ],
+      "profile": null
+    },
+    {
+      "name": "clip_2",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0.3,
+        1.0,
+        0.02
+      ],
+      "size": [
+        0.05,
+        0.02,
+        0.03
+      ],
+      "profile": null
+    },
+    {
+      "name": "clip_3",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0,
+        1.79,
+        0.02
+      ],
+      "size": [
+        0.05,
+        0.02,
+        0.03
+      ],
+      "profile": null
+    }
+  ]
+}

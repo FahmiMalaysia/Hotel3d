@@ -1,0 +1,204 @@
+{
+  "asset": "shop_set_mop_penyapu",
+  "glb": "tools/asset-foundry/out/shop/set_mop_penyapu/shop_set_mop_penyapu.glb",
+  "mesh": {
+    "meshCount": 6,
+    "totalVertices": 458,
+    "totalTriangles": 804,
+    "dimensionsM": [
+      0.5,
+      1.1,
+      0.2167
+    ],
+    "boundingBoxMin": [
+      -0.27,
+      0.0,
+      -0.1083
+    ],
+    "boundingBoxMax": [
+      0.23,
+      1.1,
+      0.1083
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 94,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 12,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "wood_oak",
+      "fabric_cream",
+      "metal_steel",
+      "fabric_teal",
+      "plastic_grey"
+    ],
+    "glbSizeBytes": 18868,
+    "glbSizeKB": 18.43,
+    "parts": [
+      {
+        "name": "broom_handle",
+        "vertices": 44,
+        "triangles": 60,
+        "material": "wood_oak",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.026,
+          1.1,
+          0.0247
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 26,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "broom_head",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_oak",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.3,
+          0.05,
+          0.07
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.001024,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "bristles",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "fabric_cream",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.28,
+          0.02,
+          0.06
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000323,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "mop_handle",
+        "vertices": 44,
+        "triangles": 60,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.028,
+          1.05,
+          0.0266
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 26,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "mop_head",
+        "vertices": 76,
+        "triangles": 108,
+        "material": "fabric_teal",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.22,
+          0.12,
+          0.2167
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 42,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "mop_band",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "plastic_grey",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.11,
+          0.03,
+          0.11
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000354,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_set_mop_penyapu",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 6,
+    "componentCountGLB": 6,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

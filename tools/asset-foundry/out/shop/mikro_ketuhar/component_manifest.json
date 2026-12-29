@@ -1,0 +1,168 @@
+{
+  "asset": "shop_mikro_ketuhar",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "body",
+      "material": "plastic_black",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.17,
+        0
+      ],
+      "size": [
+        0.52,
+        0.3,
+        0.36
+      ],
+      "profile": null
+    },
+    {
+      "name": "door",
+      "material": "plastic_grey",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        -0.06,
+        0.17,
+        0.19
+      ],
+      "size": [
+        0.36,
+        0.26,
+        0.02
+      ],
+      "profile": null
+    },
+    {
+      "name": "door_glass",
+      "material": "glass",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        -0.06,
+        0.17,
+        0.2
+      ],
+      "size": [
+        0.3,
+        0.2,
+        0.006
+      ],
+      "profile": null
+    },
+    {
+      "name": "control_panel",
+      "material": "plastic_grey",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0.18,
+        0.17,
+        0.19
+      ],
+      "size": [
+        0.13,
+        0.26,
+        0.012
+      ],
+      "profile": null
+    },
+    {
+      "name": "knob_top",
+      "material": "plastic_black",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0.18,
+        0.26,
+        0.21
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.02,
+          0.0
+        ],
+        [
+          0.02,
+          0.02
+        ],
+        [
+          0.0,
+          0.02
+        ]
+      ]
+    },
+    {
+      "name": "knob_bottom",
+      "material": "plastic_black",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0.18,
+        0.11,
+        0.21
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.02,
+          0.0
+        ],
+        [
+          0.02,
+          0.02
+        ],
+        [
+          0.0,
+          0.02
+        ]
+      ]
+    },
+    {
+      "name": "foot_1",
+      "material": "plastic_black",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        -0.2,
+        0.01,
+        -0.14
+      ],
+      "size": [
+        0.04,
+        0.02,
+        0.04
+      ],
+      "profile": null
+    },
+    {
+      "name": "foot_2",
+      "material": "plastic_black",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0.2,
+        0.01,
+        -0.14
+      ],
+      "size": [
+        0.04,
+        0.02,
+        0.04
+      ],
+      "profile": null
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "asset": "shop_tandas_baru",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "bowl",
+      "material": "ceramic_white",
+      "level": "A",
+      "op": "lathe",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.16,
+          0.0
+        ],
+        [
+          0.18,
+          0.06
+        ],
+        [
+          0.2,
+          0.34
+        ],
+        [
+          0.24,
+          0.4
+        ],
+        [
+          0.0,
+          0.4
+        ]
+      ]
+    },
+    {
+      "name": "seat",
+      "material": "ceramic_white",
+      "level": "B",
+      "op": "sculpted_cushion",
+      "position": [
+        0,
+        0.42,
+        0.03
+      ],
+      "size": [
+        0.42,
+        0.05,
+        0.5
+      ],
+      "profile": null
+    },
+    {
+      "name": "cistern",
+      "material": "ceramic_white",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.58,
+        -0.22
+      ],
+      "size": [
+        0.44,
+        0.36,
+        0.18
+      ],
+      "profile": null
+    },
+    {
+      "name": "flush_button",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0,
+        0.96,
+        -0.22
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.026,
+          0.0
+        ],
+        [
+          0.026,
+          0.012
+        ],
+        [
+          0.0,
+          0.012
+        ]
+      ]
+    },
+    {
+      "name": "seat_hinge_l",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        -0.16,
+        0.44,
+        -0.16
+      ],
+      "size": [
+        0.04,
+        0.02,
+        0.06
+      ],
+      "profile": null
+    },
+    {
+      "name": "seat_hinge_r",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0.16,
+        0.44,
+        -0.16
+      ],
+      "size": [
+        0.04,
+        0.02,
+        0.06
+      ],
+      "profile": null
+    }
+  ]
+}

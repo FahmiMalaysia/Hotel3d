@@ -1,0 +1,156 @@
+{
+  "asset": "shop_set_tuala",
+  "glb": "tools/asset-foundry/out/shop/set_tuala/shop_set_tuala.glb",
+  "mesh": {
+    "meshCount": 4,
+    "totalVertices": 540,
+    "totalTriangles": 928,
+    "dimensionsM": [
+      0.56,
+      0.14,
+      0.34
+    ],
+    "boundingBoxMin": [
+      -0.26,
+      0.0,
+      -0.17
+    ],
+    "boundingBoxMax": [
+      0.3,
+      0.14,
+      0.17
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 142,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 8,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "fabric_linen",
+      "fabric_cream",
+      "fabric_teal"
+    ],
+    "glbSizeBytes": 21804,
+    "glbSizeKB": 21.29,
+    "parts": [
+      {
+        "name": "towel_bath",
+        "vertices": 187,
+        "triangles": 320,
+        "material": "fabric_linen",
+        "hasUV": true,
+        "duplicateVerts": 2,
+        "dimensionsM": [
+          0.5,
+          0.07,
+          0.34
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 52,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "towel_hand",
+        "vertices": 187,
+        "triangles": 320,
+        "material": "fabric_cream",
+        "hasUV": true,
+        "duplicateVerts": 2,
+        "dimensionsM": [
+          0.36,
+          0.06,
+          0.26
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 52,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "towel_roll",
+        "vertices": 68,
+        "triangles": 96,
+        "material": "fabric_linen",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.3,
+          0.14,
+          0.14
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 38,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "band",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "fabric_teal",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.52,
+          0.02,
+          0.06
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000614,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_set_tuala",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 4,
+    "componentCountGLB": 4,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

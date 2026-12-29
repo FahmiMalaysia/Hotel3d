@@ -1,0 +1,262 @@
+{
+  "asset": "shop_katil_queen",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "leg_1",
+      "material": "wood_dark",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        -0.7100000000000001,
+        0,
+        -0.92
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.042,
+          0.0
+        ],
+        [
+          0.032,
+          0.16
+        ],
+        [
+          0.0,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "leg_2",
+      "material": "wood_dark",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0.7100000000000001,
+        0,
+        -0.92
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.042,
+          0.0
+        ],
+        [
+          0.032,
+          0.16
+        ],
+        [
+          0.0,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "leg_3",
+      "material": "wood_dark",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        -0.7100000000000001,
+        0,
+        0.92
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.042,
+          0.0
+        ],
+        [
+          0.032,
+          0.16
+        ],
+        [
+          0.0,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "leg_4",
+      "material": "wood_dark",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0.7100000000000001,
+        0,
+        0.92
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.042,
+          0.0
+        ],
+        [
+          0.032,
+          0.16
+        ],
+        [
+          0.0,
+          0.16
+        ]
+      ]
+    },
+    {
+      "name": "frame",
+      "material": "wood_oak",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.24,
+        0
+      ],
+      "size": [
+        1.62,
+        0.2,
+        2.04
+      ],
+      "profile": null
+    },
+    {
+      "name": "headboard",
+      "material": "wood_oak",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.62,
+        -0.97
+      ],
+      "size": [
+        1.6800000000000002,
+        0.92,
+        0.1
+      ],
+      "profile": null
+    },
+    {
+      "name": "headboard_pad",
+      "material": "fabric_sage",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.62,
+        -0.91
+      ],
+      "size": [
+        1.4400000000000002,
+        0.5,
+        0.05
+      ],
+      "profile": null
+    },
+    {
+      "name": "mattress",
+      "material": "fabric_linen",
+      "level": "B",
+      "op": "sculpted_cushion",
+      "position": [
+        0,
+        0.44,
+        0
+      ],
+      "size": [
+        1.56,
+        0.24,
+        1.94
+      ],
+      "profile": null
+    },
+    {
+      "name": "pillow_1",
+      "material": "fabric_linen",
+      "level": "B",
+      "op": "sculpted_cushion",
+      "position": [
+        -0.36,
+        0.6,
+        -0.6000000000000001
+      ],
+      "size": [
+        0.58,
+        0.16,
+        0.36
+      ],
+      "profile": null
+    },
+    {
+      "name": "pillow_2",
+      "material": "fabric_linen",
+      "level": "B",
+      "op": "sculpted_cushion",
+      "position": [
+        0.36,
+        0.6,
+        -0.6000000000000001
+      ],
+      "size": [
+        0.58,
+        0.16,
+        0.36
+      ],
+      "profile": null
+    },
+    {
+      "name": "blanket",
+      "material": "fabric_teal",
+      "level": "B",
+      "op": "sculpted_cushion",
+      "position": [
+        0,
+        0.56,
+        0.40800000000000003
+      ],
+      "size": [
+        1.6,
+        0.09,
+        1.05
+      ],
+      "profile": null
+    },
+    {
+      "name": "foot_rail",
+      "material": "wood_oak",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.4,
+        1.0
+      ],
+      "size": [
+        1.6600000000000001,
+        0.16,
+        0.07
+      ],
+      "profile": null
+    }
+  ]
+}

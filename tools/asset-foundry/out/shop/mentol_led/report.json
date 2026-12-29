@@ -1,0 +1,156 @@
+{
+  "asset": "shop_mentol_led",
+  "glb": "tools/asset-foundry/out/shop/mentol_led/shop_mentol_led.glb",
+  "mesh": {
+    "meshCount": 4,
+    "totalVertices": 330,
+    "totalTriangles": 488,
+    "dimensionsM": [
+      0.09,
+      0.13,
+      0.09
+    ],
+    "boundingBoxMin": [
+      -0.045,
+      0.0,
+      -0.045
+    ],
+    "boundingBoxMax": [
+      0.045,
+      0.13,
+      0.045
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 164,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 18,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "ceramic_white",
+      "metal_steel",
+      "fabric_cream"
+    ],
+    "glbSizeBytes": 13664,
+    "glbSizeKB": 13.34,
+    "parts": [
+      {
+        "name": "globe",
+        "vertices": 126,
+        "triangles": 200,
+        "material": "ceramic_white",
+        "hasUV": true,
+        "duplicateVerts": 6,
+        "dimensionsM": [
+          0.09,
+          0.1,
+          0.09
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 50,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "base",
+        "vertices": 68,
+        "triangles": 96,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.036,
+          0.045,
+          0.036
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 38,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "thread",
+        "vertices": 68,
+        "triangles": 96,
+        "material": "metal_steel",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.034,
+          0.004,
+          0.034
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 38,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "led_pad",
+        "vertices": 68,
+        "triangles": 96,
+        "material": "fabric_cream",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.048,
+          0.004,
+          0.048
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 38,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_mentol_led",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 4,
+    "componentCountGLB": 4,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

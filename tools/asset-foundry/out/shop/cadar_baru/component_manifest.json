@@ -1,0 +1,74 @@
+{
+  "asset": "shop_cadar_baru",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "sheet_layer_1",
+      "material": "fabric_linen",
+      "level": "B",
+      "op": "sculpted_cushion",
+      "position": [
+        0,
+        0.03,
+        0
+      ],
+      "size": [
+        0.5,
+        0.06,
+        0.36
+      ],
+      "profile": null
+    },
+    {
+      "name": "sheet_layer_2",
+      "material": "fabric_cream",
+      "level": "B",
+      "op": "sculpted_cushion",
+      "position": [
+        0,
+        0.09,
+        0
+      ],
+      "size": [
+        0.5,
+        0.06,
+        0.36
+      ],
+      "profile": null
+    },
+    {
+      "name": "sheet_layer_3",
+      "material": "fabric_linen",
+      "level": "B",
+      "op": "sculpted_cushion",
+      "position": [
+        0,
+        0.15,
+        0
+      ],
+      "size": [
+        0.5,
+        0.06,
+        0.36
+      ],
+      "profile": null
+    },
+    {
+      "name": "fold_band",
+      "material": "fabric_teal",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.12,
+        0.16
+      ],
+      "size": [
+        0.52,
+        0.05,
+        0.06
+      ],
+      "profile": null
+    }
+  ]
+}

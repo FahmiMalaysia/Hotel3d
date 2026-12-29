@@ -1,0 +1,133 @@
+{
+  "asset": "shop_karpet_lantai",
+  "glb": "tools/asset-foundry/out/shop/karpet_lantai/shop_karpet_lantai.glb",
+  "mesh": {
+    "meshCount": 3,
+    "totalVertices": 472,
+    "totalTriangles": 832,
+    "dimensionsM": [
+      1.66,
+      0.03,
+      2.26
+    ],
+    "boundingBoxMin": [
+      -0.83,
+      0.0,
+      -1.13
+    ],
+    "boundingBoxMax": [
+      0.83,
+      0.03,
+      1.13
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 104,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 0,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "fabric_sage",
+      "fabric_teal",
+      "fabric_cream"
+    ],
+    "glbSizeBytes": 18808,
+    "glbSizeKB": 18.37,
+    "parts": [
+      {
+        "name": "carpet",
+        "vertices": 187,
+        "triangles": 320,
+        "material": "fabric_sage",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.6,
+          0.02,
+          2.2
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 52,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "border",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "fabric_teal",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.66,
+          0.012,
+          2.26
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.044956,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "pile",
+        "vertices": 187,
+        "triangles": 320,
+        "material": "fabric_cream",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.2,
+          0.012,
+          1.8
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 52,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_karpet_lantai",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 3,
+    "componentCountGLB": 3,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

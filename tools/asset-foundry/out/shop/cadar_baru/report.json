@@ -1,0 +1,156 @@
+{
+  "asset": "shop_cadar_baru",
+  "glb": "tools/asset-foundry/out/shop/cadar_baru/shop_cadar_baru.glb",
+  "mesh": {
+    "meshCount": 4,
+    "totalVertices": 659,
+    "totalTriangles": 1152,
+    "dimensionsM": [
+      0.52,
+      0.18,
+      0.37
+    ],
+    "boundingBoxMin": [
+      -0.26,
+      0.0,
+      -0.18
+    ],
+    "boundingBoxMax": [
+      0.26,
+      0.18,
+      0.19
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 156,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 30,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "fabric_linen",
+      "fabric_cream",
+      "fabric_teal"
+    ],
+    "glbSizeBytes": 19492,
+    "glbSizeKB": 19.04,
+    "parts": [
+      {
+        "name": "sheet_layer_1",
+        "vertices": 187,
+        "triangles": 320,
+        "material": "fabric_linen",
+        "hasUV": true,
+        "duplicateVerts": 10,
+        "dimensionsM": [
+          0.5,
+          0.06,
+          0.36
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 52,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "sheet_layer_2",
+        "vertices": 187,
+        "triangles": 320,
+        "material": "fabric_cream",
+        "hasUV": true,
+        "duplicateVerts": 10,
+        "dimensionsM": [
+          0.5,
+          0.06,
+          0.36
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 52,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "sheet_layer_3",
+        "vertices": 187,
+        "triangles": 320,
+        "material": "fabric_linen",
+        "hasUV": true,
+        "duplicateVerts": 10,
+        "dimensionsM": [
+          0.5,
+          0.06,
+          0.36
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 52,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "fold_band",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "fabric_teal",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.52,
+          0.05,
+          0.06
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.001498,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_cadar_baru",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 4,
+    "componentCountGLB": 4,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}

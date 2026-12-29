@@ -1,0 +1,134 @@
+{
+  "asset": "shop_lukisan_dinding",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "frame",
+      "material": "wood_oak",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.62,
+        0
+      ],
+      "size": [
+        0.86,
+        0.62,
+        0.035
+      ],
+      "profile": null
+    },
+    {
+      "name": "mat_board",
+      "material": "fabric_cream",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.62,
+        0.026
+      ],
+      "size": [
+        0.78,
+        0.54,
+        0.012
+      ],
+      "profile": null
+    },
+    {
+      "name": "canvas",
+      "material": "fabric_teal",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.62,
+        0.036
+      ],
+      "size": [
+        0.56,
+        0.36,
+        0.008
+      ],
+      "profile": null
+    },
+    {
+      "name": "hanging_wire",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.95,
+        -0.02
+      ],
+      "size": [
+        0.5,
+        0.008,
+        0.008
+      ],
+      "profile": null
+    },
+    {
+      "name": "screw_l",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        -0.4,
+        0.3,
+        0.02
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.008,
+          0.0
+        ],
+        [
+          0.008,
+          0.012
+        ],
+        [
+          0.0,
+          0.012
+        ]
+      ]
+    },
+    {
+      "name": "screw_r",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0.4,
+        0.3,
+        0.02
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.008,
+          0.0
+        ],
+        [
+          0.008,
+          0.012
+        ],
+        [
+          0.0,
+          0.012
+        ]
+      ]
+    }
+  ]
+}

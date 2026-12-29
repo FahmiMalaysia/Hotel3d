@@ -1,0 +1,164 @@
+{
+  "asset": "shop_sinki_baru",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "basin",
+      "material": "ceramic_white",
+      "level": "A",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.82,
+        0
+      ],
+      "size": [
+        0.56,
+        0.16,
+        0.42
+      ],
+      "profile": null
+    },
+    {
+      "name": "basin_inner",
+      "material": "ceramic_white",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        0.9,
+        0
+      ],
+      "size": [
+        0.44,
+        0.1,
+        0.3
+      ],
+      "profile": null
+    },
+    {
+      "name": "pedestal",
+      "material": "ceramic_white",
+      "level": "A",
+      "op": "lathe",
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.12,
+          0.0
+        ],
+        [
+          0.09,
+          0.8
+        ],
+        [
+          0.0,
+          0.8
+        ]
+      ]
+    },
+    {
+      "name": "tap_body",
+      "material": "metal_steel",
+      "level": "B",
+      "op": "lathe",
+      "position": [
+        0,
+        0.9,
+        -0.14
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.026,
+          0.0
+        ],
+        [
+          0.022,
+          0.14
+        ],
+        [
+          0.0,
+          0.14
+        ]
+      ]
+    },
+    {
+      "name": "spout",
+      "material": "metal_steel",
+      "level": "B",
+      "op": "beveled_box",
+      "position": [
+        0,
+        1.04,
+        -0.08
+      ],
+      "size": [
+        0.03,
+        0.03,
+        0.14
+      ],
+      "profile": null
+    },
+    {
+      "name": "drain",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "lathe",
+      "position": [
+        0,
+        0.9,
+        0.05
+      ],
+      "size": null,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.032,
+          0.0
+        ],
+        [
+          0.032,
+          0.012
+        ],
+        [
+          0.0,
+          0.012
+        ]
+      ]
+    },
+    {
+      "name": "lever",
+      "material": "metal_steel",
+      "level": "C",
+      "op": "beveled_box",
+      "position": [
+        0.05,
+        1.06,
+        -0.14
+      ],
+      "size": [
+        0.1,
+        0.02,
+        0.02
+      ],
+      "profile": null
+    }
+  ]
+}

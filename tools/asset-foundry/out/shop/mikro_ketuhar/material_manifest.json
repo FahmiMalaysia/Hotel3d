@@ -1,0 +1,28 @@
+{
+  "asset": "shop_mikro_ketuhar",
+  "materials": {
+    "glass": {
+      "preset": "glass"
+    },
+    "plastic_black": {
+      "preset": "fabric",
+      "baseColor": [
+        38,
+        40,
+        44,
+        255
+      ],
+      "roughness": 0.42
+    },
+    "plastic_grey": {
+      "preset": "fabric",
+      "baseColor": [
+        120,
+        124,
+        130,
+        255
+      ],
+      "roughness": 0.5
+    }
+  }
+}

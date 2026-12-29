@@ -1,0 +1,36 @@
+{
+  "asset": "shop_selimut_tebal",
+  "source": "src/game/catalog.ts#SHOP_ITEMS",
+  "components": [
+    {
+      "name": "duvet",
+      "material": "fabric_teal",
+      "level": "B",
+      "op": "draped_duvet",
+      "position": [
+        0,
+        0.1,
+        0
+      ],
+      "size": null,
+      "profile": null
+    },
+    {
+      "name": "fold_cuff",
+      "material": "fabric_linen",
+      "level": "B",
+      "op": "sculpted_cushion",
+      "position": [
+        0,
+        0.16,
+        -0.8
+      ],
+      "size": [
+        1.5,
+        0.1,
+        0.3
+      ],
+      "profile": null
+    }
+  ]
+}

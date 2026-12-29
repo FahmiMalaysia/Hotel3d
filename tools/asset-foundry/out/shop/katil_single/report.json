@@ -1,0 +1,319 @@
+{
+  "asset": "shop_katil_single",
+  "glb": "tools/asset-foundry/out/shop/katil_single/shop_katil_single.glb",
+  "mesh": {
+    "meshCount": 11,
+    "totalVertices": 1161,
+    "totalTriangles": 2016,
+    "dimensionsM": [
+      1.14,
+      1.08,
+      2.035
+    ],
+    "boundingBoxMin": [
+      -0.57,
+      0.0,
+      -1.01
+    ],
+    "boundingBoxMax": [
+      0.57,
+      1.08,
+      1.025
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 276,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 91,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "wood_dark",
+      "wood_oak",
+      "fabric_sage",
+      "fabric_linen",
+      "fabric_teal"
+    ],
+    "glbSizeBytes": 36864,
+    "glbSizeKB": 36.0,
+    "parts": [
+      {
+        "name": "leg_1",
+        "vertices": 52,
+        "triangles": 72,
+        "material": "wood_dark",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.084,
+          0.16,
+          0.084
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 30,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "leg_2",
+        "vertices": 52,
+        "triangles": 72,
+        "material": "wood_dark",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.084,
+          0.16,
+          0.084
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 30,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "leg_3",
+        "vertices": 52,
+        "triangles": 72,
+        "material": "wood_dark",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.084,
+          0.16,
+          0.084
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 30,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "leg_4",
+        "vertices": 52,
+        "triangles": 72,
+        "material": "wood_dark",
+        "hasUV": true,
+        "duplicateVerts": 4,
+        "dimensionsM": [
+          0.084,
+          0.16,
+          0.084
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 30,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "frame",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_oak",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.08,
+          0.2,
+          2.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.435001,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "headboard",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_oak",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.14,
+          0.92,
+          0.1
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.103461,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "headboard_pad",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "fabric_sage",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.9,
+          0.5,
+          0.05
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.021901,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "mattress",
+        "vertices": 187,
+        "triangles": 320,
+        "material": "fabric_linen",
+        "hasUV": true,
+        "duplicateVerts": 32,
+        "dimensionsM": [
+          1.02,
+          0.24,
+          1.92
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 52,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "pillow_1",
+        "vertices": 187,
+        "triangles": 320,
+        "material": "fabric_linen",
+        "hasUV": true,
+        "duplicateVerts": 41,
+        "dimensionsM": [
+          0.58,
+          0.16,
+          0.36
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 52,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "blanket",
+        "vertices": 187,
+        "triangles": 320,
+        "material": "fabric_teal",
+        "hasUV": true,
+        "duplicateVerts": 2,
+        "dimensionsM": [
+          1.06,
+          0.09,
+          1.05
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 52,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "foot_rail",
+        "vertices": 98,
+        "triangles": 192,
+        "material": "wood_oak",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          1.12,
+          0.16,
+          0.07
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.01224,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 0,
+    "totalKB": 0.0,
+    "withinBudget": true,
+    "uniqueTextureCount": 0,
+    "textures": []
+  },
+  "renders": {},
+  "validation": {
+    "asset": "shop_katil_single",
+    "passed": true,
+    "errors": [],
+    "missingComponents": [],
+    "unimplementedComponents": [],
+    "unusedMaterials": [],
+    "componentCountManifest": 11,
+    "componentCountGLB": 11,
+    "textureKB": 0.0,
+    "budgetKB": 600.0
+  }
+}
