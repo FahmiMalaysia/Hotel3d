@@ -4,9 +4,9 @@ import { perfMonitor } from '../../.tmp-perftest/perf.mjs';
 const scene = new THREE.Scene();
 const tex = (name, w, h) => Object.assign(new THREE.Texture(), { name, image: { width: w, height: h } });
 const pbr = new THREE.MeshStandardMaterial({ name: 'bilik_wall' });
-pbr.map = tex('wood_floor_worn_diff.webp', 1024, 1024);
-pbr.normalMap = tex('wood_floor_worn_nor_gl.webp', 1024, 1024);
-pbr.roughnessMap = tex('wood_floor_worn_rough.webp', 1024, 1024);
+pbr.map = tex('lantai_bilik_diff.webp', 512, 512);
+pbr.normalMap = tex('lantai_bilik_nor_gl.webp', 512, 512);
+pbr.roughnessMap = tex('lantai_bilik_rough.webp', 512, 512);
 
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(5, 6, 1, 1), pbr);
 floor.name = 'bilik1_floor'; floor.position.set(-8, 0, -3);

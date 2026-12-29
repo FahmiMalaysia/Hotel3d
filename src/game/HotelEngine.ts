@@ -61,10 +61,15 @@ import {
 import {
   createSignTexture,
   createTextureBundle,
-  loadBilik1PBRTextures,
-  type Bilik1PBRBundle,
   type TextureBundle,
 } from './textures';
+import {
+  applyWorldSpaceUV,
+  PbrSurfaceLibrary,
+  SURFACE_LOAD_ORDER,
+  SURFACE_TILE_M,
+  type SurfaceName,
+} from './pbrSurfaces';
 import type {
   DeliveryBox,
   GameScreenState,
@@ -253,10 +258,13 @@ export class HotelEngine {
   // Lights & materials (RoomEnvironment + 1 Hemi + 1 Dir + optional player flashlight)
   private flashlight: THREE.SpotLight;
   private envRT: THREE.WebGLRenderTarget | null = null;
-  private bilik1PBR: Bilik1PBRBundle | null = null;
-  private bilik1ClonedTex: THREE.Texture[] = [];
-  private bilik1FloorMat: THREE.MeshStandardMaterial | null = null;
-  private bilik1WallMats: Array<{ mat: THREE.MeshStandardMaterial; w: number; h: number }> = [];
+  /** Tekstur PBR termampat (lantai/dinding/siling) — dimuat berperingkat ikut zon. */
+  private pbr = new PbrSurfaceLibrary();
+  /** Pasangan material ↔ set tekstur. Satu slot per bahan yang perlu dipasang peta. */
+  private pbrSlots: Array<{ mat: THREE.MeshStandardMaterial; name: SurfaceName; baseRoughness: number }> = [];
+  private surfaceMatCache = new Map<string, { mat: THREE.MeshStandardMaterial; name: SurfaceName; baseRoughness: number }>();
+  private roomFloorSlots = new Map<RoomId, { mat: THREE.MeshStandardMaterial; name: SurfaceName; baseRoughness: number }>();
+
   private roomWallMats = new Map<RoomId, THREE.MeshLambertMaterial | THREE.MeshStandardMaterial>();
   private roomAircondGroup = new Map<RoomId, THREE.Group>();
   private roomCeilingLightGroup = new Map<RoomId, THREE.Group>();
@@ -461,7 +469,7 @@ export class HotelEngine {
     this.buildLighting();
     this.buildArchitecture();
     this.syncWorldFromState();
-    this.initBilik1Textures(maxAniso);
+    this.initPbrSurfaces(maxAniso);
 
     if (!this.isSoftwareGl) {
       this.renderer.compile(this.scene, this.camera);
@@ -719,75 +727,151 @@ export class HotelEngine {
     this.flashlight.visible = intensity > 0.01;
   }
 
-  private initBilik1Textures(maxAniso: number): void {
-    loadBilik1PBRTextures(maxAniso).then((bundle) => {
-      if (this.disposed) {
-        bundle.dispose();
-        return;
+  /**
+   * Bahan permukaan (lantai/dinding/siling) berasaskan MeshStandardMaterial + peta PBR.
+   *
+   * Material dicipta serta-merta (warna + roughness skalar) supaya `buildArchitecture`
+   * kekal segerak; peta WebP masuk kemudian melalui `applySurfaceToSlot`. Material
+   * dikongsi ikut (set, warna, roughness) supaya lobi/laluan tidak menukar state shader
+   * untuk setiap satah.
+   */
+  private surfaceMaterial(
+    name: SurfaceName,
+    opts: {
+      color?: THREE.ColorRepresentation;
+      roughness?: number;
+      metalness?: number;
+      emissive?: number;
+      unique?: boolean;
+    } = {}
+  ): THREE.MeshStandardMaterial {
+    return this.surfaceSlot(name, opts).mat;
+  }
+
+  private surfaceSlot(
+    name: SurfaceName,
+    opts: {
+      color?: THREE.ColorRepresentation;
+      roughness?: number;
+      metalness?: number;
+      emissive?: number;
+      unique?: boolean;
+    } = {}
+  ): { mat: THREE.MeshStandardMaterial; name: SurfaceName; baseRoughness: number } {
+    const color = opts.color ?? 0xffffff;
+    const roughness = opts.roughness ?? 0.85;
+    const metalness = opts.metalness ?? 0.02;
+    const emissive = opts.emissive ?? 0x000000;
+    const key = [name, new THREE.Color(color).getHexString(), roughness, metalness, emissive].join('|');
+    if (!opts.unique) {
+      const cached = this.surfaceMatCache.get(key);
+      if (cached) return cached;
+    }
+    const mat = new THREE.MeshStandardMaterial({
+      color: new THREE.Color(color),
+      roughness,
+      metalness,
+      emissive: new THREE.Color(emissive),
+    });
+    const slot = { mat, name, baseRoughness: roughness };
+    this.pbrSlots.push(slot);
+    if (!opts.unique) this.surfaceMatCache.set(key, slot);
+    this.applySurfaceToSlot(slot);
+    return slot;
+  }
+
+  /** Pasang (atau tanggalkan) peta PBR pada satu slot material. */
+  private applySurfaceToSlot(slot: {
+    mat: THREE.MeshStandardMaterial;
+    name: SurfaceName;
+    baseRoughness: number;
+  }): void {
+    const maps = this.pbr.peek(slot.name);
+    const mat = slot.mat;
+    const nextMap = maps?.map ?? null;
+    const nextNormal = maps?.normalMap ?? null;
+    const nextRough = maps?.roughnessMap ?? null;
+    if (mat.map === nextMap && mat.normalMap === nextNormal && mat.roughnessMap === nextRough) return;
+    mat.map = nextMap;
+    mat.normalMap = nextNormal;
+    mat.roughnessMap = nextRough;
+    if (nextNormal) mat.normalScale.set(0.9, 0.9);
+    // roughnessMap didarab dengan roughness skalar; tanpa peta, guna nilai skalar asal.
+    mat.roughness = nextRough ? 1 : slot.baseRoughness;
+    mat.needsUpdate = true;
+  }
+
+  private applySurface(name: SurfaceName): void {
+    this.pbrSlots.forEach((slot) => {
+      if (slot.name === name) this.applySurfaceToSlot(slot);
+    });
+  }
+
+  /**
+   * UV dalam ruang dunia untuk semua mesh yang memakai bahan permukaan. Inilah yang
+   * membuatkan corak bersambung dari lantai lobi ke lantai laluan dan saiz jubin betul
+   * dalam meter — bukan setiap satah memulakan tekstur di titik yang berbeza.
+   */
+  private applySurfaceUVs(): void {
+    const tiles = new Map<THREE.Material, number>();
+    this.pbrSlots.forEach((slot) => tiles.set(slot.mat, SURFACE_TILE_M[slot.name]));
+    this.scene.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (!mesh.isMesh || !mesh.material) return;
+      const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      const tile = mats.map((m) => tiles.get(m)).find((t) => t !== undefined);
+      if (tile) applyWorldSpaceUV(mesh, tile);
+    });
+  }
+
+  /**
+   * Muat set tekstur PBR berperingkat (lobi → laluan → bilik) dan panaskan GPU bagi
+   * setiap peta supaya shader MeshStandardMaterial tidak dikompil semasa pemain masuk
+   * bilik (pelajaran dari "lag masuk Bilik 1").
+   */
+  private initPbrSurfaces(maxAniso: number): void {
+    this.pbr.setAnisotropy(maxAniso);
+    this.pbr.setDetail(this.quality !== 'rendah');
+    const order = SURFACE_LOAD_ORDER;
+    void this.pbr.loadSequential(order, (name, maps) => {
+      if (this.disposed) return;
+      this.applySurface(name);
+      const warm: THREE.Texture[] = [maps.map];
+      if (maps.normalMap) warm.push(maps.normalMap);
+      if (maps.roughnessMap) warm.push(maps.roughnessMap);
+      warm.forEach((tex) => this.renderer.initTexture(tex));
+    }).then(() => {
+      if (this.disposed) return;
+      // Satu kompil awal untuk semua varian shader permukaan (bukan di tengah permainan).
+      this.renderer.compile(this.scene, this.camera);
+      if (this.pbr.failed.length > 0) {
+        console.warn('[pbr] tekstur gagal dimuat:', this.pbr.failed);
       }
-      this.bilik1PBR = bundle;
-      const z = ROOM_ZONES.bilik_1;
-      const roomW = z.x2 - z.x1; // 5m
-      const roomD = z.z2 - z.z1; // 6m
-      const repeatFloorX = roomW / 2; // 1 repeat = 2 meters
-      const repeatFloorY = roomD / 2;
+    });
+  }
 
-      if (this.bilik1FloorMat) {
-        if (bundle.floorMap) {
-          bundle.floorMap.repeat.set(repeatFloorX, repeatFloorY);
-          this.bilik1FloorMat.map = bundle.floorMap;
-        }
-        if (bundle.floorNormal) {
-          bundle.floorNormal.repeat.set(repeatFloorX, repeatFloorY);
-          this.bilik1FloorMat.normalMap = bundle.floorNormal;
-          this.bilik1FloorMat.normalScale.set(0.85, 0.85);
-        }
-        if (bundle.floorRough) {
-          bundle.floorRough.repeat.set(repeatFloorX, repeatFloorY);
-          this.bilik1FloorMat.roughnessMap = bundle.floorRough;
-          this.bilik1FloorMat.roughness = 1.0;
-        }
-        this.bilik1FloorMat.needsUpdate = true;
-      }
-
-      // Pre-warm the GPU. Uploading the 1024x1024 PBR maps and compiling the
-      // MeshStandardMaterial shader variant happens on the first frame the room is drawn —
-      // exactly when the player walks through the door. That single stall is what feels like
-      // "lag masuk bilik 1", so we pay it here, behind the title screen.
-      const warmTextures: THREE.Texture[] = [];
-      if (bundle.floorMap) warmTextures.push(bundle.floorMap);
-      if (bundle.floorNormal) warmTextures.push(bundle.floorNormal);
-      if (bundle.floorRough) warmTextures.push(bundle.floorRough);
-      if (bundle.wallMap) warmTextures.push(bundle.wallMap);
-      if (bundle.wallNormal) warmTextures.push(bundle.wallNormal);
-      warmTextures.forEach((tex) => this.renderer.initTexture(tex));
-
-      if (bundle.wallMap || bundle.wallNormal) {
-        this.bilik1WallMats.forEach(({ mat, w, h }) => {
-          const rx = Math.max(0.25, w / 2);
-          const ry = Math.max(0.25, h / 2);
-          if (bundle.wallMap) {
-            const cMap = bundle.wallMap.clone();
-            cMap.repeat.set(rx, ry);
-            cMap.needsUpdate = true;
-            this.bilik1ClonedTex.push(cMap);
-            mat.map = cMap;
-          }
-          if (bundle.wallNormal) {
-            const cNor = bundle.wallNormal.clone();
-            cNor.repeat.set(rx, ry);
-            cNor.needsUpdate = true;
-            this.bilik1ClonedTex.push(cNor);
-            mat.normalMap = cNor;
-            mat.normalScale.set(0.55, 0.55);
-          }
-          mat.needsUpdate = true;
-        });
-      }
-
-      // The per-panel wall maps are separate texture objects, so upload those too, then compile
-      // every shader variant this room needs (one-time cost, off the player's critical path).
-      this.bilik1ClonedTex.forEach((tex) => this.renderer.initTexture(tex));
+  /** Ikut tetapan kualiti: 'rendah' buang normal/roughness (dua sampel tekstur kurang). */
+  private syncPbrDetail(): void {
+    const wantDetail = this.quality !== 'rendah';
+    if (wantDetail === this.pbr.isDetailed()) return;
+    if (!wantDetail) {
+      this.pbr.setDetail(false);
+      this.pbrSlots.forEach((slot) => {
+        slot.mat.normalMap = null;
+        slot.mat.roughnessMap = null;
+        slot.mat.roughness = slot.baseRoughness;
+        slot.mat.needsUpdate = true;
+      });
+      return;
+    }
+    void this.pbr.upgradeToDetail().then((updated) => {
+      if (this.disposed) return;
+      updated.forEach(({ name, maps }) => {
+        this.applySurface(name);
+        this.renderer.initTexture(maps.map);
+        if (maps.normalMap) this.renderer.initTexture(maps.normalMap);
+        if (maps.roughnessMap) this.renderer.initTexture(maps.roughnessMap);
+      });
       this.renderer.compile(this.scene, this.camera);
     });
   }
@@ -805,16 +889,55 @@ export class HotelEngine {
 
   private buildArchitecture(): void {
     const H = BUILDING.wallHeight;
-    // Section 11: Lightweight MeshLambertMaterial across all static architecture
-    const baseWallMat = new THREE.MeshLambertMaterial({ color: 0xf2ede4 });
-    const ceilingMat = new THREE.MeshLambertMaterial({ color: 0xf8f4ec, emissive: 0x26211b });
     const trimMat = new THREE.MeshLambertMaterial({ color: 0x6f4e34 });
+    const bathTileSharedMat = new THREE.MeshLambertMaterial({
+      map: this.tex.bathTile,
+      color: 0xffffff,
+    });
+    const invisibleMat = new THREE.MeshBasicMaterial({ visible: false });
 
-    // Global ceiling slab (indoor only!)
-    const ceil = new THREE.Mesh(new THREE.PlaneGeometry(20.6, 24.6), ceilingMat);
-    ceil.rotation.x = Math.PI / 2;
-    ceil.position.set(0, H, 0);
-    this.scene.add(ceil);
+    // Dinding cengkerang bangunan: tiga set PBR berbeza ikut zon (lobi / laluan / bilik).
+    const wallSurfaceMat = (surface: SurfaceName) =>
+      this.surfaceMaterial(surface, {
+        color: 0xffffff,
+        roughness: 0.9,
+        metalness: 0.0,
+        unique: true,
+      });
+    const wallMatLobi = wallSurfaceMat('dinding_lobi');
+    const wallMatLaluan = wallSurfaceMat('dinding_laluan');
+    const wallMatBilik = wallSurfaceMat('dinding_bilik');
+
+    // Siling: satu satah per zon, setiap satu dengan set PBR sendiri. Dulu satu satah
+    // gergasi dengan satu warna rata — itulah sebahagian rasa "flat".
+    const addCeiling = (x1: number, x2: number, z1: number, z2: number, surface: SurfaceName) => {
+      const mat = this.surfaceMaterial(surface, {
+        color: 0xffffff,
+        roughness: 0.93,
+        metalness: 0.0,
+        // Siling diterangi dari bawah oleh lampu (hemisphere ground = gelap), jadi ia
+        // perlukan sedikit emissive — sama seperti kanvas lama, cuma ikut albedo PBR.
+        emissive: 0x2b2620,
+      });
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(x2 - x1, z2 - z1), mat);
+      mesh.rotation.x = Math.PI / 2;
+      mesh.position.set((x1 + x2) / 2, H, (z1 + z2) / 2);
+      this.scene.add(mesh);
+      return mesh;
+    };
+
+    // Lobi (x −10..0, z −3.6..12) — panel akustik
+    addCeiling(-10.35, 0, -3.6, 12.35, 'syiling_lobi');
+    // Empat bilik di utara (z −12..−6) — plaster trowel
+    addCeiling(-10.35, 10.35, -12.35, -6, 'syiling_bilik');
+    // Laluan atas
+    addCeiling(-10.35, 10.35, -6, -3.6, 'syiling_laluan');
+    // Bilik 5 & 6
+    addCeiling(0, 10.35, -3.6, 2.2, 'syiling_bilik');
+    // Tempat kotak + bilik air + stor
+    addCeiling(0, 10.35, 2.2, 7.6, 'syiling_laluan');
+    // Laluan bawah
+    addCeiling(0, 10.35, 7.6, 12.35, 'syiling_laluan');
 
     // Zone floors
     const addFloor = (x1: number, x2: number, z1: number, z2: number, mat: THREE.Material, y = 0) => {
@@ -824,110 +947,89 @@ export class HotelEngine {
       this.scene.add(mesh);
       return mesh;
     };
+    const addSurfaceFloor = (
+      x1: number,
+      x2: number,
+      z1: number,
+      z2: number,
+      surface: SurfaceName,
+      y = 0,
+      color: THREE.ColorRepresentation = 0xffffff
+    ) => {
+      // Lantai berkongsi material ikut zon (lobi satu, laluan satu): kurang tukar state.
+      const mat = this.surfaceMaterial(surface, { color, roughness: 0.82, metalness: 0.02 });
+      return addFloor(x1, x2, z1, z2, mat, y);
+    };
 
-    // Lobi
-    addFloor(-10, 0, -3.6, 12, new THREE.MeshLambertMaterial({
-      map: this.tex.lobbyFloor,
-      color: 0xffffff,
-    }), 0);
+    // Lobi: jubin batu besar 0.8 m
+    addSurfaceFloor(-10, 0, -3.6, 12, 'lantai_lobi');
 
-    // Laluan Atas & Laluan Bawah
-    const corridorMat = new THREE.MeshLambertMaterial({
-      map: this.tex.corridorFloor,
-      color: 0xffffff,
-    });
-    addFloor(-10, 10, -6, -3.6, corridorMat, 0);
-    addFloor(0, 10, 7.6, 12, corridorMat, 0);
+    // Laluan Atas & Laluan Bawah: jubin seramik 0.3 m
+    addSurfaceFloor(-10, 10, -6, -3.6, 'lantai_laluan');
+    addSurfaceFloor(0, 10, 7.6, 12, 'lantai_laluan');
 
-    // Tempat kotak (amber floor matching plan!)
-    addFloor(0, 5, 2.2, 7.6, new THREE.MeshLambertMaterial({
-      map: this.tex.boxZoneFloor,
-      color: 0xffffff,
-    }), 0.004);
+    // Tempat kotak (penanda amber dari kanvas — ia penanda permainan, bukan bahan binaan)
+    addFloor(
+      0,
+      5,
+      2.2,
+      7.6,
+      new THREE.MeshLambertMaterial({
+        map: this.tex.boxZoneFloor,
+        color: 0xffffff,
+      }),
+      0.004
+    );
 
     // Bilik air Lobi
-    addFloor(5, 10, 2.2, 5.5, new THREE.MeshLambertMaterial({
-      map: this.tex.bathTile,
-      color: 0xffffff,
-    }), 0.004);
+    addFloor(5, 10, 2.2, 5.5, bathTileSharedMat, 0.004);
 
-    // Stor
-    addFloor(5, 10, 5.5, 7.6, new THREE.MeshLambertMaterial({
-      map: this.tex.concreteFloor,
-      color: 0xd6d2ca,
-    }), 0.004);
+    // Stor: konkrit terdedah
+    addSurfaceFloor(5, 10, 5.5, 7.6, 'lantai_kosong', 0.004, 0xd6d2ca);
 
     // Guest rooms (Bilik 1–6) floors + interior bathrooms + room wall tint panels
-    const bathTileSharedMat = new THREE.MeshLambertMaterial({
-      map: this.tex.bathTile,
-      color: 0xffffff,
-    });
-    const invisibleMat = new THREE.MeshBasicMaterial({ visible: false });
-
     ROOM_IDS.forEach((rid) => {
       const z = ROOM_ZONES[rid];
       const roomState = this.state.rooms[rid];
       const isBilik1 = rid === 'bilik_1';
 
-      let floorMesh: THREE.Mesh;
-      if (isBilik1) {
-        // Bilik 1 upgraded to MeshStandardMaterial; Poly Haven maps loaded asynchronously
-        const b1FloorMat = new THREE.MeshStandardMaterial({
-          color: 0xffffff,
-          roughness: 0.78,
-          metalness: 0.02,
-          map: this.tex.woodFloor,
-        });
-        this.bilik1FloorMat = b1FloorMat;
-        floorMesh = addFloor(z.x1, z.x2, z.z1, z.z2, b1FloorMat, 0);
-      } else {
-        const floorTex =
-          roomState.initialMode === 'active'
-            ? this.tex.woodFloor
-            : roomState.initialMode === 'broken_empty'
-            ? this.tex.concreteFloor
-            : this.tex.woodFloorDirty;
-        floorMesh = addFloor(
-          z.x1,
-          z.x2,
-          z.z1,
-          z.z2,
-          new THREE.MeshLambertMaterial({
-            map: floorTex,
-            color: 0xffffff,
-          }),
-          0
-        );
-      }
+      // Lantai bilik: kayu (aktif), kayu kotor (belum dibersihkan) atau konkrit kosong.
+      // Setiap bilik dapat material sendiri kerana warna malap (lampu rosak) berbeza.
+      const initialSurface: SurfaceName =
+        roomState.initialMode === 'active'
+          ? 'lantai_bilik'
+          : roomState.initialMode === 'broken_empty'
+          ? 'lantai_kosong'
+          : 'lantai_bilik_kotor';
+      const floorSlot = this.surfaceSlot(initialSurface, {
+        color: 0xffffff,
+        roughness: 0.82,
+        metalness: 0.02,
+        unique: true,
+      });
+      this.roomFloorSlots.set(rid, floorSlot);
+      const floorMesh = addFloor(z.x1, z.x2, z.z1, z.z2, floorSlot.mat, 0);
       this.roomFloorMeshes.set(rid, floorMesh);
 
       // Bathroom tile floor (raised by 0.02 to prevent Z-fighting!)
       const b = ROOM_BATHROOMS[rid];
       addFloor(b.x1, b.x2, b.z1, b.z2, bathTileSharedMat, 0.02);
 
-      // Repaintable room wall liner material
-      const sharedWallMat: THREE.MeshLambertMaterial | THREE.MeshStandardMaterial = isBilik1
-        ? new THREE.MeshStandardMaterial({
-            color: new THREE.Color(roomState.wallPaintHex),
-            roughness: 0.92,
-            metalness: 0.0,
-          })
-        : new THREE.MeshLambertMaterial({
-            color: new THREE.Color(roomState.wallPaintHex),
-          });
+      // Repaintable room wall liner material: plaster PBR + warna cat sebagai tint
+      const sharedWallMat = this.surfaceMaterial('dinding_bilik', {
+        color: new THREE.Color(roomState.wallPaintHex),
+        roughness: 0.9,
+        metalness: 0.0,
+        unique: true,
+      });
       this.roomWallMats.set(rid, sharedWallMat);
 
       const panelH = H - 0.10;
       const addPaintPanel = (px: number, pz: number, w: number, rotY: number) => {
         if (w <= 0.12) return;
-        let mat: THREE.Material = sharedWallMat;
-        if (isBilik1) {
-          // Each Bilik 1 panel gets its own cloned material reference so UV repeat scales to 1 repeat = 2m
-          const pMat = (sharedWallMat as THREE.MeshStandardMaterial).clone();
-          this.bilik1WallMats.push({ mat: pMat, w, h: panelH });
-          mat = pMat;
-        }
-        const panel = new THREE.Mesh(new THREE.PlaneGeometry(w, panelH), mat);
+        // UV datang dari ruang dunia (applySurfaceUVs), jadi SEMUA panel boleh berkongsi
+        // satu material — dulu setiap panel diklon hanya untuk skala repeat berbeza.
+        const panel = new THREE.Mesh(new THREE.PlaneGeometry(w, panelH), sharedWallMat);
         panel.position.set(px, 0.10 + panelH / 2, pz);
         panel.rotation.y = rotY;
         panel.userData = { targetType: 'wall', roomId: rid, label: `Dinding ${roomState.name}` };
@@ -995,20 +1097,16 @@ export class HotelEngine {
 
         // Bathroom doorway overhead transom header (closes open gap above brown frame!)
         const bathTopH = H - 2.15;
-        const bathLintelMat = (sharedWallMat as THREE.MeshStandardMaterial).clone();
-        this.bilik1WallMats.push({ mat: bathLintelMat, w: b.doorWidth + 0.04, h: bathTopH });
         const bathLintel = new THREE.Mesh(
           new THREE.BoxGeometry(b.doorWidth + 0.04, bathTopH, BUILDING.wallThickness),
-          bathLintelMat
+          sharedWallMat
         );
         bathLintel.position.set(b.doorX, 2.15 + bathTopH / 2, b.z2);
         this.scene.add(bathLintel);
 
         // Wrap bedroom-facing bathroom partition walls in Poly Haven beige wall liner
         const addBathPanel = (px: number, pz: number, w: number, h: number, py: number, rotY: number) => {
-          const pMat = (sharedWallMat as THREE.MeshStandardMaterial).clone();
-          this.bilik1WallMats.push({ mat: pMat, w, h });
-          const panel = new THREE.Mesh(new THREE.PlaneGeometry(w, h), pMat);
+          const panel = new THREE.Mesh(new THREE.PlaneGeometry(w, h), sharedWallMat);
           panel.position.set(px, py, pz);
           panel.rotation.y = rotY;
           panel.userData = { targetType: 'wall', roomId: rid, label: `Dinding ${roomState.name}` };
@@ -1118,9 +1216,23 @@ export class HotelEngine {
       this.scene.add(pathInst);
     }
 
-    // Section 7: Collect static wall & trim geometries to merge into 2 draw calls!
-    const wallGeos: THREE.BufferGeometry[] = [];
+    // Section 7: Collect static wall & trim geometries to merge. Dinding diasingkan
+    // ikut zon supaya lobi, laluan dan bilik dapat tekstur PBR yang berbeza.
+    type WallZone = 'lobi' | 'laluan' | 'bilik';
+    const wallGeosByZone: Record<WallZone, THREE.BufferGeometry[]> = { lobi: [], laluan: [], bilik: [] };
     const trimGeos: THREE.BufferGeometry[] = [];
+    const wallZoneFor = (x: number, z: number): WallZone => {
+      if (z < -6.01) return 'bilik'; // Bilik 1–4
+      if (z < -3.55) return 'laluan'; // Laluan atas
+      if (z < 2.25 && x > -0.01) return 'bilik'; // Bilik 5 & 6
+      if (x < -0.01) return 'lobi'; // Lobi
+      return 'laluan'; // Tempat kotak / bilik air / stor / laluan bawah
+    };
+    const addWallGeo = (w: number, h: number, d: number, cx: number, cy: number, cz: number) => {
+      const g = new THREE.BoxGeometry(w, h, d);
+      g.translate(cx, cy, cz);
+      wallGeosByZone[wallZoneFor(cx, cz)].push(g);
+    };
     const addBoxGeo = (arr: THREE.BufferGeometry[], w: number, h: number, d: number, cx: number, cy: number, cz: number) => {
       const g = new THREE.BoxGeometry(w, h, d);
       g.translate(cx, cy, cz);
@@ -1149,7 +1261,7 @@ export class HotelEngine {
         return;
       }
 
-      addBoxGeo(wallGeos, sx, H, sz, cx, H / 2, cz);
+      addWallGeo(sx, H, sz, cx, H / 2, cz);
       // Baseboard trim
       addBoxGeo(trimGeos, sx + 0.02, 0.11, sz + 0.02, cx, 0.055, cz);
     });
@@ -1163,7 +1275,7 @@ export class HotelEngine {
       const topH = H - 2.15;
       const w = d.orientation === 'h' ? d.width + 0.08 : BUILDING.wallThickness + 0.04;
       const dep = d.orientation === 'v' ? d.width + 0.08 : BUILDING.wallThickness + 0.04;
-      addBoxGeo(wallGeos, w, topH, dep, d.x, 2.15 + topH / 2, d.z);
+      addWallGeo(w, topH, dep, d.x, 2.15 + topH / 2, d.z);
 
       // Doorway jambs + wooden hinged door (skip sealed glass entrance)
       if (d.isEntrance) return;
@@ -1249,13 +1361,18 @@ export class HotelEngine {
     addBoxGeo(trimGeos, 2.68, H - 2.75, BUILDING.wallThickness + 0.04, -2.8, 2.75 + (H - 2.75) / 2, -3.6);
 
     // Finalize merged static walls & trim meshes
-    if (wallGeos.length > 0) {
-      const mergedWalls = mergeGeometries(wallGeos, false);
-      wallGeos.forEach((g) => g.dispose());
-      if (mergedWalls) {
-        this.scene.add(new THREE.Mesh(mergedWalls, baseWallMat));
-      }
-    }
+    const wallMatFor: Record<WallZone, THREE.MeshStandardMaterial> = {
+      lobi: wallMatLobi,
+      laluan: wallMatLaluan,
+      bilik: wallMatBilik,
+    };
+    (Object.keys(wallGeosByZone) as WallZone[]).forEach((zone) => {
+      const geos = wallGeosByZone[zone];
+      if (geos.length === 0) return;
+      const merged = mergeGeometries(geos, false);
+      geos.forEach((g) => g.dispose());
+      if (merged) this.scene.add(new THREE.Mesh(merged, wallMatFor[zone]));
+    });
     if (trimGeos.length > 0) {
       const mergedTrim = mergeGeometries(trimGeos, false);
       trimGeos.forEach((g) => g.dispose());
@@ -1467,6 +1584,9 @@ export class HotelEngine {
     );
     kotakWallSign.position.set(2.5, 2.0, 2.34);
     this.scene.add(kotakWallSign);
+
+    // Semua mesh permukaan sudah wujud: beri UV ruang dunia sekali di sini.
+    this.applySurfaceUVs();
   }
 
   private syncWorldFromState(): void {
@@ -1511,11 +1631,6 @@ export class HotelEngine {
         if (!lightWorking) {
           wallMat.color.multiply(dimTint);
         }
-        if (rid === 'bilik_1') {
-          this.bilik1WallMats.forEach(({ mat }) => {
-            mat.color.copy(wallMat.color);
-          });
-        }
       }
 
       const acGroup = this.roomAircondGroup.get(rid);
@@ -1535,23 +1650,33 @@ export class HotelEngine {
         lGroup.add(buildCeilingLight(r.hasCeilingBulb, r.lightBroken, this.tex.lampGlow));
       }
 
-      const fm = this.roomFloorMeshes.get(rid);
-      if (fm && fm.material instanceof THREE.MeshStandardMaterial && rid === 'bilik_1') {
-        fm.material.color.setHex(lightWorking ? 0xffffff : 0x7d848c);
-      } else if (fm && fm.material instanceof THREE.MeshLambertMaterial) {
-        const wantMap =
+      const floorSlot = this.roomFloorSlots.get(rid);
+      if (floorSlot) {
+        // Status bilik menentukan SET tekstur lantai (kayu bersih / kayu kotor / konkrit),
+        // bukan sekadar tint — jadi pemain nampak bilik itu memang kotor atau kosong.
+        const want: SurfaceName =
           r.status === 'aktif' || r.floorClean
             ? r.initialMode === 'broken_empty' && !r.wallPaintedClean
-              ? this.tex.concreteFloor
-              : this.tex.woodFloor
+              ? 'lantai_kosong'
+              : 'lantai_bilik'
             : r.initialMode === 'broken_empty'
-            ? this.tex.concreteFloor
-            : this.tex.woodFloorDirty;
-        if (fm.material.map !== wantMap) {
-          fm.material.map = wantMap;
-          fm.material.needsUpdate = true;
+            ? 'lantai_kosong'
+            : 'lantai_bilik_kotor';
+        if (floorSlot.name !== want) {
+          floorSlot.name = want;
+          this.applySurfaceToSlot(floorSlot);
+          // Peta status mungkin belum dimuat (kualiti rendah / muat lambat) — minta sekarang.
+          if (!this.pbr.peek(want)) {
+            void this.pbr.load(want).then((maps) => {
+              if (this.disposed || !maps) return;
+              this.applySurfaceToSlot(floorSlot);
+              this.renderer.initTexture(maps.map);
+              if (maps.normalMap) this.renderer.initTexture(maps.normalMap);
+              if (maps.roughnessMap) this.renderer.initTexture(maps.roughnessMap);
+            });
+          }
         }
-        fm.material.color.setHex(lightWorking ? 0xffffff : 0x7d848c);
+        floorSlot.mat.color.setHex(lightWorking ? 0xffffff : 0x7d848c);
       }
     });
 
@@ -2548,6 +2673,9 @@ export class HotelEngine {
       this.container.clientWidth || window.innerWidth,
       this.container.clientHeight || window.innerHeight
     );
+    // Kualiti rendah = albedo sahaja: normal + roughness (dua sampel tekstur per piksel)
+    // ditanggalkan. Rupa kekal; relief hilang dan GPU lega.
+    this.syncPbrDetail();
     this.renderer.render(this.scene, this.camera);
   }
 
@@ -3356,9 +3484,8 @@ export class HotelEngine {
     this.unbindEvents();
     this.resizeObserver.disconnect();
     this.tex.dispose();
+    this.pbr.dispose();
     perfMonitor.detach();
-    this.bilik1ClonedTex.forEach((t) => t.dispose());
-    this.bilik1PBR?.dispose();
     this.envRT?.dispose();
     this.renderer.dispose();
     if (this.renderer.domElement.parentNode === this.container) {

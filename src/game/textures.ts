@@ -1,4 +1,3 @@
-import { assetUrl } from './assetUrl';
 import * as THREE from 'three';
 
 function makeCanvas(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
@@ -31,12 +30,6 @@ function finishTexture(
 }
 
 export interface TextureBundle {
-  lobbyFloor: THREE.CanvasTexture;
-  lobbyFloorBump: THREE.CanvasTexture;
-  corridorFloor: THREE.CanvasTexture;
-  woodFloor: THREE.CanvasTexture;
-  woodFloorDirty: THREE.CanvasTexture;
-  concreteFloor: THREE.CanvasTexture;
   boxZoneFloor: THREE.CanvasTexture;
   bathTile: THREE.CanvasTexture;
   bathTileBump: THREE.CanvasTexture;
@@ -61,99 +54,8 @@ export function createTextureBundle(maxAniso: number): TextureBundle {
     return t;
   };
 
-  // 1. Lobby terrazzo tile (warm cream-ivory)
-  const [lc, lctx] = makeCanvas(256, 256);
-  lctx.fillStyle = '#ece6db';
-  lctx.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 420; i++) {
-    const h1 = Math.abs(Math.sin(i * 127.1 + 311.7) * 43758.5453) % 1;
-    const h2 = Math.abs(Math.sin(i * 269.5 + 183.3) * 43758.5453) % 1;
-    const x = h1 * 256;
-    const y = h2 * 256;
-    const r = 1 + (i % 3);
-    lctx.fillStyle = i % 3 === 0 ? '#dbd3c5' : i % 3 === 1 ? '#d2c6b4' : '#f7f3ec';
-    lctx.beginPath();
-    lctx.arc(x, y, r, 0, Math.PI * 2);
-    lctx.fill();
-  }
-  lctx.strokeStyle = '#d3cabd';
-  lctx.lineWidth = 3;
-  lctx.strokeRect(1.5, 1.5, 125, 125);
-  lctx.strokeRect(129.5, 1.5, 125, 125);
-  lctx.strokeRect(1.5, 129.5, 125, 125);
-  lctx.strokeRect(129.5, 129.5, 125, 125);
-  const lobbyFloor = track(finishTexture(lc, true, 6, 9, maxAniso));
-
-  const [lbc, lbctx] = makeCanvas(256, 256);
-  lbctx.fillStyle = '#e5e5e5';
-  lbctx.fillRect(0, 0, 256, 256);
-  lbctx.strokeStyle = '#555555';
-  lbctx.lineWidth = 4;
-  lbctx.strokeRect(2, 2, 124, 124);
-  lbctx.strokeRect(130, 2, 124, 124);
-  lbctx.strokeRect(2, 130, 124, 124);
-  lbctx.strokeRect(130, 130, 124, 124);
-  const lobbyFloorBump = track(finishTexture(lbc, false, 6, 9, maxAniso));
-
-  // 2. Corridor warm stone tile
-  const [cc, cctx] = makeCanvas(256, 256);
-  cctx.fillStyle = '#e2d8c7';
-  cctx.fillRect(0, 0, 256, 256);
-  for (let y = 0; y < 4; y++) {
-    for (let x = 0; x < 2; x++) {
-      const shade = (x + y) % 2 === 0 ? '#dfd4c1' : '#e6dccb';
-      cctx.fillStyle = shade;
-      cctx.fillRect(x * 128 + 2, y * 64 + 2, 124, 60);
-    }
-  }
-  const corridorFloor = track(finishTexture(cc, true, 10, 2, maxAniso));
-
-  // 3. Hardwood laminate floor (clean)
-  const makeWood = (base: string, line: string, grain: string, dirty: boolean) => {
-    const [wc, wctx] = makeCanvas(256, 256);
-    wctx.fillStyle = base;
-    wctx.fillRect(0, 0, 256, 256);
-    for (let row = 0; row < 6; row++) {
-      const y = row * 42.6;
-      wctx.fillStyle = row % 2 === 0 ? base : line;
-      wctx.fillRect(0, y, 256, 40);
-      wctx.strokeStyle = grain;
-      wctx.lineWidth = 1.5;
-      for (let g = 0; g < 4; g++) {
-        wctx.beginPath();
-        wctx.moveTo(0, y + 8 + g * 8);
-        wctx.bezierCurveTo(80, y + 6 + g * 8, 170, y + 11 + g * 8, 256, y + 8 + g * 8);
-        wctx.stroke();
-      }
-      wctx.fillStyle = '#5e4934';
-      wctx.fillRect(0, y, 256, 2);
-      const offset = (row % 2) * 128;
-      wctx.fillRect(offset, y, 2, 42.6);
-    }
-    if (dirty) {
-      for (let i = 0; i < 16; i++) {
-        wctx.fillStyle = 'rgba(55,44,34,0.22)';
-        wctx.beginPath();
-        wctx.arc((i * 53) % 256, (i * 97) % 256, 10 + (i % 14), 0, Math.PI * 2);
-        wctx.fill();
-      }
-    }
-    return wc;
-  };
-  const woodFloor = track(finishTexture(makeWood('#be966a', '#b58c60', '#9f774d', false), true, 3, 3, maxAniso));
-  const woodFloorDirty = track(finishTexture(makeWood('#8b7862', '#7e6c56', '#695843', true), true, 3, 3, maxAniso));
-
-  // 4. Bare concrete for empty rooms
-  const [cnc, cnctx] = makeCanvas(256, 256);
-  cnctx.fillStyle = '#9a968f';
-  cnctx.fillRect(0, 0, 256, 256);
-  for (let i = 0; i < 650; i++) {
-    const x = (i * 41) % 256;
-    const y = (i * 89) % 256;
-    cnctx.fillStyle = i % 2 === 0 ? 'rgba(70,68,64,0.16)' : 'rgba(205,200,192,0.14)';
-    cnctx.fillRect(x, y, 4 + (i % 7), 4 + (i % 5));
-  }
-  const concreteFloor = track(finishTexture(cnc, true, 3, 3, maxAniso));
+  // Lantai lobi / laluan / bilik tidak lagi dijana di sini: ia datang dari set PBR
+  // termampat dalam public/assets/textures/pbr/ (lihat src/game/pbrSurfaces.ts).
 
   // 5. Tempat kotak amber concrete floor
   const [bxc, bxctx] = makeCanvas(256, 256);
@@ -396,12 +298,6 @@ export function createTextureBundle(maxAniso: number): TextureBundle {
   lampGlow.wrapT = THREE.ClampToEdgeWrapping;
 
   return {
-    lobbyFloor,
-    lobbyFloorBump,
-    corridorFloor,
-    woodFloor,
-    woodFloorDirty,
-    concreteFloor,
     boxZoneFloor,
     bathTile,
     bathTileBump,
@@ -454,128 +350,4 @@ export function createSignTexture(
   tex.wrapT = THREE.ClampToEdgeWrapping;
   tex.needsUpdate = true;
   return tex;
-}
-
-export interface Bilik1PBRBundle {
-  floorMap: THREE.Texture | null;
-  floorNormal: THREE.Texture | null;
-  floorRough: THREE.Texture | null;
-  wallMap: THREE.Texture | null;
-  wallNormal: THREE.Texture | null;
-  failedUrls: string[];
-  dispose: () => void;
-}
-
-const POLY_HAVEN_LOCAL_BASE = '/assets/textures/';
-
-/**
- * B1 fix: neutralise the repaintable wall albedo so the paint colour stays dominant.
- *
- * The Poly Haven `beige_wall_001_diff.jpg` is a strongly warm tan map
- * (mean RGB ≈ 0.62 / 0.55 / 0.47). MeshStandardMaterial renders albedo as
- * `material.color × map`, so every paint swatch (e.g. pale sage #dce8df)
- * was multiplied down to muddy olive/khaki (#887f68) and all paint options
- * collapsed into nearly the same warm brown.
- *
- * Fix: convert the map in place to a neutral luminance-detail map normalised
- * to mean 1.0. Hue now comes entirely from `material.color` (the paint),
- * while the map keeps its subtle surface variation and the plaster micro
- * detail continues to come from the untouched normal map. One-time CPU cost
- * at load (1024² pixel pass); no extra textures, materials or per-frame work.
- */
-function neutralizeWallAlbedoInPlace(tex: THREE.Texture): void {
-  try {
-    const img = tex.image as HTMLImageElement | undefined;
-    if (!img || !img.width || !img.height) return;
-    const c = document.createElement('canvas');
-    c.width = img.width;
-    c.height = img.height;
-    const ctx = c.getContext('2d');
-    if (!ctx) return;
-    ctx.drawImage(img, 0, 0);
-    const imageData = ctx.getImageData(0, 0, c.width, c.height);
-    const px = imageData.data;
-    // Rec. 709 luminance in sRGB space; the map stays flagged as sRGB colour data.
-    let lumSum = 0;
-    for (let i = 0; i < px.length; i += 4) {
-      lumSum += 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2];
-    }
-    const meanLum = lumSum / (px.length / 4);
-    if (meanLum <= 0) return;
-    for (let i = 0; i < px.length; i += 4) {
-      const lum = 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2];
-      const v = Math.min(255, Math.max(0, (lum / meanLum) * 255));
-      px[i] = v;
-      px[i + 1] = v;
-      px[i + 2] = v;
-    }
-    ctx.putImageData(imageData, 0, 0);
-    // Swap the upload source in place: same texture object, same sampler
-    // settings (colorSpace/wrap/mipmaps/aniso), only one GPU upload total.
-    tex.image = c;
-    tex.needsUpdate = true;
-  } catch {
-    // Graceful degradation: keep the original map if canvas processing fails.
-  }
-}
-
-export async function loadBilik1PBRTextures(maxAniso: number): Promise<Bilik1PBRBundle> {
-  const loader = new THREE.TextureLoader();
-  const aniso = Math.max(1, Math.min(maxAniso, 4));
-  const failedUrls: string[] = [];
-  const loaded: THREE.Texture[] = [];
-
-  const loadOne = (file: string, isColor: boolean): Promise<THREE.Texture | null> =>
-    new Promise((resolve) => {
-      // Stamped with the build id: a texture replaced by a rebuild must not be served
-      // from an older browser/CDN copy at the same path.
-      const url = assetUrl(`${POLY_HAVEN_LOCAL_BASE}${file}`);
-      loader.load(
-        url,
-        (tex) => {
-          tex.colorSpace = isColor ? THREE.SRGBColorSpace : THREE.NoColorSpace;
-          tex.wrapS = THREE.RepeatWrapping;
-          tex.wrapT = THREE.RepeatWrapping;
-          tex.generateMipmaps = true;
-          tex.minFilter = THREE.LinearMipmapLinearFilter;
-          tex.magFilter = THREE.LinearFilter;
-          tex.anisotropy = aniso;
-          tex.needsUpdate = true;
-          loaded.push(tex);
-          resolve(tex);
-        },
-        undefined,
-        () => {
-          failedUrls.push(url);
-          resolve(null);
-        }
-      );
-    });
-
-  const [floorMap, floorNormal, floorRough, wallMap, wallNormal] = await Promise.all([
-    // Bilik 1 wood floor, re-encoded as WebP (same 1024x1024, 448.7 -> 122.1 KB).
-    // Keep these in sync with public/assets/textures/: the .jpg originals are deleted.
-    loadOne('wood_floor_worn_diff.webp', true),
-    loadOne('wood_floor_worn_nor_gl.webp', false),
-    loadOne('wood_floor_worn_rough.webp', false),
-    loadOne('beige_wall_001_diff.jpg', true),
-    loadOne('beige_wall_001_nor_gl.jpg', false),
-  ]);
-
-  // B1: neutralise the repaintable wall albedo before it reaches any material,
-  // so the selected paint colour is the dominant wall colour (see helper above).
-  // Floor maps and the wall normal map are intentionally left untouched.
-  if (wallMap) neutralizeWallAlbedoInPlace(wallMap);
-
-  return {
-    floorMap,
-    floorNormal,
-    floorRough,
-    wallMap,
-    wallNormal,
-    failedUrls,
-    dispose: () => {
-      loaded.forEach((t) => t.dispose());
-    },
-  };
 }

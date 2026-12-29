@@ -1,0 +1,401 @@
+{
+  "generated": "tools/texgen/pbr_from_image.py",
+  "base": "/assets/textures/pbr/",
+  "total_kb": 893.9,
+  "sets": [
+    {
+      "name": "lantai_bilik",
+      "size": 512,
+      "tile_m": 1.6,
+      "source": "docs/catalogue/texgen-src/lantai_bilik.png",
+      "neutral": false,
+      "grid": {
+        "x": 8,
+        "y": 8
+      },
+      "files": {
+        "diff": {
+          "kb": 23.8,
+          "seam": {
+            "x": 0.925,
+            "y": 1.149,
+            "edge_jump": 0.1681
+          }
+        },
+        "nor_gl": {
+          "kb": 72.1,
+          "seam": {
+            "x": 0.998,
+            "y": 0.938,
+            "edge_jump": 0.1674
+          }
+        },
+        "rough": {
+          "kb": 2.4,
+          "seam": {
+            "x": 0.121,
+            "y": 1.033,
+            "edge_jump": 0.0181
+          }
+        }
+      },
+      "tile_preview": "docs/catalogue/pbr-preview/lantai_bilik.png"
+    },
+    {
+      "name": "lantai_bilik_kotor",
+      "size": 512,
+      "tile_m": 1.6,
+      "source": "docs/catalogue/texgen-src/lantai_bilik_kotor.png",
+      "neutral": false,
+      "grid": {
+        "x": 8,
+        "y": 8
+      },
+      "files": {
+        "diff": {
+          "kb": 35.7,
+          "seam": {
+            "x": 1.053,
+            "y": 0.485,
+            "edge_jump": 0.0566
+          }
+        },
+        "nor_gl": {
+          "kb": 97.6,
+          "seam": {
+            "x": 1.057,
+            "y": 1.113,
+            "edge_jump": 0.076
+          }
+        },
+        "rough": {
+          "kb": 4.0,
+          "seam": {
+            "x": 0.199,
+            "y": 0.324,
+            "edge_jump": 0.0082
+          }
+        }
+      },
+      "tile_preview": "docs/catalogue/pbr-preview/lantai_bilik_kotor.png"
+    },
+    {
+      "name": "lantai_kosong",
+      "size": 512,
+      "tile_m": 1.2,
+      "source": "docs/catalogue/texgen-src/lantai_kosong.png",
+      "neutral": false,
+      "grid": {
+        "x": 0,
+        "y": 0
+      },
+      "files": {
+        "diff": {
+          "kb": 55.4,
+          "seam": {
+            "x": 0.405,
+            "y": 0.386,
+            "edge_jump": 0.0942
+          }
+        },
+        "nor_gl": {
+          "kb": 103.1,
+          "seam": {
+            "x": 0.412,
+            "y": 0.415,
+            "edge_jump": 0.0777
+          }
+        },
+        "rough": {
+          "kb": 3.4,
+          "seam": {
+            "x": 0.24,
+            "y": 0.243,
+            "edge_jump": 0.0076
+          }
+        }
+      },
+      "tile_preview": "docs/catalogue/pbr-preview/lantai_kosong.png"
+    },
+    {
+      "name": "lantai_lobi",
+      "size": 512,
+      "tile_m": 1.6,
+      "source": "docs/catalogue/texgen-src/lantai_lobi.png",
+      "neutral": false,
+      "grid": {
+        "x": 2,
+        "y": 2
+      },
+      "files": {
+        "diff": {
+          "kb": 25.5,
+          "seam": {
+            "x": 1.124,
+            "y": 1.145,
+            "edge_jump": 0.5121
+          }
+        },
+        "nor_gl": {
+          "kb": 66.5,
+          "seam": {
+            "x": 0.753,
+            "y": 0.81,
+            "edge_jump": 0.0969
+          }
+        },
+        "rough": {
+          "kb": 3.1,
+          "seam": {
+            "x": 1.13,
+            "y": 1.146,
+            "edge_jump": 0.0513
+          }
+        }
+      },
+      "tile_preview": "docs/catalogue/pbr-preview/lantai_lobi.png"
+    },
+    {
+      "name": "lantai_laluan",
+      "size": 512,
+      "tile_m": 1.2,
+      "source": "docs/catalogue/texgen-src/lantai_laluan.png",
+      "neutral": false,
+      "grid": {
+        "x": 4,
+        "y": 4
+      },
+      "files": {
+        "diff": {
+          "kb": 21.8,
+          "seam": {
+            "x": 1.562,
+            "y": 0.837,
+            "edge_jump": 0.0425
+          }
+        },
+        "nor_gl": {
+          "kb": 64.1,
+          "seam": {
+            "x": 1.019,
+            "y": 1.037,
+            "edge_jump": 0.5087
+          }
+        },
+        "rough": {
+          "kb": 2.2,
+          "seam": {
+            "x": 0.205,
+            "y": 0.137,
+            "edge_jump": 0.0054
+          }
+        }
+      },
+      "tile_preview": "docs/catalogue/pbr-preview/lantai_laluan.png"
+    },
+    {
+      "name": "dinding_bilik",
+      "size": 512,
+      "tile_m": 1.5,
+      "source": "docs/catalogue/texgen-src/dinding_bilik.png",
+      "neutral": true,
+      "grid": {
+        "x": 0,
+        "y": 0
+      },
+      "files": {
+        "diff": {
+          "kb": 1.4,
+          "seam": {
+            "x": 0.427,
+            "y": 0.46,
+            "edge_jump": 0.0213
+          }
+        },
+        "nor_gl": {
+          "kb": 11.0,
+          "seam": {
+            "x": 0.235,
+            "y": 0.312,
+            "edge_jump": 0.0086
+          }
+        },
+        "rough": {
+          "kb": 0.5,
+          "seam": {
+            "x": 0.063,
+            "y": 0.077,
+            "edge_jump": 0.0022
+          }
+        }
+      },
+      "tile_preview": "docs/catalogue/pbr-preview/dinding_bilik.png"
+    },
+    {
+      "name": "dinding_lobi",
+      "size": 512,
+      "tile_m": 1.8,
+      "source": "docs/catalogue/texgen-src/dinding_lobi.png",
+      "neutral": false,
+      "grid": {
+        "x": 2,
+        "y": 0
+      },
+      "files": {
+        "diff": {
+          "kb": 38.5,
+          "seam": {
+            "x": 1.119,
+            "y": 0.515,
+            "edge_jump": 0.2176
+          }
+        },
+        "nor_gl": {
+          "kb": 62.1,
+          "seam": {
+            "x": 0.944,
+            "y": 0.394,
+            "edge_jump": 0.1845
+          }
+        },
+        "rough": {
+          "kb": 1.3,
+          "seam": {
+            "x": 0.0,
+            "y": 0.568,
+            "edge_jump": 0.0089
+          }
+        }
+      },
+      "tile_preview": "docs/catalogue/pbr-preview/dinding_lobi.png"
+    },
+    {
+      "name": "dinding_laluan",
+      "size": 512,
+      "tile_m": 1.6,
+      "source": "docs/catalogue/texgen-src/dinding_laluan.png",
+      "neutral": false,
+      "grid": {
+        "x": 8,
+        "y": 8
+      },
+      "files": {
+        "diff": {
+          "kb": 18.4,
+          "seam": {
+            "x": 1.062,
+            "y": 0.681,
+            "edge_jump": 0.1394
+          }
+        },
+        "nor_gl": {
+          "kb": 52.1,
+          "seam": {
+            "x": 0.858,
+            "y": 0.729,
+            "edge_jump": 0.0895
+          }
+        },
+        "rough": {
+          "kb": 0.5,
+          "seam": {
+            "x": 0.0,
+            "y": 0.0,
+            "edge_jump": 0.0
+          }
+        }
+      },
+      "tile_preview": "docs/catalogue/pbr-preview/dinding_laluan.png"
+    },
+    {
+      "name": "syiling_bilik",
+      "size": 512,
+      "tile_m": 2.0,
+      "source": "docs/catalogue/texgen-src/syiling_bilik.png",
+      "neutral": false,
+      "grid": {
+        "x": 0,
+        "y": 0
+      },
+      "files": {
+        "diff": {
+          "kb": 13.8,
+          "seam": {
+            "x": 0.426,
+            "y": 0.44,
+            "edge_jump": 0.0426
+          }
+        },
+        "nor_gl": {
+          "kb": 30.5,
+          "seam": {
+            "x": 0.423,
+            "y": 0.389,
+            "edge_jump": 0.0202
+          }
+        }
+      },
+      "tile_preview": "docs/catalogue/pbr-preview/syiling_bilik.png"
+    },
+    {
+      "name": "syiling_lobi",
+      "size": 256,
+      "tile_m": 1.2,
+      "source": "docs/catalogue/texgen-src/syiling_lobi.png",
+      "neutral": false,
+      "grid": {
+        "x": 2,
+        "y": 2
+      },
+      "files": {
+        "diff": {
+          "kb": 17.0,
+          "seam": {
+            "x": 0.753,
+            "y": 0.956,
+            "edge_jump": 0.0806
+          }
+        },
+        "nor_gl": {
+          "kb": 25.4,
+          "seam": {
+            "x": 0.992,
+            "y": 0.988,
+            "edge_jump": 0.5444
+          }
+        }
+      },
+      "tile_preview": "docs/catalogue/pbr-preview/syiling_lobi.png"
+    },
+    {
+      "name": "syiling_laluan",
+      "size": 256,
+      "tile_m": 1.2,
+      "source": "docs/catalogue/texgen-src/syiling_lobi.png",
+      "neutral": false,
+      "grid": {
+        "x": 2,
+        "y": 2
+      },
+      "files": {
+        "diff": {
+          "kb": 16.9,
+          "seam": {
+            "x": 0.752,
+            "y": 0.955,
+            "edge_jump": 0.0792
+          }
+        },
+        "nor_gl": {
+          "kb": 23.8,
+          "seam": {
+            "x": 0.991,
+            "y": 0.988,
+            "edge_jump": 0.5209
+          }
+        }
+      },
+      "tile_preview": "docs/catalogue/pbr-preview/syiling_laluan.png"
+    }
+  ]
+}
