@@ -20,3 +20,7 @@ __pycache__/
 
 # local texture/model render harness (keep node_modules out of git)
 .tooling/texrender/node_modules/
+
+# Generated catalogue exports (PDF/zip/contact sheets). Regenerate with the commands in
+# docs/pilot4/model_catalogue.md — not committed, they are build artefacts.
+docs/catalogue/
