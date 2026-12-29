@@ -6,5 +6,8 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 5174,
+    // Arena renders the app through a proxied preview host (and an iframe).
+    allowedHosts: true,
+    cors: true,
   },
 });
