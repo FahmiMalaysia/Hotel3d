@@ -156,8 +156,8 @@ while (Date.now() - START < MAX_RUNTIME_MS) {
     }
     if (sourceChanged(lastBuiltCommit, commit)) {
       log('source/assets changed -> installing + building');
-      sh('bun install --silent');
-      sh('bun run build', { stdio: 'inherit' });
+      sh('npm install --legacy-peer-deps --no-audit --no-fund --silent');
+      sh('npm run build', { stdio: 'inherit' });
       lastBuiltCommit = commit;
     } else {
       log('no source change -> reusing the previous build');
