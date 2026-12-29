@@ -31,10 +31,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: oven-sh/setup-bun@v2
-        with:
-          bun-version: latest
-
+      # No bun: its setup action kept timing out on codeload. Node 22 + npm
+      # with the committed lockfile is slower but reliable.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -46,15 +44,15 @@ jobs:
           key: pw-${{ runner.os }}-chromium-v1
 
       - name: Install dependencies
-        run: bun install
+        run: npm install --legacy-peer-deps --no-audit --no-fund
 
       - name: Build production app
-        run: bun run build
+        run: npm run build
 
       - name: Install Playwright Chromium (skipped when cached)
         run: |
-          bun add -d playwright
-          bunx playwright install --with-deps chromium
+          npm install --no-save --legacy-peer-deps --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium
 
       - name: Serve visual QA requests
         env:
