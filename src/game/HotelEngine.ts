@@ -178,17 +178,19 @@ export class HotelEngine {
     { x: -7.2, z: 14.2 },
     { x: -7.2, z: 12.35, door: 'door_entrance', doorAction: 'open', pause: 1.1, clip: 'enter' },
     { x: -7.2, z: 11.0, door: 'door_entrance', doorAction: 'close', pause: 0.9, clip: 'idle' },
-    { x: -6.1, z: 8.4 },
-    { x: -4.9, z: 5.2 },
-    { x: -4.35, z: 2.2 },
+    { x: -6.9, z: 8.2 },
+    { x: -6.6, z: 5.0 },
+    { x: -6.25, z: 2.6 },
     // --- at the counter: greet, hand over IC, sign, collect the key ----
-    { x: -4.35, z: 1.30, pause: 3.2, clip: 'wave' },
-    { x: -4.35, z: 1.30, pause: 5.0, clip: 'idle' },
-    { x: -4.35, z: 1.30, pause: 3.0, clip: 'wave' },
-    { x: -4.35, z: 1.30, pause: 3.4, clip: 'idle' },
-    { x: -4.35, z: 1.30, pause: 1.6, clip: 'wave' },
+    // Stands square on the customer side of the reception desk
+    // (desk body runs x -9.0..-5.0, front face z 0.51).
+    { x: -6.25, z: 1.05, pause: 3.2, clip: 'wave' },
+    { x: -6.25, z: 1.05, pause: 5.0, clip: 'idle' },
+    { x: -6.25, z: 1.05, pause: 3.0, clip: 'wave' },
+    { x: -6.25, z: 1.05, pause: 3.4, clip: 'idle' },
+    { x: -6.25, z: 1.05, pause: 1.6, clip: 'wave' },
     // --- walking to Bilik 1 -------------------------------------------
-    { x: -5.15, z: -0.9 },
+    { x: -5.55, z: -1.4 },
     { x: -5.75, z: -3.1 },
     { x: -6.30, z: -5.15, door: 'door_bilik_1', doorAction: 'open', pause: 1.2, clip: 'idle' },
     { x: -6.50, z: -7.05, door: 'door_bilik_1', doorAction: 'close', pause: 1.0, clip: 'idle' },
