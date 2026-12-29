@@ -1,0 +1,32 @@
+{
+  "asset": "chair",
+  "referenceSheet": "docs/ref/kerusi_sixview.png",
+  "components": [
+    { "name": "leg_front_left_wood", "level": "A", "material": "walnut_wood", "technique": "revolved_solid taper + ferrule_leg", "status": "planned" },
+    { "name": "leg_front_left_ferrule", "level": "B", "material": "brass_ferrule", "technique": "revolved_solid", "status": "planned" },
+    { "name": "leg_front_right_wood", "level": "A", "material": "walnut_wood", "technique": "revolved_solid taper + ferrule_leg", "status": "planned" },
+    { "name": "leg_front_right_ferrule", "level": "B", "material": "brass_ferrule", "technique": "revolved_solid", "status": "planned" },
+    { "name": "leg_rear_left_wood", "level": "A", "material": "walnut_wood", "technique": "continuous leg+post lathe profile, 5 deg rake", "status": "planned" },
+    { "name": "leg_rear_left_ferrule", "level": "B", "material": "brass_ferrule", "technique": "revolved_solid", "status": "planned" },
+    { "name": "leg_rear_right_wood", "level": "A", "material": "walnut_wood", "technique": "continuous leg+post lathe profile, 5 deg rake", "status": "planned" },
+    { "name": "leg_rear_right_ferrule", "level": "B", "material": "brass_ferrule", "technique": "revolved_solid", "status": "planned" },
+    { "name": "apron_front", "level": "A", "material": "walnut_wood", "technique": "beveled_box", "status": "planned" },
+    { "name": "apron_back", "level": "A", "material": "walnut_wood", "technique": "beveled_box", "status": "planned" },
+    { "name": "apron_side_left", "level": "A", "material": "walnut_wood", "technique": "beveled_box", "status": "planned" },
+    { "name": "apron_side_right", "level": "A", "material": "walnut_wood", "technique": "beveled_box", "status": "planned" },
+    { "name": "seat_deck", "level": "B", "material": "walnut_wood", "technique": "beveled_box", "status": "planned" },
+    { "name": "seat_cushion", "level": "A", "material": "linen_upholstery", "technique": "sculpted_cushion", "status": "planned" },
+    { "name": "seat_piping", "level": "C", "material": "linen_upholstery", "technique": "piping_loop / sweep_tube", "status": "planned" },
+    { "name": "backrest_panel", "level": "A", "material": "linen_upholstery", "technique": "curved_headboard", "status": "planned" },
+    { "name": "crest_rail", "level": "B", "material": "walnut_wood", "technique": "sweep_tube arc", "status": "planned" },
+    { "name": "corner_block_front_left", "level": "C", "material": "brass_ferrule", "technique": "bracket", "status": "planned" },
+    { "name": "corner_block_front_right", "level": "C", "material": "brass_ferrule", "technique": "bracket", "status": "planned" },
+    { "name": "corner_block_rear_left", "level": "C", "material": "brass_ferrule", "technique": "bracket", "status": "planned" },
+    { "name": "corner_block_rear_right", "level": "C", "material": "brass_ferrule", "technique": "bracket", "status": "planned" },
+    { "name": "dust_cover", "level": "C", "material": "dust_cover_felt", "technique": "beveled_box", "status": "planned" },
+    { "name": "glide_front_left", "level": "C", "material": "glide_rubber", "technique": "revolved_solid", "status": "planned" },
+    { "name": "glide_front_right", "level": "C", "material": "glide_rubber", "technique": "revolved_solid", "status": "planned" },
+    { "name": "glide_rear_left", "level": "C", "material": "glide_rubber", "technique": "revolved_solid", "status": "planned" },
+    { "name": "glide_rear_right", "level": "C", "material": "glide_rubber", "technique": "revolved_solid", "status": "planned" }
+  ]
+}

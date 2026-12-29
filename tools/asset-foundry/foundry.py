@@ -23,6 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from foundry.builder import build_from_spec
 from foundry.inspector import inspect_scene
 from foundry.materials import TEXTURE_BUDGET_BYTES
+from foundry.model_runner import run_python_model
 from foundry.renderer import render_all_views
 
 
@@ -99,6 +100,19 @@ def cmd_verify(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_build_model(args: argparse.Namespace) -> int:
+    script_path = Path(args.script).resolve()
+    out_dir = Path(args.out).resolve() if args.out else script_path.parent.parent / "out" / script_path.stem
+    report = run_python_model(script_path, out_dir, render_views=not args.no_render)
+    qa = report["qa"]
+    tex = report["textures"]
+    print(f"[PYMODEL] {script_path.stem}: glb {qa['glbSizeKB']} KB, tris {qa['totalTriangles']}, "
+          f"meshes {qa['meshCount']}, UVs OK: {qa['allPartsHaveUV']}, grounded: {qa['groundedAtY0']}, "
+          f"tex {tex['totalKB']} KB / {tex['budgetKB']} KB")
+    print(f"[PYMODEL] report: {out_dir / (script_path.stem + '_report.json')}")
+    return 0
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description="Hotel3D Asset Foundry CLI")
     sub = p.add_subparsers(dest="cmd", required=True)
@@ -108,6 +122,12 @@ def main() -> int:
     pb.add_argument("--out", help="Output directory (default: out/<spec_name>)")
     pb.add_argument("--no-render", action="store_true", help="Skip headless preview rendering")
     pb.set_defaults(func=cmd_build)
+
+    pm = sub.add_parser("build-model", help="Build GLB from a Python model script in models/ (foundry ops)")
+    pm.add_argument("script", help="Path to a models/<name>.py exposing build_model(registry)")
+    pm.add_argument("--out", help="Output directory (default: out/<script_stem>)")
+    pm.add_argument("--no-render", action="store_true", help="Skip headless preview rendering")
+    pm.set_defaults(func=cmd_build_model)
 
     pi = sub.add_parser("inspect", help="Inspect geometry statistics of a GLB")
     pi.add_argument("glb", help="Path to GLB file")

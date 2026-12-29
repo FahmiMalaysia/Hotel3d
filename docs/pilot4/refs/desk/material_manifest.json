@@ -1,0 +1,49 @@
+{
+  "asset": "desk",
+  "textureBudgetKB": 600,
+  "materials": {
+    "walnut_wood": {
+      "preset": "wood",
+      "albedo": "textures/room/walnut_satin.png",
+      "maxDim": 512,
+      "jpegQuality": 82,
+      "roughness": 0.44,
+      "metallic": 0.0,
+      "regions": [
+        "top_slab",
+        "top_underlip",
+        "aprons",
+        "drawer_fronts",
+        "legs"
+      ]
+    },
+    "brass_ferrule": {
+      "preset": "metal",
+      "albedo": "textures/room/brass_satin.png",
+      "maxDim": 256,
+      "jpegQuality": 82,
+      "roughness": 0.3,
+      "metallic": 0.9,
+      "regions": [
+        "pulls",
+        "escutcheons",
+        "foot_caps",
+        "corner_blocks"
+      ]
+    },
+    "glide_rubber": {
+      "preset": "fabric",
+      "baseColor": [
+        24,
+        24,
+        26,
+        255
+      ],
+      "roughness": 0.95,
+      "metallic": 0.0,
+      "regions": [
+        "glides"
+      ]
+    }
+  }
+}

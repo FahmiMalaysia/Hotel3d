@@ -1,0 +1,223 @@
+{
+  "asset": "desk",
+  "referenceSheet": "docs/ref/meja_sixview.png",
+  "components": [
+    {
+      "name": "top_slab",
+      "level": "A",
+      "material": "walnut_wood",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "top_underlip",
+      "level": "B",
+      "material": "walnut_wood",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "apron_front",
+      "level": "A",
+      "material": "walnut_wood",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "apron_back",
+      "level": "A",
+      "material": "walnut_wood",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "apron_left",
+      "level": "A",
+      "material": "walnut_wood",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "apron_right",
+      "level": "A",
+      "material": "walnut_wood",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "drawer_stile",
+      "level": "B",
+      "material": "walnut_wood",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "drawer_left_front",
+      "level": "B",
+      "material": "walnut_wood",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "drawer_right_front",
+      "level": "B",
+      "material": "walnut_wood",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "pull_left_inner",
+      "level": "B",
+      "material": "brass_ferrule",
+      "technique": "beveled_box + standoffs",
+      "status": "planned"
+    },
+    {
+      "name": "pull_left_outer",
+      "level": "B",
+      "material": "brass_ferrule",
+      "technique": "beveled_box + standoffs",
+      "status": "planned"
+    },
+    {
+      "name": "pull_right_inner",
+      "level": "B",
+      "material": "brass_ferrule",
+      "technique": "beveled_box + standoffs",
+      "status": "planned"
+    },
+    {
+      "name": "pull_right_outer",
+      "level": "B",
+      "material": "brass_ferrule",
+      "technique": "beveled_box + standoffs",
+      "status": "planned"
+    },
+    {
+      "name": "escutcheon_left",
+      "level": "C",
+      "material": "brass_ferrule",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "escutcheon_right",
+      "level": "C",
+      "material": "brass_ferrule",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "leg_front_left",
+      "level": "A",
+      "material": "walnut_wood",
+      "technique": "revolved_solid turned profile",
+      "status": "planned"
+    },
+    {
+      "name": "leg_front_right",
+      "level": "A",
+      "material": "walnut_wood",
+      "technique": "revolved_solid turned profile",
+      "status": "planned"
+    },
+    {
+      "name": "leg_rear_left",
+      "level": "A",
+      "material": "walnut_wood",
+      "technique": "revolved_solid turned profile",
+      "status": "planned"
+    },
+    {
+      "name": "leg_rear_right",
+      "level": "A",
+      "material": "walnut_wood",
+      "technique": "revolved_solid turned profile",
+      "status": "planned"
+    },
+    {
+      "name": "cap_front_left",
+      "level": "C",
+      "material": "brass_ferrule",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "cap_front_right",
+      "level": "C",
+      "material": "brass_ferrule",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "cap_rear_left",
+      "level": "C",
+      "material": "brass_ferrule",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "cap_rear_right",
+      "level": "C",
+      "material": "brass_ferrule",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "corner_block_front_left",
+      "level": "C",
+      "material": "brass_ferrule",
+      "technique": "bracket",
+      "status": "planned"
+    },
+    {
+      "name": "corner_block_front_right",
+      "level": "C",
+      "material": "brass_ferrule",
+      "technique": "bracket",
+      "status": "planned"
+    },
+    {
+      "name": "corner_block_rear_left",
+      "level": "C",
+      "material": "brass_ferrule",
+      "technique": "bracket",
+      "status": "planned"
+    },
+    {
+      "name": "corner_block_rear_right",
+      "level": "C",
+      "material": "brass_ferrule",
+      "technique": "bracket",
+      "status": "planned"
+    },
+    {
+      "name": "glide_front_left",
+      "level": "C",
+      "material": "glide_rubber",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "glide_front_right",
+      "level": "C",
+      "material": "glide_rubber",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "glide_rear_left",
+      "level": "C",
+      "material": "glide_rubber",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "glide_rear_right",
+      "level": "C",
+      "material": "glide_rubber",
+      "technique": "revolved_solid",
+      "status": "planned"
+    }
+  ]
+}

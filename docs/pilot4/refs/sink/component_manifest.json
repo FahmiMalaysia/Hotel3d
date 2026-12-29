@@ -1,0 +1,181 @@
+{
+  "asset": "sink",
+  "referenceSheet": "docs/ref/sinki_sixview.png",
+  "components": [
+    {
+      "name": "cabinet_carcass",
+      "level": "A",
+      "material": "walnut_wood_v",
+      "technique": "beveled_box assembly",
+      "status": "planned"
+    },
+    {
+      "name": "cabinet_side_left",
+      "level": "A",
+      "material": "walnut_wood_v",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "cabinet_side_right",
+      "level": "A",
+      "material": "walnut_wood_v",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "drawer_top_front",
+      "level": "A",
+      "material": "walnut_wood_v",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "drawer_bottom_front",
+      "level": "A",
+      "material": "walnut_wood_v",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "pull_top",
+      "level": "B",
+      "material": "chrome_fitting",
+      "technique": "bar pull with standoffs",
+      "status": "planned"
+    },
+    {
+      "name": "pull_bottom",
+      "level": "B",
+      "material": "chrome_fitting",
+      "technique": "bar pull with standoffs",
+      "status": "planned"
+    },
+    {
+      "name": "plinth",
+      "level": "B",
+      "material": "walnut_wood_v",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "countertop",
+      "level": "A",
+      "material": "quartz_top",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "splash_upstand",
+      "level": "B",
+      "material": "quartz_top",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "basin",
+      "level": "A",
+      "material": "ceramic_basin",
+      "technique": "revolved_solid hollow bowl",
+      "status": "planned"
+    },
+    {
+      "name": "basin_rim",
+      "level": "B",
+      "material": "ceramic_basin",
+      "technique": "revolved_solid rolled rim",
+      "status": "planned"
+    },
+    {
+      "name": "drain_flange",
+      "level": "C",
+      "material": "chrome_fitting",
+      "technique": "drain_ring",
+      "status": "planned"
+    },
+    {
+      "name": "overflow_slot",
+      "level": "C",
+      "material": "chrome_fitting",
+      "technique": "beveled_box inset",
+      "status": "planned"
+    },
+    {
+      "name": "faucet_flange",
+      "level": "C",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "faucet_riser",
+      "level": "B",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "faucet_spout",
+      "level": "B",
+      "material": "chrome_fitting",
+      "technique": "curved_spout",
+      "status": "planned"
+    },
+    {
+      "name": "faucet_lever",
+      "level": "C",
+      "material": "chrome_fitting",
+      "technique": "lever_handle",
+      "status": "planned"
+    },
+    {
+      "name": "back_panel",
+      "level": "A",
+      "material": "walnut_wood_v",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "screw_back_1",
+      "level": "C",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "screw_back_2",
+      "level": "C",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "screw_back_3",
+      "level": "C",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "screw_back_4",
+      "level": "C",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "mounting_block_1",
+      "level": "C",
+      "material": "walnut_wood_v",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "mounting_block_2",
+      "level": "C",
+      "material": "walnut_wood_v",
+      "technique": "beveled_box",
+      "status": "planned"
+    }
+  ]
+}

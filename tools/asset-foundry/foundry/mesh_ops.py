@@ -116,6 +116,32 @@ def compute_box_uvs(mesh: trimesh.Trimesh, scale: float = 1.0) -> np.ndarray:
     return uv
 
 
+def planar_uv(mesh: trimesh.Trimesh, axis: str = "z", scale: float = 1.0) -> trimesh.Trimesh:
+    """Assign a deterministic single-axis planar UV projection to a mostly-flat mesh.
+
+    `compute_box_uvs` picks the projection axis per vertex from the vertex normal, which
+    stretches a coarse flat panel (few subdivisions) into banded streaks. Panels that are
+    known to face one direction should use this instead.
+    """
+    v = np.asarray(mesh.vertices, dtype=np.float64)
+    ax = axis.lower()
+    if ax == "z":
+        u, w = v[:, 0], v[:, 1]
+    elif ax == "y":
+        u, w = v[:, 0], v[:, 2]
+    elif ax == "x":
+        u, w = v[:, 2], v[:, 1]
+    else:
+        raise ValueError("planar_uv axis must be x, y or z")
+    uv = np.column_stack([u * scale, w * scale])
+
+    material = getattr(mesh.visual, "material", None)
+    uv = np.asarray(uv, dtype=np.float64)
+    out = mesh.copy()
+    out.visual = trimesh.visual.TextureVisuals(uv=uv, material=material)
+    return out
+
+
 def apply_transform(
     mesh: trimesh.Trimesh,
     position: Sequence[float] = (0.0, 0.0, 0.0),

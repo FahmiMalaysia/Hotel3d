@@ -1,0 +1,63 @@
+{
+  "asset": "sink",
+  "textureBudgetKB": 600,
+  "materials": {
+    "walnut_wood_v": {
+      "preset": "wood",
+      "albedo": "textures/room/walnut_satin_vertical.png",
+      "maxDim": 512,
+      "jpegQuality": 84,
+      "roughness": 0.42,
+      "metallic": 0.0,
+      "regions": [
+        "cabinet",
+        "drawer_fronts",
+        "plinth"
+      ]
+    },
+    "quartz_top": {
+      "preset": "plaster",
+      "albedo": "textures/room/quartz_fine.png",
+      "maxDim": 512,
+      "jpegQuality": 84,
+      "roughness": 0.18,
+      "metallic": 0.0,
+      "regions": [
+        "countertop",
+        "upstand"
+      ]
+    },
+    "ceramic_basin": {
+      "preset": "porcelain",
+      "albedo": "textures/ref_cream_ceramic.jpg",
+      "maxDim": 512,
+      "jpegQuality": 84,
+      "baseColor": [
+        252,
+        251,
+        248,
+        255
+      ],
+      "roughness": 0.1,
+      "metallic": 0.0,
+      "regions": [
+        "basin",
+        "rim"
+      ]
+    },
+    "chrome_fitting": {
+      "preset": "metal",
+      "albedo": "textures/room/chrome_satin.png",
+      "maxDim": 256,
+      "jpegQuality": 84,
+      "roughness": 0.22,
+      "metallic": 0.95,
+      "regions": [
+        "pulls",
+        "faucet",
+        "drain",
+        "screws"
+      ]
+    }
+  }
+}

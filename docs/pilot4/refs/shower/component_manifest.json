@@ -1,0 +1,174 @@
+{
+  "asset": "shower",
+  "referenceSheet": "docs/ref/shower_sixview.png",
+  "components": [
+    {
+      "name": "glass_panel",
+      "level": "A",
+      "material": "screen_glass",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "glass_channel_left",
+      "level": "B",
+      "material": "chrome_fitting",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "glass_channel_right",
+      "level": "B",
+      "material": "chrome_fitting",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "glass_top_rail",
+      "level": "B",
+      "material": "chrome_fitting",
+      "technique": "beveled_box",
+      "status": "planned"
+    },
+    {
+      "name": "riser_pipe",
+      "level": "A",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "riser_cap_top",
+      "level": "C",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "escutcheon_top",
+      "level": "B",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "escutcheon_bottom",
+      "level": "B",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "standoff_top",
+      "level": "C",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "standoff_bottom",
+      "level": "C",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "shower_arm",
+      "level": "A",
+      "material": "chrome_fitting",
+      "technique": "sweep_tube",
+      "status": "planned"
+    },
+    {
+      "name": "head_connector",
+      "level": "C",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "rain_head",
+      "level": "A",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "rain_nozzle_plate",
+      "level": "B",
+      "material": "nozzle_silicone",
+      "technique": "revolved_solid + perforation texture",
+      "status": "planned"
+    },
+    {
+      "name": "mixer_body",
+      "level": "A",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "mixer_leg_left",
+      "level": "B",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "mixer_leg_right",
+      "level": "B",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "dial_left",
+      "level": "B",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "dial_right",
+      "level": "B",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "diverter_lever",
+      "level": "C",
+      "material": "chrome_fitting",
+      "technique": "lever_handle",
+      "status": "planned"
+    },
+    {
+      "name": "wand_cradle",
+      "level": "B",
+      "material": "chrome_fitting",
+      "technique": "beveled_box + tube",
+      "status": "planned"
+    },
+    {
+      "name": "hand_wand",
+      "level": "B",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "wand_face",
+      "level": "C",
+      "material": "nozzle_silicone",
+      "technique": "revolved_solid",
+      "status": "planned"
+    },
+    {
+      "name": "hose",
+      "level": "B",
+      "material": "chrome_fitting",
+      "technique": "sweep_tube",
+      "status": "planned"
+    }
+  ]
+}

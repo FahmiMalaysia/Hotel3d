@@ -1,0 +1,73 @@
+{
+  "asset": "chair",
+  "textureBudgetKB": 600,
+  "materials": {
+    "walnut_wood": {
+      "preset": "wood",
+      "albedo": "textures/room/walnut_satin.png",
+      "maxDim": 512,
+      "jpegQuality": 82,
+      "roughness": 0.44,
+      "metallic": 0.0,
+      "regions": [
+        "legs",
+        "aprons",
+        "seat_deck",
+        "crest_rail"
+      ]
+    },
+    "linen_upholstery": {
+      "preset": "fabric",
+      "albedo": "textures/room/linen_weave.png",
+      "maxDim": 512,
+      "jpegQuality": 82,
+      "roughness": 0.9,
+      "metallic": 0.0,
+      "regions": [
+        "seat_cushion",
+        "backrest_panel",
+        "seat_piping"
+      ]
+    },
+    "brass_ferrule": {
+      "preset": "metal",
+      "albedo": "textures/room/brass_satin.png",
+      "maxDim": 256,
+      "jpegQuality": 82,
+      "roughness": 0.3,
+      "metallic": 0.9,
+      "regions": [
+        "ferrules",
+        "corner_blocks"
+      ]
+    },
+    "dust_cover_felt": {
+      "preset": "fabric",
+      "baseColor": [
+        32,
+        30,
+        28,
+        255
+      ],
+      "roughness": 0.98,
+      "metallic": 0.0,
+      "regions": [
+        "dust_cover"
+      ]
+    },
+    "glide_rubber": {
+      "preset": "fabric",
+      "baseColor": [
+        24,
+        24,
+        26,
+        255
+      ],
+      "roughness": 0.95,
+      "metallic": 0.0,
+      "regions": [
+        "glides"
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "asset": "shower",
+  "textureBudgetKB": 600,
+  "materials": {
+    "chrome_fitting": {
+      "preset": "metal",
+      "albedo": "textures/room/chrome_satin.png",
+      "maxDim": 256,
+      "jpegQuality": 84,
+      "roughness": 0.22,
+      "metallic": 0.95,
+      "regions": [
+        "pipes",
+        "arm",
+        "mixer",
+        "dials",
+        "channels",
+        "cradle",
+        "head"
+      ]
+    },
+    "nozzle_silicone": {
+      "preset": "fabric",
+      "albedo": "textures/pilot/grille_perf.png",
+      "maxDim": 256,
+      "jpegQuality": 82,
+      "baseColor": [
+        64,
+        66,
+        70,
+        255
+      ],
+      "roughness": 0.55,
+      "metallic": 0.0,
+      "regions": [
+        "nozzle_plate",
+        "wand_face"
+      ]
+    },
+    "screen_glass": {
+      "preset": "glass",
+      "baseColor": [
+        206,
+        224,
+        230,
+        110
+      ],
+      "roughness": 0.05,
+      "metallic": 0.0,
+      "regions": [
+        "glass_panel"
+      ]
+    }
+  }
+}
