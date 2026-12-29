@@ -30,3 +30,25 @@ Integration:
 ```
 39/39 models · 1,008–2,336 tris each · GLB 11–39 KB · total texture payload 0 KB
 ```
+
+## Runtime integration (in-game)
+
+`src/game/shopModelLoader.ts` loads the shop GLBs **one model at a time** with the same
+`GLTFLoader` the game uses, then hands each template to `HotelEngine.glbTemplates`:
+
+- `buildPropModel()` output is replaced by the GLB for every `PropKind` that has one
+  (37 of 38 kinds; `trash_bag` stays procedural because it is a junk bag, not a shop item).
+- Static lobby / bilik-air / stor fixtures (`shopFixtures`) are swapped too, keeping
+  their original position, rotation and scale.
+- Wall/ceiling kinds (`painting, mirror, mirror_replace, ceiling_light, lightbulb,
+  aircond, wall_switch, smoke_alarm`) are re-centred on their own origin so the prop's
+  stored `y` (1.7 m for a painting…) still lands the model on the wall.
+- A failed download keeps the procedural stand-in, so a room is never empty.
+
+Verified with three.js `GLTFLoader.parse` on the exported files:
+
+```
+katil_queen      meshes=12 1.68x1.08x2.05 minY=0.000  parts=[leg_1, leg_2, leg_3]
+almari_baju      meshes= 8 1.26x2.07x0.65 minY=0.000  parts=[carcass, door_left, door_right]
+kipas_berdiri    meshes= 9 0.68x1.36x0.43 minY=0.000  parts=[base, pole, motor]
+```

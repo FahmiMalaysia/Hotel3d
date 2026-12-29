@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { roundedBox } from './geo';
+import { loadShopModels } from './shopModelLoader';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
@@ -155,6 +156,8 @@ export class HotelEngine {
   // Asset Foundry GLB templates (replaces old procedural Room 1 furniture)
   private customBedTemplate: THREE.Group | null = null;
   private glbTemplates = new Map<string, THREE.Group>();
+  /** Static lobby/utility fixtures that should upgrade to the shop GLB once loaded. */
+  private shopFixtures: Array<{ obj: THREE.Object3D; kind: string }> = [];
   private lobbySofaGroup = new THREE.Group();
   private counterPcGroup = new THREE.Group();
   private counterLegacyPc: THREE.Object3D | null = null;
@@ -440,6 +443,57 @@ export class HotelEngine {
 
     this.lastTime = performance.now();
     this.tick();
+    void this.loadShopModelTemplates();
+  }
+
+  /**
+   * Walks the shop catalogue one model at a time and swaps each procedural
+   * stand-in for the Asset Foundry GLB as soon as it arrives.
+   */
+  private async loadShopModelTemplates(): Promise<void> {
+    let sinceSync = 0;
+    await loadShopModels(
+      (kind, template) => {
+        this.glbTemplates.set(kind, template);
+        sinceSync += 1;
+        // Rebuilding the whole prop group for every model would stutter, so the
+        // first few batches sync immediately and the rest settle at the end.
+        if (sinceSync <= 3) {
+          this.syncWorldFromState();
+          this.upgradeShopFixtures([kind]);
+        }
+      },
+      () => undefined,
+    );
+    this.syncWorldFromState();
+    this.upgradeShopFixtures(Object.keys(this.glbTemplates));
+    this.updateHeldPreview();
+    this.callbacks.onToast?.({
+      id: `shop_models_${Date.now()}`,
+      text: `${this.glbTemplates.size} model kedai dimuatkan`,
+      tone: 'info',
+    });
+  }
+
+  /** Replaces the static lobby / utility fixtures with the same shop GLBs. */
+  private upgradeShopFixtures(kinds: string[]): void {
+    if (!this.shopFixtures.length) return;
+    const wanted = new Set(kinds);
+    for (const fixture of this.shopFixtures) {
+      if (!wanted.has(fixture.kind)) continue;
+      const template = this.glbTemplates.get(fixture.kind);
+      if (!template) continue;
+      const parent = fixture.obj.parent;
+      if (!parent) continue;
+      const replacement = template.clone(true);
+      replacement.position.copy(fixture.obj.position);
+      replacement.rotation.copy(fixture.obj.rotation);
+      replacement.scale.copy(fixture.obj.scale);
+      replacement.userData.shopKind = fixture.kind;
+      parent.add(replacement);
+      parent.remove(fixture.obj);
+      fixture.obj = replacement;
+    }
   }
 
   public syncCallbacks(cb: EngineCallbacks): void {
@@ -1199,6 +1253,7 @@ export class HotelEngine {
     lobbyLeftArt.position.set(-9.86, 1.72, 2.4);
     lobbyLeftArt.rotation.y = Math.PI / 2;
     this.scene.add(lobbyLeftArt);
+    this.shopFixtures.push({ obj: lobbyLeftArt, kind: 'painting' });
 
     // Subtle woven rug under lobby sofa & coffee table
     const lobbyRug = new THREE.Mesh(
@@ -1257,6 +1312,7 @@ export class HotelEngine {
     lobbyArt.position.set(-0.14, 1.65, 1.6);
     lobbyArt.rotation.y = -Math.PI / 2;
     this.scene.add(lobbyArt);
+    this.shopFixtures.push({ obj: lobbyArt, kind: 'painting' });
 
     // Bilik air Lobi static fixtures
     const lwcSink = buildPropModel(
@@ -1265,18 +1321,21 @@ export class HotelEngine {
     );
     lwcSink.position.set(7.4, 0, 2.55);
     this.scene.add(lwcSink);
+    this.shopFixtures.push({ obj: lwcSink, kind: 'sink' });
     const lwcMirror = buildPropModel(
       { id: 'lwc_mirror', kind: 'mirror', label: 'Cermin', roomId: 'bilik_air_lobi', x: 0, y: 0, z: 0, rotY: 0, broken: false, dirty: false, qualityPoints: 0, movable: false, removable: false },
       this.tex
     );
     lwcMirror.position.set(7.4, 1.42, 2.34);
     this.scene.add(lwcMirror);
+    this.shopFixtures.push({ obj: lwcMirror, kind: 'mirror' });
     const lwcToilet = buildPropModel(
       { id: 'lwc_toilet', kind: 'toilet', label: 'Tandas', roomId: 'bilik_air_lobi', x: 0, y: 0, z: 0, rotY: 0, broken: false, dirty: false, qualityPoints: 0, movable: false, removable: false },
       this.tex
     );
     lwcToilet.position.set(9.1, 0, 2.75);
     this.scene.add(lwcToilet);
+    this.shopFixtures.push({ obj: lwcToilet, kind: 'toilet' });
 
     // Stor shelf + Trash Bin (for disposing broken picked-up items!)
     const storShelf = buildPropModel(
@@ -1285,6 +1344,7 @@ export class HotelEngine {
     );
     storShelf.position.set(6.0, 0, 6.0);
     this.scene.add(storShelf);
+    this.shopFixtures.push({ obj: storShelf, kind: 'shelf' });
 
     const bin = buildTrashBin(this.tex.blobShadow);
     bin.position.set(TRASH_BIN_POS.x, 0, TRASH_BIN_POS.z);
