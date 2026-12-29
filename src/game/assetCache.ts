@@ -20,12 +20,15 @@ export interface AssetManifest {
   assets: Record<string, AssetManifestEntry>;
 }
 
-const DB_NAME = 'hotel3d_asset_cache';
+// Version in the name: a rename drops the whole stale binary cache in one go.
+const DB_NAME = 'hotel3d_asset_cache_v2';
+const LEGACY_DB_NAMES = ['hotel3d_asset_cache'];
 const STORE_NAME = 'binaries';
 const DB_VERSION = 1;
 
 function openCacheDB(): Promise<IDBDatabase | null> {
   if (typeof indexedDB === 'undefined') return Promise.resolve(null);
+  for (const old of LEGACY_DB_NAMES) indexedDB.deleteDatabase(old);
   return new Promise((resolve) => {
     try {
       const req = indexedDB.open(DB_NAME, DB_VERSION);

@@ -17,10 +17,14 @@ import type {
   ToastNotice,
 } from './game/types';
 
-const SAVE_KEY = 'hotel_pengurus_save_v1';
+// Bumped whenever the asset set changes: stale saves would resurrect props and
+// models that no longer exist, so the old slot is deleted instead of migrated.
+const SAVE_KEY = 'hotel_pengurus_save_v2';
+const LEGACY_SAVE_KEYS = ['hotel_pengurus_save_v1'];
 
 function loadSavedState(): GameState | null {
   try {
+    for (const key of LEGACY_SAVE_KEYS) localStorage.removeItem(key);
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as GameState;
