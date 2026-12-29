@@ -1,0 +1,116 @@
+{
+ "asset": "kipas_berdiri",
+ "textureBudgetKB": 600,
+ "materials": {
+  "fan_base_abs": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.4,
+   "metallic": 0.06,
+   "regions": [
+    "weighted base disc"
+   ],
+   "baseColor": [
+    58,
+    60,
+    64,
+    255
+   ]
+  },
+  "fan_black_plastic": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.55,
+   "metallic": 0.0,
+   "regions": [
+    "base pad ring",
+    "pole socket",
+    "rear motor cap",
+    "tilt knobs",
+    "speed buttons",
+    "oscillation knob",
+    "brand plate"
+   ],
+   "baseColor": [
+    34,
+    34,
+    37,
+    255
+   ]
+  },
+  "fan_chrome": {
+   "preset": "metal",
+   "albedo": "textures/room/chrome_brushed.png",
+   "maxDim": 256,
+   "jpegQuality": 84,
+   "roughness": 0.24,
+   "metallic": 0.94,
+   "regions": [
+    "telescopic pole",
+    "clamp collar",
+    "hub",
+    "guard rim band",
+    "base hub cap",
+    "guard badge"
+   ]
+  },
+  "fan_shell_white": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.32,
+   "metallic": 0.04,
+   "regions": [
+    "tilt joint",
+    "motor can",
+    "motor fins"
+   ],
+   "baseColor": [
+    196,
+    198,
+    200,
+    255
+   ]
+  },
+  "fan_blade_pa": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.26,
+   "metallic": 0.02,
+   "regions": [
+    "three blades"
+   ],
+   "baseColor": [
+    210,
+    212,
+    214,
+    255
+   ]
+  },
+  "fan_steel_wire": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.46,
+   "metallic": 0.02,
+   "regions": [
+    "guard rings",
+    "guard spokes"
+   ],
+   "baseColor": [
+    198,
+    200,
+    202,
+    255
+   ]
+  }
+ }
+}

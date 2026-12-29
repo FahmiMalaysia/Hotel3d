@@ -1,0 +1,1178 @@
+{
+ "asset": "kipas_berdiri",
+ "referenceSheet": "docs/ref/kipas_berdiri_sixview.png",
+ "note": "Pedestal standing fan, 0.42 m base, 1.36 m tall, 0.68 m guard. Reference sheet generated for this rebuild (no user photo supplied) and recorded as the working authority. Heights are derived from one stack (base -> pole -> collar -> tilt joint -> motor -> guard centre) so the head is physically attached to the stand.",
+ "components": [
+  {
+   "name": "base",
+   "level": "A",
+   "material": "fan_base_abs",
+   "technique": "revolved base disc with domed top",
+   "status": "built",
+   "dimensionsM": [
+    0.356,
+    0.068,
+    0.356
+   ],
+   "triangles": 704,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "base_pad_ring"
+     }
+    ]
+   }
+  },
+  {
+   "name": "base_pad_ring",
+   "level": "A",
+   "material": "fan_black_plastic",
+   "technique": "torus pad ring",
+   "status": "built",
+   "dimensionsM": [
+    0.383,
+    0.0095,
+    0.383
+   ],
+   "triangles": 432,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "base"
+     }
+    ]
+   }
+  },
+  {
+   "name": "base_hub_cap",
+   "level": "A",
+   "material": "fan_chrome",
+   "technique": "revolved cap",
+   "status": "built",
+   "dimensionsM": [
+    0.076,
+    0.016,
+    0.076
+   ],
+   "triangles": 224,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "base"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pole_lower",
+   "level": "A",
+   "material": "fan_shell_white",
+   "technique": "revolved tube",
+   "status": "built",
+   "dimensionsM": [
+    0.034,
+    0.576,
+    0.034
+   ],
+   "triangles": 144,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "base"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pole_collar",
+   "level": "A",
+   "material": "fan_shell_white",
+   "technique": "revolved clamp collar",
+   "status": "built",
+   "dimensionsM": [
+    0.051,
+    0.062,
+    0.051
+   ],
+   "triangles": 280,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "pole_lower"
+     }
+    ]
+   }
+  },
+  {
+   "name": "collar_screw",
+   "level": "A",
+   "material": "fan_black_plastic",
+   "technique": "revolved locking screw",
+   "status": "built",
+   "dimensionsM": [
+    0.016,
+    0.022,
+    0.0217
+   ],
+   "triangles": 180,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "pole_collar"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pole_upper",
+   "level": "A",
+   "material": "fan_shell_white",
+   "technique": "revolved tube",
+   "status": "built",
+   "dimensionsM": [
+    0.025,
+    0.37,
+    0.025
+   ],
+   "triangles": 144,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "pole_lower"
+     }
+    ]
+   }
+  },
+  {
+   "name": "tilt_joint",
+   "level": "A",
+   "material": "fan_shell_white",
+   "technique": "beveled joint block",
+   "status": "built",
+   "dimensionsM": [
+    0.062,
+    0.09,
+    0.062
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "pole_upper"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pole_socket",
+   "level": "A",
+   "material": "fan_black_plastic",
+   "technique": "revolved socket",
+   "status": "built",
+   "dimensionsM": [
+    0.046,
+    0.038,
+    0.046
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "pole_upper"
+     }
+    ]
+   }
+  },
+  {
+   "name": "motor_can",
+   "level": "A",
+   "material": "fan_shell_white",
+   "technique": "revolved motor housing",
+   "status": "built",
+   "dimensionsM": [
+    0.118,
+    0.1175,
+    0.118
+   ],
+   "triangles": 408,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "pole_upper"
+     }
+    ]
+   }
+  },
+  {
+   "name": "motor_rear_cap",
+   "level": "A",
+   "material": "fan_black_plastic",
+   "technique": "revolved rear cover",
+   "status": "built",
+   "dimensionsM": [
+    0.09,
+    0.0895,
+    0.03
+   ],
+   "triangles": 240,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "motor_can"
+     }
+    ]
+   }
+  },
+  {
+   "name": "motor_fin_1",
+   "level": "A",
+   "material": "fan_shell_white",
+   "technique": "beveled cooling fin",
+   "status": "built",
+   "dimensionsM": [
+    0.118,
+    0.118,
+    0.0035
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "motor_can"
+     }
+    ]
+   }
+  },
+  {
+   "name": "motor_fin_2",
+   "level": "A",
+   "material": "fan_shell_white",
+   "technique": "beveled cooling fin",
+   "status": "built",
+   "dimensionsM": [
+    0.118,
+    0.118,
+    0.0035
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "motor_can"
+     }
+    ]
+   }
+  },
+  {
+   "name": "motor_fin_3",
+   "level": "A",
+   "material": "fan_shell_white",
+   "technique": "beveled cooling fin",
+   "status": "built",
+   "dimensionsM": [
+    0.118,
+    0.118,
+    0.0035
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "motor_can"
+     }
+    ]
+   }
+  },
+  {
+   "name": "tilt_knob",
+   "level": "A",
+   "material": "fan_black_plastic",
+   "technique": "revolved knurled knob",
+   "status": "built",
+   "dimensionsM": [
+    0.022,
+    0.038,
+    0.038
+   ],
+   "triangles": 240,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "motor_can"
+     }
+    ]
+   }
+  },
+  {
+   "name": "tilt_knob_r",
+   "level": "A",
+   "material": "fan_black_plastic",
+   "technique": "revolved knurled knob",
+   "status": "built",
+   "dimensionsM": [
+    0.022,
+    0.038,
+    0.038
+   ],
+   "triangles": 240,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "motor_can"
+     }
+    ]
+   }
+  },
+  {
+   "name": "speed_button_1",
+   "level": "A",
+   "material": "fan_black_plastic",
+   "technique": "beveled button cap",
+   "status": "built",
+   "dimensionsM": [
+    0.013,
+    0.008,
+    0.014
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "motor_can"
+     }
+    ]
+   }
+  },
+  {
+   "name": "speed_button_2",
+   "level": "A",
+   "material": "fan_black_plastic",
+   "technique": "beveled button cap",
+   "status": "built",
+   "dimensionsM": [
+    0.013,
+    0.008,
+    0.014
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "motor_can"
+     }
+    ]
+   }
+  },
+  {
+   "name": "speed_button_3",
+   "level": "A",
+   "material": "fan_black_plastic",
+   "technique": "beveled button cap",
+   "status": "built",
+   "dimensionsM": [
+    0.013,
+    0.008,
+    0.014
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "motor_can"
+     }
+    ]
+   }
+  },
+  {
+   "name": "oscillation_knob",
+   "level": "A",
+   "material": "fan_black_plastic",
+   "technique": "revolved button",
+   "status": "built",
+   "dimensionsM": [
+    0.02,
+    0.018,
+    0.0197
+   ],
+   "triangles": 144,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "motor_can"
+     }
+    ]
+   }
+  },
+  {
+   "name": "blade_hub",
+   "level": "A",
+   "material": "fan_chrome",
+   "technique": "revolved chrome hub",
+   "status": "built",
+   "dimensionsM": [
+    0.076,
+    0.076,
+    0.044
+   ],
+   "triangles": 280,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "pole_upper"
+     }
+    ]
+   }
+  },
+  {
+   "name": "blade_1",
+   "level": "A",
+   "material": "fan_blade_pa",
+   "technique": "lofted airfoil sections with pitch twist and forward sweep",
+   "status": "built",
+   "dimensionsM": [
+    0.2121,
+    0.2406,
+    0.0597
+   ],
+   "triangles": 216,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "motor_can"
+     }
+    ]
+   }
+  },
+  {
+   "name": "blade_2",
+   "level": "A",
+   "material": "fan_blade_pa",
+   "technique": "lofted airfoil sections with pitch twist and forward sweep",
+   "status": "built",
+   "dimensionsM": [
+    0.1797,
+    0.2728,
+    0.0597
+   ],
+   "triangles": 216,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "motor_can"
+     }
+    ]
+   }
+  },
+  {
+   "name": "blade_3",
+   "level": "A",
+   "material": "fan_blade_pa",
+   "technique": "lofted airfoil sections with pitch twist and forward sweep",
+   "status": "built",
+   "dimensionsM": [
+    0.2664,
+    0.1517,
+    0.0597
+   ],
+   "triangles": 216,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "motor_can"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_ring_front_1",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "torus wire ring on the domed front cage",
+   "status": "built",
+   "dimensionsM": [
+    0.1264,
+    0.1264,
+    0.0061
+   ],
+   "triangles": 400,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "guard_ring_front_2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_ring_front_2",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "torus wire ring on the domed front cage",
+   "status": "built",
+   "dimensionsM": [
+    0.2304,
+    0.2304,
+    0.0061
+   ],
+   "triangles": 400,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "guard_ring_front_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_ring_front_3",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "torus wire ring on the domed front cage",
+   "status": "built",
+   "dimensionsM": [
+    0.3344,
+    0.3344,
+    0.0061
+   ],
+   "triangles": 400,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "guard_spoke_front_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_ring_front_4",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "torus wire ring on the domed front cage",
+   "status": "built",
+   "dimensionsM": [
+    0.4384,
+    0.4384,
+    0.0061
+   ],
+   "triangles": 400,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "guard_spoke_front_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_ring_front_5",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "torus wire ring on the domed front cage",
+   "status": "built",
+   "dimensionsM": [
+    0.5304,
+    0.5304,
+    0.0061
+   ],
+   "triangles": 400,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "guard_spoke_front_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_ring_front_6",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "torus wire ring on the domed front cage",
+   "status": "built",
+   "dimensionsM": [
+    0.6104,
+    0.6104,
+    0.0061
+   ],
+   "triangles": 400,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "blade_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_ring_front_7",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "torus wire ring on the domed front cage",
+   "status": "built",
+   "dimensionsM": [
+    0.6784,
+    0.6784,
+    0.0061
+   ],
+   "triangles": 400,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "pole_socket"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_spoke_front_1",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "swept wire spoke following the dome",
+   "status": "built",
+   "dimensionsM": [
+    0.2414,
+    0.1427,
+    0.0683
+   ],
+   "triangles": 112,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "blade_3"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_spoke_front_2",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "swept wire spoke following the dome",
+   "status": "built",
+   "dimensionsM": [
+    0.006,
+    0.2763,
+    0.0683
+   ],
+   "triangles": 112,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "blade_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_spoke_front_3",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "swept wire spoke following the dome",
+   "status": "built",
+   "dimensionsM": [
+    0.2414,
+    0.1427,
+    0.0683
+   ],
+   "triangles": 112,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "blade_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_spoke_front_4",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "swept wire spoke following the dome",
+   "status": "built",
+   "dimensionsM": [
+    0.2414,
+    0.1427,
+    0.0683
+   ],
+   "triangles": 112,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "blade_2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_spoke_front_5",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "swept wire spoke following the dome",
+   "status": "built",
+   "dimensionsM": [
+    0.006,
+    0.2763,
+    0.0683
+   ],
+   "triangles": 112,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "guard_ring_front_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_spoke_front_6",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "swept wire spoke following the dome",
+   "status": "built",
+   "dimensionsM": [
+    0.2414,
+    0.1427,
+    0.0683
+   ],
+   "triangles": 112,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "blade_3"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_band",
+   "level": "A",
+   "material": "fan_chrome",
+   "technique": "chamfered torus rim band",
+   "status": "built",
+   "dimensionsM": [
+    0.698,
+    0.698,
+    0.0191
+   ],
+   "triangles": 576,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "pole_upper"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_ring_rear_1",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "torus wire ring on the rear cage",
+   "status": "built",
+   "dimensionsM": [
+    0.2356,
+    0.2356,
+    0.0053
+   ],
+   "triangles": 360,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "tilt_joint"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_ring_rear_2",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "torus wire ring on the rear cage",
+   "status": "built",
+   "dimensionsM": [
+    0.4156,
+    0.4156,
+    0.0053
+   ],
+   "triangles": 360,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "tilt_joint"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_ring_rear_3",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "torus wire ring on the rear cage",
+   "status": "built",
+   "dimensionsM": [
+    0.5956,
+    0.5956,
+    0.0053
+   ],
+   "triangles": 360,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "tilt_joint"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_spoke_rear_1",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "swept wire spoke",
+   "status": "built",
+   "dimensionsM": [
+    0.1843,
+    0.1843,
+    0.0116
+   ],
+   "triangles": 80,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "motor_can"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_spoke_rear_2",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "swept wire spoke",
+   "status": "built",
+   "dimensionsM": [
+    0.1843,
+    0.1843,
+    0.0116
+   ],
+   "triangles": 80,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "motor_can"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_spoke_rear_3",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "swept wire spoke",
+   "status": "built",
+   "dimensionsM": [
+    0.1843,
+    0.1843,
+    0.0116
+   ],
+   "triangles": 80,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "motor_can"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_spoke_rear_4",
+   "level": "A",
+   "material": "fan_steel_wire",
+   "technique": "swept wire spoke",
+   "status": "built",
+   "dimensionsM": [
+    0.1843,
+    0.1843,
+    0.0116
+   ],
+   "triangles": 80,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "motor_can"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_badge",
+   "level": "A",
+   "material": "fan_chrome",
+   "technique": "revolved badge disc",
+   "status": "built",
+   "dimensionsM": [
+    0.076,
+    0.0756,
+    0.015
+   ],
+   "triangles": 240,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "guard_ring_front_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "guard_brand_plate",
+   "level": "A",
+   "material": "fan_black_plastic",
+   "technique": "beveled brand plate",
+   "status": "built",
+   "dimensionsM": [
+    0.04,
+    0.01,
+    0.002
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "guard_badge"
+     }
+    ]
+   }
+  }
+ ],
+ "intentionalIntersections": [
+  {
+   "parts": [
+    "guard_ring_front_1",
+    "guard_spoke_front_2"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_1",
+    "guard_spoke_front_5"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_2",
+    "guard_spoke_front_2"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_2",
+    "guard_spoke_front_5"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_3",
+    "guard_spoke_front_2"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_3",
+    "guard_spoke_front_5"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_4",
+    "guard_spoke_front_2"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_4",
+    "guard_spoke_front_5"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_5",
+    "guard_spoke_front_2"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_5",
+    "guard_spoke_front_5"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_6",
+    "guard_spoke_front_2"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_6",
+    "guard_spoke_front_5"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_7",
+    "guard_spoke_front_2"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_7",
+    "guard_spoke_front_5"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_band",
+    "guard_ring_front_7"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_1",
+    "guard_spoke_front_2"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_1",
+    "guard_spoke_front_5"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_2",
+    "guard_spoke_front_2"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_2",
+    "guard_spoke_front_5"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_3",
+    "guard_spoke_front_2"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_3",
+    "guard_spoke_front_5"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_4",
+    "guard_spoke_front_2"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_ring_front_4",
+    "guard_spoke_front_5"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "guard_band",
+    "guard_ring_front_5"
+   ],
+   "reason": "guard wires are welded where the spokes cross the rings and the rim band"
+  },
+  {
+   "parts": [
+    "pole_socket",
+    "tilt_joint"
+   ],
+   "reason": "tilt joint is moulded around the pole socket and carries the motor can"
+  },
+  {
+   "parts": [
+    "motor_can",
+    "tilt_joint"
+   ],
+   "reason": "tilt joint is moulded around the pole socket and carries the motor can"
+  }
+ ]
+}

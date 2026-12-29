@@ -1,0 +1,527 @@
+{
+ "asset": "tv_led",
+ "referenceSheet": "docs/ref/tv_led_sixview.png",
+ "note": "24-inch LED television on an oval pedestal foot, 0.94 x 0.67 x 0.20 m. Reference sheet generated for this rebuild (no user photo supplied) and recorded as the working authority.",
+ "components": [
+  {
+   "name": "foot",
+   "level": "A",
+   "material": "tv_plastic_black",
+   "technique": "superellipse loft, 18 mm thick",
+   "status": "built",
+   "dimensionsM": [
+    0.44,
+    0.012,
+    0.2
+   ],
+   "triangles": 288,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "foot_screw_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "foot_screw_1",
+   "level": "A",
+   "material": "tv_screws",
+   "technique": "revolved screw head",
+   "status": "built",
+   "dimensionsM": [
+    0.017,
+    0.004,
+    0.017
+   ],
+   "triangles": 128,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "foot"
+     }
+    ]
+   }
+  },
+  {
+   "name": "foot_screw_2",
+   "level": "A",
+   "material": "tv_screws",
+   "technique": "revolved screw head",
+   "status": "built",
+   "dimensionsM": [
+    0.017,
+    0.004,
+    0.017
+   ],
+   "triangles": 128,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "foot"
+     }
+    ]
+   }
+  },
+  {
+   "name": "neck",
+   "level": "A",
+   "material": "tv_plastic_black",
+   "technique": "beveled column",
+   "status": "built",
+   "dimensionsM": [
+    0.086,
+    0.1,
+    0.062
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "foot"
+     }
+    ]
+   }
+  },
+  {
+   "name": "neck_plate",
+   "level": "A",
+   "material": "tv_bezel_sheen",
+   "technique": "beveled column",
+   "status": "built",
+   "dimensionsM": [
+    0.106,
+    0.014,
+    0.072
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "neck"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_shell",
+   "level": "A",
+   "material": "tv_plastic_black",
+   "technique": "beveled rear shell",
+   "status": "built",
+   "dimensionsM": [
+    0.936,
+    0.552,
+    0.034
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "neck_plate"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_bulge",
+   "level": "A",
+   "material": "tv_plastic_black",
+   "technique": "lofted rear bulge",
+   "status": "built",
+   "dimensionsM": [
+    0.3,
+    0.17,
+    0.03
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_shell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_vent_1",
+   "level": "A",
+   "material": "tv_bezel_sheen",
+   "technique": "recessed vent slot",
+   "status": "built",
+   "dimensionsM": [
+    0.15,
+    0.007,
+    0.008
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_shell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_vent_2",
+   "level": "A",
+   "material": "tv_bezel_sheen",
+   "technique": "recessed vent slot",
+   "status": "built",
+   "dimensionsM": [
+    0.15,
+    0.007,
+    0.008
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_shell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_vent_3",
+   "level": "A",
+   "material": "tv_bezel_sheen",
+   "technique": "recessed vent slot",
+   "status": "built",
+   "dimensionsM": [
+    0.15,
+    0.007,
+    0.008
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_shell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "vesa_boss_1",
+   "level": "A",
+   "material": "tv_plastic_black",
+   "technique": "revolved VESA boss",
+   "status": "built",
+   "dimensionsM": [
+    0.022,
+    0.0217,
+    0.008
+   ],
+   "triangles": 144,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_shell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "vesa_boss_2",
+   "level": "A",
+   "material": "tv_plastic_black",
+   "technique": "revolved VESA boss",
+   "status": "built",
+   "dimensionsM": [
+    0.022,
+    0.0217,
+    0.008
+   ],
+   "triangles": 144,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_shell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "vesa_boss_3",
+   "level": "A",
+   "material": "tv_plastic_black",
+   "technique": "revolved VESA boss",
+   "status": "built",
+   "dimensionsM": [
+    0.022,
+    0.0217,
+    0.008
+   ],
+   "triangles": 144,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_shell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "vesa_boss_4",
+   "level": "A",
+   "material": "tv_plastic_black",
+   "technique": "revolved VESA boss",
+   "status": "built",
+   "dimensionsM": [
+    0.022,
+    0.0217,
+    0.008
+   ],
+   "triangles": 144,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_shell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "hdmi_port_1",
+   "level": "A",
+   "material": "tv_screws",
+   "technique": "recessed port slot",
+   "status": "built",
+   "dimensionsM": [
+    0.022,
+    0.009,
+    0.004
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_bulge"
+     }
+    ]
+   }
+  },
+  {
+   "name": "hdmi_port_2",
+   "level": "A",
+   "material": "tv_screws",
+   "technique": "recessed port slot",
+   "status": "built",
+   "dimensionsM": [
+    0.022,
+    0.009,
+    0.004
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_bulge"
+     }
+    ]
+   }
+  },
+  {
+   "name": "power_socket",
+   "level": "A",
+   "material": "tv_screws",
+   "technique": "recessed socket",
+   "status": "built",
+   "dimensionsM": [
+    0.026,
+    0.02,
+    0.004
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_bulge"
+     }
+    ]
+   }
+  },
+  {
+   "name": "bezel_top",
+   "level": "A",
+   "material": "tv_plastic_black",
+   "technique": "beveled bezel rail",
+   "status": "built",
+   "dimensionsM": [
+    0.94,
+    0.006,
+    0.008
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "screen"
+     }
+    ]
+   }
+  },
+  {
+   "name": "bezel_left",
+   "level": "A",
+   "material": "tv_plastic_black",
+   "technique": "beveled bezel rail",
+   "status": "built",
+   "dimensionsM": [
+    0.006,
+    0.52,
+    0.008
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "chin"
+     }
+    ]
+   }
+  },
+  {
+   "name": "bezel_right",
+   "level": "A",
+   "material": "tv_plastic_black",
+   "technique": "beveled bezel rail",
+   "status": "built",
+   "dimensionsM": [
+    0.006,
+    0.52,
+    0.008
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "chin"
+     }
+    ]
+   }
+  },
+  {
+   "name": "chin",
+   "level": "A",
+   "material": "tv_plastic_black",
+   "technique": "beveled chin rail",
+   "status": "built",
+   "dimensionsM": [
+    0.94,
+    0.032,
+    0.012
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "neck_plate"
+     }
+    ]
+   }
+  },
+  {
+   "name": "screen",
+   "level": "A",
+   "material": "tv_glass_panel",
+   "technique": "flat panel with 1.5 mm rebate",
+   "status": "built",
+   "dimensionsM": [
+    0.928,
+    0.514,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "chin"
+     }
+    ]
+   }
+  },
+  {
+   "name": "brand_strip",
+   "level": "A",
+   "material": "tv_bezel_sheen",
+   "technique": "brushed brand strip",
+   "status": "built",
+   "dimensionsM": [
+    0.062,
+    0.01,
+    0.002
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "chin"
+     }
+    ]
+   }
+  },
+  {
+   "name": "power_led",
+   "level": "A",
+   "material": "tv_bezel_sheen",
+   "technique": "revolved LED lens",
+   "status": "built",
+   "dimensionsM": [
+    0.007,
+    0.007,
+    0.002
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "chin"
+     }
+    ]
+   }
+  }
+ ],
+ "intentionalIntersections": [
+  {
+   "parts": [
+    "bezel_left",
+    "bezel_top"
+   ],
+   "reason": "bezel rails mitre at the panel corners"
+  },
+  {
+   "parts": [
+    "bezel_right",
+    "bezel_top"
+   ],
+   "reason": "bezel rails mitre at the panel corners"
+  }
+ ]
+}

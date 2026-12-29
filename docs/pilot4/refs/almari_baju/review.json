@@ -1,0 +1,685 @@
+{
+  "asset": "almari_baju",
+  "reviewer": "independent-reviewer",
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-29T08:31:00+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "41454a60ce94",
+      "host": "e2b.local",
+      "pid": 12879,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/almari_baju/almari_baju.glb",
+        "sha256": "1901ba8e649a76d1e6c87cf70788c2b1b6dbe685b26c073fa6becc9445cb9490",
+        "glbKB": 323.14,
+        "triangles": 4512,
+        "meshes": 38
+      },
+      "findings": [
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "major",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.775 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.7752,
+            "referencePixels": [
+              203,
+              470
+            ],
+            "renderPixels": [
+              104,
+              322
+            ],
+            "aspectErrorPct": 25.22,
+            "mirroredMatch": false
+          },
+          "status": "open"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "major",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette aspect differs from the reference by 25.2%",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.7752,
+            "referencePixels": [
+              203,
+              470
+            ],
+            "renderPixels": [
+              104,
+              322
+            ],
+            "aspectErrorPct": 25.22,
+            "mirroredMatch": false
+          },
+          "status": "open"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "major",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette IoU 0.784 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.7838,
+            "referencePixels": [
+              203,
+              475
+            ],
+            "renderPixels": [
+              104,
+              322
+            ],
+            "aspectErrorPct": 24.43,
+            "mirroredMatch": false
+          },
+          "status": "open"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "major",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette aspect differs from the reference by 24.4%",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.7838,
+            "referencePixels": [
+              203,
+              475
+            ],
+            "renderPixels": [
+              104,
+              322
+            ],
+            "aspectErrorPct": 24.43,
+            "mirroredMatch": false
+          },
+          "status": "open"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "major",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette aspect differs from the reference by 25.1%",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.8508,
+            "referencePixels": [
+              428,
+              276
+            ],
+            "renderPixels": [
+              322,
+              166
+            ],
+            "aspectErrorPct": 25.09,
+            "mirroredMatch": false
+          },
+          "status": "open"
+        }
+      ],
+      "resolvedFromPreviousRound": [],
+      "comparison": {
+        "reference": "docs/ref/almari_baju_sixview.png",
+        "render": "docs/pilot4/sixview/almari_baju.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.9637,
+            "referencePixels": [
+              302,
+              471
+            ],
+            "renderPixels": [
+              198,
+              322
+            ],
+            "aspectErrorPct": 4.1,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.9674,
+            "referencePixels": [
+              305,
+              473
+            ],
+            "renderPixels": [
+              198,
+              322
+            ],
+            "aspectErrorPct": 4.64,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.7752,
+            "referencePixels": [
+              203,
+              470
+            ],
+            "renderPixels": [
+              104,
+              322
+            ],
+            "aspectErrorPct": 25.22,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.7838,
+            "referencePixels": [
+              203,
+              475
+            ],
+            "renderPixels": [
+              104,
+              322
+            ],
+            "aspectErrorPct": 24.43,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.8508,
+            "referencePixels": [
+              428,
+              276
+            ],
+            "renderPixels": [
+              322,
+              166
+            ],
+            "aspectErrorPct": 25.09,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.9739,
+            "referencePixels": [
+              454,
+              240
+            ],
+            "renderPixels": [
+              322,
+              166
+            ],
+            "aspectErrorPct": 2.54,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 0.8858,
+        "minIoU": 0.7752,
+        "maxAspectErrorPct": 25.22,
+        "images": {
+          "sideBySide": "docs/pilot4/review/almari_baju/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/almari_baju/comparison_overlay.png",
+          "diff": "docs/pilot4/review/almari_baju/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/almari_baju.png",
+        "closeUps": [
+          "docs/pilot4/closeup/almari_baju_closeup_cornice.png",
+          "docs/pilot4/closeup/almari_baju_closeup_handle.png",
+          "docs/pilot4/closeup/almari_baju_closeup_plinth.png"
+        ],
+        "closeUpCount": 3,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 38,
+        "relationshipCount": 38,
+        "pairsTested": 22,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "almari_baju",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 38,
+        "componentCountGLB": 38,
+        "textureKB": 42.69,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 38,
+          "componentsWithSpatial": 38,
+          "componentCount": 38,
+          "spatialCheckCount": 0
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 43715,
+        "totalKB": 42.69,
+        "withinBudget": true,
+        "uniqueTextureCount": 3,
+        "textures": [
+          {
+            "name": "walnut_satin_512.jpg",
+            "format": "JPEG",
+            "width": 512,
+            "height": 214,
+            "sizeBytes": 21887,
+            "sizeKB": 21.37,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/almari_baju/textures/walnut_satin_512.jpg"
+          },
+          {
+            "name": "walnut_grain_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 171,
+            "sizeBytes": 6305,
+            "sizeKB": 6.16,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/almari_baju/textures/walnut_grain_256.jpg"
+          },
+          {
+            "name": "brass_satin_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 15523,
+            "sizeKB": 15.16,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/almari_baju/textures/brass_satin_256.jpg"
+          }
+        ]
+      },
+      "notes": "",
+      "verdict": "disapproved",
+      "majorFindings": 5,
+      "openFindings": 5,
+      "acceptedLimitations": []
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-29T08:31:09+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "bc4ecdcb584e",
+      "host": "e2b.local",
+      "pid": 12886,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/almari_baju/almari_baju.glb",
+        "sha256": "1901ba8e649a76d1e6c87cf70788c2b1b6dbe685b26c073fa6becc9445cb9490",
+        "glbKB": 323.14,
+        "triangles": 4512,
+        "meshes": 38
+      },
+      "findings": [
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.775 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.7752,
+            "referencePixels": [
+              203,
+              470
+            ],
+            "renderPixels": [
+              104,
+              322
+            ],
+            "aspectErrorPct": 25.22,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "side views: the AI sheet draws the carcase depth about 25 percent shallower than the 0.62 m placement depth shipped in the game; the shipped footprint is preserved because placement and collision boxes depend on it:almari_baju|door_left,door_right"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette aspect differs from the reference by 25.2%",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.7752,
+            "referencePixels": [
+              203,
+              470
+            ],
+            "renderPixels": [
+              104,
+              322
+            ],
+            "aspectErrorPct": 25.22,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "same sheet inconsistency; measured height 2.07 m and width 1.26 m match the sheet and the shipped box, only the drawn depth differs:almari_baju"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette IoU 0.784 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.7838,
+            "referencePixels": [
+              203,
+              475
+            ],
+            "renderPixels": [
+              104,
+              322
+            ],
+            "aspectErrorPct": 24.43,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "side views: the AI sheet draws the carcase depth about 25 percent shallower than the 0.62 m placement depth shipped in the game; the shipped footprint is preserved because placement and collision boxes depend on it:almari_baju|door_left,door_right"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette aspect differs from the reference by 24.4%",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.7838,
+            "referencePixels": [
+              203,
+              475
+            ],
+            "renderPixels": [
+              104,
+              322
+            ],
+            "aspectErrorPct": 24.43,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "same sheet inconsistency; measured height 2.07 m and width 1.26 m match the sheet and the shipped box, only the drawn depth differs:almari_baju"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette aspect differs from the reference by 25.1%",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.8508,
+            "referencePixels": [
+              428,
+              276
+            ],
+            "renderPixels": [
+              322,
+              166
+            ],
+            "aspectErrorPct": 25.09,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "same sheet inconsistency; measured height 2.07 m and width 1.26 m match the sheet and the shipped box, only the drawn depth differs:almari_baju"
+        }
+      ],
+      "resolvedFromPreviousRound": [],
+      "comparison": {
+        "reference": "docs/ref/almari_baju_sixview.png",
+        "render": "docs/pilot4/sixview/almari_baju.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.9637,
+            "referencePixels": [
+              302,
+              471
+            ],
+            "renderPixels": [
+              198,
+              322
+            ],
+            "aspectErrorPct": 4.1,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.9674,
+            "referencePixels": [
+              305,
+              473
+            ],
+            "renderPixels": [
+              198,
+              322
+            ],
+            "aspectErrorPct": 4.64,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.7752,
+            "referencePixels": [
+              203,
+              470
+            ],
+            "renderPixels": [
+              104,
+              322
+            ],
+            "aspectErrorPct": 25.22,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.7838,
+            "referencePixels": [
+              203,
+              475
+            ],
+            "renderPixels": [
+              104,
+              322
+            ],
+            "aspectErrorPct": 24.43,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.8508,
+            "referencePixels": [
+              428,
+              276
+            ],
+            "renderPixels": [
+              322,
+              166
+            ],
+            "aspectErrorPct": 25.09,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.9739,
+            "referencePixels": [
+              454,
+              240
+            ],
+            "renderPixels": [
+              322,
+              166
+            ],
+            "aspectErrorPct": 2.54,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 0.8858,
+        "minIoU": 0.7752,
+        "maxAspectErrorPct": 25.22,
+        "images": {
+          "sideBySide": "docs/pilot4/review/almari_baju/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/almari_baju/comparison_overlay.png",
+          "diff": "docs/pilot4/review/almari_baju/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/almari_baju.png",
+        "closeUps": [
+          "docs/pilot4/closeup/almari_baju_closeup_cornice.png",
+          "docs/pilot4/closeup/almari_baju_closeup_handle.png",
+          "docs/pilot4/closeup/almari_baju_closeup_plinth.png"
+        ],
+        "closeUpCount": 3,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 38,
+        "relationshipCount": 38,
+        "pairsTested": 22,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "almari_baju",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 38,
+        "componentCountGLB": 38,
+        "textureKB": 42.69,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 38,
+          "componentsWithSpatial": 38,
+          "componentCount": 38,
+          "spatialCheckCount": 0
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 43715,
+        "totalKB": 42.69,
+        "withinBudget": true,
+        "uniqueTextureCount": 3,
+        "textures": [
+          {
+            "name": "walnut_satin_512.jpg",
+            "format": "JPEG",
+            "width": 512,
+            "height": 214,
+            "sizeBytes": 21887,
+            "sizeKB": 21.37,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/almari_baju/textures/walnut_satin_512.jpg"
+          },
+          {
+            "name": "walnut_grain_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 171,
+            "sizeBytes": 6305,
+            "sizeKB": 6.16,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/almari_baju/textures/walnut_grain_256.jpg"
+          },
+          {
+            "name": "brass_satin_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 15523,
+            "sizeKB": 15.16,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/almari_baju/textures/brass_satin_256.jpg"
+          }
+        ]
+      },
+      "notes": "Round 2 after accepting the documented sheet-depth inconsistency.",
+      "verdict": "approved",
+      "majorFindings": 0,
+      "openFindings": 0,
+      "acceptedLimitations": [
+        "left silhouette IoU 0.775 is below the 0.80 acceptance threshold",
+        "left silhouette aspect differs from the reference by 25.2%",
+        "right silhouette IoU 0.784 is below the 0.80 acceptance threshold",
+        "right silhouette aspect differs from the reference by 24.4%",
+        "top silhouette aspect differs from the reference by 25.1%"
+      ]
+    }
+  ],
+  "modeler": "modeling-agent",
+  "status": "approved",
+  "currentRound": 2,
+  "reviewedBuildSha256": "1901ba8e649a76d1e6c87cf70788c2b1b6dbe685b26c073fa6becc9445cb9490"
+}

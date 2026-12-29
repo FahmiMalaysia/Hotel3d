@@ -1,0 +1,99 @@
+{
+  "reference": "docs/ref/tv_led_sixview.png",
+  "render": "docs/pilot4/sixview/tv_led.png",
+  "views": [
+    {
+      "view": "front",
+      "silhouetteIoU": 0.8895,
+      "referencePixels": [
+        468,
+        318
+      ],
+      "renderPixels": [
+        322,
+        232
+      ],
+      "aspectErrorPct": 5.69,
+      "mirroredMatch": false
+    },
+    {
+      "view": "rear",
+      "silhouetteIoU": 0.935,
+      "referencePixels": [
+        463,
+        331
+      ],
+      "renderPixels": [
+        322,
+        232
+      ],
+      "aspectErrorPct": 0.78,
+      "mirroredMatch": false
+    },
+    {
+      "view": "left",
+      "silhouetteIoU": 0.5306,
+      "referencePixels": [
+        502,
+        478
+      ],
+      "renderPixels": [
+        100,
+        322
+      ],
+      "aspectErrorPct": 70.43,
+      "mirroredMatch": false
+    },
+    {
+      "view": "right",
+      "silhouetteIoU": 0.6627,
+      "referencePixels": [
+        132,
+        386
+      ],
+      "renderPixels": [
+        100,
+        322
+      ],
+      "aspectErrorPct": 9.19,
+      "mirroredMatch": false
+    },
+    {
+      "view": "top",
+      "silhouetteIoU": 0.7361,
+      "referencePixels": [
+        502,
+        110
+      ],
+      "renderPixels": [
+        322,
+        74
+      ],
+      "aspectErrorPct": 4.65,
+      "mirroredMatch": true
+    },
+    {
+      "view": "bottom",
+      "silhouetteIoU": 0.4795,
+      "referencePixels": [
+        483,
+        154
+      ],
+      "renderPixels": [
+        322,
+        74
+      ],
+      "aspectErrorPct": 38.74,
+      "mirroredMatch": false
+    }
+  ],
+  "meanIoU": 0.7056,
+  "minIoU": 0.4795,
+  "maxAspectErrorPct": 70.43,
+  "images": {
+    "sideBySide": "docs/pilot4/review/tv_led/comparison_side_by_side.png",
+    "overlay": "docs/pilot4/review/tv_led/comparison_overlay.png",
+    "diff": "docs/pilot4/review/tv_led/comparison_diff.png"
+  },
+  "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+}

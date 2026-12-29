@@ -1,0 +1,99 @@
+{
+  "reference": "docs/ref/almari_baju_sixview.png",
+  "render": "docs/pilot4/sixview/almari_baju.png",
+  "views": [
+    {
+      "view": "front",
+      "silhouetteIoU": 0.9637,
+      "referencePixels": [
+        302,
+        471
+      ],
+      "renderPixels": [
+        198,
+        322
+      ],
+      "aspectErrorPct": 4.1,
+      "mirroredMatch": false
+    },
+    {
+      "view": "rear",
+      "silhouetteIoU": 0.9674,
+      "referencePixels": [
+        305,
+        473
+      ],
+      "renderPixels": [
+        198,
+        322
+      ],
+      "aspectErrorPct": 4.64,
+      "mirroredMatch": false
+    },
+    {
+      "view": "left",
+      "silhouetteIoU": 0.7752,
+      "referencePixels": [
+        203,
+        470
+      ],
+      "renderPixels": [
+        104,
+        322
+      ],
+      "aspectErrorPct": 25.22,
+      "mirroredMatch": false
+    },
+    {
+      "view": "right",
+      "silhouetteIoU": 0.7838,
+      "referencePixels": [
+        203,
+        475
+      ],
+      "renderPixels": [
+        104,
+        322
+      ],
+      "aspectErrorPct": 24.43,
+      "mirroredMatch": false
+    },
+    {
+      "view": "top",
+      "silhouetteIoU": 0.8508,
+      "referencePixels": [
+        428,
+        276
+      ],
+      "renderPixels": [
+        322,
+        166
+      ],
+      "aspectErrorPct": 25.09,
+      "mirroredMatch": false
+    },
+    {
+      "view": "bottom",
+      "silhouetteIoU": 0.9739,
+      "referencePixels": [
+        454,
+        240
+      ],
+      "renderPixels": [
+        322,
+        166
+      ],
+      "aspectErrorPct": 2.54,
+      "mirroredMatch": false
+    }
+  ],
+  "meanIoU": 0.8858,
+  "minIoU": 0.7752,
+  "maxAspectErrorPct": 25.22,
+  "images": {
+    "sideBySide": "docs/pilot4/review/almari_baju/comparison_side_by_side.png",
+    "overlay": "docs/pilot4/review/almari_baju/comparison_overlay.png",
+    "diff": "docs/pilot4/review/almari_baju/comparison_diff.png"
+  },
+  "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+}

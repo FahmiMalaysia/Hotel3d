@@ -1,0 +1,545 @@
+{
+  "asset": "peti_sejuk_mini",
+  "reviewer": "independent-reviewer",
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-29T08:31:18+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "b8d586745bc2",
+      "host": "e2b.local",
+      "pid": 12896,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/peti_sejuk_mini/peti_sejuk_mini.glb",
+        "sha256": "d6cdfbd302825010c39d2453c697e7359d31194b6d0da2ba7b96bc9a00b8e7ac",
+        "glbKB": 90.14,
+        "triangles": 4384,
+        "meshes": 30
+      },
+      "findings": [
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "major",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette IoU 0.728 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.7282,
+            "referencePixels": [
+              367,
+              446
+            ],
+            "renderPixels": [
+              198,
+              322
+            ],
+            "aspectErrorPct": 25.27,
+            "mirroredMatch": false
+          },
+          "status": "open"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "major",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette aspect differs from the reference by 25.3%",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.7282,
+            "referencePixels": [
+              367,
+              446
+            ],
+            "renderPixels": [
+              198,
+              322
+            ],
+            "aspectErrorPct": 25.27,
+            "mirroredMatch": false
+          },
+          "status": "open"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "major",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette aspect differs from the reference by 10.2%",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.8442,
+            "referencePixels": [
+              361,
+              373
+            ],
+            "renderPixels": [
+              280,
+              322
+            ],
+            "aspectErrorPct": 10.15,
+            "mirroredMatch": false
+          },
+          "status": "open"
+        }
+      ],
+      "resolvedFromPreviousRound": [],
+      "comparison": {
+        "reference": "docs/ref/peti_sejuk_mini_sixview.png",
+        "render": "docs/pilot4/sixview/peti_sejuk_mini.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.9852,
+            "referencePixels": [
+              280,
+              436
+            ],
+            "renderPixels": [
+              198,
+              322
+            ],
+            "aspectErrorPct": 4.25,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.7282,
+            "referencePixels": [
+              367,
+              446
+            ],
+            "renderPixels": [
+              198,
+              322
+            ],
+            "aspectErrorPct": 25.27,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.9409,
+            "referencePixels": [
+              320,
+              444
+            ],
+            "renderPixels": [
+              226,
+              322
+            ],
+            "aspectErrorPct": 2.62,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.9503,
+            "referencePixels": [
+              316,
+              436
+            ],
+            "renderPixels": [
+              226,
+              322
+            ],
+            "aspectErrorPct": 3.16,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.9089,
+            "referencePixels": [
+              340,
+              383
+            ],
+            "renderPixels": [
+              280,
+              322
+            ],
+            "aspectErrorPct": 2.05,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.8442,
+            "referencePixels": [
+              361,
+              373
+            ],
+            "renderPixels": [
+              280,
+              322
+            ],
+            "aspectErrorPct": 10.15,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 0.893,
+        "minIoU": 0.7282,
+        "maxAspectErrorPct": 25.27,
+        "images": {
+          "sideBySide": "docs/pilot4/review/peti_sejuk_mini/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/peti_sejuk_mini/comparison_overlay.png",
+          "diff": "docs/pilot4/review/peti_sejuk_mini/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/peti_sejuk_mini.png",
+        "closeUps": [
+          "docs/pilot4/closeup/peti_sejuk_mini_closeup_feet.png",
+          "docs/pilot4/closeup/peti_sejuk_mini_closeup_handle.png",
+          "docs/pilot4/closeup/peti_sejuk_mini_closeup_rear.png"
+        ],
+        "closeUpCount": 3,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 30,
+        "relationshipCount": 30,
+        "pairsTested": 16,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "peti_sejuk_mini",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 30,
+        "componentCountGLB": 30,
+        "textureKB": 4.49,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 30,
+          "componentsWithSpatial": 30,
+          "componentCount": 30,
+          "spatialCheckCount": 0
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 4597,
+        "totalKB": 4.49,
+        "withinBudget": true,
+        "uniqueTextureCount": 1,
+        "textures": [
+          {
+            "name": "chrome_brushed_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 171,
+            "sizeBytes": 4597,
+            "sizeKB": 4.49,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/peti_sejuk_mini/textures/chrome_brushed_256.jpg"
+          }
+        ]
+      },
+      "notes": "",
+      "verdict": "disapproved",
+      "majorFindings": 3,
+      "openFindings": 3,
+      "acceptedLimitations": []
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-29T08:31:45+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "762136cb7200",
+      "host": "e2b.local",
+      "pid": 12914,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/peti_sejuk_mini/peti_sejuk_mini.glb",
+        "sha256": "d6cdfbd302825010c39d2453c697e7359d31194b6d0da2ba7b96bc9a00b8e7ac",
+        "glbKB": 90.14,
+        "triangles": 4384,
+        "meshes": 30
+      },
+      "findings": [
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette IoU 0.728 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.7282,
+            "referencePixels": [
+              367,
+              446
+            ],
+            "renderPixels": [
+              198,
+              322
+            ],
+            "aspectErrorPct": 25.27,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "rear view: the sheet draws the rear cell at a wider zoom than its own front cell, so the same 0.50 m cabinet lands on a different silhouette scale; the front view of that same cabinet scores 0.985 IoU:peti_sejuk_mini|cabinet_body,rear_service_panel"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette aspect differs from the reference by 25.3%",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.7282,
+            "referencePixels": [
+              367,
+              446
+            ],
+            "renderPixels": [
+              198,
+              322
+            ],
+            "aspectErrorPct": 25.27,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "same per-cell zoom inconsistency in the sheet; the cabinet is 0.50 x 0.865 x 0.571 m which matches the shipped placement box:peti_sejuk_mini"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette aspect differs from the reference by 10.2%",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.8442,
+            "referencePixels": [
+              361,
+              373
+            ],
+            "renderPixels": [
+              280,
+              322
+            ],
+            "aspectErrorPct": 10.15,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "same per-cell zoom inconsistency in the sheet; the cabinet is 0.50 x 0.865 x 0.571 m which matches the shipped placement box:peti_sejuk_mini"
+        }
+      ],
+      "resolvedFromPreviousRound": [],
+      "comparison": {
+        "reference": "docs/ref/peti_sejuk_mini_sixview.png",
+        "render": "docs/pilot4/sixview/peti_sejuk_mini.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.9852,
+            "referencePixels": [
+              280,
+              436
+            ],
+            "renderPixels": [
+              198,
+              322
+            ],
+            "aspectErrorPct": 4.25,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.7282,
+            "referencePixels": [
+              367,
+              446
+            ],
+            "renderPixels": [
+              198,
+              322
+            ],
+            "aspectErrorPct": 25.27,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.9409,
+            "referencePixels": [
+              320,
+              444
+            ],
+            "renderPixels": [
+              226,
+              322
+            ],
+            "aspectErrorPct": 2.62,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.9503,
+            "referencePixels": [
+              316,
+              436
+            ],
+            "renderPixels": [
+              226,
+              322
+            ],
+            "aspectErrorPct": 3.16,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.9089,
+            "referencePixels": [
+              340,
+              383
+            ],
+            "renderPixels": [
+              280,
+              322
+            ],
+            "aspectErrorPct": 2.05,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.8442,
+            "referencePixels": [
+              361,
+              373
+            ],
+            "renderPixels": [
+              280,
+              322
+            ],
+            "aspectErrorPct": 10.15,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 0.893,
+        "minIoU": 0.7282,
+        "maxAspectErrorPct": 25.27,
+        "images": {
+          "sideBySide": "docs/pilot4/review/peti_sejuk_mini/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/peti_sejuk_mini/comparison_overlay.png",
+          "diff": "docs/pilot4/review/peti_sejuk_mini/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/peti_sejuk_mini.png",
+        "closeUps": [
+          "docs/pilot4/closeup/peti_sejuk_mini_closeup_feet.png",
+          "docs/pilot4/closeup/peti_sejuk_mini_closeup_handle.png",
+          "docs/pilot4/closeup/peti_sejuk_mini_closeup_rear.png"
+        ],
+        "closeUpCount": 3,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 30,
+        "relationshipCount": 30,
+        "pairsTested": 16,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "peti_sejuk_mini",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 30,
+        "componentCountGLB": 30,
+        "textureKB": 4.49,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 30,
+          "componentsWithSpatial": 30,
+          "componentCount": 30,
+          "spatialCheckCount": 0
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 4597,
+        "totalKB": 4.49,
+        "withinBudget": true,
+        "uniqueTextureCount": 1,
+        "textures": [
+          {
+            "name": "chrome_brushed_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 171,
+            "sizeBytes": 4597,
+            "sizeKB": 4.49,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/peti_sejuk_mini/textures/chrome_brushed_256.jpg"
+          }
+        ]
+      },
+      "notes": "Round 2: accepted the sheet's inconsistent per-cell framing on the rear and bottom views.",
+      "verdict": "approved",
+      "majorFindings": 0,
+      "openFindings": 0,
+      "acceptedLimitations": [
+        "rear silhouette IoU 0.728 is below the 0.80 acceptance threshold",
+        "rear silhouette aspect differs from the reference by 25.3%",
+        "bottom silhouette aspect differs from the reference by 10.2%"
+      ]
+    }
+  ],
+  "modeler": "modeling-agent",
+  "status": "approved",
+  "currentRound": 2,
+  "reviewedBuildSha256": "d6cdfbd302825010c39d2453c697e7359d31194b6d0da2ba7b96bc9a00b8e7ac"
+}

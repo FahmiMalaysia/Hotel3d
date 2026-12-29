@@ -1,0 +1,891 @@
+{
+ "asset": "almari_baju",
+ "referenceSheet": "docs/ref/almari_baju_sixview.png",
+ "note": "Two-door walnut wardrobe, 1.26 x 2.07 x 0.65 m. Reference sheet generated for this rebuild (no user photo supplied) and recorded as the working authority.",
+ "components": [
+  {
+   "name": "carcass_side_left",
+   "level": "A",
+   "material": "walnut_veneer",
+   "technique": "constructed profile",
+   "status": "built",
+   "dimensionsM": [
+    0.02,
+    1.93,
+    0.58
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "carcass_top"
+     }
+    ]
+   }
+  },
+  {
+   "name": "carcass_side_right",
+   "level": "A",
+   "material": "walnut_veneer",
+   "technique": "constructed profile",
+   "status": "built",
+   "dimensionsM": [
+    0.02,
+    1.93,
+    0.58
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "carcass_top"
+     }
+    ]
+   }
+  },
+  {
+   "name": "carcass_top",
+   "level": "A",
+   "material": "walnut_veneer",
+   "technique": "constructed profile",
+   "status": "built",
+   "dimensionsM": [
+    1.16,
+    0.02,
+    0.524
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "back_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "carcass_deck",
+   "level": "A",
+   "material": "walnut_veneer",
+   "technique": "constructed profile",
+   "status": "built",
+   "dimensionsM": [
+    1.16,
+    0.02,
+    0.55
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "plinth_front"
+     }
+    ]
+   }
+  },
+  {
+   "name": "back_panel",
+   "level": "A",
+   "material": "walnut_veneer",
+   "technique": "constructed profile",
+   "status": "built",
+   "dimensionsM": [
+    1.16,
+    1.89,
+    0.008
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "carcass_side_left"
+     }
+    ]
+   }
+  },
+  {
+   "name": "vent_slot_1_1",
+   "level": "A",
+   "material": "vent_void",
+   "technique": "recessed louvre slot in the rear panel",
+   "status": "built",
+   "dimensionsM": [
+    0.085,
+    0.008,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "back_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "vent_slot_1_2",
+   "level": "A",
+   "material": "vent_void",
+   "technique": "recessed louvre slot in the rear panel",
+   "status": "built",
+   "dimensionsM": [
+    0.085,
+    0.008,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "back_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "vent_slot_1_3",
+   "level": "A",
+   "material": "vent_void",
+   "technique": "recessed louvre slot in the rear panel",
+   "status": "built",
+   "dimensionsM": [
+    0.085,
+    0.008,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "back_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "vent_slot_2_1",
+   "level": "A",
+   "material": "vent_void",
+   "technique": "recessed louvre slot in the rear panel",
+   "status": "built",
+   "dimensionsM": [
+    0.085,
+    0.008,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "back_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "vent_slot_2_2",
+   "level": "A",
+   "material": "vent_void",
+   "technique": "recessed louvre slot in the rear panel",
+   "status": "built",
+   "dimensionsM": [
+    0.085,
+    0.008,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "back_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "vent_slot_2_3",
+   "level": "A",
+   "material": "vent_void",
+   "technique": "recessed louvre slot in the rear panel",
+   "status": "built",
+   "dimensionsM": [
+    0.085,
+    0.008,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "back_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "plinth_front",
+   "level": "A",
+   "material": "walnut_cornice",
+   "technique": "recessed beveled plinth rail",
+   "status": "built",
+   "dimensionsM": [
+    1.14,
+    0.07,
+    0.02
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "carcass_deck"
+     }
+    ]
+   }
+  },
+  {
+   "name": "plinth_side_left",
+   "level": "A",
+   "material": "walnut_cornice",
+   "technique": "recessed beveled plinth rail",
+   "status": "built",
+   "dimensionsM": [
+    0.02,
+    0.07,
+    0.52
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "carcass_deck"
+     }
+    ]
+   }
+  },
+  {
+   "name": "plinth_side_right",
+   "level": "A",
+   "material": "walnut_cornice",
+   "technique": "recessed beveled plinth rail",
+   "status": "built",
+   "dimensionsM": [
+    0.02,
+    0.07,
+    0.52
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "carcass_deck"
+     }
+    ]
+   }
+  },
+  {
+   "name": "plinth_back",
+   "level": "A",
+   "material": "walnut_cornice",
+   "technique": "recessed beveled plinth rail",
+   "status": "built",
+   "dimensionsM": [
+    1.14,
+    0.07,
+    0.02
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "carcass_deck"
+     }
+    ]
+   }
+  },
+  {
+   "name": "levelling_glide_1",
+   "level": "A",
+   "material": "nylon_glide",
+   "technique": "constructed profile",
+   "status": "built",
+   "dimensionsM": [
+    0.032,
+    0.015,
+    0.032
+   ],
+   "triangles": 160,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "plinth_back"
+     }
+    ]
+   }
+  },
+  {
+   "name": "levelling_glide_2",
+   "level": "A",
+   "material": "nylon_glide",
+   "technique": "constructed profile",
+   "status": "built",
+   "dimensionsM": [
+    0.032,
+    0.015,
+    0.032
+   ],
+   "triangles": 160,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "plinth_front"
+     }
+    ]
+   }
+  },
+  {
+   "name": "levelling_glide_3",
+   "level": "A",
+   "material": "nylon_glide",
+   "technique": "constructed profile",
+   "status": "built",
+   "dimensionsM": [
+    0.032,
+    0.015,
+    0.032
+   ],
+   "triangles": 160,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "plinth_back"
+     }
+    ]
+   }
+  },
+  {
+   "name": "levelling_glide_4",
+   "level": "A",
+   "material": "nylon_glide",
+   "technique": "constructed profile",
+   "status": "built",
+   "dimensionsM": [
+    0.032,
+    0.015,
+    0.032
+   ],
+   "triangles": 160,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "plinth_front"
+     }
+    ]
+   }
+  },
+  {
+   "name": "cornice",
+   "level": "A",
+   "material": "walnut_cornice",
+   "technique": "extruded moulding profile, stepped crown",
+   "status": "built",
+   "dimensionsM": [
+    1.25,
+    0.045,
+    0.63
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "carcass_top"
+     }
+    ]
+   }
+  },
+  {
+   "name": "cornice_cap",
+   "level": "A",
+   "material": "walnut_cornice",
+   "technique": "extruded moulding profile, stepped crown",
+   "status": "built",
+   "dimensionsM": [
+    1.225,
+    0.012,
+    0.605
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "cornice"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_left",
+   "level": "A",
+   "material": "walnut_veneer",
+   "technique": "beveled door leaf with 8 mm rounded arris",
+   "status": "built",
+   "dimensionsM": [
+    0.578,
+    1.9,
+    0.022
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "carcass_side_left"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_right",
+   "level": "A",
+   "material": "walnut_veneer",
+   "technique": "beveled door leaf with 8 mm rounded arris",
+   "status": "built",
+   "dimensionsM": [
+    0.578,
+    1.9,
+    0.022
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "carcass_side_right"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_left_reveal_h1",
+   "level": "A",
+   "material": "vent_void",
+   "technique": "beveled door leaf with 8 mm rounded arris",
+   "status": "built",
+   "dimensionsM": [
+    0.53,
+    0.0055,
+    0.0035
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "door_left"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_left_reveal_h2",
+   "level": "A",
+   "material": "vent_void",
+   "technique": "beveled door leaf with 8 mm rounded arris",
+   "status": "built",
+   "dimensionsM": [
+    0.53,
+    0.0055,
+    0.0035
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_left_reveal_v2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_left_reveal_v1",
+   "level": "A",
+   "material": "vent_void",
+   "technique": "beveled door leaf with 8 mm rounded arris",
+   "status": "built",
+   "dimensionsM": [
+    0.0055,
+    1.852,
+    0.0035
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_left_reveal_h1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_left_reveal_v2",
+   "level": "A",
+   "material": "vent_void",
+   "technique": "beveled door leaf with 8 mm rounded arris",
+   "status": "built",
+   "dimensionsM": [
+    0.0055,
+    1.852,
+    0.0035
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_left_reveal_h1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_right_reveal_h1",
+   "level": "A",
+   "material": "vent_void",
+   "technique": "beveled door leaf with 8 mm rounded arris",
+   "status": "built",
+   "dimensionsM": [
+    0.53,
+    0.0055,
+    0.0035
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "door_right"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_right_reveal_h2",
+   "level": "A",
+   "material": "vent_void",
+   "technique": "beveled door leaf with 8 mm rounded arris",
+   "status": "built",
+   "dimensionsM": [
+    0.53,
+    0.0055,
+    0.0035
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_right_reveal_v1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_right_reveal_v1",
+   "level": "A",
+   "material": "vent_void",
+   "technique": "beveled door leaf with 8 mm rounded arris",
+   "status": "built",
+   "dimensionsM": [
+    0.0055,
+    1.852,
+    0.0035
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_right_reveal_h1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_right_reveal_v2",
+   "level": "A",
+   "material": "vent_void",
+   "technique": "beveled door leaf with 8 mm rounded arris",
+   "status": "built",
+   "dimensionsM": [
+    0.0055,
+    1.852,
+    0.0035
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_right_reveal_h1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "handle_left",
+   "level": "A",
+   "material": "brass_hardware",
+   "technique": "revolved bar with two standoffs",
+   "status": "built",
+   "dimensionsM": [
+    0.015,
+    0.244,
+    0.015
+   ],
+   "triangles": 160,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "handle_left_standoff_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "handle_left_standoff_1",
+   "level": "A",
+   "material": "brass_hardware",
+   "technique": "revolved bar with two standoffs",
+   "status": "built",
+   "dimensionsM": [
+    0.011,
+    0.011,
+    0.022
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "door_left"
+     }
+    ]
+   }
+  },
+  {
+   "name": "handle_left_standoff_2",
+   "level": "A",
+   "material": "brass_hardware",
+   "technique": "revolved bar with two standoffs",
+   "status": "built",
+   "dimensionsM": [
+    0.011,
+    0.011,
+    0.022
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "door_left"
+     }
+    ]
+   }
+  },
+  {
+   "name": "handle_right",
+   "level": "A",
+   "material": "brass_hardware",
+   "technique": "revolved bar with two standoffs",
+   "status": "built",
+   "dimensionsM": [
+    0.015,
+    0.244,
+    0.015
+   ],
+   "triangles": 160,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "handle_right_standoff_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "handle_right_standoff_1",
+   "level": "A",
+   "material": "brass_hardware",
+   "technique": "revolved bar with two standoffs",
+   "status": "built",
+   "dimensionsM": [
+    0.011,
+    0.011,
+    0.022
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "door_right"
+     }
+    ]
+   }
+  },
+  {
+   "name": "handle_right_standoff_2",
+   "level": "A",
+   "material": "brass_hardware",
+   "technique": "revolved bar with two standoffs",
+   "status": "built",
+   "dimensionsM": [
+    0.011,
+    0.011,
+    0.022
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "door_right"
+     }
+    ]
+   }
+  },
+  {
+   "name": "keyhole_escutcheon",
+   "level": "A",
+   "material": "brass_hardware",
+   "technique": "revolved escutcheon + keyhole slot",
+   "status": "built",
+   "dimensionsM": [
+    0.022,
+    0.022,
+    0.005
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "door_left"
+     }
+    ]
+   }
+  }
+ ],
+ "intentionalIntersections": [
+  {
+   "parts": [
+    "door_left",
+    "door_left_reveal_v1"
+   ],
+   "reason": "decorative reveal groove milled into the door face"
+  },
+  {
+   "parts": [
+    "door_left",
+    "door_left_reveal_v2"
+   ],
+   "reason": "decorative reveal groove milled into the door face"
+  },
+  {
+   "parts": [
+    "door_left",
+    "door_left_reveal_h2"
+   ],
+   "reason": "decorative reveal groove milled into the door face"
+  },
+  {
+   "parts": [
+    "door_right",
+    "door_right_reveal_v1"
+   ],
+   "reason": "decorative reveal groove milled into the door face"
+  },
+  {
+   "parts": [
+    "door_right",
+    "door_right_reveal_v2"
+   ],
+   "reason": "decorative reveal groove milled into the door face"
+  },
+  {
+   "parts": [
+    "door_right",
+    "door_right_reveal_h2"
+   ],
+   "reason": "decorative reveal groove milled into the door face"
+  },
+  {
+   "parts": [
+    "door_left_reveal_h2",
+    "door_left_reveal_v1"
+   ],
+   "reason": "decorative reveal groove milled into the door face"
+  },
+  {
+   "parts": [
+    "door_right_reveal_h2",
+    "door_right_reveal_v2"
+   ],
+   "reason": "decorative reveal groove milled into the door face"
+  },
+  {
+   "parts": [
+    "plinth_front",
+    "plinth_side_left"
+   ],
+   "reason": "plinth rails mitre into one another at the corners"
+  },
+  {
+   "parts": [
+    "plinth_front",
+    "plinth_side_right"
+   ],
+   "reason": "plinth rails mitre into one another at the corners"
+  },
+  {
+   "parts": [
+    "plinth_back",
+    "plinth_side_left"
+   ],
+   "reason": "plinth rails mitre into one another at the corners"
+  },
+  {
+   "parts": [
+    "plinth_back",
+    "plinth_side_right"
+   ],
+   "reason": "plinth rails mitre into one another at the corners"
+  }
+ ]
+}

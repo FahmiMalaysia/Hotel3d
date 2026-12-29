@@ -26,6 +26,11 @@ from foundry.inspector import inspect_scene  # noqa: E402
 from foundry.renderer import render_all_views  # noqa: E402
 from foundry.manifest_validator import validate_against_manifests  # noqa: E402
 
+# These four shop items were rebuilt from reference sheets with the modern
+# `models/*.py` pipeline and are shipped by `shop/integrate_rebuilt.py`. Keep them
+# out of the declarative path so a full rebuild cannot silently downgrade them.
+REBUILT = {"almari_baju", "tv_led", "peti_sejuk_mini", "kipas_berdiri"}
+
 SPEC_DIR = FOUNDRY / "specs" / "shop"
 OUT_DIR = FOUNDRY / "out" / "shop"
 GLB_DIR = ROOT / "public" / "assets" / "models" / "shop"
@@ -575,7 +580,9 @@ def main() -> int:
     args = ap.parse_args()
 
     only = [s for s in args.only.split(",") if s]
-    ids = [i for i in SPECS if not only or i in only]
+    ids = [i for i in SPECS if (not only or i in only) and i not in REBUILT]
+    if not only:
+        print(f"skipping {len(REBUILT)} reference-rebuilt ids: {', '.join(sorted(REBUILT))}")
     SPEC_DIR.mkdir(parents=True, exist_ok=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     GLB_DIR.mkdir(parents=True, exist_ok=True)

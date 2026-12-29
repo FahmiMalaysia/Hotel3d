@@ -1,0 +1,74 @@
+{
+ "asset": "tv_led",
+ "textureBudgetKB": 600,
+ "materials": {
+  "tv_plastic_black": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.42,
+   "metallic": 0.0,
+   "regions": [
+    "rear shell",
+    "foot",
+    "neck",
+    "VESA boss",
+    "ports"
+   ],
+   "baseColor": [
+    40,
+    40,
+    43,
+    255
+   ]
+  },
+  "tv_screws": {
+   "preset": "metal",
+   "albedo": "textures/room/chrome_satin.png",
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.32,
+   "metallic": 0.9,
+   "regions": [
+    "foot screws",
+    "stand screws"
+   ]
+  },
+  "tv_bezel_sheen": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.22,
+   "metallic": 0.0,
+   "regions": [
+    "bezel rails",
+    "chin"
+   ],
+   "baseColor": [
+    58,
+    58,
+    62,
+    255
+   ]
+  },
+  "tv_glass_panel": {
+   "preset": "glass",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.07,
+   "metallic": 0.2,
+   "regions": [
+    "display panel"
+   ],
+   "baseColor": [
+    22,
+    26,
+    33,
+    255
+   ]
+  }
+ }
+}

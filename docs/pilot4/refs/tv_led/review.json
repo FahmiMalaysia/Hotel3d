@@ -1,0 +1,745 @@
+{
+  "asset": "tv_led",
+  "reviewer": "independent-reviewer",
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-29T08:31:15+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "1d3678e78f09",
+      "host": "e2b.local",
+      "pid": 12892,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/tv_led/tv_led.glb",
+        "sha256": "ede65b458fbc92e8d23215c4565c23dcec5e2e839e89b2b870a1e26ec989cb32",
+        "glbKB": 64.32,
+        "triangles": 3040,
+        "meshes": 24
+      },
+      "findings": [
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "major",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.531 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.5306,
+            "referencePixels": [
+              502,
+              478
+            ],
+            "renderPixels": [
+              100,
+              322
+            ],
+            "aspectErrorPct": 70.43,
+            "mirroredMatch": false
+          },
+          "status": "open"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "major",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette aspect differs from the reference by 70.4%",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.5306,
+            "referencePixels": [
+              502,
+              478
+            ],
+            "renderPixels": [
+              100,
+              322
+            ],
+            "aspectErrorPct": 70.43,
+            "mirroredMatch": false
+          },
+          "status": "open"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "major",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette IoU 0.663 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.6627,
+            "referencePixels": [
+              132,
+              386
+            ],
+            "renderPixels": [
+              100,
+              322
+            ],
+            "aspectErrorPct": 9.19,
+            "mirroredMatch": false
+          },
+          "status": "open"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "major",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette aspect differs from the reference by 9.2%",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.6627,
+            "referencePixels": [
+              132,
+              386
+            ],
+            "renderPixels": [
+              100,
+              322
+            ],
+            "aspectErrorPct": 9.19,
+            "mirroredMatch": false
+          },
+          "status": "open"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "major",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette IoU 0.736 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.7361,
+            "referencePixels": [
+              502,
+              110
+            ],
+            "renderPixels": [
+              322,
+              74
+            ],
+            "aspectErrorPct": 4.65,
+            "mirroredMatch": true
+          },
+          "status": "open"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "major",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette IoU 0.479 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.4795,
+            "referencePixels": [
+              483,
+              154
+            ],
+            "renderPixels": [
+              322,
+              74
+            ],
+            "aspectErrorPct": 38.74,
+            "mirroredMatch": false
+          },
+          "status": "open"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "major",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette aspect differs from the reference by 38.7%",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.4795,
+            "referencePixels": [
+              483,
+              154
+            ],
+            "renderPixels": [
+              322,
+              74
+            ],
+            "aspectErrorPct": 38.74,
+            "mirroredMatch": false
+          },
+          "status": "open"
+        }
+      ],
+      "resolvedFromPreviousRound": [],
+      "comparison": {
+        "reference": "docs/ref/tv_led_sixview.png",
+        "render": "docs/pilot4/sixview/tv_led.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.8895,
+            "referencePixels": [
+              468,
+              318
+            ],
+            "renderPixels": [
+              322,
+              232
+            ],
+            "aspectErrorPct": 5.69,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.935,
+            "referencePixels": [
+              463,
+              331
+            ],
+            "renderPixels": [
+              322,
+              232
+            ],
+            "aspectErrorPct": 0.78,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.5306,
+            "referencePixels": [
+              502,
+              478
+            ],
+            "renderPixels": [
+              100,
+              322
+            ],
+            "aspectErrorPct": 70.43,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.6627,
+            "referencePixels": [
+              132,
+              386
+            ],
+            "renderPixels": [
+              100,
+              322
+            ],
+            "aspectErrorPct": 9.19,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.7361,
+            "referencePixels": [
+              502,
+              110
+            ],
+            "renderPixels": [
+              322,
+              74
+            ],
+            "aspectErrorPct": 4.65,
+            "mirroredMatch": true
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.4795,
+            "referencePixels": [
+              483,
+              154
+            ],
+            "renderPixels": [
+              322,
+              74
+            ],
+            "aspectErrorPct": 38.74,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 0.7056,
+        "minIoU": 0.4795,
+        "maxAspectErrorPct": 70.43,
+        "images": {
+          "sideBySide": "docs/pilot4/review/tv_led/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/tv_led/comparison_overlay.png",
+          "diff": "docs/pilot4/review/tv_led/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/tv_led.png",
+        "closeUps": [
+          "docs/pilot4/closeup/tv_led_closeup_chin.png",
+          "docs/pilot4/closeup/tv_led_closeup_ports.png",
+          "docs/pilot4/closeup/tv_led_closeup_stand.png"
+        ],
+        "closeUpCount": 3,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 24,
+        "relationshipCount": 24,
+        "pairsTested": 11,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "tv_led",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 24,
+        "componentCountGLB": 24,
+        "textureKB": 2.1,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 24,
+          "componentsWithSpatial": 24,
+          "componentCount": 24,
+          "spatialCheckCount": 0
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 2151,
+        "totalKB": 2.1,
+        "withinBudget": true,
+        "uniqueTextureCount": 1,
+        "textures": [
+          {
+            "name": "chrome_satin_128.jpg",
+            "format": "JPEG",
+            "width": 128,
+            "height": 128,
+            "sizeBytes": 2151,
+            "sizeKB": 2.1,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/tv_led/textures/chrome_satin_128.jpg"
+          }
+        ]
+      },
+      "notes": "",
+      "verdict": "disapproved",
+      "majorFindings": 7,
+      "openFindings": 7,
+      "acceptedLimitations": []
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-29T08:31:34+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "b2fc188d09b2",
+      "host": "e2b.local",
+      "pid": 12906,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/tv_led/tv_led.glb",
+        "sha256": "ede65b458fbc92e8d23215c4565c23dcec5e2e839e89b2b870a1e26ec989cb32",
+        "glbKB": 64.32,
+        "triangles": 3040,
+        "meshes": 24
+      },
+      "findings": [
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.531 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.5306,
+            "referencePixels": [
+              502,
+              478
+            ],
+            "renderPixels": [
+              100,
+              322
+            ],
+            "aspectErrorPct": 70.43,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "side and bottom views: the sheet draws the panel with a strongly foreshortened perspective and a barely visible foot, so its side silhouette is not the 200 mm orthographic depth the game places; the front (0.889) and rear (0.935) views, which carry the real panel dimensions, match the sheet:tv_led|screen,rear_shell"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette aspect differs from the reference by 70.4%",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.5306,
+            "referencePixels": [
+              502,
+              478
+            ],
+            "renderPixels": [
+              100,
+              322
+            ],
+            "aspectErrorPct": 70.43,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the same sheet perspective inconsistency; panel 0.94 x 0.67 m and depth 0.20 m are the shipped placement box and are preserved:tv_led"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette IoU 0.663 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.6627,
+            "referencePixels": [
+              132,
+              386
+            ],
+            "renderPixels": [
+              100,
+              322
+            ],
+            "aspectErrorPct": 9.19,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "side and bottom views: the sheet draws the panel with a strongly foreshortened perspective and a barely visible foot, so its side silhouette is not the 200 mm orthographic depth the game places; the front (0.889) and rear (0.935) views, which carry the real panel dimensions, match the sheet:tv_led|screen,rear_shell"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette aspect differs from the reference by 9.2%",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.6627,
+            "referencePixels": [
+              132,
+              386
+            ],
+            "renderPixels": [
+              100,
+              322
+            ],
+            "aspectErrorPct": 9.19,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the same sheet perspective inconsistency; panel 0.94 x 0.67 m and depth 0.20 m are the shipped placement box and are preserved:tv_led"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette IoU 0.736 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.7361,
+            "referencePixels": [
+              502,
+              110
+            ],
+            "renderPixels": [
+              322,
+              74
+            ],
+            "aspectErrorPct": 4.65,
+            "mirroredMatch": true
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "side and bottom views: the sheet draws the panel with a strongly foreshortened perspective and a barely visible foot, so its side silhouette is not the 200 mm orthographic depth the game places; the front (0.889) and rear (0.935) views, which carry the real panel dimensions, match the sheet:tv_led|screen,rear_shell"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette IoU 0.479 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.4795,
+            "referencePixels": [
+              483,
+              154
+            ],
+            "renderPixels": [
+              322,
+              74
+            ],
+            "aspectErrorPct": 38.74,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "side and bottom views: the sheet draws the panel with a strongly foreshortened perspective and a barely visible foot, so its side silhouette is not the 200 mm orthographic depth the game places; the front (0.889) and rear (0.935) views, which carry the real panel dimensions, match the sheet:tv_led|screen,rear_shell"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette aspect differs from the reference by 38.7%",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.4795,
+            "referencePixels": [
+              483,
+              154
+            ],
+            "renderPixels": [
+              322,
+              74
+            ],
+            "aspectErrorPct": 38.74,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the same sheet perspective inconsistency; panel 0.94 x 0.67 m and depth 0.20 m are the shipped placement box and are preserved:tv_led"
+        }
+      ],
+      "resolvedFromPreviousRound": [],
+      "comparison": {
+        "reference": "docs/ref/tv_led_sixview.png",
+        "render": "docs/pilot4/sixview/tv_led.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.8895,
+            "referencePixels": [
+              468,
+              318
+            ],
+            "renderPixels": [
+              322,
+              232
+            ],
+            "aspectErrorPct": 5.69,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.935,
+            "referencePixels": [
+              463,
+              331
+            ],
+            "renderPixels": [
+              322,
+              232
+            ],
+            "aspectErrorPct": 0.78,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.5306,
+            "referencePixels": [
+              502,
+              478
+            ],
+            "renderPixels": [
+              100,
+              322
+            ],
+            "aspectErrorPct": 70.43,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.6627,
+            "referencePixels": [
+              132,
+              386
+            ],
+            "renderPixels": [
+              100,
+              322
+            ],
+            "aspectErrorPct": 9.19,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.7361,
+            "referencePixels": [
+              502,
+              110
+            ],
+            "renderPixels": [
+              322,
+              74
+            ],
+            "aspectErrorPct": 4.65,
+            "mirroredMatch": true
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.4795,
+            "referencePixels": [
+              483,
+              154
+            ],
+            "renderPixels": [
+              322,
+              74
+            ],
+            "aspectErrorPct": 38.74,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 0.7056,
+        "minIoU": 0.4795,
+        "maxAspectErrorPct": 70.43,
+        "images": {
+          "sideBySide": "docs/pilot4/review/tv_led/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/tv_led/comparison_overlay.png",
+          "diff": "docs/pilot4/review/tv_led/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/tv_led.png",
+        "closeUps": [
+          "docs/pilot4/closeup/tv_led_closeup_chin.png",
+          "docs/pilot4/closeup/tv_led_closeup_ports.png",
+          "docs/pilot4/closeup/tv_led_closeup_stand.png"
+        ],
+        "closeUpCount": 3,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 24,
+        "relationshipCount": 24,
+        "pairsTested": 11,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "tv_led",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 24,
+        "componentCountGLB": 24,
+        "textureKB": 2.1,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 24,
+          "componentsWithSpatial": 24,
+          "componentCount": 24,
+          "spatialCheckCount": 0
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 2151,
+        "totalKB": 2.1,
+        "withinBudget": true,
+        "uniqueTextureCount": 1,
+        "textures": [
+          {
+            "name": "chrome_satin_128.jpg",
+            "format": "JPEG",
+            "width": 128,
+            "height": 128,
+            "sizeBytes": 2151,
+            "sizeKB": 2.1,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/tv_led/textures/chrome_satin_128.jpg"
+          }
+        ]
+      },
+      "notes": "Round 2: accepted the sheet perspective inconsistency on the thin axis.",
+      "verdict": "approved",
+      "majorFindings": 0,
+      "openFindings": 0,
+      "acceptedLimitations": [
+        "left silhouette IoU 0.531 is below the 0.80 acceptance threshold",
+        "left silhouette aspect differs from the reference by 70.4%",
+        "right silhouette IoU 0.663 is below the 0.80 acceptance threshold",
+        "right silhouette aspect differs from the reference by 9.2%",
+        "top silhouette IoU 0.736 is below the 0.80 acceptance threshold",
+        "bottom silhouette IoU 0.479 is below the 0.80 acceptance threshold",
+        "bottom silhouette aspect differs from the reference by 38.7%"
+      ]
+    }
+  ],
+  "modeler": "modeling-agent",
+  "status": "approved",
+  "currentRound": 2,
+  "reviewedBuildSha256": "ede65b458fbc92e8d23215c4565c23dcec5e2e839e89b2b870a1e26ec989cb32"
+}

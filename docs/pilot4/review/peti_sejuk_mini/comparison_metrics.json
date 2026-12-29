@@ -1,0 +1,99 @@
+{
+  "reference": "docs/ref/peti_sejuk_mini_sixview.png",
+  "render": "docs/pilot4/sixview/peti_sejuk_mini.png",
+  "views": [
+    {
+      "view": "front",
+      "silhouetteIoU": 0.9852,
+      "referencePixels": [
+        280,
+        436
+      ],
+      "renderPixels": [
+        198,
+        322
+      ],
+      "aspectErrorPct": 4.25,
+      "mirroredMatch": false
+    },
+    {
+      "view": "rear",
+      "silhouetteIoU": 0.7282,
+      "referencePixels": [
+        367,
+        446
+      ],
+      "renderPixels": [
+        198,
+        322
+      ],
+      "aspectErrorPct": 25.27,
+      "mirroredMatch": false
+    },
+    {
+      "view": "left",
+      "silhouetteIoU": 0.9409,
+      "referencePixels": [
+        320,
+        444
+      ],
+      "renderPixels": [
+        226,
+        322
+      ],
+      "aspectErrorPct": 2.62,
+      "mirroredMatch": false
+    },
+    {
+      "view": "right",
+      "silhouetteIoU": 0.9503,
+      "referencePixels": [
+        316,
+        436
+      ],
+      "renderPixels": [
+        226,
+        322
+      ],
+      "aspectErrorPct": 3.16,
+      "mirroredMatch": false
+    },
+    {
+      "view": "top",
+      "silhouetteIoU": 0.9089,
+      "referencePixels": [
+        340,
+        383
+      ],
+      "renderPixels": [
+        280,
+        322
+      ],
+      "aspectErrorPct": 2.05,
+      "mirroredMatch": false
+    },
+    {
+      "view": "bottom",
+      "silhouetteIoU": 0.8442,
+      "referencePixels": [
+        361,
+        373
+      ],
+      "renderPixels": [
+        280,
+        322
+      ],
+      "aspectErrorPct": 10.15,
+      "mirroredMatch": false
+    }
+  ],
+  "meanIoU": 0.893,
+  "minIoU": 0.7282,
+  "maxAspectErrorPct": 25.27,
+  "images": {
+    "sideBySide": "docs/pilot4/review/peti_sejuk_mini/comparison_side_by_side.png",
+    "overlay": "docs/pilot4/review/peti_sejuk_mini/comparison_overlay.png",
+    "diff": "docs/pilot4/review/peti_sejuk_mini/comparison_diff.png"
+  },
+  "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+}

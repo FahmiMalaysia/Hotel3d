@@ -1,0 +1,681 @@
+{
+ "asset": "peti_sejuk_mini",
+ "referenceSheet": "docs/ref/peti_sejuk_mini_sixview.png",
+ "note": "Minibar refrigerator, 0.50 x 0.865 x 0.571 m. Reference sheet generated for this rebuild (no user photo supplied) and recorded as the working authority.",
+ "components": [
+  {
+   "name": "cabinet_body",
+   "level": "A",
+   "material": "fridge_enamel_grey",
+   "technique": "beveled box with rounded verticals",
+   "status": "built",
+   "dimensionsM": [
+    0.5,
+    0.835,
+    0.52
+   ],
+   "triangles": 320,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "foot_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "top_panel_rim",
+   "level": "A",
+   "material": "fridge_enamel_grey",
+   "technique": "beveled box rim seated on the carcass top",
+   "status": "built",
+   "dimensionsM": [
+    0.48,
+    0.012,
+    0.5
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet_body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door",
+   "level": "A",
+   "material": "fridge_door_grey",
+   "technique": "beveled door leaf",
+   "status": "built",
+   "dimensionsM": [
+    0.48,
+    0.821,
+    0.03
+   ],
+   "triangles": 320,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet_body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_gasket",
+   "level": "A",
+   "material": "fridge_gasket",
+   "technique": "recessed gasket seam",
+   "status": "built",
+   "dimensionsM": [
+    0.452,
+    0.795,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet_body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "handle_bar",
+   "level": "A",
+   "material": "fridge_steel",
+   "technique": "revolved bar handle",
+   "status": "built",
+   "dimensionsM": [
+    0.021,
+    0.296,
+    0.0208
+   ],
+   "triangles": 176,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "handle_standoff_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "handle_standoff_1",
+   "level": "A",
+   "material": "fridge_steel",
+   "technique": "beveled standoff",
+   "status": "built",
+   "dimensionsM": [
+    0.018,
+    0.016,
+    0.03
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet_body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "handle_standoff_2",
+   "level": "A",
+   "material": "fridge_steel",
+   "technique": "beveled standoff",
+   "status": "built",
+   "dimensionsM": [
+    0.018,
+    0.016,
+    0.03
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet_body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_badge",
+   "level": "A",
+   "material": "fridge_steel",
+   "technique": "brushed badge plate",
+   "status": "built",
+   "dimensionsM": [
+    0.07,
+    0.018,
+    0.003
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "door"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_hinge_1",
+   "level": "A",
+   "material": "fridge_black_plastic",
+   "technique": "beveled hinge block",
+   "status": "built",
+   "dimensionsM": [
+    0.016,
+    0.07,
+    0.016
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet_body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_hinge_2",
+   "level": "A",
+   "material": "fridge_black_plastic",
+   "technique": "beveled hinge block",
+   "status": "built",
+   "dimensionsM": [
+    0.016,
+    0.07,
+    0.016
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet_body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "foot_1",
+   "level": "A",
+   "material": "fridge_black_plastic",
+   "technique": "superellipse loft, 18 mm thick",
+   "status": "built",
+   "dimensionsM": [
+    0.048,
+    0.015,
+    0.048
+   ],
+   "triangles": 160,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet_body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "foot_2",
+   "level": "A",
+   "material": "fridge_black_plastic",
+   "technique": "superellipse loft, 18 mm thick",
+   "status": "built",
+   "dimensionsM": [
+    0.048,
+    0.015,
+    0.048
+   ],
+   "triangles": 160,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet_body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "foot_3",
+   "level": "A",
+   "material": "fridge_black_plastic",
+   "technique": "superellipse loft, 18 mm thick",
+   "status": "built",
+   "dimensionsM": [
+    0.048,
+    0.015,
+    0.048
+   ],
+   "triangles": 160,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet_body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "foot_4",
+   "level": "A",
+   "material": "fridge_black_plastic",
+   "technique": "superellipse loft, 18 mm thick",
+   "status": "built",
+   "dimensionsM": [
+    0.048,
+    0.015,
+    0.048
+   ],
+   "triangles": 160,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet_body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_service_panel",
+   "level": "A",
+   "material": "fridge_black_plastic",
+   "technique": "beveled service panel",
+   "status": "built",
+   "dimensionsM": [
+    0.43,
+    0.52,
+    0.008
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet_body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_louvre_1",
+   "level": "A",
+   "material": "fridge_black_plastic",
+   "technique": "beveled louvre slat",
+   "status": "built",
+   "dimensionsM": [
+    0.33,
+    0.014,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_service_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_louvre_2",
+   "level": "A",
+   "material": "fridge_black_plastic",
+   "technique": "beveled louvre slat",
+   "status": "built",
+   "dimensionsM": [
+    0.33,
+    0.014,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_service_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_louvre_3",
+   "level": "A",
+   "material": "fridge_black_plastic",
+   "technique": "beveled louvre slat",
+   "status": "built",
+   "dimensionsM": [
+    0.33,
+    0.014,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_service_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_louvre_4",
+   "level": "A",
+   "material": "fridge_black_plastic",
+   "technique": "beveled louvre slat",
+   "status": "built",
+   "dimensionsM": [
+    0.33,
+    0.014,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_service_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_louvre_5",
+   "level": "A",
+   "material": "fridge_black_plastic",
+   "technique": "beveled louvre slat",
+   "status": "built",
+   "dimensionsM": [
+    0.33,
+    0.014,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_service_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_louvre_6",
+   "level": "A",
+   "material": "fridge_black_plastic",
+   "technique": "beveled louvre slat",
+   "status": "built",
+   "dimensionsM": [
+    0.33,
+    0.014,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_service_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_louvre_7",
+   "level": "A",
+   "material": "fridge_black_plastic",
+   "technique": "beveled louvre slat",
+   "status": "built",
+   "dimensionsM": [
+    0.33,
+    0.014,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_service_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_louvre_8",
+   "level": "A",
+   "material": "fridge_black_plastic",
+   "technique": "beveled louvre slat",
+   "status": "built",
+   "dimensionsM": [
+    0.33,
+    0.014,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_service_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "drain_cup",
+   "level": "A",
+   "material": "fridge_black_plastic",
+   "technique": "revolved drain cup",
+   "status": "built",
+   "dimensionsM": [
+    0.052,
+    0.052,
+    0.018
+   ],
+   "triangles": 160,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet_body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "power_cord",
+   "level": "A",
+   "material": "fridge_black_plastic",
+   "technique": "swept tube with real caps",
+   "status": "built",
+   "dimensionsM": [
+    0.0819,
+    0.0957,
+    0.0236
+   ],
+   "triangles": 80,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_bolt_4"
+     }
+    ]
+   }
+  },
+  {
+   "name": "cord_plug",
+   "level": "A",
+   "material": "fridge_black_plastic",
+   "technique": "beveled plug body",
+   "status": "built",
+   "dimensionsM": [
+    0.026,
+    0.02,
+    0.04
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet_body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_bolt_1",
+   "level": "A",
+   "material": "fridge_steel",
+   "technique": "revolved bolt head",
+   "status": "built",
+   "dimensionsM": [
+    0.024,
+    0.024,
+    0.006
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_service_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_bolt_2",
+   "level": "A",
+   "material": "fridge_steel",
+   "technique": "revolved bolt head",
+   "status": "built",
+   "dimensionsM": [
+    0.024,
+    0.024,
+    0.006
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_service_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_bolt_3",
+   "level": "A",
+   "material": "fridge_steel",
+   "technique": "revolved bolt head",
+   "status": "built",
+   "dimensionsM": [
+    0.024,
+    0.024,
+    0.006
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_service_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_bolt_4",
+   "level": "A",
+   "material": "fridge_steel",
+   "technique": "revolved bolt head",
+   "status": "built",
+   "dimensionsM": [
+    0.024,
+    0.024,
+    0.006
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_service_panel"
+     }
+    ]
+   }
+  }
+ ],
+ "intentionalIntersections": [
+  {
+   "parts": [
+    "door",
+    "door_gasket"
+   ],
+   "reason": "door hardware is recessed into the door leaf"
+  },
+  {
+   "parts": [
+    "door",
+    "handle_standoff_1"
+   ],
+   "reason": "door hardware is recessed into the door leaf"
+  },
+  {
+   "parts": [
+    "door",
+    "handle_standoff_2"
+   ],
+   "reason": "door hardware is recessed into the door leaf"
+  },
+  {
+   "parts": [
+    "door",
+    "door_hinge_1"
+   ],
+   "reason": "door hardware is recessed into the door leaf"
+  },
+  {
+   "parts": [
+    "door",
+    "door_hinge_2"
+   ],
+   "reason": "door hardware is recessed into the door leaf"
+  },
+  {
+   "parts": [
+    "door",
+    "top_panel_rim"
+   ],
+   "reason": "door tucks under the raised top rim of the cabinet"
+  }
+ ]
+}

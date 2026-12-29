@@ -1,0 +1,81 @@
+{
+ "asset": "almari_baju",
+ "textureBudgetKB": 600,
+ "materials": {
+  "walnut_veneer": {
+   "preset": "wood",
+   "albedo": "textures/room/walnut_satin.png",
+   "maxDim": 512,
+   "jpegQuality": 86,
+   "roughness": 0.46,
+   "metallic": 0.0,
+   "regions": [
+    "carcass",
+    "doors",
+    "side + top panels",
+    "plinth",
+    "shelf"
+   ]
+  },
+  "vent_void": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "regions": [
+    "rear ventilation slots",
+    "door shadow gap"
+   ],
+   "baseColor": [
+    24,
+    21,
+    19,
+    255
+   ]
+  },
+  "walnut_cornice": {
+   "preset": "wood",
+   "albedo": "textures/room/walnut_grain.png",
+   "maxDim": 256,
+   "jpegQuality": 84,
+   "roughness": 0.5,
+   "metallic": 0.0,
+   "regions": [
+    "top cornice moulding"
+   ]
+  },
+  "nylon_glide": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.7,
+   "metallic": 0.0,
+   "regions": [
+    "four floor glides"
+   ],
+   "baseColor": [
+    38,
+    35,
+    32,
+    255
+   ]
+  },
+  "brass_hardware": {
+   "preset": "metal",
+   "albedo": "textures/room/brass_satin.png",
+   "maxDim": 192,
+   "jpegQuality": 84,
+   "roughness": 0.3,
+   "metallic": 0.92,
+   "regions": [
+    "door handles",
+    "handle standoffs",
+    "keyhole escutcheons",
+    "hinge plates"
+   ]
+  }
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "asset": "peti_sejuk_mini",
+ "textureBudgetKB": 600,
+ "materials": {
+  "fridge_enamel_grey": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.38,
+   "metallic": 0.1,
+   "regions": [
+    "cabinet shell",
+    "top rim"
+   ],
+   "baseColor": [
+    112,
+    114,
+    118,
+    255
+   ]
+  },
+  "fridge_door_grey": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.34,
+   "metallic": 0.1,
+   "regions": [
+    "door"
+   ],
+   "baseColor": [
+    120,
+    122,
+    126,
+    255
+   ]
+  },
+  "fridge_gasket": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.78,
+   "metallic": 0.0,
+   "regions": [
+    "door gasket seam"
+   ],
+   "baseColor": [
+    40,
+    40,
+    42,
+    255
+   ]
+  },
+  "fridge_steel": {
+   "preset": "metal",
+   "albedo": "textures/room/chrome_brushed.png",
+   "maxDim": 192,
+   "jpegQuality": 84,
+   "roughness": 0.28,
+   "metallic": 0.92,
+   "regions": [
+    "door handle",
+    "handle standoffs",
+    "badge",
+    "rear bolts"
+   ]
+  },
+  "fridge_black_plastic": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.55,
+   "metallic": 0.0,
+   "regions": [
+    "feet",
+    "hinges",
+    "rear service panel",
+    "louvres",
+    "drain cup",
+    "power cord",
+    "plug"
+   ],
+   "baseColor": [
+    46,
+    46,
+    49,
+    255
+   ]
+  }
+ }
+}
