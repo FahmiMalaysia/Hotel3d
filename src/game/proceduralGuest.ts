@@ -1,4 +1,18 @@
 import * as THREE from 'three';
+import {
+  TEXTURE_SIZE,
+  paintFaceBack,
+  paintFaceFront,
+  paintFaceSide,
+  paintHair,
+  paintPants,
+  paintPantsPlain,
+  paintShirtBack,
+  paintShirtFront,
+  paintShirtSide,
+  type GuestPaint,
+  type Painter,
+} from './guestTextures';
 
 /**
  * Procedural hotel guest, ported from the reference prototype:
@@ -59,8 +73,12 @@ function footPath(p: number): { z: number; lift: number; pitch: number } {
   return { z, lift: 0.15 * Math.sin(PI * t), pitch: mix(0.55, -0.3, smooth(t)) };
 }
 
-function canvasTexture(width: number, draw: (r: (c: string, x: number, y: number, w: number, h: number) => void) => void) {
-  const canvas = Object.assign(document.createElement('canvas'), { width, height: 128 });
+function canvasTexture(
+  width: number,
+  height: number,
+  draw: (r: (c: string, x: number, y: number, w: number, h: number) => void) => void,
+) {
+  const canvas = Object.assign(document.createElement('canvas'), { width, height });
   const ctx = canvas.getContext('2d')!;
   draw((color, x, y, w, h) => {
     ctx.fillStyle = color;
@@ -69,6 +87,8 @@ function canvasTexture(width: number, draw: (r: (c: string, x: number, y: number
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
   tex.magFilter = THREE.NearestFilter;
+  tex.minFilter = THREE.NearestFilter;
+  tex.generateMipmaps = false;
   return tex;
 }
 
@@ -92,41 +112,29 @@ export class ProceduralGuest {
   private blend = 0;
 
   constructor(look: GuestLook, overlay: Partial<Record<'shirt' | 'pants' | 'face' | 'hair', THREE.Texture>> = {}) {
-    const shirtTex = canvasTexture(512, (r) => {
-      r(look.shirt, 0, 0, 512, 128);
-      r('#fff', 46, 0, 36, 22);
-      r(look.tie, 58, 8, 12, 80);
-      r('#0003', 14, 80, 34, 28);
-      r('#0003', 80, 80, 34, 28);
-    });
-    const pantsTex = canvasTexture(512, (r) => {
-      r(look.pants, 0, 0, 512, 128);
-      r('#0003', 0, 62, 128, 4);
-      r('#3a2a1c', 384, 0, 128, 128);
-    });
-    const faceTex = canvasTexture(512, (r) => {
-      r(look.skin, 0, 0, 512, 128);
-      for (const x of [30, 80]) {
-        r('#fff', x, 52, 18, 20);
-        r('#222', x + 4, 56, 10, 14);
-        r(look.hair, x - 2, 40, 22, 6);
-      }
-      r('#0002', 60, 70, 8, 14);
-      r('#8a3b3b', 48, 96, 32, 6);
-    });
-    const hairTex = canvasTexture(128, (r) => {
-      r(look.hair, 0, 0, 128, 128);
-      for (let x = 0; x < 128; x += 8) r('#0003', x, 0, 3, 128);
-    });
+    const tex = (paint: (p: Painter, l: GuestPaint) => void) =>
+      canvasTexture(TEXTURE_SIZE, TEXTURE_SIZE, (r) => paint(r, look as GuestPaint));
+    const tFaceFront = tex(paintFaceFront);
+    const tFaceSide = tex(paintFaceSide);
+    const tFaceBack = tex(paintFaceBack);
+    const tHair = tex(paintHair);
+    const tShirtFront = tex(paintShirtFront);
+    const tShirtBack = tex(paintShirtBack);
+    const tShirtSide = tex(paintShirtSide);
+    const tPants = tex(paintPants);
+    const tPantsPlain = tex(paintPantsPlain);
 
     const std = (color: number, extra?: THREE.MeshStandardMaterialParameters) =>
       new THREE.MeshStandardMaterial({ color, roughness: 0.85, ...extra });
-    const mat = {
-      shirt: std(0xffffff, { map: overlay.shirt || shirtTex }),
-      pants: std(0xffffff, { map: overlay.pants || pantsTex }),
-      face: std(0xffffff, { map: overlay.face || faceTex }),
-      hair: std(0xffffff, { map: overlay.hair || hairTex }),
-    };
+    const mFace = std(0xffffff, { map: overlay.face || tFaceFront });
+    const mFaceSide = std(0xffffff, { map: tFaceSide });
+    const mFaceBack = std(0xffffff, { map: tFaceBack });
+    const mHair = std(0xffffff, { map: overlay.hair || tHair });
+    const mShirtFront = std(0xffffff, { map: overlay.shirt || tShirtFront });
+    const mShirtBack = std(0xffffff, { map: tShirtBack });
+    const mShirtSide = std(0xffffff, { map: tShirtSide });
+    const mPants = std(0xffffff, { map: overlay.pants || tPants });
+    const mPantsPlain = std(0xffffff, { map: tPantsPlain });
     const skin = std(new THREE.Color(look.skin).getHex());
     const shoe = std(0x221c1c);
 
@@ -148,33 +156,55 @@ export class ProceduralGuest {
       return mesh;
     };
 
+    /** Box with one material per face: [px, nx, py, ny, pz, nz]. */
+    const boxF = (
+      w: number,
+      h: number,
+      d: number,
+      faces: THREE.Material[],
+      x: number,
+      y: number,
+      z: number,
+      parent: THREE.Object3D,
+    ) => {
+      const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), faces);
+      mesh.position.set(x, y, z);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      parent.add(mesh);
+      return mesh;
+    };
+
     this.root.name = 'procedural_guest';
     this.body.position.set(0, 1.33, 0);
     this.root.add(this.body);
 
-    box(0.82, 0.26, 0.46, mat.pants, 0, 0.06, 0, this.body);
+    boxF(0.82, 0.26, 0.46, [mPantsPlain, mPantsPlain, mPantsPlain, mPantsPlain, mPants, mPantsPlain], 0, 0.06, 0, this.body);
     this.torso = new THREE.Group();
     this.torso.position.set(0, 0.15, 0);
     this.body.add(this.torso);
-    box(0.92, 1, 0.5, mat.shirt, 0, 0.52, 0, this.torso);
+    boxF(0.92, 1, 0.5, [mShirtSide, mShirtSide, mShirtSide, mShirtSide, mShirtFront, mShirtBack], 0, 0.52, 0, this.torso);
 
     this.head = new THREE.Group();
     this.head.position.set(0, 1.06, 0);
     this.torso.add(this.head);
-    box(0.84, 0.82, 0.8, mat.face, 0, 0.45, 0, this.head);
-    box(0.94, 0.24, 0.9, mat.hair, 0, 0.93, 0, this.head);
-    box(0.94, look.long ? 1 : 0.6, 0.14, mat.hair, 0, look.long ? 0.4 : 0.6, -0.45, this.head);
-    for (const s of [-1, 1]) box(0.09, 0.4, 0.62, mat.hair, s * 0.46, 0.64, -0.1, this.head);
-    box(0.56, 0.18, 0.12, mat.hair, -0.14, 0.8, 0.43, this.head).rotation.z = 0.12;
+    boxF(0.84, 0.82, 0.8, [mFaceSide, mFaceSide, mHair, mFaceSide, mFace, mFaceBack], 0, 0.45, 0, this.head);
+    box(0.94, 0.24, 0.9, mHair, 0, 0.93, 0, this.head);
+    box(0.94, look.long ? 1 : 0.6, 0.14, mHair, 0, look.long ? 0.4 : 0.6, -0.45, this.head);
+    for (const s of [-1, 1]) box(0.09, 0.4, 0.62, mHair, s * 0.46, 0.64, -0.1, this.head);
+    // Side-swept fringe, kept ABOVE the brow line so it never covers the eyes.
+    box(0.52, 0.12, 0.1, mHair, -0.12, 0.87, 0.43, this.head).rotation.z = 0.1;
+    // Neck: without it the head floated 8 cm above the shoulders.
+    boxF(0.34, 0.18, 0.34, [mFaceSide, mFaceSide, mFaceSide, mFaceSide, mFaceSide, mFaceSide], 0, 1.0, 0, this.torso);
 
     for (const side of [-1, 1]) {
       const up = new THREE.Group();
       up.position.set(side * 0.61, 0.94, 0);
-      box(0.27, 0.52, 0.34, mat.shirt, 0, -0.2, 0, up);
+      box(0.27, 0.52, 0.34, mShirtSide, 0, -0.2, 0, up);
       const low = new THREE.Group();
       low.position.set(0, -ARM1, 0);
       up.add(low);
-      box(0.26, 0.42, 0.32, mat.shirt, 0, -0.19, 0, low);
+      box(0.26, 0.42, 0.32, mShirtSide, 0, -0.19, 0, low);
       box(0.24, 0.22, 0.28, skin, 0, -ARM2, 0, low);
       this.torso.add(up);
       this.arms.push({ up, low, side });
@@ -183,11 +213,11 @@ export class ProceduralGuest {
     for (const side of [-1, 1]) {
       const hip = new THREE.Group();
       hip.position.set(side * 0.23, 0, 0);
-      box(0.38, L1 + 0.06, 0.42, mat.pants, 0, -L1 / 2, 0, hip);
+      box(0.38, L1 + 0.06, 0.42, mPantsPlain, 0, -L1 / 2, 0, hip);
       const knee = new THREE.Group();
       knee.position.set(0, -L1, 0);
       hip.add(knee);
-      box(0.36, L2, 0.39, mat.pants, 0, -L2 / 2, 0, knee);
+      box(0.36, L2, 0.39, mPantsPlain, 0, -L2 / 2, 0, knee);
       const ankle = new THREE.Group();
       ankle.position.set(0, -L2, 0);
       knee.add(ankle);

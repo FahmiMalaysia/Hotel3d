@@ -17,3 +17,6 @@ tools/asset-foundry/out/visual_qa/
 # Python caches
 __pycache__/
 *.pyc
+
+# local texture/model render harness (keep node_modules out of git)
+.tooling/texrender/node_modules/
