@@ -2583,6 +2583,7 @@ export class HotelEngine {
 
   private updateNpcInner(dt: number): void {
     if (!this.npcReady) return;
+    this.npcTurnAmount = 0;
 
     const qaPatrol = this.qaConfig.enabled && this.qaConfig.npcMode === 'patrol';
     const qaShowcase = this.qaConfig.enabled && this.qaConfig.target === 'guest_npc' && !qaPatrol;
