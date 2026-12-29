@@ -62,7 +62,7 @@ export function CharacterLab() {
   const lights = useRef<Record<string, THREE.Light>>({});
   const frame = useRef(0);
 
-  const [modelName, setModelName] = useState('human_npc');
+  const [modelName, setModelName] = useState('roblox_npc');
   const [clips, setClips] = useState<string[]>([]);
   const [clip, setClip] = useState<string>('');
   const [speed, setSpeed] = useState(1);
@@ -412,7 +412,7 @@ export function CharacterLab() {
         <section>
           <label>Model</label>
           <div className="lab-row">
-            {['human_npc'].map((n) => (
+            {['roblox_npc'].map((n) => (
               <button key={n} className={`lab-chip${n === modelName ? ' is-on' : ''}`} onClick={() => setModelName(n)}>
                 {n}
               </button>
