@@ -1,14 +1,9 @@
 {
-  "id": "req-0006",
+  "id": "req-0007",
   "action": "capture",
-  "targets": [
-    "myth_npc"
-  ],
-  "views": [
-    "wide",
-    "medium"
-  ],
+  "targets": ["myth_npc"],
+  "views": ["wide", "medium"],
   "npcMode": "patrol",
-  "npcWarp": 5,
-  "note": "patrol mode: verifies the walker + entering Bilik 1"
+  "npcWarp": 6,
+  "note": "journey: guest standing at the counter mid check-in"
 }
