@@ -5,6 +5,7 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 import { ProceduralGuest, GUEST_LOOKS } from './proceduralGuest';
+import { findGuestPath, simplifyPath, GUEST_RADIUS } from './guestNav';
 import {
   QA_TARGETS,
   parseQAConfigFromLocation,
@@ -2471,6 +2472,20 @@ export class HotelEngine {
    *  - the room leg is built from the room's own DOOR (x + swingDir), so each
    *    room gets its own approach, threshold and inside point.
    */
+  /** A* the free space and hand the result over as walking waypoints. */
+  private navTo(from: [number, number], to: [number, number]): NpcWaypoint[] {
+    const raw = findGuestPath(from, to);
+    if (!raw || raw.length < 2) return [{ x: to[0], z: to[1] }];
+    const pts = simplifyPath(raw);
+    return pts.slice(1).map(([x, z]) => ({ x, z }));
+  }
+
+  private guestIdlePoint(roomId: string): [number, number] {
+    const z = ROOM_ZONES[roomId as keyof typeof ROOM_ZONES];
+    const short = roomId === 'bilik_5' || roomId === 'bilik_6';
+    return [z.x1 + 2.6, z.z1 + (short ? 2.4 : 4.2)];
+  }
+
   private buildJourney(roomIndex: number): NpcWaypoint[] {
     const roomId = this.NPC_ROOM_IDS[roomIndex % this.NPC_ROOM_IDS.length];
     const door = DOORS.find((d) => d.roomId === roomId)
@@ -2479,43 +2494,41 @@ export class HotelEngine {
     const dir = door.swingDir > 0 ? -1 : 1;
     const approachZ = door.z - dir * 0.85;
     const insideZ = door.z + dir * 1.6;
+    const approach: [number, number] = [door.x, approachZ];
+    const inside: [number, number] = [door.x, insideZ];
+    const counter: [number, number] = [-6.25, 1.05];
+    const idle = this.guestIdlePoint(roomId);
 
-    const toRoom: NpcWaypoint[] = [
-      { x: -4.60, z: 1.05 },
-      { x: -4.60, z: -4.80 },
-      { x: door.x, z: -4.80 },
-      { x: door.x, z: approachZ, door: door.id, doorAction: 'open', pause: 1.1, clip: 'idle' },
+    const thresholdDot: NpcWaypoint[] = [
+      { x: approach[0], z: approach[1], door: door.id, doorAction: 'open', pause: 1.1, clip: 'idle' },
       { x: door.x, z: door.z + dir * 0.35 },
-      { x: door.x, z: insideZ, door: door.id, doorAction: 'close', pause: 0.9, clip: 'idle' },
-      { x: door.x, z: insideZ + dir * 1.4, pause: 6.0, clip: 'idle' },
-    ];
-    const backOut: NpcWaypoint[] = [
-      { x: door.x, z: insideZ },
-      { x: door.x, z: door.z + dir * 0.35, door: door.id, doorAction: 'open', pause: 1.1, clip: 'idle' },
-      { x: door.x, z: approachZ, door: door.id, doorAction: 'close', pause: 0.8, clip: 'idle' },
-      { x: door.x, z: -4.80 },
-      { x: -4.60, z: -4.80 },
-      { x: -4.95, z: 1.20 },
-      { x: -6.60, z: 5.40 },
-      { x: -7.20, z: 8.60 },
-      { x: -7.2, z: 11.0, door: 'door_entrance', doorAction: 'open', pause: 1.0, clip: 'idle' },
-      { x: -7.2, z: 14.0, door: 'door_entrance', doorAction: 'close', pause: 2.4, clip: 'idle' },
+      { x: inside[0], z: inside[1], door: door.id, doorAction: 'close', pause: 0.9, clip: 'idle' },
     ];
 
     return [
       // arriving from the street
       { x: -7.2, z: 14.2 },
-      { x: -7.2, z: 12.35, door: 'door_entrance', doorAction: 'open', pause: 1.1, clip: 'idle' },
+      ...this.navTo([-7.2, 14.2], [-7.2, 11.0]),
       { x: -7.2, z: 11.0, door: 'door_entrance', doorAction: 'close', pause: 0.9, clip: 'idle' },
-      { x: -6.9, z: 8.2 },
-      { x: -6.6, z: 5.0 },
-      { x: -6.25, z: 2.6 },
+      ...this.navTo([-7.2, 11.0], counter),
       // reception: stand square on the customer side of the desk
-      { x: -6.25, z: 1.05, pause: 3.2, clip: 'idle', face: Math.PI },
-      { x: -6.25, z: 1.05, pause: 5.0, clip: 'idle', face: Math.PI },
-      { x: -6.25, z: 1.05, pause: 3.4, clip: 'idle', face: Math.PI },
-      ...toRoom,
-      ...backOut,
+      { x: counter[0], z: counter[1], pause: 3.2, clip: 'idle', face: Math.PI },
+      { x: counter[0], z: counter[1], pause: 5.0, clip: 'idle', face: Math.PI },
+      { x: counter[0], z: counter[1], pause: 3.4, clip: 'idle', face: Math.PI },
+      // walk to the room, on a route that clears the desk / sofa / plants
+      ...this.navTo(counter, approach),
+      ...thresholdDot,
+      ...this.navTo(inside, idle),
+      { x: idle[0], z: idle[1], pause: 6.0, clip: 'idle' },
+      // and back out
+      ...this.navTo(idle, inside),
+      { x: inside[0], z: inside[1], door: door.id, doorAction: 'open', pause: 1.1, clip: 'idle' },
+      { x: door.x, z: door.z + dir * 0.35 },
+      { x: approach[0], z: approach[1], door: door.id, doorAction: 'close', pause: 0.8, clip: 'idle' },
+      ...this.navTo(approach, [-6.6, 5.0]),
+      ...this.navTo([-6.6, 5.0], [-7.2, 11.0]),
+      { x: -7.2, z: 11.0, door: 'door_entrance', doorAction: 'open', pause: 1.0, clip: 'idle' },
+      { x: -7.2, z: 14.0, door: 'door_entrance', doorAction: 'close', pause: 2.4, clip: 'idle' },
     ];
   }
 
@@ -2720,9 +2733,19 @@ export class HotelEngine {
       return;
     }
 
-    this.npcGroup.position.x += (dx / dist) * step;
-    this.npcGroup.position.z += (dz / dist) * step;
-    this.npcWalked += step;
+    const proposedX = this.npcGroup.position.x + (dx / dist) * step;
+    const proposedZ = this.npcGroup.position.z + (dz / dist) * step;
+    const safe = resolvePlayerCollision(proposedX, proposedZ, GUEST_RADIUS, this.dynamicObstacles);
+    const moved = Math.hypot(safe.x - this.npcGroup.position.x, safe.z - this.npcGroup.position.z);
+    if (moved < 1e-4) {
+      // wedged: skip this waypoint, never grind into the furniture
+      this.npcPathIndex = (this.npcPathIndex + 1) % this.npcPath.length;
+      this.advanceNpcAnimation(dt);
+      return;
+    }
+    this.npcGroup.position.x = safe.x;
+    this.npcGroup.position.z = safe.z;
+    this.npcWalked += moved;
     const wantYaw = Math.atan2(dx, dz);
     let delta = wantYaw - this.npcYaw;
     while (delta > Math.PI) delta -= Math.PI * 2;
