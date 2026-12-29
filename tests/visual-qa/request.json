@@ -1,5 +1,5 @@
 {
-  "id": "req-0009",
+  "id": "req-0010",
   "action": "capture",
   "targets": [
     "guest_npc"
@@ -9,6 +9,6 @@
     "medium"
   ],
   "npcMode": "patrol",
-  "npcWarp": 13,
-  "note": "journey: guest at Bilik 1 door, about to enter"
+  "npcWarp": 6,
+  "note": "user guests: at the reception desk mid check-in"
 }
