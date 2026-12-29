@@ -1,0 +1,190 @@
+{
+  "model": "kaunter_resepsi",
+  "script": "/home/user/Hotel3d/tools/asset-foundry/models/kaunter_resepsi.py",
+  "glb": "/home/user/Hotel3d/tools/asset-foundry/out/kaunter_resepsi/kaunter_resepsi.glb",
+  "buildId": "e57039e76c1f",
+  "glbSha256": "61edde39633e36feb99882e7b0122d2468f023040fb3b7f767c77356cfd536c3",
+  "builtBy": "modeling-agent",
+  "componentManifest": null,
+  "qa": {
+    "meshCount": 4,
+    "totalVertices": 1846,
+    "totalTriangles": 3520,
+    "dimensionsM": [
+      4.104,
+      1.05,
+      0.9
+    ],
+    "boundingBoxMin": [
+      -2.052,
+      0.0,
+      -0.45
+    ],
+    "boundingBoxMax": [
+      2.052,
+      1.05,
+      0.45
+    ],
+    "groundedAtY0": true,
+    "allPartsHaveUV": true,
+    "nonManifoldEdges": 0,
+    "openBoundaryEdges": 0,
+    "degenerateTriangles": 0,
+    "duplicateVerts": 0,
+    "invertedParts": [],
+    "hasInvertedFaces": false,
+    "doubleSidedParts": [],
+    "materials": [
+      "kaunter_oak",
+      "kaunter_walnut",
+      "kaunter_brass",
+      "kaunter_reveal"
+    ],
+    "glbSizeBytes": 803640,
+    "glbSizeKB": 784.8,
+    "parts": [
+      {
+        "name": "kaunter_oak",
+        "vertices": 540,
+        "triangles": 1056,
+        "material": "kaunter_oak",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          4.1,
+          0.165,
+          0.9
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.186708,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 52.31,
+        "inwardFacingPct": 47.69,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "kaunter_walnut",
+        "vertices": 1104,
+        "triangles": 2080,
+        "material": "kaunter_walnut",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          4.104,
+          0.996,
+          0.889
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 2.805265,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 68.85,
+        "inwardFacingPct": 31.15,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "kaunter_brass",
+        "vertices": 100,
+        "triangles": 192,
+        "material": "kaunter_brass",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          4.04,
+          0.847,
+          0.012
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.002854,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 84.82,
+        "inwardFacingPct": 15.18,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "kaunter_shadow",
+        "vertices": 102,
+        "triangles": 192,
+        "material": "kaunter_reveal",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          4.098,
+          1.008,
+          0.898
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.326441,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 52.52,
+        "inwardFacingPct": 47.48,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      }
+    ]
+  },
+  "textures": {
+    "budgetBytes": 614400,
+    "budgetKB": 600.0,
+    "totalBytes": 125974,
+    "totalKB": 123.02,
+    "withinBudget": true,
+    "uniqueTextureCount": 3,
+    "textures": [
+      {
+        "name": "kayu_kaunter_512.jpg",
+        "format": "JPEG",
+        "width": 512,
+        "height": 512,
+        "sizeBytes": 62434,
+        "sizeKB": 60.97,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/kaunter_resepsi/textures/kayu_kaunter_512.jpg"
+      },
+      {
+        "name": "kayu_kaunter_panel_512.jpg",
+        "format": "JPEG",
+        "width": 512,
+        "height": 512,
+        "sizeBytes": 48017,
+        "sizeKB": 46.89,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/kaunter_resepsi/textures/kayu_kaunter_panel_512.jpg"
+      },
+      {
+        "name": "brass_satin_256.jpg",
+        "format": "JPEG",
+        "width": 256,
+        "height": 256,
+        "sizeBytes": 15523,
+        "sizeKB": 15.16,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/kaunter_resepsi/textures/brass_satin_256.jpg"
+      }
+    ]
+  },
+  "spatial": null,
+  "renders": {
+    "perspective": "/home/user/Hotel3d/tools/asset-foundry/out/kaunter_resepsi/renders/kaunter_resepsi/perspective.png",
+    "front": "/home/user/Hotel3d/tools/asset-foundry/out/kaunter_resepsi/renders/kaunter_resepsi/front.png",
+    "side": "/home/user/Hotel3d/tools/asset-foundry/out/kaunter_resepsi/renders/kaunter_resepsi/side.png",
+    "rear": "/home/user/Hotel3d/tools/asset-foundry/out/kaunter_resepsi/renders/kaunter_resepsi/rear.png",
+    "top": "/home/user/Hotel3d/tools/asset-foundry/out/kaunter_resepsi/renders/kaunter_resepsi/top.png",
+    "wireframe": "/home/user/Hotel3d/tools/asset-foundry/out/kaunter_resepsi/renders/kaunter_resepsi/wireframe.png",
+    "orientation_debug": "/home/user/Hotel3d/tools/asset-foundry/out/kaunter_resepsi/renders/kaunter_resepsi/orientation_debug.png"
+  }
+}

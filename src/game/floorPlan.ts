@@ -97,6 +97,9 @@ export interface BoxObstacle {
 export const STATIC_OBSTACLES: BoxObstacle[] = [
   // Kaunter resepsi
   { id: 'kaunter', x1: -9.0, x2: -4.9, z1: -0.35, z2: 0.55, height: 1.05 },
+  // Dinding belakang kaunter (niche resepsi) + troli bagasi berhampiran pintu masuk
+  { id: 'belakang_kaunter', x1: -9.36, x2: -4.64, z1: -1.41, z2: -1.29, height: 2.45 },
+  { id: 'troli_bagasi', x1: -8.95, x2: -8.15, z1: 9.1, z2: 9.6, height: 0.95 },
   // Sofa & meja kopi & 2 kerusi rehat
   { id: 'sofa', x1: -4.4, x2: -1.9, z1: 5.6, z2: 6.7, height: 0.85 },
   { id: 'meja_kopi', x1: -3.9, x2: -2.4, z1: 7.75, z2: 8.6, height: 0.45 },

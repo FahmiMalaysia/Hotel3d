@@ -36,50 +36,81 @@ export function createContactShadow(
 }
 
 // Reception Counter + PC + Monitor + Keyboard + Chair
-export function buildReceptionCounter(tex: TextureBundle): { group: THREE.Group; pcHitMesh: THREE.Mesh } {
+/**
+ * Kaunter resepsi.
+ *
+ * `bodyGroup` ialah bahagian kabinet/papan atas yang akan DIGANTI oleh
+ * `kaunter.glb` (model sebenar: 5 papan oak + 27 papan walnut) sebaik GLB siap
+ * dimuatkan. Versi prosedur di bawah kekal sebagai ganti sementara supaya
+ * kaunter tidak hilang semasa GLB masih dalam perjalanan.
+ */
+export function buildReceptionCounter(tex: TextureBundle): {
+  group: THREE.Group;
+  pcHitMesh: THREE.Mesh;
+  bodyGroup: THREE.Group;
+} {
   const g = new THREE.Group();
+  const bodyGroup = new THREE.Group();
+  bodyGroup.name = 'kaunter_body';
+  g.add(bodyGroup);
   const wood = lambertMat(0x885a38);
   const darkWood = lambertMat(0x5e3c23);
-  const topMarble = lambertMat(0xf6f2ea);
+  const topOak = lambertMat(0xc08a52);
   const brass = lambertMat(0xdeb362);
   const black = lambertMat(0x283241);
 
-  // Main body
-  const body = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.96, 0.82), wood);
-  body.position.set(0, 0.48, 0);
-  g.add(body);
+  // Kabinet (badan)
+  const carcass = new THREE.Mesh(new THREE.BoxGeometry(4.06, 0.78, 0.82), wood);
+  carcass.position.set(0, 0.49, -0.02);
+  bodyGroup.add(carcass);
+
+  // Tendangan kaki berundur: kabinet tidak nampak macam blok atas lantai.
+  const toe = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.1, 0.73), lambertMat(0x2a1d12));
+  toe.position.set(0, 0.05, -0.055);
+  bodyGroup.add(toe);
 
   // Blob shadow beneath counter
   const counterShadow = createContactShadow(1.2, tex.blobShadow, 2.0, 0.65);
   counterShadow.position.y = 0.016;
   g.add(counterShadow);
 
-  // Front slatted accent panel
-  for (let i = -5; i <= 5; i++) {
-    const slat = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.72, 0.04), darkWood);
-    slat.position.set(i * 0.32, 0.48, 0.42);
-    g.add(slat);
+  // Papan hadapan menegak: 27 papan, celah 4 mm (dulu 11 selat dengan celah 180 mm).
+  const plankCount = 27;
+  const plankPitch = 4.019 / plankCount;
+  for (let i = 0; i < plankCount; i++) {
+    const plank = new THREE.Mesh(new THREE.BoxGeometry(plankPitch - 0.004, 0.825, 0.018), darkWood);
+    plank.position.set(-4.019 / 2 + plankPitch * (i + 0.5), 0.5125, 0.411);
+    bodyGroup.add(plank);
   }
 
-  // Brass kickplate & trim strip
-  const kick = new THREE.Mesh(new THREE.BoxGeometry(4.04, 0.1, 0.86), brass);
-  kick.position.set(0, 0.05, 0);
-  g.add(kick);
+  // Jalur loyang pada tendangan hadapan
+  const kick = new THREE.Mesh(new THREE.BoxGeometry(4.04, 0.05, 0.01), brass);
+  kick.position.set(0, 0.127, 0.423);
+  bodyGroup.add(kick);
 
-  // Marble countertop
-  const top = new THREE.Mesh(new THREE.BoxGeometry(4.12, 0.08, 0.92), topMarble);
-  top.position.set(0, 1.0, 0);
-  g.add(top);
+  // Papan atas: 5 papan oak dengan sendi 2.5 mm + juraian 30 mm di hadapan.
+  const boardDepth = (0.9 - 0.0025 * 4) / 5;
+  for (let i = 0; i < 5; i++) {
+    const board = new THREE.Mesh(new THREE.BoxGeometry(4.1, 0.042, boardDepth), topOak);
+    board.position.set(0, 1.029, -0.45 + boardDepth / 2 + i * (boardDepth + 0.0025));
+    bodyGroup.add(board);
+  }
+  const endPanelL = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.99, 0.8), darkWood);
+  endPanelL.position.set(-2.041, 0.503, -0.02);
+  bodyGroup.add(endPanelL);
+  const endPanelR = endPanelL.clone();
+  endPanelR.position.x = 2.041;
+  bodyGroup.add(endPanelR);
 
   // Brass reception bell
   const bellBase = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.025, 10), black);
-  bellBase.position.set(1.25, 1.055, 0.22);
+  bellBase.position.set(1.25, 1.0625, 0.22);
   g.add(bellBase);
   const bellDome = new THREE.Mesh(
     new THREE.SphereGeometry(0.068, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2),
     brass
   );
-  bellDome.position.set(1.25, 1.06, 0.22);
+  bellDome.position.set(1.25, 1.075, 0.22);
   g.add(bellDome);
 
   // PC Monitor
@@ -142,7 +173,7 @@ export function buildReceptionCounter(tex: TextureBundle): { group: THREE.Group;
   chair.position.set(0.0, 0, -1.05);
   g.add(chair);
 
-  return { group: g, pcHitMesh };
+  return { group: g, pcHitMesh, bodyGroup };
 }
 
 export function buildSofa(blobTex?: THREE.Texture): THREE.Group {

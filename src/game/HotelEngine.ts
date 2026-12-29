@@ -2,6 +2,14 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { roundedBox } from './geo';
 import { loadShopModels } from './shopModelLoader';
+import {
+  buildDoorPlate,
+  buildKeyRack,
+  buildLuggageTrolley,
+  buildPendantLamp,
+  buildRunnerRug,
+  buildWallSconce,
+} from './lobbyDressing';
 import { assetUrl } from './assetUrl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createGLTFLoader } from './gltfLoader';
@@ -190,6 +198,8 @@ export class HotelEngine {
   private lobbySofaGroup = new THREE.Group();
   private counterPcGroup = new THREE.Group();
   private counterLegacyPc: THREE.Object3D | null = null;
+  private counterGroup: THREE.Group | null = null;
+  private counterBody: THREE.Group | null = null;
   private humanDummyGroup = new THREE.Group();
   private readonly showInspectionDummy = false;
 
@@ -399,6 +409,7 @@ export class HotelEngine {
       sofa: '/assets/models/sofa.glb',
       aircond: '/assets/models/aircond.glb',
       counter_pc: '/assets/models/counter_pc.glb',
+      kaunter: '/assets/models/kaunter.glb',
     };
     const glbEntries = Object.entries(glbMap);
     this.qaGlbTotal = glbEntries.length;
@@ -735,6 +746,42 @@ export class HotelEngine {
    * dikongsi ikut (set, warna, roughness) supaya lobi/laluan tidak menukar state shader
    * untuk setiap satah.
    */
+  /**
+   * Kaunter GLB membawa UV dalam **meter** (bukan 0..1). Jadi setiap mesh kayu
+   * mendapat peta PBR imej daripada pustaka, dan UV-nya dibahagi dengan saiz jubin
+   * supaya grain berulang pada skala sebenar. Loyang dan alas gelap kekal bahan GLB.
+   */
+  private applyKaunterSurfaces(root: THREE.Object3D): void {
+    const slots: Record<string, { mat: THREE.MeshStandardMaterial; tile: number }> = {
+      kaunter_oak: {
+        mat: this.surfaceMaterial('kayu_kaunter', { roughness: 0.40, unique: true }),
+        tile: SURFACE_TILE_M.kayu_kaunter,
+      },
+      kaunter_walnut: {
+        mat: this.surfaceMaterial('kayu_kaunter_panel', { roughness: 0.44, unique: true }),
+        tile: SURFACE_TILE_M.kayu_kaunter_panel,
+      },
+    };
+    root.traverse((object) => {
+      const mesh = object as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      mesh.castShadow = false;
+      mesh.receiveShadow = false;
+      const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      const slot = slots[materials[0]?.name ?? ''];
+      if (!slot) return;
+      const uv = mesh.geometry.getAttribute('uv');
+      if (uv) {
+        for (let i = 0; i < uv.count; i += 1) {
+          uv.setXY(i, uv.getX(i) / slot.tile, uv.getY(i) / slot.tile);
+        }
+        uv.needsUpdate = true;
+      }
+      for (const material of materials) material.dispose();
+      mesh.material = slot.mat;
+    });
+  }
+
   private surfaceMaterial(
     name: SurfaceName,
     opts: {
@@ -1395,10 +1442,77 @@ export class HotelEngine {
       this.scene.add(fixture);
     });
 
+    // --- Hiasan lobi & laluan: ruang tidak lagi rasa kosong ---------------------------
+    // Dinding belakang kaunter: niche resepsi. Tanpa ini kaunter berdiri di tengah
+    // lobi kosong dan tiada "belakang" untuk dipandang.
+    const backdrop = new THREE.Mesh(
+      new THREE.BoxGeometry(4.72, 2.45, 0.12),
+      this.surfaceMaterial('kayu_kaunter_panel', { roughness: 0.52 })
+    );
+    backdrop.position.set(-7.0, 1.225, -1.35);
+    applyWorldSpaceUV(backdrop, SURFACE_TILE_M.kayu_kaunter_panel);
+    this.scene.add(backdrop);
+
+    // Jalur loyang di atas dinding belakang (garis hiasan, bukan lampu)
+    const backdropTrim = new THREE.Mesh(new THREE.BoxGeometry(4.76, 0.04, 0.17), brassMat);
+    backdropTrim.position.set(-7.0, 2.44, -1.34);
+    this.scene.add(backdropTrim);
+
+    const keyRack = buildKeyRack(1.6, 0.8);
+    keyRack.position.set(-7.0, 1.62, -1.28);
+    this.scene.add(keyRack);
+
+    // Lampu gantung di atas kaunter (halo aditif, bukan lampu sebenar)
+    [-8.15, -7.0, -5.85].forEach((px) => {
+      const pendant = buildPendantLamp(H, 2.02, this.tex.lampGlow);
+      pendant.position.set(px, 0, 0.1);
+      this.scene.add(pendant);
+    });
+
+    // Troli bagasi berhampiran pintu masuk
+    const trolley = buildLuggageTrolley();
+    trolley.position.set(-8.55, 0, 9.35);
+    trolley.rotation.y = -0.42;
+    this.scene.add(trolley);
+
+    // Permaidani laluan atas: dua hamparan, tidak bertindih dengan pintu
+    const rugA = buildRunnerRug(7.0);
+    rugA.position.set(-4.6, 0, -4.8);
+    this.scene.add(rugA);
+    const rugB = buildRunnerRug(6.2);
+    rugB.position.set(4.9, 0, -4.8);
+    this.scene.add(rugB);
+
+    // Nombor bilik di sebelah setiap pintu (plat loyang + label)
+    DOORS.forEach((door) => {
+      if (!door.roomId || door.orientation !== 'h') return;
+      const plate = buildDoorPlate(door.label ?? door.id);
+      const side = door.hingeSide ?? -1;
+      const px = door.x + side * (door.width / 2 + 0.22);
+      if (door.z < -4) {
+        // pintu di dinding z = -6, laluan di sebelah +z
+        plate.position.set(px, 1.58, door.z + 0.125);
+      } else {
+        // pintu di dinding z = -3.6, laluan di sebelah -z
+        plate.position.set(px, 1.58, door.z - 0.125);
+        plate.rotation.y = Math.PI;
+      }
+      this.scene.add(plate);
+    });
+
+    // Lampu dinding di laluan atas (setiap satu ada halo, tiada lampu sebenar)
+    [-9.2, -1.6, 3.6, 8.6].forEach((px) => {
+      const sconce = buildWallSconce(this.tex.lampGlow);
+      sconce.position.set(px, 1.72, -5.86);
+      this.scene.add(sconce);
+    });
+
     // Static Lobby Furniture matching exact blueprint positions!
     const counter = buildReceptionCounter(this.tex);
     counter.group.position.set(-7.0, 0, 0.1);
     this.scene.add(counter.group);
+    this.counterGroup = counter.group;
+    this.counterBody = counter.bodyGroup;
     this.pcHitMesh = counter.pcHitMesh;
     this.interactables.push(counter.pcHitMesh);
     // Keep reference to legacy procedural pcGroup so we can hide it when counter_pc.glb loads
@@ -1410,7 +1524,7 @@ export class HotelEngine {
         if (child !== counter.pcHitMesh) child.visible = false;
       });
     }
-    this.counterPcGroup.position.set(0.0, 1.04, -0.05);
+    this.counterPcGroup.position.set(0.0, 1.05, -0.05);
     this.counterPcGroup.rotation.y = Math.PI; // screen faces staff/behind counter just like original
     counter.group.add(this.counterPcGroup);
 
@@ -1597,6 +1711,17 @@ export class HotelEngine {
       const sofaClone = sofaTpl.clone(true);
       this.lobbySofaGroup.add(sofaClone);
       this.lobbySofaGroup.userData.glbApplied = true;
+    }
+
+    // 0a. Kaunter resepsi sebenar (5 papan oak + 27 papan walnut) ganti badan prosedur.
+    const kaunterTpl = this.glbTemplates.get('kaunter');
+    if (kaunterTpl && this.counterGroup && this.counterBody && !this.counterGroup.userData.kaunterGlb) {
+      this.counterGroup.userData.kaunterGlb = true;
+      this.counterBody.visible = false;
+      const replacement = kaunterTpl.clone(true);
+      this.applyKaunterSurfaces(replacement);
+      this.counterGroup.add(replacement);
+      this.counterBody = null;
     }
 
     const pcTpl = this.glbTemplates.get('counter_pc');

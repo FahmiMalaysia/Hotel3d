@@ -14,6 +14,7 @@ Read this before modelling anything. If an object is listed here it already exis
 | `counter_pc.glb` | counter_pc | 0.556 × 0.437 × 0.35 | 9 | 22 KB | foundry `out/counter_pc` | live |
 | `desk.glb` | desk | 1.2 × 0.756 × 0.6 | 31 | 326 KB | foundry `out/desk` | live |
 | `hotel_bed_ref.glb` | bed_queen | 1.786 × 1.35 × 2.148 | 6 | 117 KB | script `models/hotel_bed_ref.py` (no current build output) | live |
+| `kaunter.glb` | kaunter | 4.104 × 1.05 × 0.9 | 4 | 785 KB | no script in repo | live |
 | `painting.glb` | painting | 0.92 × 0.665 × 0.04 | 5 | 507 KB | no script in repo | live |
 | `shower.glb` | shower | 0.94 × 1.976 × 0.488 | 24 | 200 KB | foundry `out/shower` | live |
 | `sofa.glb` | sofa | 2.08 × 0.84 × 0.85 | 23 | 52 KB | script `models/sofa.py` (no current build output) | live |
@@ -55,6 +56,7 @@ Read this before modelling anything. If an object is listed here it already exis
 |---|---|---|
 | `aircond_unit` | 139 KB | — |
 | `human_character` | 225 KB | — |
+| `kaunter_resepsi` | 785 KB | — |
 | `sink` | 804 KB | — |
 
 ## Built twice — do not repeat

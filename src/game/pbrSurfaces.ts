@@ -28,7 +28,10 @@ export type SurfaceName =
   | 'dinding_laluan'
   | 'syiling_bilik'
   | 'syiling_lobi'
-  | 'syiling_laluan';
+  | 'syiling_laluan'
+  // Perabot: kaunter resepsi (papan oak atas + papan walnut hadapan)
+  | 'kayu_kaunter'
+  | 'kayu_kaunter_panel';
 
 /**
  * Saiz satu ulangan dalam meter. Mesti sama dengan `tile_m` dalam
@@ -46,6 +49,8 @@ export const SURFACE_TILE_M: Record<SurfaceName, number> = {
   syiling_bilik: 2.0,
   syiling_lobi: 1.2,
   syiling_laluan: 1.2,
+  kayu_kaunter: 1.2,
+  kayu_kaunter_panel: 0.9,
 };
 
 export const PBR_BASE_PATH = '/assets/textures/pbr/';
@@ -58,6 +63,8 @@ export const SURFACE_LOAD_ORDER: SurfaceName[] = [
   'dinding_laluan',
   'syiling_lobi',
   'syiling_laluan',
+  'kayu_kaunter',
+  'kayu_kaunter_panel',
   'lantai_bilik',
   'dinding_bilik',
   'syiling_bilik',

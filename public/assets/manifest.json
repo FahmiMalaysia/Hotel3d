@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "hashAlgorithm": "sha256",
-  "assetCount": 39,
-  "totalBytes": 8468515,
+  "assetCount": 40,
+  "totalBytes": 9272155,
   "assets": {
     "models/aircond.glb": {
       "path": "models/aircond.glb",
@@ -44,6 +44,13 @@
       "url": "/assets/models/hotel_bed_ref.glb",
       "sizeBytes": 120140,
       "sha256": "94e907495e8ac764c10ab021f5f1382cdd2cb85b134a34d01a9a2b2ddc86e10f",
+      "mimeType": "model/gltf-binary"
+    },
+    "models/kaunter.glb": {
+      "path": "models/kaunter.glb",
+      "url": "/assets/models/kaunter.glb",
+      "sizeBytes": 803640,
+      "sha256": "61edde39633e36feb99882e7b0122d2468f023040fb3b7f767c77356cfd536c3",
       "mimeType": "model/gltf-binary"
     },
     "models/painting.glb": {

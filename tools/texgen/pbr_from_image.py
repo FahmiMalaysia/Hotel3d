@@ -50,6 +50,11 @@ SURFACES: dict[str, dict] = {
     # Laluan: panel akustik lebih kecil (grid 4x4) supaya jelas berbeza dari lobi (2x2)
     "syiling_laluan":     dict(cx=4, cy=4, tile=1.20, size=256, nmap=2.0, rough=0.90, neutral=False,
                                src="syiling_lobi", grade=(0.965, 0.978, 1.0), rep=(2, 2)),
+    # Perabot: papan kayu kaunter resepsi. Grain lurus mendatar (imej sebenar, bukan kod),
+    # jadi tiada garisan sendi dalam tekstur — sendi papan ialah GEOMETRI dalam model.
+    "kayu_kaunter":       dict(cx=0, cy=0, tile=1.20, size=384, nmap=1.6, rough=0.42, neutral=False),
+    # Panel hadapan kaunter: walnut gelap, grain menegak.
+    "kayu_kaunter_panel": dict(cx=0, cy=0, tile=0.90, size=512, nmap=1.9, rough=0.38, neutral=False),
 }
 
 WORK = 768  # saiz kerja: cukup untuk kesan grid, kemudian turun ke 256/512

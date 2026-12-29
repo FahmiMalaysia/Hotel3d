@@ -13,7 +13,8 @@
     "test:placement": "node tests/placement/run.mjs",
     "test:textures": "tsx tests/textures/run.ts",
     "test:perf": "esbuild src/game/perfMonitor.ts --bundle --format=esm --outfile=.tmp-perftest/perf.mjs --log-level=error && node tests/perf-monitor/run.mjs",
-    "prebuild": "npm run manifest"
+    "prebuild": "npm run manifest",
+    "test:models": "node tests/models/run.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",

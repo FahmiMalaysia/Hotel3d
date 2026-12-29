@@ -66,8 +66,8 @@ ok(s.quality === 'tinggi' && s.qualityLabel.includes('1.5'), `kualiti lalai = ${
 ok(Math.round(s.sceneTriangles) === 12 * 12 + 2 + 12 + 12 + 2, `triangle scene = ${Math.round(s.sceneTriangles)} (kotak 12 + instanced 12x12 + blob 2)`);
 ok(s.groups.some((g) => g.key === 'bilik_1' && g.meshes >= 3), `pecahan bilik: ${s.groups.map((g) => `${g.label}:${g.meshes}`).join(' ')}`);
 ok(s.room !== null && s.room.label === 'Bilik 1', `bilik semasa = ${s.room?.label}`);
-ok(s.sceneTextures === 3 && Math.abs(s.textureMb - 12) < 0.01, `tekstur scene = ${s.sceneTextures} (GPU ${s.textures}), ${s.textureMb.toFixed(2)} MB (3 x 1024² x 4B = 12 MB)`);
-ok(s.topTextures.length === 3 && s.topTextures[0].size === '1024×1024', `tekstur teratas ${s.topTextures[0]?.size}`);
+ok(s.sceneTextures === 3 && Math.abs(s.textureMb - 3) < 0.01, `tekstur scene = ${s.sceneTextures} (GPU ${s.textures}), ${s.textureMb.toFixed(2)} MB (3 x 512² x 4B = 3 MB)`);
+ok(s.topTextures.length === 3 && s.topTextures[0].size === '512×512', `tekstur teratas ${s.topTextures[0]?.size}`);
 ok(s.samples === 40 && s.cpuAvg > 2.5, `sampel ${s.samples}, cpu ${s.cpuAvg.toFixed(1)} ms, sim ${s.simAvg.toFixed(1)} ms`);
 ok(s.programs === 9 && s.geometries === 96, `program ${s.programs}, geometri ${s.geometries}`);
 ok(s.roomHistory.length === 1 && s.roomHistory[0].label === 'Bilik 1' && s.roomHistory[0].frames === 40, `sejarah bilik: ${JSON.stringify(s.roomHistory[0])}`);

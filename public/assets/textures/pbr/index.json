@@ -1,7 +1,7 @@
 {
   "generated": "tools/texgen/pbr_from_image.py",
   "base": "/assets/textures/pbr/",
-  "total_kb": 893.9,
+  "total_kb": 1013.3,
   "sets": [
     {
       "name": "lantai_bilik",
@@ -396,6 +396,82 @@
         }
       },
       "tile_preview": "docs/catalogue/pbr-preview/syiling_laluan.png"
+    },
+    {
+      "name": "kayu_kaunter",
+      "size": 384,
+      "tile_m": 1.2,
+      "source": "docs/catalogue/texgen-src/kayu_kaunter.png",
+      "neutral": false,
+      "grid": {
+        "x": 0,
+        "y": 0
+      },
+      "files": {
+        "diff": {
+          "kb": 17.5,
+          "seam": {
+            "x": 0.449,
+            "y": 0.401,
+            "edge_jump": 0.0637
+          }
+        },
+        "nor_gl": {
+          "kb": 33.4,
+          "seam": {
+            "x": 0.367,
+            "y": 0.415,
+            "edge_jump": 0.0396
+          }
+        },
+        "rough": {
+          "kb": 2.6,
+          "seam": {
+            "x": 0.155,
+            "y": 0.434,
+            "edge_jump": 0.0092
+          }
+        }
+      },
+      "tile_preview": "docs/catalogue/pbr-preview/kayu_kaunter.png"
+    },
+    {
+      "name": "kayu_kaunter_panel",
+      "size": 512,
+      "tile_m": 0.9,
+      "source": "docs/catalogue/texgen-src/kayu_kaunter_panel.png",
+      "neutral": false,
+      "grid": {
+        "x": 0,
+        "y": 0
+      },
+      "files": {
+        "diff": {
+          "kb": 20.0,
+          "seam": {
+            "x": 0.349,
+            "y": 0.396,
+            "edge_jump": 0.0354
+          }
+        },
+        "nor_gl": {
+          "kb": 42.7,
+          "seam": {
+            "x": 0.247,
+            "y": 0.404,
+            "edge_jump": 0.022
+          }
+        },
+        "rough": {
+          "kb": 3.2,
+          "seam": {
+            "x": 0.168,
+            "y": 0.114,
+            "edge_jump": 0.0044
+          }
+        }
+      },
+      "tile_preview": "docs/catalogue/pbr-preview/kayu_kaunter_panel.png"
     }
   ]
 }
