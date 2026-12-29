@@ -85,6 +85,8 @@ export class ProceduralGuest {
   turn = 0;
   manual = false;
   reach = 0;
+  /** 0 = left arm, 1 = right arm (engine picks the hand nearest the handle). */
+  reachArm = 1;
   readonly target = new THREE.Vector3();
 
   private blend = 0;
@@ -249,9 +251,9 @@ export class ProceduralGuest {
       arm.up.rotation.set(x, 0, arm.side * 0.03);
       arm.low.rotation.set(-0.15 - Math.max(0, -x) * 0.5, 0, 0);
     }
-    this.torso.rotation.set(0.04 * w, swing * 0.07, 0);
+    this.torso.rotation.set(0.04 * w + 0.22 * this.reach, swing * 0.07, 0);
     this.head.rotation.set(0, -swing * 0.07, 0);
-    if (this.reach > 0) this.armIK(this.arms[0]);
+    if (this.reach > 0) this.armIK(this.arms[this.reachArm] ?? this.arms[0]);
   }
 
   /** Right hand reaches a world-space point (door handle). `amount` 0..1. */

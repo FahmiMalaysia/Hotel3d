@@ -94,6 +94,7 @@ interface NpcWaypoint {
 interface DoorRuntime {
   def: DoorDef;
   pivot: THREE.Group;
+  handle: THREE.Mesh;
   open: boolean;
   currentAngle: number;
   targetAngle: number;
@@ -106,6 +107,8 @@ const _right = new THREE.Vector3();
 const _up = new THREE.Vector3(0, 1, 0);
 const _groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 const _hitPoint = new THREE.Vector3();
+const _reachHandle = new THREE.Vector3();
+const _reachShoulder = new THREE.Vector3();
 const _centerNdc = new THREE.Vector2(0, 0);
 
 const EYE_HEIGHT = 1.62;
@@ -1045,6 +1048,7 @@ export class HotelEngine {
       this.doors.push({
         def: d,
         pivot,
+        handle,
         open: isOpen,
         currentAngle: pivot.rotation.y,
         targetAngle: pivot.rotation.y,
@@ -2492,17 +2496,29 @@ export class HotelEngine {
       ?? DOORS.find((d) => d.id === 'door_bilik_1')!;
     // interior side of the door: swingDir +1 => room is -Z, -1 => room is +Z
     const dir = door.swingDir > 0 ? -1 : 1;
-    const approachZ = door.z - dir * 0.85;
-    const insideZ = door.z + dir * 1.6;
-    const approach: [number, number] = [door.x, approachZ];
-    const inside: [number, number] = [door.x, insideZ];
+    // Arm's length, not 0.85 m: the guest's two-bone arm only spans ~0.52 m in
+    // world units, so 0.85 m left the hand ~13 cm short of the handle.
+    // Arm's length from the leaf, measured along the door's own normal
+    // ('h' doors sit on a fixed z, 'v' doors on a fixed x).
+    const approachZ = door.z - dir * 0.4;
+    const insideZ = door.z + dir * 0.4;
+    const vertical = door.orientation === 'v';
+    const approach: [number, number] = vertical
+      ? [door.x - dir * 0.4, door.z]
+      : [door.x, approachZ];
+    const inside: [number, number] = vertical
+      ? [door.x + dir * 0.4, door.z]
+      : [door.x, insideZ];
+    const cross: [number, number] = vertical
+      ? [door.x + dir * 0.12, door.z]
+      : [door.x, door.z + dir * 0.12];
     const counter: [number, number] = [-6.25, 1.05];
     const idle = this.guestIdlePoint(roomId);
 
     const thresholdDot: NpcWaypoint[] = [
-      { x: approach[0], z: approach[1], door: door.id, doorAction: 'open', pause: 1.1, clip: 'idle' },
-      { x: door.x, z: door.z + dir * 0.35 },
-      { x: inside[0], z: inside[1], door: door.id, doorAction: 'close', pause: 0.9, clip: 'idle' },
+      { x: approach[0], z: approach[1], door: door.id, doorAction: 'open', pause: 1.4, clip: 'idle' },
+      { x: cross[0], z: cross[1] },
+      { x: inside[0], z: inside[1], door: door.id, doorAction: 'close', pause: 1.2, clip: 'idle' },
     ];
 
     return [
@@ -2522,9 +2538,9 @@ export class HotelEngine {
       { x: idle[0], z: idle[1], pause: 6.0, clip: 'idle' },
       // and back out
       ...this.navTo(idle, inside),
-      { x: inside[0], z: inside[1], door: door.id, doorAction: 'open', pause: 1.1, clip: 'idle' },
-      { x: door.x, z: door.z + dir * 0.35 },
-      { x: approach[0], z: approach[1], door: door.id, doorAction: 'close', pause: 0.8, clip: 'idle' },
+      { x: inside[0], z: inside[1], door: door.id, doorAction: 'open', pause: 1.4, clip: 'idle' },
+      { x: cross[0], z: cross[1] },
+      { x: approach[0], z: approach[1], door: door.id, doorAction: 'close', pause: 1.1, clip: 'idle' },
       ...this.navTo(approach, [-6.6, 5.0]),
       ...this.navTo([-6.6, 5.0], [-7.2, 11.0]),
       { x: -7.2, z: 11.0, door: 'door_entrance', doorAction: 'open', pause: 1.0, clip: 'idle' },
@@ -2630,8 +2646,52 @@ export class HotelEngine {
     this.npcMixerTime += dt;
   }
 
+  /**
+   * Hand on the door handle. `ProceduralGuest` already has the two-bone arm IK
+   * (`reach` + `target`), but nothing ever fed it, so the hand hung at the side
+   * while the leaf swung by itself. Here the handle's world position is read
+   * every frame while the guest is at a door, so the hand rides the handle as
+   * the door opens and lets go when he steps away.
+   */
+  private updateGuestReach(dt: number): void {
+    const guest = this.procGuest;
+    if (!guest) return;
+    const wp = this.npcPath[this.npcPathIndex];
+    let want = 0;
+    if (wp?.door) {
+      const dr = this.doors.find((d) => d.def.id === wp.door);
+      if (dr) {
+        const gx = this.npcGroup.position.x;
+        const gz = this.npcGroup.position.z;
+        const dist = Math.hypot(gx - dr.def.x, gz - dr.def.z);
+        dr.handle.getWorldPosition(_reachHandle);
+        // Shoulder of the walking guest: ~1.30 m up, 0.11 m in front of the body.
+        const fx = Math.sin(this.npcYaw) * 0.11;
+        const fz = Math.cos(this.npcYaw) * 0.11;
+        _reachShoulder.set(gx + fx, 1.3, gz + fz);
+        const gap = _reachShoulder.distanceTo(_reachHandle);
+        const armSpan = 0.52; // (ARM1 + ARM2) * guest scale
+        // Reach only as far as the arm actually goes: the hand grabs while the
+        // handle is within span and slides off as the leaf swings it away.
+        const spanFactor = Math.min(1, Math.max(0, (armSpan + 0.04 - gap) / 0.12));
+        const nearFactor = Math.min(1, Math.max(0, (1.5 - dist) / 0.45));
+        want = spanFactor * nearFactor;
+        if (want > 0.01) {
+          guest.target.copy(_reachHandle);
+          const local = new THREE.Vector3();
+          this.npcGroup.worldToLocal(local.copy(_reachHandle));
+          guest.reachArm = local.x >= 0 ? 1 : 0;
+        }
+      }
+    }
+    const k = Math.min(1, dt * 7);
+    guest.reach += (want - guest.reach) * k;
+    if (guest.reach < 0.002) guest.reach = 0;
+  }
+
   private updateNpcInner(dt: number): void {
     if (!this.npcReady) return;
+    this.updateGuestReach(dt);
     this.npcTurnAmount = 0;
 
     const qaPatrol = this.qaConfig.enabled && this.qaConfig.npcMode === 'patrol';
