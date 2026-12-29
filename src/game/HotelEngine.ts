@@ -80,6 +80,16 @@ export interface EngineCallbacks {
   onFlashShutter: () => void;
 }
 
+interface NpcWaypoint {
+  x: number;
+  z: number;
+  pause?: number;
+  clip?: string;
+  door?: string;
+  doorAction?: 'open' | 'close';
+  face?: number;
+}
+
 interface DoorRuntime {
   def: DoorDef;
   pivot: THREE.Group;
@@ -175,49 +185,9 @@ export class HotelEngine {
   // Waypoints can drive doors (`door` + `doorAction`) and hold a pose for a
   // few seconds (`pause` + `clip`), so the check-in reads like a real one
   // instead of a two-second flick.
-  private readonly npcPath: Array<{
-    x: number;
-    z: number;
-    pause?: number;
-    clip?: string;
-    door?: string;
-    doorAction?: 'open' | 'close';
-    face?: number; // yaw to hold while paused (radians)
-  }> = [
-    // --- arriving from the street -------------------------------------
-    { x: -7.2, z: 14.2 },
-    { x: -7.2, z: 12.35, door: 'door_entrance', doorAction: 'open', pause: 1.1, clip: 'enter' },
-    { x: -7.2, z: 11.0, door: 'door_entrance', doorAction: 'close', pause: 0.9, clip: 'idle' },
-    { x: -6.9, z: 8.2 },
-    { x: -6.6, z: 5.0 },
-    { x: -6.25, z: 2.6 },
-    // --- at the counter: greet, hand over IC, sign, collect the key ----
-    // Stands square on the customer side of the reception desk
-    // (desk body runs x -9.0..-5.0, front face z 0.51).
-    { x: -6.25, z: 1.05, pause: 3.2, clip: 'wave', face: Math.PI },
-    { x: -6.25, z: 1.05, pause: 5.0, clip: 'idle', face: Math.PI },
-    { x: -6.25, z: 1.05, pause: 3.0, clip: 'wave', face: Math.PI },
-    { x: -6.25, z: 1.05, pause: 3.4, clip: 'idle', face: Math.PI },
-    { x: -6.25, z: 1.05, pause: 1.6, clip: 'wave', face: Math.PI },
-    // --- walking to Bilik 1 -------------------------------------------
-    { x: -5.55, z: -1.4 },
-    { x: -5.75, z: -3.1 },
-    { x: -6.30, z: -5.15, door: 'door_bilik_1', doorAction: 'open', pause: 1.2, clip: 'idle' },
-    { x: -6.50, z: -7.05, door: 'door_bilik_1', doorAction: 'close', pause: 1.0, clip: 'idle' },
-    // --- in the room ---------------------------------------------------
-    { x: -7.45, z: -8.60, pause: 1.4, clip: 'idle' },
-    { x: -8.10, z: -9.90, pause: 7.0, clip: 'idle' },
-    { x: -7.60, z: -8.40, pause: 1.2, clip: 'idle' },
-    // --- leaving the room ---------------------------------------------
-    { x: -6.60, z: -6.60, door: 'door_bilik_1', doorAction: 'open', pause: 1.1, clip: 'idle' },
-    { x: -6.30, z: -5.10, door: 'door_bilik_1', doorAction: 'close', pause: 0.9, clip: 'idle' },
-    { x: -5.60, z: -2.60 },
-    { x: -4.80, z: 0.60 },
-    { x: -5.60, z: 4.20 },
-    { x: -6.60, z: 8.60 },
-    { x: -7.2, z: 11.0, door: 'door_entrance', doorAction: 'open', pause: 1.0, clip: 'idle' },
-    { x: -7.2, z: 14.0, door: 'door_entrance', doorAction: 'close', pause: 2.4, clip: 'idle' },
-  ];
+  private npcPath: NpcWaypoint[] = [];
+  private npcRoomIdx = 0;
+  private readonly NPC_ROOM_IDS = ['bilik_1', 'bilik_2', 'bilik_3', 'bilik_4', 'bilik_5', 'bilik_6'] as const;
 
   // Visual QA mode state (?qa=1&target=<id>&view=<view>)
   private qaConfig: QAConfig = parseQAConfigFromLocation();
@@ -1165,6 +1135,8 @@ export class HotelEngine {
     this.scene.add(this.humanDummyGroup);
 
     // Myth NPC (Bunian Kecil) starts at the first path waypoint
+    this.npcPath = this.buildJourney(this.npcRoomIdx);
+    this.npcPathIndex = 0;
     this.npcGroup.position.set(this.npcPath[0].x, 0, this.npcPath[0].z);
     this.equipGuest(0);
     this.scene.add(this.npcGroup);
@@ -2491,6 +2463,62 @@ export class HotelEngine {
   }
 
   /** Instantiate the skinned Myth NPC + its animation mixer. */
+  /**
+   * One stay, start to finish. Every leg runs on free floor:
+   *  - the reception desk body is x -9..-5 / z -0.31..0.51, so the guest steps
+   *    out to its right end (x -4.85) before turning down the hallway;
+   *  - the hallway spine is z -4.8 (the `laluan_atas` band is z -6..-3.6);
+   *  - the room leg is built from the room's own DOOR (x + swingDir), so each
+   *    room gets its own approach, threshold and inside point.
+   */
+  private buildJourney(roomIndex: number): NpcWaypoint[] {
+    const roomId = this.NPC_ROOM_IDS[roomIndex % this.NPC_ROOM_IDS.length];
+    const door = DOORS.find((d) => d.roomId === roomId)
+      ?? DOORS.find((d) => d.id === 'door_bilik_1')!;
+    // interior side of the door: swingDir +1 => room is -Z, -1 => room is +Z
+    const dir = door.swingDir > 0 ? -1 : 1;
+    const approachZ = door.z - dir * 0.85;
+    const insideZ = door.z + dir * 1.6;
+
+    const toRoom: NpcWaypoint[] = [
+      { x: -4.60, z: 1.05 },
+      { x: -4.60, z: -4.80 },
+      { x: door.x, z: -4.80 },
+      { x: door.x, z: approachZ, door: door.id, doorAction: 'open', pause: 1.1, clip: 'idle' },
+      { x: door.x, z: door.z + dir * 0.35 },
+      { x: door.x, z: insideZ, door: door.id, doorAction: 'close', pause: 0.9, clip: 'idle' },
+      { x: door.x, z: insideZ + dir * 1.4, pause: 6.0, clip: 'idle' },
+    ];
+    const backOut: NpcWaypoint[] = [
+      { x: door.x, z: insideZ },
+      { x: door.x, z: door.z + dir * 0.35, door: door.id, doorAction: 'open', pause: 1.1, clip: 'idle' },
+      { x: door.x, z: approachZ, door: door.id, doorAction: 'close', pause: 0.8, clip: 'idle' },
+      { x: door.x, z: -4.80 },
+      { x: -4.60, z: -4.80 },
+      { x: -4.95, z: 1.20 },
+      { x: -6.60, z: 5.40 },
+      { x: -7.20, z: 8.60 },
+      { x: -7.2, z: 11.0, door: 'door_entrance', doorAction: 'open', pause: 1.0, clip: 'idle' },
+      { x: -7.2, z: 14.0, door: 'door_entrance', doorAction: 'close', pause: 2.4, clip: 'idle' },
+    ];
+
+    return [
+      // arriving from the street
+      { x: -7.2, z: 14.2 },
+      { x: -7.2, z: 12.35, door: 'door_entrance', doorAction: 'open', pause: 1.1, clip: 'idle' },
+      { x: -7.2, z: 11.0, door: 'door_entrance', doorAction: 'close', pause: 0.9, clip: 'idle' },
+      { x: -6.9, z: 8.2 },
+      { x: -6.6, z: 5.0 },
+      { x: -6.25, z: 2.6 },
+      // reception: stand square on the customer side of the desk
+      { x: -6.25, z: 1.05, pause: 3.2, clip: 'idle', face: Math.PI },
+      { x: -6.25, z: 1.05, pause: 5.0, clip: 'idle', face: Math.PI },
+      { x: -6.25, z: 1.05, pause: 3.4, clip: 'idle', face: Math.PI },
+      ...toRoom,
+      ...backOut,
+    ];
+  }
+
   /** Builds the walking guest. Called once at start-up and per stay change. */
   private equipGuest(index = this.guestCursor): void {
     this.guestCursor = index % GUEST_LOOKS.length;
@@ -2517,6 +2545,12 @@ export class HotelEngine {
   /** Next guest walks in on the following stay. */
   private nextGuest(): void {
     this.equipGuest(this.guestCursor + 1);
+    // next stay goes to the next room, on that room's own route
+    this.npcRoomIdx = (this.npcRoomIdx + 1) % this.NPC_ROOM_IDS.length;
+    this.npcPath = this.buildJourney(this.npcRoomIdx);
+    this.npcPathIndex = 0;
+    this.npcPauseTimer = 0;
+    this.npcPauseClip = '';
   }
 
   /** One place that advances guest animation, whatever drives it. */
@@ -2647,6 +2681,27 @@ export class HotelEngine {
     // they finally stand on.
     if (target.door && target.doorAction === 'open' && dist <= Math.max(step, 1.45)) {
       this.setGuestDoor(target.door, true);
+    }
+    // Threshold gate: a guest must not walk through a moving/closed leaf. If the
+    // door is not open far enough, ask for it and wait like a real person.
+    if (target.door) {
+      const gate = this.doors.find((d) => d.def.id === target.door);
+      if (gate) {
+        const wantsOpen = target.doorAction !== 'close';
+        const openEnough = Math.abs(gate.currentAngle) > 1.05;
+        if (wantsOpen && dist < 0.9 && !openEnough) {
+          this.setGuestDoor(target.door, true);
+          this.npcTurnAmount = 0;
+          this.advanceNpcAnimation(dt);
+          return;
+        }
+        if (!wantsOpen && dist < 0.9 && Math.abs(gate.currentAngle) > 0.05) {
+          // still swinging shut - stand still until it is clear
+          this.setGuestDoor(target.door, false);
+          this.advanceNpcAnimation(dt);
+          return;
+        }
+      }
     }
     if (dist <= Math.max(step, 0.06)) {
       this.npcGroup.position.x = target.x;
