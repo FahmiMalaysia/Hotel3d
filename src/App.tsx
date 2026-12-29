@@ -6,6 +6,7 @@ import { PauseModal } from './components/PauseModal';
 import { TitleOverlay } from './components/TitleOverlay';
 import { WindowsPC } from './components/WindowsPC';
 import { soundEngine } from './game/audio';
+import { assertFreshBuild, installBuildProbe } from './game/buildStamp';
 import { EXTRA_ZONES, PLAYER_SPAWN, ROOM_ZONES, getRoomAt, isRoomId } from './game/floorPlan';
 import { HotelEngine } from './game/HotelEngine';
 import { createInitialGameState } from './game/rules';
@@ -21,6 +22,12 @@ import type {
 // models that no longer exist, so the old slot is deleted instead of migrated.
 const SAVE_KEY = 'hotel_pengurus_save_v2';
 const LEGACY_SAVE_KEYS = ['hotel_pengurus_save_v1'];
+
+// Runs before React mounts: if this browser is still on an older build, wipe the
+// stale caches and reload once (an old bundle is the only way a fixed NPC could
+// keep looking broken after a deploy).
+installBuildProbe();
+void assertFreshBuild();
 
 function loadSavedState(): GameState | null {
   try {

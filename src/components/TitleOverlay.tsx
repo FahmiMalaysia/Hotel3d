@@ -1,3 +1,5 @@
+import { BUILD_ID } from '../game/buildStamp';
+
 interface TitleOverlayProps {
   hasSave: boolean;
   onStartNew: () => void;
@@ -84,6 +86,9 @@ export function TitleOverlay({ hasSave, onStartNew, onContinue }: TitleOverlayPr
       {/* Bottom single borderless control hint line */}
       <div className="relative z-10 text-xs sm:text-sm font-medium text-amber-50/85 tracking-wide">
         WASD Jalan · Seret Skrin / Tetikus Lihat · E Interaksi / Tahan Bersih · 1-4 Inventori · M Pelan
+        <span className="block mt-1 text-[10px] sm:text-xs text-amber-100/50 font-mono">
+          build {BUILD_ID}
+        </span>
       </div>
     </div>
   );
