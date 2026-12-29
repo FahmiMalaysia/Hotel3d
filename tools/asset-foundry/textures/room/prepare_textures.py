@@ -64,13 +64,11 @@ def main() -> None:
     for job in jobs:
         print(derive(**job))
 
-    # vertical-grain walnut for cabinet/drawer faces (reference shows vertical grain)
-    src = Image.open(HERE / "walnut_satin.png").convert("RGB")
-    vertical = src.rotate(90, expand=True)
-    vertical.save(HERE / "walnut_satin_vertical.png")
-    arr = np.asarray(vertical).astype(float)
-    print({"file": "walnut_satin_vertical.png", "size": vertical.size,
-           "mean": arr.mean(axis=(0, 1)).round(1).tolist()})
+    # vertical-grain walnut for cabinet/drawer faces: dedicated vertical straight-grain scan
+    # (rotating the horizontal map left visible seams / figure patches at 512 px)
+    print(derive(src="walnut_vertical_src.png", dst="walnut_satin_vertical.png",
+                 crop=(460, 700), out_size=(256, 512), brightness=1.36, contrast=1.03,
+                 saturation=1.04))
 
 
 if __name__ == "__main__":

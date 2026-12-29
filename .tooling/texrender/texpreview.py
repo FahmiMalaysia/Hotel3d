@@ -128,11 +128,15 @@ def camera(view: str, centre: np.ndarray, radius: float):
 
 
 def rasterize(geoms, view: str, size: int, perspective: bool = False,
-              margin: float = 1.14) -> np.ndarray:
+              margin: float = 1.14, focus=None) -> np.ndarray:
     all_v = np.vstack([g.vertices for g in geoms])
     lo, hi = all_v.min(axis=0), all_v.max(axis=0)
     centre = (lo + hi) / 2.0
     radius = float(np.linalg.norm(hi - lo) / 2.0) or 1.0
+    if focus is not None:
+        centre = np.asarray(focus[:3], dtype=np.float64)
+        radius = float(focus[3])
+        perspective = True
 
     if perspective:
         eye = centre + np.array([1.15, 0.72, 1.5]) * radius * 1.95
@@ -269,10 +273,11 @@ def render_sheet(glb: Path, out: Path, tile: int = 340) -> dict:
     return {"asset": glb.stem, "views": 6, "out": str(out)}
 
 
-def render_one(glb: Path, out: Path, size: int = 640, view: str = "perspective") -> dict:
+def render_one(glb: Path, out: Path, size: int = 640, view: str = "perspective",
+               focus=None) -> dict:
     geoms = load_scene(glb)
-    if view == "perspective":
-        img = rasterize(geoms, "front", size, perspective=True)
+    if view == "perspective" or focus is not None:
+        img = rasterize(geoms, "front", size, perspective=True, focus=focus)
     else:
         img = rasterize(geoms, view, size)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -299,7 +304,9 @@ def main() -> None:
     ap.add_argument("--view", default="perspective",
                     help="perspective | front | rear | left | right | top | bottom")
     ap.add_argument("--out", default=None, help="output dir (default docs/pilot4/sixview or render)")
+    ap.add_argument("--tag", default=None, help="output file suffix (used for close-ups)")
     ap.add_argument("--size", type=int, default=640)
+    ap.add_argument("--focus", help="close-up framing as 'x,y,z,radius' (metres)")
     args = ap.parse_args()
 
     targets = [Path(args.glb)] if args.glb else [resolve_glb(a) for a in args.assets]
@@ -308,8 +315,12 @@ def main() -> None:
             out = Path(args.out or ROOT / "docs" / "pilot4" / "sixview") / f"{glb.stem}.png"
             print(render_sheet(glb, out, tile=args.size // 2))
         else:
-            out = Path(args.out or ROOT / "docs" / "pilot4" / "render") / f"{glb.stem}_{args.view}.png"
-            print(render_one(glb, out, args.size, args.view))
+            focus = None
+            if args.focus:
+                focus = [float(v) for v in args.focus.split(",")]
+            suffix = args.tag or args.view
+            out = Path(args.out or ROOT / "docs" / "pilot4" / "render") / f"{glb.stem}_{suffix}.png"
+            print(render_one(glb, out, args.size, args.view, focus))
 
 
 if __name__ == "__main__":

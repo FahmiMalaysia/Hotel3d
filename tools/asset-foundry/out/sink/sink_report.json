@@ -3,12 +3,12 @@
   "script": "/home/user/Hotel3d/tools/asset-foundry/models/sink.py",
   "glb": "/home/user/Hotel3d/tools/asset-foundry/out/sink/sink.glb",
   "qa": {
-    "meshCount": 25,
-    "totalVertices": 3528,
-    "totalTriangles": 6424,
+    "meshCount": 30,
+    "totalVertices": 4073,
+    "totalTriangles": 7424,
     "dimensionsM": [
       0.72,
-      1.1225,
+      1.178,
       0.5
     ],
     "boundingBoxMin": [
@@ -18,15 +18,15 @@
     ],
     "boundingBoxMax": [
       0.36,
-      1.1225,
+      1.178,
       0.25
     ],
     "groundedAtY0": true,
     "allPartsHaveUV": true,
     "nonManifoldEdges": 0,
-    "openBoundaryEdges": 540,
+    "openBoundaryEdges": 612,
     "degenerateTriangles": 0,
-    "duplicateVerts": 92,
+    "duplicateVerts": 97,
     "invertedParts": [],
     "hasInvertedFaces": false,
     "doubleSidedParts": [],
@@ -36,8 +36,8 @@
       "quartz_top",
       "ceramic_basin"
     ],
-    "glbSizeBytes": 693196,
-    "glbSizeKB": 676.95,
+    "glbSizeBytes": 716668,
+    "glbSizeKB": 699.87,
     "parts": [
       {
         "name": "cabinet_carcass",
@@ -155,6 +155,98 @@
         "doubleSided": false
       },
       {
+        "name": "face_frame_stile_left",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood_v",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.03,
+          0.696,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000405,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "face_frame_stile_right",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood_v",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.03,
+          0.696,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000405,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "face_frame_rail_top",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood_v",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.656,
+          0.03,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000386,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "face_frame_rail_bottom",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood_v",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.656,
+          0.03,
+          0.02
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000386,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
         "name": "drawer_top_front",
         "vertices": 98,
         "triangles": 192,
@@ -162,13 +254,13 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.624,
-          0.332,
+          0.59,
+          0.3115,
           0.018
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.00372,
+        "signedVolume": 0.003299,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -179,24 +271,24 @@
       },
       {
         "name": "pull_top",
-        "vertices": 202,
-        "triangles": 336,
+        "vertices": 218,
+        "triangles": 360,
         "material": "chrome_fitting",
         "hasUV": true,
         "duplicateVerts": 8,
         "dimensionsM": [
-          0.34,
-          0.013,
-          0.027
+          0.33,
+          0.015,
+          0.0295
         ],
         "watertight": false,
         "windingConsistent": true,
         "signedVolume": null,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
-        "openBoundaryEdges": 60,
-        "frontFacingPct": 96.79,
-        "inwardFacingPct": 3.21,
+        "openBoundaryEdges": 68,
+        "frontFacingPct": 95.91,
+        "inwardFacingPct": 4.09,
         "orientationStatus": "ok",
         "doubleSided": false
       },
@@ -208,13 +300,13 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.624,
-          0.332,
+          0.59,
+          0.3115,
           0.018
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.00372,
+        "signedVolume": 0.003299,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -225,24 +317,24 @@
       },
       {
         "name": "pull_bottom",
-        "vertices": 202,
-        "triangles": 336,
+        "vertices": 218,
+        "triangles": 360,
         "material": "chrome_fitting",
         "hasUV": true,
         "duplicateVerts": 8,
         "dimensionsM": [
-          0.34,
-          0.013,
-          0.027
+          0.33,
+          0.015,
+          0.0295
         ],
         "watertight": false,
         "windingConsistent": true,
         "signedVolume": null,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
-        "openBoundaryEdges": 60,
-        "frontFacingPct": 96.79,
-        "inwardFacingPct": 3.21,
+        "openBoundaryEdges": 68,
+        "frontFacingPct": 95.91,
+        "inwardFacingPct": 4.09,
         "orientationStatus": "ok",
         "doubleSided": false
       },
@@ -300,9 +392,9 @@
         "hasUV": true,
         "duplicateVerts": 13,
         "dimensionsM": [
-          0.38,
-          0.132,
-          0.38
+          0.3,
+          0.124,
+          0.3
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -310,8 +402,8 @@
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 120,
-        "frontFacingPct": 45.89,
-        "inwardFacingPct": 54.11,
+        "frontFacingPct": 45.87,
+        "inwardFacingPct": 54.13,
         "orientationStatus": "ok",
         "doubleSided": false
       },
@@ -323,9 +415,9 @@
         "hasUV": true,
         "duplicateVerts": 6,
         "dimensionsM": [
-          0.3846,
+          0.3036,
           0.011,
-          0.3846
+          0.3036
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -333,8 +425,8 @@
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 12,
-        "frontFacingPct": 56.58,
-        "inwardFacingPct": 43.42,
+        "frontFacingPct": 56.41,
+        "inwardFacingPct": 43.59,
         "orientationStatus": "ok",
         "doubleSided": false
       },
@@ -346,9 +438,9 @@
         "hasUV": true,
         "duplicateVerts": 7,
         "dimensionsM": [
-          0.06,
-          0.006,
-          0.06
+          0.052,
+          0.005,
+          0.052
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -356,8 +448,8 @@
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 14,
-        "frontFacingPct": 75.39,
-        "inwardFacingPct": 24.61,
+        "frontFacingPct": 76.6,
+        "inwardFacingPct": 23.4,
         "orientationStatus": "ok",
         "doubleSided": false
       },
@@ -432,24 +524,47 @@
       },
       {
         "name": "faucet_spout",
-        "vertices": 464,
-        "triangles": 924,
+        "vertices": 652,
+        "triangles": 1300,
         "material": "chrome_fitting",
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.0257,
-          0.2255,
-          0.176
+          0.0268,
+          0.281,
+          0.232
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000205,
+        "signedVolume": 0.000287,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
-        "frontFacingPct": 59.13,
-        "inwardFacingPct": 40.87,
+        "frontFacingPct": 57.6,
+        "inwardFacingPct": 42.4,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "faucet_lever_base",
+        "vertices": 125,
+        "triangles": 192,
+        "material": "chrome_fitting",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.036,
+          0.036,
+          0.032
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 56,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
         "orientationStatus": "ok",
         "doubleSided": false
       },
@@ -461,9 +576,9 @@
         "hasUV": true,
         "duplicateVerts": 3,
         "dimensionsM": [
-          0.0636,
-          0.0252,
-          0.021
+          0.0772,
+          0.028,
+          0.0225
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -471,8 +586,8 @@
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 8,
-        "frontFacingPct": 92.55,
-        "inwardFacingPct": 7.45,
+        "frontFacingPct": 89.4,
+        "inwardFacingPct": 10.6,
         "orientationStatus": "ok",
         "doubleSided": false
       },
@@ -619,18 +734,18 @@
   "textures": {
     "budgetBytes": 614400,
     "budgetKB": 600.0,
-    "totalBytes": 101620,
-    "totalKB": 99.24,
+    "totalBytes": 103188,
+    "totalKB": 100.77,
     "withinBudget": true,
     "uniqueTextureCount": 4,
     "textures": [
       {
         "name": "walnut_satin_vertical_512.jpg",
         "format": "JPEG",
-        "width": 214,
+        "width": 256,
         "height": 512,
-        "sizeBytes": 21929,
-        "sizeKB": 21.42,
+        "sizeBytes": 23497,
+        "sizeKB": 22.95,
         "shared": false,
         "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/sink/textures/walnut_satin_vertical_512.jpg"
       },

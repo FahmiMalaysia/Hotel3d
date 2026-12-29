@@ -44,3 +44,63 @@ This section records the project owner's standing instruction for verifying mode
 
 Helper: `python3 .tooling/texrender/texpreview.py --sheet <id> ...` renders the textured six-view
 sheet (3 columns × 2 rows, same layout as the reference) for the comparison above.
+
+## MANDATORY REFERENCE FIDELITY RULE
+
+### 1. Original Reference Authority
+
+The original user-provided reference image is the highest authority.
+
+AI-generated six-view sheets are supplementary modeling references, not replacements for the
+original image. Never silently change the original design.
+
+### 2. Geometric Fidelity
+
+Do not substitute complex visible geometry with generic primitive shapes when the reference
+clearly shows a specific profile.
+
+Examples:
+
+- Curved wooden members must retain their curvature.
+- Tapered legs must preserve their taper.
+- Rounded upholstery must not become rectangular boxes.
+- Recessed components must have actual depth.
+- Curved faucet spouts must retain their actual profile.
+- Separate drawer fronts must not become painted lines.
+
+### 3. Component Fidelity
+
+For every component, verify: existence, count, shape, dimensions, position, orientation, and
+connection to adjacent components. A component that exists but has an incorrect shape or
+position must NOT be marked verified.
+
+### 4. Geometry Fidelity
+
+Compare actual mesh geometry against the reference: silhouette, cross-sectional profiles,
+curvature, thickness, relative proportions, surface transitions, joint construction. Do not
+treat object recognition as successful modeling.
+
+### 5. Reference Comparison
+
+Render the actual exported GLB. Compare against the original reference using matching
+orthographic views, camera framing and scale. Perform additional close-up comparisons for small
+details. Never validate only from a distant full-object render.
+
+### 6. Independent Visual Audit
+
+After the modeling pass, perform a separate verification pass. Do not assume that previous
+modeling decisions were correct. Reinspect the original reference and independently identify
+missing, simplified or incorrectly shaped geometry.
+
+### 7. Mandatory Correction
+
+Every identified discrepancy must be recorded and classified as: missing geometry, incorrect
+geometry, incorrect proportions, incorrect positioning, missing material, incorrect texture, or
+incorrect structural connection. Fix the issue and render again.
+
+### 8. Completion Gate
+
+A model is not complete merely because its GLB exports successfully, its silhouette is
+recognizable, its materials load, or its main components exist. Every important
+reference-visible feature must be individually accounted for and visually verified. No
+unexplained missing or simplified components.

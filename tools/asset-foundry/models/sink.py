@@ -34,9 +34,9 @@ TOP_T = 0.045
 TOP_Y = CAB_TOP + TOP_T                 # 0.845 countertop surface
 TOP_W, TOP_D = 0.72, 0.50
 UPSTAND_H = 0.090
-BASIN_R, BASIN_H = 0.190, 0.132
-BASIN_X, BASIN_Z = -0.045, 0.020
-FAUCET_X, FAUCET_Z = 0.165, -0.150
+BASIN_R, BASIN_H = 0.150, 0.124
+BASIN_X, BASIN_Z = -0.055, 0.020
+FAUCET_X, FAUCET_Z = 0.135, -0.140
 
 
 def _add(scene, name, mesh, mat, position, rotation_deg=(0.0, 0.0, 0.0)):
@@ -46,12 +46,13 @@ def _add(scene, name, mesh, mat, position, rotation_deg=(0.0, 0.0, 0.0)):
 
 
 def _bar_pull(length: float = 0.34) -> trimesh.Trimesh:
-    bar = beveled_box([length, 0.013, 0.014], bevel=0.004, segments=3, uv_scale=8.0)
-    bar = apply_transform(bar, position=(0.0, 0.0, 0.020))
+    """Flat brass bar pull standing on two Ø9 mm posts, as in the reference."""
+    bar = beveled_box([length, 0.015, 0.011], bevel=0.0035, segments=3, uv_scale=8.0)
+    bar = apply_transform(bar, position=(0.0, 0.0, 0.024))
     posts = []
-    for sx in (-length / 2.0 + 0.03, length / 2.0 - 0.03):
-        post = revolved_solid([(0.0, 0.0), (0.0045, 0.0), (0.0045, 0.020), (0.0, 0.020)],
-                             segments=12, uv_scale=10.0)
+    for sx in (-length / 2.0 + 0.032, length / 2.0 - 0.032):
+        post = revolved_solid([(0.0, 0.0), (0.0055, 0.0), (0.0055, 0.024), (0.0, 0.024)],
+                             segments=14, uv_scale=10.0)
         post = apply_transform(post, rotation_deg=(90.0, 0.0, 0.0), position=(sx, 0.0, 0.0))
         posts.append(post)
     return trimesh.util.concatenate([bar, *posts])
@@ -81,7 +82,7 @@ def build_model(registry: MaterialRegistry) -> trimesh.Scene:
     cab_h = CAB_TOP - CAB_BOTTOM
     cab_y = CAB_BOTTOM + cab_h / 2.0
     carcass = beveled_box([CAB_W, cab_h, CAB_D], bevel=0.005, segments=3, uv_scale=2.0)
-    carcass = planar_uv(carcass, axis="z", scale=2.0)
+    carcass = planar_uv(carcass, axis="z", scale=1.4)
     _add(scene, "cabinet_carcass", carcass, m_wood, (0.0, cab_y, 0.0))
 
     for sx, tag in ((-1.0, "left"), (1.0, "right")):
@@ -89,25 +90,43 @@ def build_model(registry: MaterialRegistry) -> trimesh.Scene:
         _add(scene, f"cabinet_side_{tag}", side, m_wood, (sx * (CAB_W / 2.0 - 0.009), cab_y, 0.0))
 
     back = beveled_box([CAB_W - 0.020, cab_h - 0.010, 0.016], bevel=0.003, segments=2, uv_scale=2.0)
-    back = planar_uv(back, axis="z", scale=2.0)
+    back = planar_uv(back, axis="z", scale=1.4)
     _add(scene, "back_panel", back, m_wood, (0.0, cab_y, -CAB_D / 2.0 + 0.009))
 
     # --- 2. recessed plinth --------------------------------------------------
     plinth = beveled_box([CAB_W - 0.060, CAB_BOTTOM, CAB_D - 0.060], bevel=0.004, segments=2, uv_scale=2.0)
     _add(scene, "plinth", plinth, m_wood, (0.0, CAB_BOTTOM / 2.0, 0.0))
 
-    # --- 3. two drawer fronts with reveals + centred bar pulls --------------
-    drawer_gap = 0.006
-    drawer_h = (cab_h - 0.030 - drawer_gap) / 2.0
-    front_z = CAB_D / 2.0 - 0.006
-    for i, (yc, tag) in enumerate((
-        (CAB_TOP - 0.018 - drawer_h / 2.0, "top"),
-        (CAB_TOP - 0.018 - drawer_h - drawer_gap - drawer_h / 2.0, "bottom"),
-    )):
-        face = beveled_box([CAB_W - 0.036, drawer_h, 0.018], bevel=0.003, segments=3, uv_scale=2.2)
-        face = planar_uv(face, axis="z", scale=2.2)
+    # --- 3. face frame (stiles + rails) and the two inset drawer fronts ------
+    # The reference cabinet is framed: vertical stiles at both ends and a top/bottom rail,
+    # with the drawer fronts set INTO that frame (not floating on the carcass).
+    stile_w = 0.030
+    rail_h = 0.030
+    frame_z = CAB_D / 2.0 - 0.004
+    for sx, tag in ((-1.0, "left"), (1.0, "right")):
+        stile = beveled_box([stile_w, cab_h - 0.004, 0.020], bevel=0.003, segments=2, uv_scale=1.4)
+        stile = planar_uv(stile, axis="z", scale=1.4)
+        _add(scene, f"face_frame_stile_{tag}", stile, m_wood,
+             (sx * (CAB_W / 2.0 - stile_w / 2.0), cab_y, frame_z))
+    for yc, tag in ((CAB_TOP - rail_h / 2.0 - 0.002, "top"), (CAB_BOTTOM + rail_h / 2.0 + 0.002, "bottom")):
+        rail = beveled_box([CAB_W - 0.004, rail_h, 0.020], bevel=0.003, segments=2, uv_scale=1.4)
+        rail = planar_uv(rail, axis="z", scale=1.4)
+        _add(scene, f"face_frame_rail_{tag}", rail, m_wood, (0.0, yc, frame_z))
+
+    drawer_gap = 0.007
+    inner_h = cab_h - 2 * rail_h - 0.010
+    drawer_h = (inner_h - drawer_gap) / 2.0
+    drawer_w = CAB_W - 2 * stile_w - 0.010
+    front_z = frame_z - 0.0065   # inset into the frame, so the reveal reads as depth
+    for tag, yc in (
+        ("top", CAB_TOP - rail_h - 0.007 - drawer_h / 2.0),
+        ("bottom", CAB_BOTTOM + rail_h + 0.007 + drawer_h / 2.0),
+    ):
+        face = beveled_box([drawer_w, drawer_h, 0.018], bevel=0.003, segments=3, uv_scale=1.4)
+        face = planar_uv(face, axis="z", scale=1.4)
         _add(scene, f"drawer_{tag}_front", face, m_wood, (0.0, yc, front_z))
-        _add(scene, f"pull_{tag}", _bar_pull(0.340), m_chrome, (0.0, yc, front_z + 0.006))
+        # reference pulls are wide flat bars, roughly 60 % of the drawer width
+        _add(scene, f"pull_{tag}", _bar_pull(0.330), m_chrome, (0.0, yc, front_z + 0.007))
 
     # --- 4. countertop + splash upstand -------------------------------------
     counter = beveled_box([TOP_W, TOP_T, TOP_D], bevel=0.005, segments=4, uv_scale=1.6)
@@ -136,7 +155,7 @@ def build_model(registry: MaterialRegistry) -> trimesh.Scene:
     )
     _add(scene, "basin_rim", rim, m_ceramic, (BASIN_X, TOP_Y + BASIN_H - 0.005, BASIN_Z))
 
-    _add(scene, "drain_flange", drain_ring(outer_radius=0.030, inner_radius=0.019, height=0.006, segments=28),
+    _add(scene, "drain_flange", drain_ring(outer_radius=0.026, inner_radius=0.016, height=0.005, segments=28),
          m_chrome, (BASIN_X, TOP_Y + 0.008, BASIN_Z))
 
     overflow = beveled_box([0.030, 0.010, 0.004], bevel=0.0015, segments=2, uv_scale=10.0)
@@ -156,11 +175,17 @@ def build_model(registry: MaterialRegistry) -> trimesh.Scene:
     )
     _add(scene, "faucet_riser", riser, m_chrome, (FAUCET_X, TOP_Y + 0.014, FAUCET_Z))
 
-    spout = curved_spout(height=0.250, reach=0.150, radius=0.0130, segments=22, arc_steps=18)
+    spout = curved_spout(height=0.300, reach=0.205, radius=0.0135, segments=26, arc_steps=22)
     _add(scene, "faucet_spout", spout, m_chrome, (FAUCET_X, TOP_Y + 0.052, FAUCET_Z))
 
-    handle = lever_handle(length=0.058, thickness=0.009, width=0.014)
-    _add(scene, "faucet_lever", handle, m_chrome, (FAUCET_X, TOP_Y + 0.086, FAUCET_Z),
+    lever_body = revolved_solid(
+        [(0.0, 0.0), (0.0175, 0.0), (0.0180, 0.020), (0.0150, 0.030), (0.0, 0.032)],
+        segments=24, uv_scale=6.0,
+    )
+    _add(scene, "faucet_lever_base", lever_body, m_chrome, (FAUCET_X, TOP_Y + 0.070, FAUCET_Z),
+         rotation_deg=(90.0, 0.0, 0.0))
+    handle = lever_handle(length=0.072, thickness=0.010, width=0.015)
+    _add(scene, "faucet_lever", handle, m_chrome, (FAUCET_X + 0.014, TOP_Y + 0.070, FAUCET_Z + 0.006),
          rotation_deg=(0.0, 90.0, 0.0))
 
     # --- 7. fixing screws + mounting blocks ---------------------------------

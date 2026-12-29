@@ -1,181 +1,217 @@
 {
   "asset": "sink",
   "referenceSheet": "docs/ref/sinki_sixview.png",
+  "note": "v3 reference-fidelity rebuild: face frame with stiles/rails, inset drawer fronts with 7 mm reveals, 330 mm flat bar pulls on posts, vessel bowl at reference proportion, gooseneck + lever behind-right",
   "components": [
-    {
-      "name": "cabinet_carcass",
-      "level": "A",
-      "material": "walnut_wood_v",
-      "technique": "beveled_box assembly",
-      "status": "planned"
-    },
     {
       "name": "cabinet_side_left",
       "level": "A",
       "material": "walnut_wood_v",
       "technique": "beveled_box",
-      "status": "planned"
+      "status": "built"
+    },
+    {
+      "name": "face_frame_stile_left",
+      "level": "B",
+      "material": "walnut_wood_v",
+      "technique": "beveled_box + planar_uv",
+      "status": "built"
     },
     {
       "name": "cabinet_side_right",
       "level": "A",
       "material": "walnut_wood_v",
       "technique": "beveled_box",
-      "status": "planned"
+      "status": "built"
     },
     {
-      "name": "drawer_top_front",
+      "name": "face_frame_stile_right",
+      "level": "B",
+      "material": "walnut_wood_v",
+      "technique": "beveled_box + planar_uv",
+      "status": "built"
+    },
+    {
+      "name": "cabinet_carcass",
       "level": "A",
       "material": "walnut_wood_v",
-      "technique": "beveled_box",
-      "status": "planned"
+      "technique": "beveled_box + planar_uv",
+      "status": "built"
     },
     {
-      "name": "drawer_bottom_front",
+      "name": "back_panel",
       "level": "A",
       "material": "walnut_wood_v",
-      "technique": "beveled_box",
-      "status": "planned"
+      "technique": "beveled_box + planar_uv",
+      "status": "built"
     },
     {
-      "name": "pull_top",
+      "name": "face_frame_rail_top",
       "level": "B",
-      "material": "chrome_fitting",
-      "technique": "bar pull with standoffs",
-      "status": "planned"
+      "material": "walnut_wood_v",
+      "technique": "beveled_box + planar_uv",
+      "status": "built"
     },
     {
-      "name": "pull_bottom",
+      "name": "face_frame_rail_bottom",
       "level": "B",
-      "material": "chrome_fitting",
-      "technique": "bar pull with standoffs",
-      "status": "planned"
+      "material": "walnut_wood_v",
+      "technique": "beveled_box + planar_uv",
+      "status": "built"
     },
     {
       "name": "plinth",
       "level": "B",
       "material": "walnut_wood_v",
       "technique": "beveled_box",
-      "status": "planned"
+      "status": "built"
+    },
+    {
+      "name": "drawer_top_front",
+      "level": "A",
+      "material": "walnut_wood_v",
+      "technique": "beveled_box + planar_uv (inset 6.5 mm)",
+      "status": "built"
+    },
+    {
+      "name": "drawer_bottom_front",
+      "level": "A",
+      "material": "walnut_wood_v",
+      "technique": "beveled_box + planar_uv (inset 6.5 mm)",
+      "status": "built"
+    },
+    {
+      "name": "pull_top",
+      "level": "B",
+      "material": "chrome_fitting",
+      "technique": "flat bar + two posts",
+      "status": "built"
+    },
+    {
+      "name": "pull_bottom",
+      "level": "B",
+      "material": "chrome_fitting",
+      "technique": "flat bar + two posts",
+      "status": "built"
     },
     {
       "name": "countertop",
       "level": "A",
       "material": "quartz_top",
       "technique": "beveled_box",
-      "status": "planned"
+      "status": "built"
     },
     {
       "name": "splash_upstand",
       "level": "B",
       "material": "quartz_top",
       "technique": "beveled_box",
-      "status": "planned"
+      "status": "built"
     },
     {
       "name": "basin",
       "level": "A",
       "material": "ceramic_basin",
-      "technique": "revolved_solid hollow bowl",
-      "status": "planned"
+      "technique": "revolved_solid hollow vessel bowl",
+      "status": "built"
     },
     {
       "name": "basin_rim",
       "level": "B",
       "material": "ceramic_basin",
       "technique": "revolved_solid rolled rim",
-      "status": "planned"
+      "status": "built"
     },
     {
       "name": "drain_flange",
       "level": "C",
       "material": "chrome_fitting",
       "technique": "drain_ring",
-      "status": "planned"
+      "status": "built"
     },
     {
       "name": "overflow_slot",
       "level": "C",
       "material": "chrome_fitting",
-      "technique": "beveled_box inset",
-      "status": "planned"
+      "technique": "beveled_box",
+      "status": "built"
     },
     {
       "name": "faucet_flange",
       "level": "C",
       "material": "chrome_fitting",
       "technique": "revolved_solid",
-      "status": "planned"
+      "status": "built"
     },
     {
       "name": "faucet_riser",
       "level": "B",
       "material": "chrome_fitting",
       "technique": "revolved_solid",
-      "status": "planned"
+      "status": "built"
     },
     {
       "name": "faucet_spout",
       "level": "B",
       "material": "chrome_fitting",
-      "technique": "curved_spout",
-      "status": "planned"
+      "technique": "curved_spout gooseneck",
+      "status": "built"
+    },
+    {
+      "name": "faucet_lever_base",
+      "level": "C",
+      "material": "chrome_fitting",
+      "technique": "revolved_solid",
+      "status": "built"
     },
     {
       "name": "faucet_lever",
       "level": "C",
       "material": "chrome_fitting",
       "technique": "lever_handle",
-      "status": "planned"
-    },
-    {
-      "name": "back_panel",
-      "level": "A",
-      "material": "walnut_wood_v",
-      "technique": "beveled_box",
-      "status": "planned"
+      "status": "built"
     },
     {
       "name": "screw_back_1",
       "level": "C",
       "material": "chrome_fitting",
       "technique": "revolved_solid",
-      "status": "planned"
+      "status": "built"
     },
     {
       "name": "screw_back_2",
       "level": "C",
       "material": "chrome_fitting",
       "technique": "revolved_solid",
-      "status": "planned"
+      "status": "built"
     },
     {
       "name": "screw_back_3",
       "level": "C",
       "material": "chrome_fitting",
       "technique": "revolved_solid",
-      "status": "planned"
+      "status": "built"
     },
     {
       "name": "screw_back_4",
       "level": "C",
       "material": "chrome_fitting",
       "technique": "revolved_solid",
-      "status": "planned"
+      "status": "built"
     },
     {
       "name": "mounting_block_1",
       "level": "C",
       "material": "walnut_wood_v",
       "technique": "beveled_box",
-      "status": "planned"
+      "status": "built"
     },
     {
       "name": "mounting_block_2",
       "level": "C",
       "material": "walnut_wood_v",
       "technique": "beveled_box",
-      "status": "planned"
+      "status": "built"
     }
   ]
 }
