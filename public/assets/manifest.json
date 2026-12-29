@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "hashAlgorithm": "sha256",
   "assetCount": 39,
-  "totalBytes": 12228537,
+  "totalBytes": 8468515,
   "assets": {
     "models/aircond.glb": {
       "path": "models/aircond.glb",
@@ -21,15 +21,15 @@
     "models/chair.glb": {
       "path": "models/chair.glb",
       "url": "/assets/models/chair.glb",
-      "sizeBytes": 1600564,
-      "sha256": "8d223f2d92c86e8f5e9d1edba07fc0b31f524a00ca3b686ba5c66eefb5374149",
+      "sizeBytes": 84056,
+      "sha256": "3de7b4d3e8650bbd6e712cebf81a4d916e743b66e42c965dad186b50081ac5af",
       "mimeType": "model/gltf-binary"
     },
     "models/counter_pc.glb": {
       "path": "models/counter_pc.glb",
       "url": "/assets/models/counter_pc.glb",
-      "sizeBytes": 201680,
-      "sha256": "82f51744c158640c1bc6ce9895eb48bf44f7386b17931144aa32c5206371dffc",
+      "sizeBytes": 22412,
+      "sha256": "ca4ebdab0b251e22c81f91edb57d2c0976f0664ad9f2c0406c189a90f5c23e65",
       "mimeType": "model/gltf-binary"
     },
     "models/desk.glb": {
@@ -63,8 +63,8 @@
     "models/shop/cat_biru.glb": {
       "path": "models/shop/cat_biru.glb",
       "url": "/assets/models/shop/cat_biru.glb",
-      "sizeBytes": 19188,
-      "sha256": "87ed235906c6371e8105b37af406bce7328620dc0dd9ef22869c390214120ec9",
+      "sizeBytes": 3608,
+      "sha256": "ef9b8cee3b22dc7d604b646c973344a640e0739bb9198db499345db2ca2b9334",
       "mimeType": "model/gltf-binary"
     },
     "models/shop/cat_krim.glb": {
@@ -84,22 +84,22 @@
     "models/shop/cerek_elektrik.glb": {
       "path": "models/shop/cerek_elektrik.glb",
       "url": "/assets/models/shop/cerek_elektrik.glb",
-      "sizeBytes": 142028,
-      "sha256": "65abb6e8930352d5a5e010b668939d8da8d3f13e0d33cc282680c923dcf8ad1c",
+      "sizeBytes": 10944,
+      "sha256": "8efa75eef2c609d11f163dfe66fb7a66bae3aa992fd070e1dd89456c180f85ba",
       "mimeType": "model/gltf-binary"
     },
     "models/shop/cermin_bilik_air.glb": {
       "path": "models/shop/cermin_bilik_air.glb",
       "url": "/assets/models/shop/cermin_bilik_air.glb",
-      "sizeBytes": 11936,
-      "sha256": "03ae865ede190a106163abcdc32561e170ae35fe777094e1035d6e03c810216a",
+      "sizeBytes": 2200,
+      "sha256": "5f371356afe7bd82a4d10b7d99dc0ac99b52bfca91613a53442b74090b95c42c",
       "mimeType": "model/gltf-binary"
     },
     "models/shop/index.json": {
       "path": "models/shop/index.json",
       "url": "/assets/models/shop/index.json",
-      "sizeBytes": 10582,
-      "sha256": "b7a4f30a46c4b80ce6d8467289af6b4df0b280467f0db547122348c2d8448e30",
+      "sizeBytes": 11948,
+      "sha256": "4571bc6ecf813829a7b0f1669d0e405a8ba1a20b20585c5ab166a5a50450dfe2",
       "mimeType": "application/json"
     },
     "models/shop/karpet_lantai.glb": {
@@ -119,8 +119,8 @@
     "models/shop/katil_single.glb": {
       "path": "models/shop/katil_single.glb",
       "url": "/assets/models/shop/katil_single.glb",
-      "sizeBytes": 713480,
-      "sha256": "969e55fda905c8a4b834ffd49a1cb07ff4d6e51d71e053cf819f4f8b9d5bd222",
+      "sizeBytes": 68052,
+      "sha256": "b86c93fa59cc1cf97130942c4274ebcbfa6bd32be95db47ccd3998c617f42e81",
       "mimeType": "model/gltf-binary"
     },
     "models/shop/kipas_berdiri.glb": {
@@ -133,8 +133,8 @@
     "models/shop/lampu_siling.glb": {
       "path": "models/shop/lampu_siling.glb",
       "url": "/assets/models/shop/lampu_siling.glb",
-      "sizeBytes": 293852,
-      "sha256": "93a2eea1101a185c138981a0f982794ea23884c009c96aebda740bc74005d7be",
+      "sizeBytes": 11172,
+      "sha256": "466193f9639a6dd4f01016d8e68a1693c574f71001cba56222084c3afe9f837e",
       "mimeType": "model/gltf-binary"
     },
     "models/shop/laptop_kerja.glb": {
@@ -147,22 +147,22 @@
     "models/shop/lukisan_dinding.glb": {
       "path": "models/shop/lukisan_dinding.glb",
       "url": "/assets/models/shop/lukisan_dinding.glb",
-      "sizeBytes": 467252,
-      "sha256": "69293c691961c3727b5214b9d884aca94142af558bd5a3b61763045565ba335a",
+      "sizeBytes": 51984,
+      "sha256": "377c339bedf619da0db712e63a854da808de573d478a2ec53257d9e29f4223d8",
       "mimeType": "model/gltf-binary"
     },
     "models/shop/mentol_led.glb": {
       "path": "models/shop/mentol_led.glb",
       "url": "/assets/models/shop/mentol_led.glb",
-      "sizeBytes": 13664,
-      "sha256": "1103d3928fdbcf7cf00540510f9f5b1e3a452deeec2adc7087041dfd713a6aa2",
+      "sizeBytes": 3544,
+      "sha256": "fffbed92e336c7bca8a0a92a098e76f4cb6f4d872d8a2d025946c1b3f692985f",
       "mimeType": "model/gltf-binary"
     },
     "models/shop/mikro_ketuhar.glb": {
       "path": "models/shop/mikro_ketuhar.glb",
       "url": "/assets/models/shop/mikro_ketuhar.glb",
-      "sizeBytes": 126096,
-      "sha256": "4af11c476ffa4e4e8ac0841ddbe3fe85f732ba1503f06d5b4f8c02281ea3c645",
+      "sizeBytes": 11320,
+      "sha256": "b3987ab4d1ab5dc7293239c97a770a1d940b47f34af60ac92baf0c497e0cf717",
       "mimeType": "model/gltf-binary"
     },
     "models/shop/penggera_asap.glb": {
@@ -175,15 +175,15 @@
     "models/shop/peti_sejuk_mini.glb": {
       "path": "models/shop/peti_sejuk_mini.glb",
       "url": "/assets/models/shop/peti_sejuk_mini.glb",
-      "sizeBytes": 92300,
-      "sha256": "d6cdfbd302825010c39d2453c697e7359d31194b6d0da2ba7b96bc9a00b8e7ac",
+      "sizeBytes": 8748,
+      "sha256": "4e54cfd23a30943e3ba88eee6908bf422de4a725c54697e27cf3b602d42add58",
       "mimeType": "model/gltf-binary"
     },
     "models/shop/peti_selamat.glb": {
       "path": "models/shop/peti_selamat.glb",
       "url": "/assets/models/shop/peti_selamat.glb",
-      "sizeBytes": 25616,
-      "sha256": "19beae683d3a9efb2cdf738aa133fe13d1ff38d507fc86d7935c6eb383bc775f",
+      "sizeBytes": 3624,
+      "sha256": "7a4fc49f04768daa0b6166362757f3b1f72f396d5e7a9255c03451f802f4af25",
       "mimeType": "model/gltf-binary"
     },
     "models/shop/rak_kayu.glb": {
@@ -210,8 +210,8 @@
     "models/shop/tv_led.glb": {
       "path": "models/shop/tv_led.glb",
       "url": "/assets/models/shop/tv_led.glb",
-      "sizeBytes": 65868,
-      "sha256": "ede65b458fbc92e8d23215c4565c23dcec5e2e839e89b2b870a1e26ec989cb32",
+      "sizeBytes": 6692,
+      "sha256": "253aee3857b4e4a188d1ab71fdf1e7c994debde8601a277677e2dc1f2a5b8c49",
       "mimeType": "model/gltf-binary"
     },
     "models/shower.glb": {
@@ -238,8 +238,8 @@
     "models/toilet.glb": {
       "path": "models/toilet.glb",
       "url": "/assets/models/toilet.glb",
-      "sizeBytes": 299228,
-      "sha256": "386166b5901b1e8cf5a1c13c502081a70523e6fd2af7d71a6abc2984973e76dc",
+      "sizeBytes": 23008,
+      "sha256": "b2df50964bbd28db0cc60f7de9c3ebe94da89c510ab52a0bdb6cb8184ef065a3",
       "mimeType": "model/gltf-binary"
     },
     "os-icons/beli.png": {

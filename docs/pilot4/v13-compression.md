@@ -74,3 +74,46 @@ sebagai **WebP** pada resolusi yang sama, dan fail `.jpg` lama **dibuang** (tiad
 - `vite preview` menyajikan ketiga-tiganya sebagai `image/webp`; fail `.jpg` lama sudah tiada
   dalam `dist`.
 - Peta dinding (`beige_wall_001_*`, 186 KB) belum disentuh — boleh dibuat sama bila diminta.
+
+## Kelompok kedua — `Download.zip` (commit `44c72f1`, 29 Dis 2026)
+
+14 model lagi ditukar ganti di tempat; fail lama (tak compress) **dibuang**, tiada salinan.
+Semua guna `KHR_draco_mesh_compression` (+ `EXT_texture_webp` bila ada tekstur).
+
+| fail | KB sebelum | KB sekarang | triangle sebelum → sekarang |
+|---|---|---|---|
+| `chair.glb` | 1563.1 | 82.1 | 7404 → 1845 |
+| `shop/katil_single.glb` | 696.8 | 66.5 | 10240 → 2557 |
+| `shop/lukisan_dinding.glb` | 456.3 | 50.8 | 3520 → 878 |
+| `desk` — tiada dalam kelompok ini | — | — | — |
+| `toilet.glb` | 292.2 | 22.5 | 7920 → 2048 |
+| `shop/lampu_siling.glb` | 287.0 | 10.9 | 1188 → 753 |
+| `counter_pc.glb` | 197.0 | 21.9 | 2236 → 774 |
+| `shop/cerek_elektrik.glb` | 138.7 | 10.7 | 5512 → 1729 |
+| `shop/mikro_ketuhar.glb` | 123.1 | 11.1 | 5296 → 1374 |
+| `shop/peti_sejuk_mini.glb` | 90.1 | 8.5 | 4384 → 1095 |
+| `shop/tv_led.glb` | 64.3 | 6.5 | 3040 → 752 |
+| `shop/peti_selamat.glb` | 25.0 | 3.5 | 1584 → 532 |
+| `shop/cat_biru.glb` | 18.7 | 3.5 | 972 → 420 |
+| `shop/mentol_led.glb` | 13.3 | 3.5 | 488 → 368 |
+| `shop/cermin_bilik_air.glb` | 11.7 | 2.1 | 504 → 122 |
+| **jumlah 14 fail** | **3977.3** | **304.1** | −92% |
+
+Disemak selepas decode (DracoPy + trimesh): dimensi sama dengan fail lama (±2 mm), semua
+`minY = 0` (duduk atas lantai), tiada part terbalik, dan setiap primitif bertekstur masih ada
+`TEXCOORD_0` (UV tak hilang). Metadata `index.json` (triangle/meshes/kb/uvs/grounded) dan
+`triangles` dalam `shopModels.ts` dijana semula dari fail sebenar, bukan diisi tangan.
+
+Status keseluruhan: **21 daripada 33 GLB** kini compress (8.1 MB → 39 aset dalam manifest).
+Yang tinggal **12 fail / 2.0 MB**: `painting`, `desk`, `rak_kayu`, `penggera_asap`,
+`laptop_kerja`, `shower`, `aircond`, `router_wifi`, `cat_krim`, `cat_putih_sage`,
+`karpet_lantai`, `set_mop_penyapu` — senarai penuh dengan dimensi/hash dalam
+`docs/pilot4/uncompressed_models.md`.
+
+### `asset_ledger.py` kini faham GLB Draco
+
+Sebelum ini fail Draco memunculkan `0.0 × 0.0 × 0.0` dalam ledger (trimesh tidak decode dan
+tidak pula membaling ralat — ia pulangkan geometri kosong). Sekarang `_bounds()` mengesan
+kes itu dan membaca saiz dari chunk JSON GLB sendiri (aksesor POSITION `min`/`max` ×
+transform nod), jadi ledger kekal tepat tanpa perlu decoder. Fail meshopt (`sofa.glb`)
+kekal guna `BOUNDS_OVERRIDE` sebab kedudukan terkuantisasi.

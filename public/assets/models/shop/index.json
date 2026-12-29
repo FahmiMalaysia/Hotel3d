@@ -8,12 +8,14 @@
       "kind": "bed_single",
       "category": "katil",
       "glb": "assets/models/shop/katil_single.glb",
-      "triangles": 10240,
-      "meshes": 29,
-      "kb": 696.76,
+      "triangles": 2557,
+      "meshes": 6,
+      "kb": 66.46,
       "grounded": true,
       "uvs": true,
-      "invertedFaces": 0
+      "invertedFaces": 0,
+      "compressed": true,
+      "compressedNote": "Download.zip katil_single_optimized.glb (Draco + WebP)"
     },
     "lukisan_dinding": {
       "id": "lukisan_dinding",
@@ -21,9 +23,9 @@
       "kind": "painting",
       "category": "hiasan",
       "glb": "assets/models/shop/lukisan_dinding.glb",
-      "triangles": 3520,
-      "meshes": 30,
-      "kb": 456.3,
+      "triangles": 878,
+      "meshes": 7,
+      "kb": 50.77,
       "grounded": true,
       "uvs": true,
       "invertedFaces": 0,
@@ -31,7 +33,9 @@
         "pipeline": "tools/asset-foundry/models",
         "referenceSheet": "docs/ref/lukisan_dinding_sixview.png",
         "sha256": "69293c691961"
-      }
+      },
+      "compressed": true,
+      "compressedNote": "Download.zip lukisan_dinding_optimized.glb (Draco + WebP)"
     },
     "karpet_lantai": {
       "id": "karpet_lantai",
@@ -52,13 +56,15 @@
       "kind": "toilet",
       "category": "bilik_air",
       "glb": "assets/models/toilet.glb",
-      "triangles": 7920,
-      "meshes": 15,
-      "kb": 292.21,
+      "triangles": 2048,
+      "meshes": 3,
+      "kb": 22.47,
       "grounded": true,
       "uvs": true,
       "invertedFaces": 0,
-      "sharedWith": "assets/models/toilet.glb (fail bilik yang sama, tiada pendua)"
+      "sharedWith": "assets/models/toilet.glb (fail bilik yang sama, tiada pendua)",
+      "compressed": true,
+      "compressedNote": "Download.zip toilet_optimized.glb (Draco + WebP)"
     },
     "cermin_bilik_air": {
       "id": "cermin_bilik_air",
@@ -66,12 +72,14 @@
       "kind": "mirror",
       "category": "bilik_air",
       "glb": "assets/models/shop/cermin_bilik_air.glb",
-      "triangles": 504,
-      "meshes": 4,
-      "kb": 11.66,
+      "triangles": 122,
+      "meshes": 2,
+      "kb": 2.15,
       "grounded": true,
       "uvs": true,
-      "invertedFaces": 0
+      "invertedFaces": 0,
+      "compressed": true,
+      "compressedNote": "Download.zip cermin_bilik_air_optimized.glb (Draco + WebP)"
     },
     "meja_tulis": {
       "id": "meja_tulis",
@@ -93,13 +101,15 @@
       "kind": "chair",
       "category": "perabot",
       "glb": "assets/models/chair.glb",
-      "triangles": 7404,
-      "meshes": 27,
-      "kb": 1563.05,
+      "triangles": 1845,
+      "meshes": 4,
+      "kb": 82.09,
       "grounded": true,
       "uvs": true,
       "invertedFaces": 0,
-      "sharedWith": "assets/models/chair.glb (model bilik yang sama, tiada pendua)"
+      "sharedWith": "assets/models/chair.glb (model bilik yang sama, tiada pendua)",
+      "compressed": true,
+      "compressedNote": "Download.zip chair_optimized.glb (Draco + WebP)"
     },
     "almari_baju": {
       "id": "almari_baju",
@@ -139,12 +149,14 @@
       "kind": "lightbulb",
       "category": "pencahayaan",
       "glb": "assets/models/shop/mentol_led.glb",
-      "triangles": 488,
-      "meshes": 4,
-      "kb": 13.34,
+      "triangles": 368,
+      "meshes": 3,
+      "kb": 3.46,
       "grounded": true,
       "uvs": true,
-      "invertedFaces": 0
+      "invertedFaces": 0,
+      "compressed": true,
+      "compressedNote": "Download.zip mentol_led_optimized.glb (Draco + WebP)"
     },
     "lampu_siling": {
       "id": "lampu_siling",
@@ -152,12 +164,14 @@
       "kind": "ceiling_light",
       "category": "pencahayaan",
       "glb": "assets/models/shop/lampu_siling.glb",
-      "triangles": 1188,
-      "meshes": 9,
-      "kb": 286.96,
+      "triangles": 753,
+      "meshes": 5,
+      "kb": 10.91,
       "grounded": true,
       "uvs": true,
-      "invertedFaces": 0
+      "invertedFaces": 0,
+      "compressed": true,
+      "compressedNote": "Download.zip lampu_siling_optimized.glb (Draco + WebP)"
     },
     "cat_putih_sage": {
       "id": "cat_putih_sage",
@@ -191,12 +205,14 @@
       "kind": "wall_paint",
       "category": "pembaikan",
       "glb": "assets/models/shop/cat_biru.glb",
-      "triangles": 972,
-      "meshes": 6,
-      "kb": 18.74,
+      "triangles": 420,
+      "meshes": 3,
+      "kb": 3.52,
       "grounded": true,
       "uvs": true,
-      "invertedFaces": 0
+      "invertedFaces": 0,
+      "compressed": true,
+      "compressedNote": "Download.zip cat_biru_optimized.glb (Draco + WebP)"
     },
     "aircond_unit": {
       "id": "aircond_unit",
@@ -237,9 +253,9 @@
       "kind": "fridge",
       "category": "dapur",
       "glb": "assets/models/shop/peti_sejuk_mini.glb",
-      "triangles": 4384,
-      "meshes": 30,
-      "kb": 90.14,
+      "triangles": 1095,
+      "meshes": 5,
+      "kb": 8.54,
       "grounded": true,
       "uvs": true,
       "invertedFaces": 0,
@@ -247,7 +263,9 @@
         "pipeline": "tools/asset-foundry/models",
         "referenceSheet": "docs/ref/peti_sejuk_mini_sixview.png",
         "sha256": "d6cdfbd30282"
-      }
+      },
+      "compressed": true,
+      "compressedNote": "Download.zip peti_sejuk_mini_optimized.glb (Draco + WebP)"
     },
     "cerek_elektrik": {
       "id": "cerek_elektrik",
@@ -255,9 +273,9 @@
       "kind": "kettle",
       "category": "dapur",
       "glb": "assets/models/shop/cerek_elektrik.glb",
-      "triangles": 5512,
-      "meshes": 26,
-      "kb": 138.7,
+      "triangles": 1729,
+      "meshes": 5,
+      "kb": 10.69,
       "grounded": true,
       "uvs": true,
       "invertedFaces": 0,
@@ -265,7 +283,9 @@
         "pipeline": "tools/asset-foundry/models",
         "referenceSheet": "docs/ref/cerek_elektrik_sixview.png",
         "sha256": "65abb6e89303"
-      }
+      },
+      "compressed": true,
+      "compressedNote": "Download.zip cerek_elektrik_optimized.glb (Draco + WebP)"
     },
     "mikro_ketuhar": {
       "id": "mikro_ketuhar",
@@ -273,9 +293,9 @@
       "kind": "microwave",
       "category": "dapur",
       "glb": "assets/models/shop/mikro_ketuhar.glb",
-      "triangles": 5296,
-      "meshes": 51,
-      "kb": 123.14,
+      "triangles": 1374,
+      "meshes": 5,
+      "kb": 11.05,
       "grounded": true,
       "uvs": true,
       "invertedFaces": 0,
@@ -283,7 +303,9 @@
         "pipeline": "tools/asset-foundry/models",
         "referenceSheet": "docs/ref/mikro_ketuhar_sixview.png",
         "sha256": "4af11c476ffa"
-      }
+      },
+      "compressed": true,
+      "compressedNote": "Download.zip mikro_ketuhar_optimized.glb (Draco + WebP)"
     },
     "tv_led": {
       "id": "tv_led",
@@ -291,9 +313,9 @@
       "kind": "tv",
       "category": "teknologi",
       "glb": "assets/models/shop/tv_led.glb",
-      "triangles": 3040,
-      "meshes": 24,
-      "kb": 64.32,
+      "triangles": 752,
+      "meshes": 4,
+      "kb": 6.54,
       "grounded": true,
       "uvs": true,
       "invertedFaces": 0,
@@ -301,7 +323,9 @@
         "pipeline": "tools/asset-foundry/models",
         "referenceSheet": "docs/ref/tv_led_sixview.png",
         "sha256": "ede65b458fbc"
-      }
+      },
+      "compressed": true,
+      "compressedNote": "Download.zip tv_led_optimized.glb (Draco + WebP)"
     },
     "laptop_kerja": {
       "id": "laptop_kerja",
@@ -366,12 +390,14 @@
       "kind": "safe_box",
       "category": "keselamatan",
       "glb": "assets/models/shop/peti_selamat.glb",
-      "triangles": 1584,
-      "meshes": 10,
-      "kb": 25.02,
+      "triangles": 532,
+      "meshes": 3,
+      "kb": 3.54,
       "grounded": true,
       "uvs": true,
-      "invertedFaces": 0
+      "invertedFaces": 0,
+      "compressed": true,
+      "compressedNote": "Download.zip peti_selamat_optimized.glb (Draco + WebP)"
     },
     "katil_bunk": {
       "id": "katil_bunk",

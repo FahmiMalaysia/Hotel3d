@@ -89,15 +89,104 @@ def _source_of(stem: str, built: dict, scripts: set) -> str:
 BOUNDS_OVERRIDE = {"sofa.glb": ((2.08, 0.84, 0.85), 23)}
 
 
+def _json_bounds(p: Path):
+    """Bounds from the GLB's own JSON chunk.
+
+    The owner keeps re-exporting models with Draco/meshopt, and trimesh needs optional
+    decoders to open those. The glTF JSON already carries each POSITION accessor's min/max
+    plus the node transforms, so a pure-Python walk gives the real size without decoding any
+    geometry — which is all the ledger needs.
+    """
+    import json as _json
+    import struct
+
+    data = p.read_bytes()
+    if data[:4] != b"glTF":
+        return None
+    chunk_len = struct.unpack("<I", data[12:16])[0]
+    doc = _json.loads(data[20 : 20 + chunk_len])
+    nodes = doc.get("nodes", [])
+    scenes = doc.get("scenes", [{}])
+    roots = scenes[doc.get("scene", 0)].get("nodes", [])
+
+    def mat_mul(a, b):
+        return [[sum(a[i][k] * b[k][j] for k in range(4)) for j in range(4)] for i in range(4)]
+
+    def local_matrix(node):
+        if "matrix" in node:
+            m = node["matrix"]  # column-major
+            return [[m[c * 4 + r] for c in range(4)] for r in range(4)]
+        tx, ty, tz = node.get("translation", [0, 0, 0])
+        qx, qy, qz, qw = node.get("rotation", [0, 0, 0, 1])
+        sx, sy, sz = node.get("scale", [1, 1, 1])
+        rot = [
+            [1 - 2 * (qy * qy + qz * qz), 2 * (qx * qy - qz * qw), 2 * (qx * qz + qy * qw)],
+            [2 * (qx * qy + qz * qw), 1 - 2 * (qx * qx + qz * qz), 2 * (qy * qz - qx * qw)],
+            [2 * (qx * qz - qy * qw), 2 * (qy * qz + qx * qw), 1 - 2 * (qx * qx + qy * qy)],
+        ]
+        return [
+            [rot[0][0] * sx, rot[0][1] * sy, rot[0][2] * sz, tx],
+            [rot[1][0] * sx, rot[1][1] * sy, rot[1][2] * sz, ty],
+            [rot[2][0] * sx, rot[2][1] * sy, rot[2][2] * sz, tz],
+            [0.0, 0.0, 0.0, 1.0],
+        ]
+
+    lo = [float("inf")] * 3
+    hi = [float("-inf")] * 3
+    mesh_ids = set()
+    stack = [(idx, [[1.0 if i == j else 0.0 for j in range(4)] for i in range(4)]) for idx in roots]
+    while stack:
+        index, parent = stack.pop()
+        node = nodes[index]
+        world = mat_mul(parent, local_matrix(node))
+        if "mesh" in node:
+            mesh_ids.add(node["mesh"])
+            for prim in doc["meshes"][node["mesh"]]["primitives"]:
+                accessor = doc["accessors"][prim["attributes"]["POSITION"]]
+                mn, mx = accessor.get("min"), accessor.get("max")
+                if not mn or not mx:
+                    continue
+                for cx in (mn[0], mx[0]):
+                    for cy in (mn[1], mx[1]):
+                        for cz in (mn[2], mx[2]):
+                            pt = [
+                                world[i][0] * cx + world[i][1] * cy + world[i][2] * cz + world[i][3]
+                                for i in range(3)
+                            ]
+                            for axis in range(3):
+                                lo[axis] = min(lo[axis], pt[axis])
+                                hi[axis] = max(hi[axis], pt[axis])
+        for child in node.get("children", []):
+            stack.append((child, world))
+    if lo[0] == float("inf"):
+        return None
+    return [round(hi[i] - lo[i], 3) for i in range(3)], len(mesh_ids)
+
+
 def _bounds(p: Path):
     try:
         import trimesh
         s = trimesh.load(str(p), force="scene")
         b = s.bounds
-        return [round(float(v), 3) for v in (b[1] - b[0])], len(s.geometry)
+        dims = [round(float(v), 3) for v in (b[1] - b[0])]
+        # Without a Draco decoder trimesh does NOT raise: it hands back placeholder geometry
+        # of zeros. Treat that as a failure and let the JSON chunk answer instead.
+        if max(dims) > 1e-4:
+            return dims, len(s.geometry)
     except Exception:
-        dims, parts = BOUNDS_OVERRIDE.get(p.name, (None, 0))
-        return list(dims) if dims else ["n/a"] * 3, parts
+        pass
+    try:
+        parsed = _json_bounds(p)
+        if parsed:
+            dims, parts = parsed
+            # meshopt-quantized positions are stored as integers; the JSON min/max is then in
+            # "quantised units", so a huge result means the fallback cannot be trusted there.
+            if max(dims) < 50:
+                return dims, parts
+    except Exception:
+        pass
+    dims, parts = BOUNDS_OVERRIDE.get(p.name, (None, 0))
+    return list(dims) if dims else ["n/a"] * 3, parts
 
 
 def _catalog() -> dict:
