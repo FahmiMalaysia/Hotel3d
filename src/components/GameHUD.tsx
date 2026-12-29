@@ -286,7 +286,10 @@ export function GameHUD({
       )}
 
       {/* Center Crosshair + Radial Hold-E Progress Ring + Prompt */}
-      <div className="fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 flex flex-col items-center pointer-events-none">
+      {/* Crosshair: pinned dead-centre. The dot must NEVER move or grow - only
+          its colour changes when something is actionable (amber = usable). */}
+      <div className="fixed inset-0 pointer-events-none">
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
         <div className="relative w-12 h-12 flex items-center justify-center">
           {cleanProgress > 0 && (
             <svg viewBox="0 0 52 52" className="absolute inset-0 w-12 h-12 -rotate-90">
@@ -305,17 +308,16 @@ export function GameHUD({
             </svg>
           )}
           <div
-            className={`rounded-full border border-black/40 ${
-              prompt && !prompt.cannotClean
-                ? 'w-2.5 h-2.5 bg-amber-300'
-                : 'w-2 h-2 bg-white'
+            className={`w-2 h-2 rounded-full border border-black/40 ${
+              prompt && !prompt.cannotClean ? 'bg-amber-300' : 'bg-white'
             }`}
           />
         </div>
 
+        </div>
         {prompt && (
           <div
-            className="mt-1 px-3 py-1.5 rounded-lg text-center shadow-lg border border-white/15"
+            className="absolute left-1/2 top-1/2 mt-7 -translate-x-1/2 px-3 py-1.5 rounded-lg text-center shadow-lg border border-white/15"
             style={{ backgroundColor: 'rgba(22, 19, 16, 0.88)' }}
           >
             <div className="flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-white whitespace-nowrap">
