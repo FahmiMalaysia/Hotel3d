@@ -42,13 +42,19 @@ export default defineConfig(() => {
     optimizeDeps: {
       include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
     },
+    preview: {
+      allowedHosts: ['.e2b.app'],
+    },
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
         '@': path.resolve(__dirname, '.'),
       },
     },
+    // The sandbox preview proxies every server under <port>-<id>.e2b.app, so dev and
+    // preview must accept that Host header (Vite blocks unknown hosts by default).
     server: {
+      allowedHosts: ['.e2b.app'],
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
