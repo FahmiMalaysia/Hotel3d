@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotel3D — Tetingkap PC (single file)</title>
+<!--
+  ============================================================================
+  HOTEL3D · TETINGKAP PC  (satu fail, tiada React, tiada build)
+  ----------------------------------------------------------------------------
+  Ini mock statik tetingkap PC dalam game (WindowsPC.tsx) supaya senang
+  disemak dan diubah oleh AI/designer lain.
+
+  STRUKTUR (ikut komponen React asal):
+    .desktop          -> latar OS
+    .dock             -> ikon app di kiri (harga / gambar / booking / beli)
+    .win              -> tetingkap: .win-bar (tajuk + duit/rating + tutup), .win-body
+    .app              -> kandungan setiap app (4 seksyen, satu aktif)
+    .banner           -> bar biru "Foto bilik belum dihantar" (boleh tutup)
+
+  UNTUK UBAH UI: semua warna dalam :root, semua saiz dalam .win / .card.
+  ============================================================================
+-->
+<style>
+  :root{
+    --bg:#0f172a; --win:#f8fafc; --bar:#1e293b; --ink:#0f172a; --muted:#64748b;
+    --line:#e2e8f0; --ok:#047857; --warn:#b45309; --accent:#f59e0b; --sky:#e0f2fe;
+    --radius:6px; --bar-h:40px; --dock-w:88px;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{margin:0;font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:#0b1120;color:var(--ink)}
+  .mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,Consolas,monospace}
+
+  /* ---------- desktop ---------- */
+  .desktop{
+    position:fixed;inset:0;display:flex;flex-direction:column;
+    background:
+      radial-gradient(1200px 600px at 20% 0%, #1e3a8a55, transparent),
+      linear-gradient(160deg,#0b1120,#111827 55%,#0f172a);
+    padding:10px;gap:8px;
+  }
+
+  /* ---------- dock (kiri) ---------- */
+  .dock{display:flex;flex-direction:row;gap:8px;flex-shrink:0}
+  @media(min-width:640px){ .dock{flex-direction:column;width:var(--dock-w)} }
+  .dock button{
+    width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;
+    padding:8px 4px;border-radius:10px;border:1px solid transparent;background:transparent;
+    color:#e2e8f0;font-size:10px;line-height:1.15;text-align:center;cursor:pointer;
+  }
+  .dock button:hover{background:#ffffff14}
+  .dock button.active{background:#ffffff1f;border-color:#ffffff33}
+  .dock .ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:17px}
+
+  /* ---------- window ---------- */
+  .win{
+    flex:1;display:flex;flex-direction:column;min-height:0;
+    background:var(--win);border:1px solid #475569aa;border-radius:var(--radius) var(--radius) 0 0;
+    box-shadow:0 24px 60px #0008;overflow:hidden;
+  }
+  .win-bar{
+    height:var(--bar-h);flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
+    gap:10px;padding:0 12px;background:var(--bar);color:#e2e8f0;font-size:13px;font-weight:600;
+  }
+  .win-bar .meta{display:flex;align-items:center;gap:8px}
+  .win-bar .dot{color:#64748b;font-weight:400}
+  .win-bar .money{color:#6ee7b7}
+  .win-bar .rating{color:#fcd34d}
+  .win-bar .close{width:40px;height:var(--bar-h);display:grid;place-items:center;cursor:pointer}
+  .win-bar .close:hover{background:#dc2626;color:#fff}
+
+  .banner{
+    display:flex;align-items:center;justify-content:space-between;gap:8px;
+    padding:8px 16px;background:var(--sky);border-bottom:1px solid #bae6fd;
+    color:#0c4a6e;font-size:12px;
+  }
+  .banner b{font-weight:700}
+  .banner .x{cursor:pointer;color:#0369a1;font-weight:700}
+
+  .win-body{flex:1;overflow:auto;padding:16px;background:#f1f5f9}
+
+  /* ---------- app content ---------- */
+  .app{display:none}
+  .app.on{display:block}
+  .h2{margin:0;font-size:17px;font-weight:800}
+  .sub{margin:4px 0 14px;font-size:12px;color:var(--muted)}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px}
+  .card h3{margin:0;font-size:14px;font-weight:800}
+  .card .cap{font-size:11px;color:var(--muted)}
+  .pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;
+        color:var(--ok);background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:2px 7px}
+  .kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f8fafc;border:1px solid var(--line);
+      border-radius:6px;padding:10px;font-size:11px}
+  .kv div span{display:block;color:var(--muted);margin-bottom:2px}
+  .kv div b{font-size:12px}
+  .ok{color:var(--ok)} .warn{color:var(--warn)}
+
+  .row{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+  .row label{font-size:11px;font-weight:600;color:#334155}
+  .row input{width:78px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:13px}
+  .btn{padding:6px 12px;border-radius:6px;border:1px solid #1d4ed8;background:#2563eb;color:#fff;
+       font-size:11px;font-weight:700;cursor:pointer}
+  .btn.ghost{background:#fff;color:#1e293b;border-color:#cbd5e1}
+  .btn.warn{background:#f59e0b;border-color:#d97706;color:#1c1917}
+  .btn:active{transform:translateY(1px)}
+
+  table{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+  th{background:#f8fafc;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  tr:last-child td{border-bottom:none}
+
+  .kicker{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+</style>
+</head>
+<body>
+<div class="desktop">
+
+  <!-- ===== dock: ikon app (kiri) ===== -->
+  <div class="dock">
+    <button class="active" data-app="harga"><span class="ico" style="background:#1d4ed8">▤</span>Harga &amp; Bilik</button>
+    <button data-app="gambar"><span class="ico" style="background:#0d9488">◉</span>Gambar Bilik</button>
+    <button data-app="booking"><span class="ico" style="background:#7c3aed">▦</span>Booking</button>
+    <button data-app="beli"><span class="ico" style="background:#b45309">▧</span>Beli Barang</button>
+  </div>
+
+  <!-- ===== tetingkap ===== -->
+  <div class="win">
+    <div class="win-bar">
+      <div class="meta">
+        <span style="width:20px;height:20px;background:#0ea5e9;border-radius:4px;display:inline-block"></span>
+        <strong>Hotel3D OS</strong>
+        <span class="dot">·</span>
+        <span class="money mono">RM 450</span>
+        <span class="dot">·</span>
+        <span class="rating mono">★ 4.2</span>
+      </div>
+      <div class="close" title="Tutup (Esc)">✕</div>
+    </div>
+
+    <div class="banner">
+      <span><b>Foto bilik belum dihantar</b> — ambil Gambar Bilik 1 &amp; hantar melalui aplikasi Gambar Bilik.</span>
+      <span class="x">✕</span>
+    </div>
+
+    <div class="win-body">
+
+      <!-- ---------- app 1: Harga & Bilik ---------- -->
+      <section class="app on" id="app-harga">
+        <h2 class="h2">Harga &amp; Bilik</h2>
+        <p class="sub">Tetapkan harga sewa. Harga terlalu tinggi menurunkan peluang booking.</p>
+
+        <div class="grid">
+          <!-- kad bilik (ulang untuk Bilik 1..6) -->
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+              <div><h3>Bilik 1</h3><div class="cap">Double · 2 tetamu</div></div>
+              <span class="pill">✓ Foto</span>
+            </div>
+            <div class="kv">
+              <div><span>Point Kualiti</span><b class="ok mono">92</b></div>
+              <div><span>Point Alasan</span><b class="warn mono">8</b></div>
+              <div><span>Kapasiti Katil</span><b>2</b></div>
+              <div><span>Harga Wajar</span><b class="mono">RM 160</b></div>
+            </div>
+            <div class="row">
+              <label>Harga</label>
+              <input class="mono" value="160" type="number">
+              <span class="mono" style="margin-left:auto;font-size:11px;color:var(--muted)">Peluang: <b class="ok">78%</b></span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+              <div><h3>Bilik 2</h3><div class="cap">Double · 2 tetamu</div></div>
+              <span class="pill">✓ Foto</span>
+            </div>
+            <div class="kv">
+              <div><span>Point Kualiti</span><b class="ok mono">84</b></div>
+              <div><span>Point Alasan</span><b class="warn mono">16</b></div>
+              <div><span>Kapasiti Katil</span><b>2</b></div>
+              <div><span>Harga Wajar</span><b class="mono">RM 150</b></div>
+            </div>
+            <div class="row">
+              <label>Harga</label>
+              <input class="mono" value="150" type="number">
+              <span class="mono" style="margin-left:auto;font-size:11px;color:var(--muted)">Peluang: <b class="ok">71%</b></span>
+            </div>
+          </article>
+
+          <article class="card">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+              <div><h3>Bilik 3</h3><div class="cap">Single · 1 tetamu</div></div>
+              <span class="pill" style="color:#b45309;background:#fffbeb;border-color:#fde68a">! Foto lama</span>
+            </div>
+            <div class="kv">
+              <div><span>Point Kualiti</span><b class="ok mono">67</b></div>
+              <div><span>Point Alasan</span><b class="warn mono">33</b></div>
+              <div><span>Kapasiti Katil</span><b>1</b></div>
+              <div><span>Harga Wajar</span><b class="mono">RM 95</b></div>
+            </div>
+            <div class="row">
+              <label>Harga</label>
+              <input class="mono" value="110" type="number">
+              <span class="mono" style="margin-left:auto;font-size:11px;color:var(--muted)">Peluang: <b class="warn">42%</b></span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ---------- app 2: Gambar Bilik ---------- -->
+      <section class="app" id="app-gambar">
+        <h2 class="h2">Gambar Bilik</h2>
+        <p class="sub">Gambar terkini menaikkan Point Kualiti dan peluang booking.</p>
+        <div class="grid">
+          <article class="card">
+            <h3>Slot 1 · Bilik 1</h3>
+            <div class="kv"><div><span>Status</span><b class="ok">Terisi</b></div><div><span>Umur foto</span><b>Baru</b></div></div>
+            <div class="row"><button class="btn">Hantar ke PC</button><button class="btn ghost">Padam</button></div>
+          </article>
+          <article class="card">
+            <h3>Slot 2 · Kosong</h3>
+            <div class="kv"><div><span>Status</span><b class="warn">Kosong</b></div><div><span>Umur foto</span><b>—</b></div></div>
+            <div class="row"><button class="btn">Hantar ke PC</button></div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ---------- app 3: Booking ---------- -->
+      <section class="app" id="app-booking">
+        <h2 class="h2">Aplikasi Booking</h2>
+        <p class="sub">Permintaan tetamu masuk di sini. Daftar masuk / keluar dari sini.</p>
+        <table>
+          <thead><tr><th>Tetamu</th><th>Bilik</th><th>Harga</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>Aiman Hakim · 2 org</td><td>Bilik 1</td><td class="mono">RM 160</td><td><span class="pill">Menunggu</span></td>
+                <td><button class="btn">Daftar masuk</button></td></tr>
+            <tr><td>Nurul Aisyah · 1 org</td><td>Bilik 3</td><td class="mono">RM 110</td><td><span class="pill" style="color:#b45309;background:#fffbeb;border-color:#fde68a">Tawaran</span></td>
+                <td><button class="btn warn">Terima</button></td></tr>
+            <tr><td>Daniel Tan · 2 org</td><td>Bilik 2</td><td class="mono">RM 150</td><td><span class="pill" style="color:#475569;background:#f1f5f9;border-color:#cbd5e1">Daftar masuk</span></td>
+                <td><button class="btn ghost">Daftar keluar</button></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- ---------- app 4: Beli Barang ---------- -->
+      <section class="app" id="app-beli">
+        <h2 class="h2">Kedai Online</h2>
+        <p class="sub">Beli cat, langsir, lampu dan aircond untuk naikkan Point Kualiti.</p>
+        <div class="grid">
+          <article class="card">
+            <div class="kicker">Cat</div>
+            <h3>Cat Dinding 5L</h3>
+            <div class="kv"><div><span>Harga</span><b class="mono">RM 45</b></div><div><span>Kesan</span><b class="ok">+12 kualiti</b></div></div>
+            <div class="row"><button class="btn">Beli</button><span class="mono" style="margin-left:auto;font-size:11px;color:var(--muted)">Stok: 3</span></div>
+          </article>
+          <article class="card">
+            <div class="kicker">Lampu</div>
+            <h3>Lampu Siling LED</h3>
+            <div class="kv"><div><span>Harga</span><b class="mono">RM 30</b></div><div><span>Kesan</span><b class="ok">+8 kualiti</b></div></div>
+            <div class="row"><button class="btn">Beli</button><span class="mono" style="margin-left:auto;font-size:11px;color:var(--muted)">Stok: 5</span></div>
+          </article>
+        </div>
+      </section>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // Tukar app (sama macam klik ikon di dock dalam game)
+  const apps = ['harga','gambar','booking','beli'];
+  function show(id){
+    apps.forEach(a => {
+      document.getElementById('app-' + a).classList.toggle('on', a === id);
+      document.querySelector('.dock button[data-app="' + a + '"]').classList.toggle('active', a === id);
+    });
+  }
+  document.querySelectorAll('.dock button').forEach(b => b.onclick = () => show(b.dataset.app));
+  document.querySelector('.banner .x').onclick = e => e.target.closest('.banner').remove();
+  document.querySelector('.win-bar .close').onclick = () => alert('Dalam game: tutup tetingkap PC (Esc).');
+  addEventListener('keydown', e => { if (e.key === 'Escape') show('harga'); });
+</script>
+</body>
+</html>
