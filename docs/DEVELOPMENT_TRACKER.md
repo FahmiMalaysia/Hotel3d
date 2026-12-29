@@ -24,6 +24,19 @@
 
 ---
 
+## Asset ledger (read before modelling anything)
+
+`docs/asset-ledger.md` is the generated inventory of every 3D asset the project already has —
+room GLBs (file, engine kind, real dimensions, parts, size, provenance, live / owner-fixed) and
+shop GLBs (id, label, kind, dims, parts, size, rebuild vs declarative), plus the assets that were
+built but never shipped, the objects that were built twice (`chair`/`kerusi_kayu`,
+`desk`/`meja_tulis`, the two beds, the two lamps) and the files the project owner fixed by hand.
+Regenerate it with `python3 tools/asset-foundry/tools/asset_ledger.py` (add `--check` to fail when
+it is stale). `AGENTS.md` requires reading it first — the chair and the desk were rebuilt twice
+because nothing recorded that they already existed.
+
+---
+
 ## A. Project Identity
 
 | Item | Value |
