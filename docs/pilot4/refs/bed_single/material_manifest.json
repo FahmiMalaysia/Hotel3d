@@ -1,0 +1,95 @@
+{
+ "asset": "katil_bujang",
+ "textureBudgetKB": 600,
+ "materials": {
+  "walnut_bed_frame": {
+   "preset": "wood",
+   "albedo": "textures/room/walnut_grain.png",
+   "maxDim": 512,
+   "jpegQuality": 84,
+   "roughness": 0.46,
+   "metallic": 0.0,
+   "regions": [
+    "legs",
+    "side + foot rails",
+    "headboard posts"
+   ]
+  },
+  "headboard_linen": {
+   "preset": "fabric",
+   "albedo": "textures/room/linen_cream.png",
+   "maxDim": 256,
+   "jpegQuality": 86,
+   "roughness": 0.92,
+   "metallic": 0.0,
+   "regions": [
+    "four padded headboard channels"
+   ]
+  },
+  "bed_white_linen": {
+   "preset": "bedding",
+   "albedo": "textures/room/bedding_white.png",
+   "maxDim": 512,
+   "jpegQuality": 86,
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "regions": [
+    "mattress",
+    "duvet",
+    "two pillows"
+   ],
+   "baseColor": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  "brass_sock": {
+   "preset": "metal",
+   "albedo": "textures/room/brass_satin.png",
+   "maxDim": 256,
+   "jpegQuality": 84,
+   "roughness": 0.3,
+   "metallic": 0.9,
+   "regions": [
+    "four brass foot socks"
+   ]
+  },
+  "pine_slat": {
+   "preset": "wood",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 82,
+   "roughness": 0.72,
+   "metallic": 0.0,
+   "regions": [
+    "five bed slats"
+   ],
+   "baseColor": [
+    214,
+    186,
+    148,
+    255
+   ]
+  },
+  "underfelt": {
+   "preset": "fabric",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 82,
+   "roughness": 0.98,
+   "metallic": 0.0,
+   "regions": [
+    "dark felt dust cover (reference underside)"
+   ],
+   "baseColor": [
+    36,
+    33,
+    30,
+    255
+   ]
+  }
+ },
+ "note": "v1: white bedding and cream headboard linen use brightened derivations of linen_weave.png so the PBR base colour does not have to compensate for a mid-grey map."
+}

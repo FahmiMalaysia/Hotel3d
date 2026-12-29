@@ -618,15 +618,22 @@ def draped_duvet(
     fold_depth: float = 0.022,
     segments: Tuple[int, int] = (24, 22),
     uv_scale: float = 1.2,
+    flare: float = 0.65,
 ) -> trimesh.Trimesh:
-    """Create a sculpted, softly draped hotel duvet shell with organic folds & side overhang."""
+    """Create a sculpted, softly draped hotel duvet shell with organic folds & side overhang.
+
+    ``flare`` controls how far the skirt swings outboard as it drops (as a fraction of
+    ``drop``). 0.65 gives the soft tablecloth-like overhang used by loose throws; a low
+    flare (0.10-0.20) hangs almost vertically, which is what a duvet does inside a bed
+    frame (bunk beds and single beds whose posts would otherwise be penetrated).
+    """
     nx, nz = max(12, int(segments[0])), max(12, int(segments[1]))
     hw = width / 2.0
     hl = length / 2.0
 
     def height_at(u: float, v: float) -> Tuple[float, float, float]:
-        x = u * (hw + drop * 0.65)
-        z = v * (hl + drop * 0.55)
+        x = u * (hw + drop * flare)
+        z = v * (hl + drop * flare * 0.85)
         ox = max(0.0, (abs(u) - 0.78) / 0.22)
         oz = max(0.0, (v - 0.78) / 0.22)
         edge_drop = -drop * (ox ** 1.7 + oz ** 1.7) * 0.78

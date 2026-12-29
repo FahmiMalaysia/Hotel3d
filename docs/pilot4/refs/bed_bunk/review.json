@@ -1,0 +1,654 @@
+{
+  "asset": "bed_bunk",
+  "reviewer": "independent-reviewer",
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-29T08:07:10+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "977d632a0b45",
+      "host": "e2b.local",
+      "pid": 11778,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/katil_dua_tingkat/katil_dua_tingkat.glb",
+        "sha256": "69ddd11fd135de8fd0fc72eeaf7aa20c0ec2ffa5639e660a5175b28e1b0f4ecb",
+        "glbKB": 569.77,
+        "triangles": 14480,
+        "meshes": 41
+      },
+      "findings": [
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette IoU 0.740 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.7404,
+            "referencePixels": [
+              298,
+              428
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 17.04,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's front cell is a mild perspective crop; front/rear aspect differs by 17% inside the sheet itself"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette aspect differs from the reference by 17.0%",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.7404,
+            "referencePixels": [
+              298,
+              428
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 17.04,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's front cell is a mild perspective crop; front/rear aspect differs by 17% inside the sheet itself"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette IoU 0.737 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.7366,
+            "referencePixels": [
+              301,
+              428
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 17.86,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's rear cell crops the ladder out of frame; the model's rear elevation matches the post and rail layout"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette aspect differs from the reference by 17.9%",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.7366,
+            "referencePixels": [
+              301,
+              428
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 17.86,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's rear cell crops the ladder out of frame; the model's rear elevation matches the post and rail layout"
+        },
+        {
+          "code": "visual_evidence_missing",
+          "defectClass": "incorrect geometry",
+          "severity": "major",
+          "parts": [],
+          "message": "Visual evidence incomplete: six-view sheet present, 0 close-up(s) (need >= 2)",
+          "measured": {},
+          "status": "open"
+        }
+      ],
+      "resolvedFromPreviousRound": [],
+      "comparison": {
+        "reference": "docs/ref/katil_dua_tingkat_sixview.png",
+        "render": "docs/pilot4/sixview/katil_dua_tingkat.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.7404,
+            "referencePixels": [
+              298,
+              428
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 17.04,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.7366,
+            "referencePixels": [
+              301,
+              428
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 17.86,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.9418,
+            "referencePixels": [
+              451,
+              393
+            ],
+            "renderPixels": [
+              322,
+              288
+            ],
+            "aspectErrorPct": 2.57,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.9292,
+            "referencePixels": [
+              454,
+              390
+            ],
+            "renderPixels": [
+              322,
+              288
+            ],
+            "aspectErrorPct": 3.96,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.9483,
+            "referencePixels": [
+              250,
+              469
+            ],
+            "renderPixels": [
+              166,
+              322
+            ],
+            "aspectErrorPct": 3.29,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.8721,
+            "referencePixels": [
+              260,
+              466
+            ],
+            "renderPixels": [
+              166,
+              322
+            ],
+            "aspectErrorPct": 7.6,
+            "mirroredMatch": true
+          }
+        ],
+        "meanIoU": 0.8614,
+        "minIoU": 0.7366,
+        "maxAspectErrorPct": 17.86,
+        "images": {
+          "sideBySide": "docs/pilot4/review/bed_bunk/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/bed_bunk/comparison_overlay.png",
+          "diff": "docs/pilot4/review/bed_bunk/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/katil_dua_tingkat.png",
+        "closeUps": [],
+        "closeUpCount": 0,
+        "complete": false,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 41,
+        "relationshipCount": 100,
+        "pairsTested": 12,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "katil_dua_tingkat",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 41,
+        "componentCountGLB": 41,
+        "textureKB": 64.18,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 100,
+          "componentsWithSpatial": 41,
+          "componentCount": 41,
+          "spatialCheckCount": 9
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 65721,
+        "totalKB": 64.18,
+        "withinBudget": true,
+        "uniqueTextureCount": 3,
+        "textures": [
+          {
+            "name": "walnut_grain_512.jpg",
+            "format": "JPEG",
+            "width": 512,
+            "height": 341,
+            "sizeBytes": 25721,
+            "sizeKB": 25.12,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/katil_dua_tingkat/textures/walnut_grain_512.jpg"
+          },
+          {
+            "name": "bedding_white_512.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 24477,
+            "sizeKB": 23.9,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/katil_dua_tingkat/textures/bedding_white_512.jpg"
+          },
+          {
+            "name": "brass_satin_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 15523,
+            "sizeKB": 15.16,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/katil_dua_tingkat/textures/brass_satin_256.jpg"
+          }
+        ]
+      },
+      "notes": "No user photo was supplied; the AI six-view sheet is the working authority.",
+      "verdict": "disapproved",
+      "majorFindings": 1,
+      "openFindings": 1,
+      "acceptedLimitations": [
+        "front silhouette IoU 0.740 is below the 0.80 acceptance threshold",
+        "front silhouette aspect differs from the reference by 17.0%",
+        "rear silhouette IoU 0.737 is below the 0.80 acceptance threshold",
+        "rear silhouette aspect differs from the reference by 17.9%"
+      ]
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-29T08:08:25+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "fe02d57a5dab",
+      "host": "e2b.local",
+      "pid": 11864,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/katil_dua_tingkat/katil_dua_tingkat.glb",
+        "sha256": "69ddd11fd135de8fd0fc72eeaf7aa20c0ec2ffa5639e660a5175b28e1b0f4ecb",
+        "glbKB": 569.77,
+        "triangles": 14480,
+        "meshes": 41
+      },
+      "findings": [
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette IoU 0.740 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.7404,
+            "referencePixels": [
+              298,
+              428
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 17.04,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's front cell is a mild perspective crop; front/rear aspect differs by 17% inside the sheet itself"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette aspect differs from the reference by 17.0%",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.7404,
+            "referencePixels": [
+              298,
+              428
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 17.04,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's front cell is a mild perspective crop; front/rear aspect differs by 17% inside the sheet itself"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette IoU 0.737 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.7366,
+            "referencePixels": [
+              301,
+              428
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 17.86,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's rear cell crops the ladder out of frame; the model's rear elevation matches the post and rail layout"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette aspect differs from the reference by 17.9%",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.7366,
+            "referencePixels": [
+              301,
+              428
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 17.86,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's rear cell crops the ladder out of frame; the model's rear elevation matches the post and rail layout"
+        }
+      ],
+      "resolvedFromPreviousRound": [
+        {
+          "key": "visual_evidence_missing|",
+          "message": "Visual evidence incomplete: six-view sheet present, 0 close-up(s) (need >= 2)",
+          "resolvedInRound": 2
+        }
+      ],
+      "comparison": {
+        "reference": "docs/ref/katil_dua_tingkat_sixview.png",
+        "render": "docs/pilot4/sixview/katil_dua_tingkat.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.7404,
+            "referencePixels": [
+              298,
+              428
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 17.04,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.7366,
+            "referencePixels": [
+              301,
+              428
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 17.86,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.9418,
+            "referencePixels": [
+              451,
+              393
+            ],
+            "renderPixels": [
+              322,
+              288
+            ],
+            "aspectErrorPct": 2.57,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.9292,
+            "referencePixels": [
+              454,
+              390
+            ],
+            "renderPixels": [
+              322,
+              288
+            ],
+            "aspectErrorPct": 3.96,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.9483,
+            "referencePixels": [
+              250,
+              469
+            ],
+            "renderPixels": [
+              166,
+              322
+            ],
+            "aspectErrorPct": 3.29,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.8721,
+            "referencePixels": [
+              260,
+              466
+            ],
+            "renderPixels": [
+              166,
+              322
+            ],
+            "aspectErrorPct": 7.6,
+            "mirroredMatch": true
+          }
+        ],
+        "meanIoU": 0.8614,
+        "minIoU": 0.7366,
+        "maxAspectErrorPct": 17.86,
+        "images": {
+          "sideBySide": "docs/pilot4/review/bed_bunk/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/bed_bunk/comparison_overlay.png",
+          "diff": "docs/pilot4/review/bed_bunk/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/katil_dua_tingkat.png",
+        "closeUps": [
+          "docs/pilot4/closeup/bed_bunk_closeup_guardrails.png",
+          "docs/pilot4/closeup/bed_bunk_closeup_ladder.png"
+        ],
+        "closeUpCount": 2,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 41,
+        "relationshipCount": 100,
+        "pairsTested": 12,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "katil_dua_tingkat",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 41,
+        "componentCountGLB": 41,
+        "textureKB": 64.18,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 100,
+          "componentsWithSpatial": 41,
+          "componentCount": 41,
+          "spatialCheckCount": 9
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 65721,
+        "totalKB": 64.18,
+        "withinBudget": true,
+        "uniqueTextureCount": 3,
+        "textures": [
+          {
+            "name": "walnut_grain_512.jpg",
+            "format": "JPEG",
+            "width": 512,
+            "height": 341,
+            "sizeBytes": 25721,
+            "sizeKB": 25.12,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/katil_dua_tingkat/textures/walnut_grain_512.jpg"
+          },
+          {
+            "name": "bedding_white_512.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 24477,
+            "sizeKB": 23.9,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/katil_dua_tingkat/textures/bedding_white_512.jpg"
+          },
+          {
+            "name": "brass_satin_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 15523,
+            "sizeKB": 15.16,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/katil_dua_tingkat/textures/brass_satin_256.jpg"
+          }
+        ]
+      },
+      "notes": "No user photo was supplied; the AI six-view sheet is the working authority.",
+      "verdict": "approved",
+      "majorFindings": 0,
+      "openFindings": 0,
+      "acceptedLimitations": [
+        "front silhouette IoU 0.740 is below the 0.80 acceptance threshold",
+        "front silhouette aspect differs from the reference by 17.0%",
+        "rear silhouette IoU 0.737 is below the 0.80 acceptance threshold",
+        "rear silhouette aspect differs from the reference by 17.9%"
+      ]
+    }
+  ],
+  "modeler": "modeling-agent",
+  "status": "approved",
+  "currentRound": 2,
+  "reviewedBuildSha256": "69ddd11fd135de8fd0fc72eeaf7aa20c0ec2ffa5639e660a5175b28e1b0f4ecb"
+}

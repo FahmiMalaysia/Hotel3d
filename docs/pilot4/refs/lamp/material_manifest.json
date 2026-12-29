@@ -1,0 +1,85 @@
+{
+ "asset": "lampu_bilik",
+ "textureBudgetKB": 600,
+ "materials": {
+  "brass_brushed": {
+   "preset": "metal",
+   "albedo": "textures/room/brass_brushed.png",
+   "maxDim": 256,
+   "jpegQuality": 84,
+   "roughness": 0.32,
+   "metallic": 0.9,
+   "regions": [
+    "base disc",
+    "knurled collar",
+    "column",
+    "ball joint",
+    "spider arms + ring",
+    "shade trim bands"
+   ]
+  },
+  "lampshade_linen": {
+   "preset": "fabric",
+   "albedo": "textures/room/linen_cream.png",
+   "maxDim": 256,
+   "jpegQuality": 86,
+   "roughness": 0.92,
+   "metallic": 0.0,
+   "regions": [
+    "drum shade outer + inner wall"
+   ]
+  },
+  "cord_braid": {
+   "preset": "fabric",
+   "albedo": "textures/room/linen_taupe.png",
+   "maxDim": 128,
+   "jpegQuality": 82,
+   "roughness": 0.92,
+   "metallic": 0.0,
+   "regions": [
+    "braided cord"
+   ],
+   "baseColor": [
+    150,
+    132,
+    112,
+    255
+   ]
+  },
+  "base_felt_pad": {
+   "preset": "fabric",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 82,
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "regions": [
+    "felt pad under the base"
+   ],
+   "baseColor": [
+    44,
+    41,
+    38,
+    255
+   ]
+  },
+  "foot_rubber": {
+   "preset": "fabric",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 82,
+   "roughness": 0.9,
+   "metallic": 0.0,
+   "regions": [
+    "four rubber feet"
+   ],
+   "baseColor": [
+    30,
+    30,
+    30,
+    255
+   ]
+  }
+ },
+ "note": "Every albedo is a texture already shipped with the foundry; the two untextured materials carry a base colour only (felt pad and rubber feet are not visible in normal gameplay)."
+}

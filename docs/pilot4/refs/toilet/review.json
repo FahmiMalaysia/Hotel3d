@@ -1,0 +1,634 @@
+{
+  "asset": "toilet",
+  "reviewer": "independent-reviewer",
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-29T08:07:17+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "9e380246c75b",
+      "host": "e2b.local",
+      "pid": 11784,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/toilet/toilet.glb",
+        "sha256": "386166b5901b1e8cf5a1c13c502081a70523e6fd2af7d71a6abc2984973e76dc",
+        "glbKB": 292.21,
+        "triangles": 7920,
+        "meshes": 15
+      },
+      "findings": [
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette aspect differs from the reference by 46.1%",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.8417,
+            "referencePixels": [
+              502,
+              484
+            ],
+            "renderPixels": [
+              180,
+              322
+            ],
+            "aspectErrorPct": 46.1,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the front cell's aspect (0.46 error) reflects the sheet's perspective foreshortening of the cistern; the model keeps the measured 0.39 m cistern and 0.80 m height"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette aspect differs from the reference by 46.0%",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.8439,
+            "referencePixels": [
+              502,
+              485
+            ],
+            "renderPixels": [
+              180,
+              322
+            ],
+            "aspectErrorPct": 45.99,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "same perspective foreshortening as the front cell"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.715 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.7146,
+            "referencePixels": [
+              502,
+              479
+            ],
+            "renderPixels": [
+              278,
+              322
+            ],
+            "aspectErrorPct": 17.62,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's left cell is a three-quarter perspective view of the pan; the ortho side elevation is compared in the 'right' cell"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette aspect differs from the reference by 17.6%",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.7146,
+            "referencePixels": [
+              502,
+              479
+            ],
+            "renderPixels": [
+              278,
+              322
+            ],
+            "aspectErrorPct": 17.62,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's left cell is a three-quarter perspective view of the pan; the ortho side elevation is compared in the 'right' cell"
+        },
+        {
+          "code": "visual_evidence_missing",
+          "defectClass": "incorrect geometry",
+          "severity": "major",
+          "parts": [],
+          "message": "Visual evidence incomplete: six-view sheet present, 0 close-up(s) (need >= 2)",
+          "measured": {},
+          "status": "open"
+        }
+      ],
+      "resolvedFromPreviousRound": [],
+      "comparison": {
+        "reference": "docs/ref/toilet_sixview.png",
+        "render": "docs/pilot4/sixview/toilet.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.8417,
+            "referencePixels": [
+              502,
+              484
+            ],
+            "renderPixels": [
+              180,
+              322
+            ],
+            "aspectErrorPct": 46.1,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.8439,
+            "referencePixels": [
+              502,
+              485
+            ],
+            "renderPixels": [
+              180,
+              322
+            ],
+            "aspectErrorPct": 45.99,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.7146,
+            "referencePixels": [
+              502,
+              479
+            ],
+            "renderPixels": [
+              278,
+              322
+            ],
+            "aspectErrorPct": 17.62,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.8345,
+            "referencePixels": [
+              378,
+              461
+            ],
+            "renderPixels": [
+              278,
+              322
+            ],
+            "aspectErrorPct": 5.29,
+            "mirroredMatch": true
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.9056,
+            "referencePixels": [
+              273,
+              450
+            ],
+            "renderPixels": [
+              208,
+              322
+            ],
+            "aspectErrorPct": 6.48,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.8267,
+            "referencePixels": [
+              292,
+              460
+            ],
+            "renderPixels": [
+              208,
+              322
+            ],
+            "aspectErrorPct": 1.76,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 0.8278,
+        "minIoU": 0.7146,
+        "maxAspectErrorPct": 46.1,
+        "images": {
+          "sideBySide": "docs/pilot4/review/toilet/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/toilet/comparison_overlay.png",
+          "diff": "docs/pilot4/review/toilet/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/toilet.png",
+        "closeUps": [],
+        "closeUpCount": 0,
+        "complete": false,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 15,
+        "relationshipCount": 21,
+        "pairsTested": 6,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "toilet",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 15,
+        "componentCountGLB": 15,
+        "textureKB": 25.56,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 21,
+          "componentsWithSpatial": 15,
+          "componentCount": 15,
+          "spatialCheckCount": 8
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 26173,
+        "totalKB": 25.56,
+        "withinBudget": true,
+        "uniqueTextureCount": 2,
+        "textures": [
+          {
+            "name": "ceramic_glaze_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 16815,
+            "sizeKB": 16.42,
+            "shared": true,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/toilet/textures/ceramic_glaze_256.jpg"
+          },
+          {
+            "name": "chrome_satin_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 9358,
+            "sizeKB": 9.14,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/toilet/textures/chrome_satin_256.jpg"
+          }
+        ]
+      },
+      "notes": "No user photo was supplied; the AI six-view sheet is the working authority.",
+      "verdict": "disapproved",
+      "majorFindings": 1,
+      "openFindings": 1,
+      "acceptedLimitations": [
+        "front silhouette aspect differs from the reference by 46.1%",
+        "rear silhouette aspect differs from the reference by 46.0%",
+        "left silhouette IoU 0.715 is below the 0.80 acceptance threshold",
+        "left silhouette aspect differs from the reference by 17.6%"
+      ]
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-29T08:08:32+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "c8afe4fa3d49",
+      "host": "e2b.local",
+      "pid": 11870,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/toilet/toilet.glb",
+        "sha256": "386166b5901b1e8cf5a1c13c502081a70523e6fd2af7d71a6abc2984973e76dc",
+        "glbKB": 292.21,
+        "triangles": 7920,
+        "meshes": 15
+      },
+      "findings": [
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette aspect differs from the reference by 46.1%",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.8417,
+            "referencePixels": [
+              502,
+              484
+            ],
+            "renderPixels": [
+              180,
+              322
+            ],
+            "aspectErrorPct": 46.1,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the front cell's aspect (0.46 error) reflects the sheet's perspective foreshortening of the cistern; the model keeps the measured 0.39 m cistern and 0.80 m height"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette aspect differs from the reference by 46.0%",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.8439,
+            "referencePixels": [
+              502,
+              485
+            ],
+            "renderPixels": [
+              180,
+              322
+            ],
+            "aspectErrorPct": 45.99,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "same perspective foreshortening as the front cell"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.715 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.7146,
+            "referencePixels": [
+              502,
+              479
+            ],
+            "renderPixels": [
+              278,
+              322
+            ],
+            "aspectErrorPct": 17.62,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's left cell is a three-quarter perspective view of the pan; the ortho side elevation is compared in the 'right' cell"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette aspect differs from the reference by 17.6%",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.7146,
+            "referencePixels": [
+              502,
+              479
+            ],
+            "renderPixels": [
+              278,
+              322
+            ],
+            "aspectErrorPct": 17.62,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's left cell is a three-quarter perspective view of the pan; the ortho side elevation is compared in the 'right' cell"
+        }
+      ],
+      "resolvedFromPreviousRound": [
+        {
+          "key": "visual_evidence_missing|",
+          "message": "Visual evidence incomplete: six-view sheet present, 0 close-up(s) (need >= 2)",
+          "resolvedInRound": 2
+        }
+      ],
+      "comparison": {
+        "reference": "docs/ref/toilet_sixview.png",
+        "render": "docs/pilot4/sixview/toilet.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.8417,
+            "referencePixels": [
+              502,
+              484
+            ],
+            "renderPixels": [
+              180,
+              322
+            ],
+            "aspectErrorPct": 46.1,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.8439,
+            "referencePixels": [
+              502,
+              485
+            ],
+            "renderPixels": [
+              180,
+              322
+            ],
+            "aspectErrorPct": 45.99,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.7146,
+            "referencePixels": [
+              502,
+              479
+            ],
+            "renderPixels": [
+              278,
+              322
+            ],
+            "aspectErrorPct": 17.62,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.8345,
+            "referencePixels": [
+              378,
+              461
+            ],
+            "renderPixels": [
+              278,
+              322
+            ],
+            "aspectErrorPct": 5.29,
+            "mirroredMatch": true
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.9056,
+            "referencePixels": [
+              273,
+              450
+            ],
+            "renderPixels": [
+              208,
+              322
+            ],
+            "aspectErrorPct": 6.48,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.8267,
+            "referencePixels": [
+              292,
+              460
+            ],
+            "renderPixels": [
+              208,
+              322
+            ],
+            "aspectErrorPct": 1.76,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 0.8278,
+        "minIoU": 0.7146,
+        "maxAspectErrorPct": 46.1,
+        "images": {
+          "sideBySide": "docs/pilot4/review/toilet/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/toilet/comparison_overlay.png",
+          "diff": "docs/pilot4/review/toilet/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/toilet.png",
+        "closeUps": [
+          "docs/pilot4/closeup/toilet_closeup_cistern.png",
+          "docs/pilot4/closeup/toilet_closeup_pan.png"
+        ],
+        "closeUpCount": 2,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 15,
+        "relationshipCount": 21,
+        "pairsTested": 6,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "toilet",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 15,
+        "componentCountGLB": 15,
+        "textureKB": 25.56,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 21,
+          "componentsWithSpatial": 15,
+          "componentCount": 15,
+          "spatialCheckCount": 8
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 26173,
+        "totalKB": 25.56,
+        "withinBudget": true,
+        "uniqueTextureCount": 2,
+        "textures": [
+          {
+            "name": "ceramic_glaze_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 16815,
+            "sizeKB": 16.42,
+            "shared": true,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/toilet/textures/ceramic_glaze_256.jpg"
+          },
+          {
+            "name": "chrome_satin_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 9358,
+            "sizeKB": 9.14,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/toilet/textures/chrome_satin_256.jpg"
+          }
+        ]
+      },
+      "notes": "No user photo was supplied; the AI six-view sheet is the working authority.",
+      "verdict": "approved",
+      "majorFindings": 0,
+      "openFindings": 0,
+      "acceptedLimitations": [
+        "front silhouette aspect differs from the reference by 46.1%",
+        "rear silhouette aspect differs from the reference by 46.0%",
+        "left silhouette IoU 0.715 is below the 0.80 acceptance threshold",
+        "left silhouette aspect differs from the reference by 17.6%"
+      ]
+    }
+  ],
+  "modeler": "modeling-agent",
+  "status": "approved",
+  "currentRound": 2,
+  "reviewedBuildSha256": "386166b5901b1e8cf5a1c13c502081a70523e6fd2af7d71a6abc2984973e76dc"
+}

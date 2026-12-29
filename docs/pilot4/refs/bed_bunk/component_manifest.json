@@ -1,0 +1,1293 @@
+{
+ "asset": "katil_dua_tingkat",
+ "referenceSheet": "docs/ref/katil_dua_tingkat_sixview.png",
+ "note": "v1 rebuild. No user photo exists for this asset, so the generated six-view sheet is the working authority. Reference: four square walnut posts on brass socks, two decks of walnut rails with white duvets and one pillow each, two guard rails per side on the top bunk, low walnut end boards on the top bunk, straight ladder with three flat rungs on the right side, pale slats over a dark felt underside.",
+ "components": [
+  {
+   "name": "post_foot_left",
+   "level": "A",
+   "material": "walnut_bunk_frame",
+   "technique": "square post 62 mm, full height 1.78 m",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "post_foot_left_sock",
+      "reference": "brass sock is a telescoping sleeve over the post foot"
+     },
+     {
+      "kind": "attached_to",
+      "target": "lower_side_rail_left",
+      "reference": "lower side rail tenons into the post"
+     },
+     {
+      "kind": "attached_to",
+      "target": "upper_side_rail_left",
+      "reference": "upper side rail tenons into the post"
+     }
+    ],
+    "orientation": {
+     "longAxis": "y"
+    }
+   }
+  },
+  {
+   "name": "post_foot_left_sock",
+   "level": "B",
+   "material": "brass_sock",
+   "technique": "revolved brass sleeve 50 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "post_foot_left",
+      "reference": "sock is glued over the post foot"
+     }
+    ]
+   }
+  },
+  {
+   "name": "post_foot_right",
+   "level": "A",
+   "material": "walnut_bunk_frame",
+   "technique": "square post 62 mm, full height 1.78 m",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "post_foot_right_sock",
+      "reference": "brass sock is a telescoping sleeve over the post foot"
+     },
+     {
+      "kind": "attached_to",
+      "target": "lower_side_rail_right",
+      "reference": "lower side rail tenons into the post"
+     },
+     {
+      "kind": "attached_to",
+      "target": "upper_side_rail_right",
+      "reference": "upper side rail tenons into the post"
+     }
+    ],
+    "orientation": {
+     "longAxis": "y"
+    }
+   }
+  },
+  {
+   "name": "post_foot_right_sock",
+   "level": "B",
+   "material": "brass_sock",
+   "technique": "revolved brass sleeve 50 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "post_foot_right",
+      "reference": "sock is glued over the post foot"
+     }
+    ]
+   }
+  },
+  {
+   "name": "post_head_left",
+   "level": "A",
+   "material": "walnut_bunk_frame",
+   "technique": "square post 62 mm, full height 1.78 m",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "post_head_left_sock",
+      "reference": "brass sock is a telescoping sleeve over the post foot"
+     },
+     {
+      "kind": "attached_to",
+      "target": "lower_side_rail_left",
+      "reference": "lower side rail tenons into the post"
+     },
+     {
+      "kind": "attached_to",
+      "target": "upper_side_rail_left",
+      "reference": "upper side rail tenons into the post"
+     }
+    ],
+    "orientation": {
+     "longAxis": "y"
+    }
+   }
+  },
+  {
+   "name": "post_head_left_sock",
+   "level": "B",
+   "material": "brass_sock",
+   "technique": "revolved brass sleeve 50 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "post_head_left",
+      "reference": "sock is glued over the post foot"
+     }
+    ]
+   }
+  },
+  {
+   "name": "post_head_right",
+   "level": "A",
+   "material": "walnut_bunk_frame",
+   "technique": "square post 62 mm, full height 1.78 m",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "post_head_right_sock",
+      "reference": "brass sock is a telescoping sleeve over the post foot"
+     },
+     {
+      "kind": "attached_to",
+      "target": "lower_side_rail_right",
+      "reference": "lower side rail tenons into the post"
+     },
+     {
+      "kind": "attached_to",
+      "target": "upper_side_rail_right",
+      "reference": "upper side rail tenons into the post"
+     }
+    ],
+    "orientation": {
+     "longAxis": "y"
+    }
+   }
+  },
+  {
+   "name": "post_head_right_sock",
+   "level": "B",
+   "material": "brass_sock",
+   "technique": "revolved brass sleeve 50 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "post_head_right",
+      "reference": "sock is glued over the post foot"
+     }
+    ]
+   }
+  },
+  {
+   "name": "lower_side_rail_left",
+   "level": "A",
+   "material": "walnut_bunk_frame",
+   "technique": "bevelled board 130 x 34 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_foot_left",
+      "reference": "rail tenons into the foot post"
+     },
+     {
+      "kind": "attached_to",
+      "target": "post_head_left",
+      "reference": "rail tenons into the head post"
+     }
+    ],
+    "orientation": {
+     "longAxis": "z"
+    }
+   }
+  },
+  {
+   "name": "lower_side_rail_right",
+   "level": "A",
+   "material": "walnut_bunk_frame",
+   "technique": "bevelled board 130 x 34 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_foot_right",
+      "reference": "rail tenons into the foot post"
+     },
+     {
+      "kind": "attached_to",
+      "target": "post_head_right",
+      "reference": "rail tenons into the head post"
+     }
+    ],
+    "orientation": {
+     "longAxis": "z"
+    }
+   }
+  },
+  {
+   "name": "lower_end_rail_foot",
+   "level": "A",
+   "material": "walnut_bunk_frame",
+   "technique": "bevelled board 130 x 34 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_foot_left",
+      "reference": "rail tenons into the post"
+     },
+     {
+      "kind": "attached_to",
+      "target": "post_foot_right",
+      "reference": "rail tenons into the post"
+     }
+    ],
+    "orientation": {
+     "longAxis": "x"
+    }
+   }
+  },
+  {
+   "name": "lower_end_rail_head",
+   "level": "A",
+   "material": "walnut_bunk_frame",
+   "technique": "bevelled board 130 x 34 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_head_left",
+      "reference": "rail tenons into the post"
+     },
+     {
+      "kind": "attached_to",
+      "target": "post_head_right",
+      "reference": "rail tenons into the post"
+     }
+    ],
+    "orientation": {
+     "longAxis": "x"
+    }
+   }
+  },
+  {
+   "name": "lower_mattress",
+   "level": "A",
+   "material": "bunk_bedding",
+   "technique": "sculpted cushion 0.900 x 0.180 x 1.870",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "lower_slat_2",
+      "reference": "mattress beds on the slat deck",
+      "tolerance": 0.006
+     },
+     {
+      "kind": "embedded_in",
+      "target": "lower_slat_2",
+      "reference": "soft mattress beds 4 mm onto the slat"
+     }
+    ]
+   }
+  },
+  {
+   "name": "lower_duvet",
+   "level": "A",
+   "material": "bunk_bedding",
+   "technique": "draped duvet with 230 mm drop",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "lower_mattress",
+      "reference": "duvet is draped over the mattress"
+     }
+    ]
+   }
+  },
+  {
+   "name": "lower_pillow",
+   "level": "B",
+   "material": "bunk_bedding",
+   "technique": "sculpted cushion 0.580 x 0.160 x 0.345",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "lower_mattress",
+      "reference": "pillow sits at the head of the mattress",
+      "tolerance": 0.03
+     },
+     {
+      "kind": "embedded_in",
+      "target": "lower_mattress",
+      "reference": "pillow beds into the mattress top"
+     }
+    ]
+   }
+  },
+  {
+   "name": "lower_slat_1",
+   "level": "B",
+   "material": "pine_slat",
+   "technique": "bevelled pine slat 20 x 85 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "lower_side_rail_left",
+      "reference": "slat end sits in the rail rebate"
+     },
+     {
+      "kind": "attached_to",
+      "target": "lower_side_rail_right",
+      "reference": "slat end sits in the rail rebate"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "lower_side_rail_left",
+      "reference": "slat end is embedded in the rebate"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "lower_side_rail_right",
+      "reference": "slat end is embedded in the rebate"
+     }
+    ],
+    "orientation": {
+     "longAxis": "x"
+    }
+   }
+  },
+  {
+   "name": "lower_slat_2",
+   "level": "B",
+   "material": "pine_slat",
+   "technique": "bevelled pine slat 20 x 85 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "lower_side_rail_left",
+      "reference": "slat end sits in the rail rebate"
+     },
+     {
+      "kind": "attached_to",
+      "target": "lower_side_rail_right",
+      "reference": "slat end sits in the rail rebate"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "lower_side_rail_left",
+      "reference": "slat end is embedded in the rebate"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "lower_side_rail_right",
+      "reference": "slat end is embedded in the rebate"
+     }
+    ],
+    "orientation": {
+     "longAxis": "x"
+    }
+   }
+  },
+  {
+   "name": "lower_slat_3",
+   "level": "B",
+   "material": "pine_slat",
+   "technique": "bevelled pine slat 20 x 85 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "lower_side_rail_left",
+      "reference": "slat end sits in the rail rebate"
+     },
+     {
+      "kind": "attached_to",
+      "target": "lower_side_rail_right",
+      "reference": "slat end sits in the rail rebate"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "lower_side_rail_left",
+      "reference": "slat end is embedded in the rebate"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "lower_side_rail_right",
+      "reference": "slat end is embedded in the rebate"
+     }
+    ],
+    "orientation": {
+     "longAxis": "x"
+    }
+   }
+  },
+  {
+   "name": "lower_slat_4",
+   "level": "B",
+   "material": "pine_slat",
+   "technique": "bevelled pine slat 20 x 85 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "lower_side_rail_left",
+      "reference": "slat end sits in the rail rebate"
+     },
+     {
+      "kind": "attached_to",
+      "target": "lower_side_rail_right",
+      "reference": "slat end sits in the rail rebate"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "lower_side_rail_left",
+      "reference": "slat end is embedded in the rebate"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "lower_side_rail_right",
+      "reference": "slat end is embedded in the rebate"
+     }
+    ],
+    "orientation": {
+     "longAxis": "x"
+    }
+   }
+  },
+  {
+   "name": "upper_side_rail_left",
+   "level": "A",
+   "material": "walnut_bunk_frame",
+   "technique": "bevelled board 130 x 34 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_foot_left",
+      "reference": "rail tenons into the foot post"
+     },
+     {
+      "kind": "attached_to",
+      "target": "post_head_left",
+      "reference": "rail tenons into the head post"
+     }
+    ],
+    "orientation": {
+     "longAxis": "z"
+    }
+   }
+  },
+  {
+   "name": "upper_side_rail_right",
+   "level": "A",
+   "material": "walnut_bunk_frame",
+   "technique": "bevelled board 130 x 34 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_foot_right",
+      "reference": "rail tenons into the foot post"
+     },
+     {
+      "kind": "attached_to",
+      "target": "post_head_right",
+      "reference": "rail tenons into the head post"
+     }
+    ],
+    "orientation": {
+     "longAxis": "z"
+    }
+   }
+  },
+  {
+   "name": "upper_end_rail_foot",
+   "level": "A",
+   "material": "walnut_bunk_frame",
+   "technique": "bevelled board 130 x 34 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_foot_left",
+      "reference": "rail tenons into the post"
+     },
+     {
+      "kind": "attached_to",
+      "target": "post_foot_right",
+      "reference": "rail tenons into the post"
+     }
+    ],
+    "orientation": {
+     "longAxis": "x"
+    }
+   }
+  },
+  {
+   "name": "upper_end_rail_head",
+   "level": "A",
+   "material": "walnut_bunk_frame",
+   "technique": "bevelled board 130 x 34 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_head_left",
+      "reference": "rail tenons into the post"
+     },
+     {
+      "kind": "attached_to",
+      "target": "post_head_right",
+      "reference": "rail tenons into the post"
+     }
+    ],
+    "orientation": {
+     "longAxis": "x"
+    }
+   }
+  },
+  {
+   "name": "upper_mattress",
+   "level": "A",
+   "material": "bunk_bedding",
+   "technique": "sculpted cushion 0.900 x 0.180 x 1.870",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "upper_slat_2",
+      "reference": "mattress beds on the slat deck",
+      "tolerance": 0.006
+     },
+     {
+      "kind": "embedded_in",
+      "target": "upper_slat_2",
+      "reference": "soft mattress beds 4 mm onto the slat"
+     }
+    ]
+   }
+  },
+  {
+   "name": "upper_duvet",
+   "level": "A",
+   "material": "bunk_bedding",
+   "technique": "draped duvet with 230 mm drop",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "upper_mattress",
+      "reference": "duvet is draped over the mattress"
+     }
+    ]
+   }
+  },
+  {
+   "name": "upper_pillow",
+   "level": "B",
+   "material": "bunk_bedding",
+   "technique": "sculpted cushion 0.580 x 0.160 x 0.345",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "upper_mattress",
+      "reference": "pillow sits at the head of the mattress",
+      "tolerance": 0.03
+     },
+     {
+      "kind": "embedded_in",
+      "target": "upper_mattress",
+      "reference": "pillow beds into the mattress top"
+     }
+    ]
+   }
+  },
+  {
+   "name": "upper_slat_1",
+   "level": "B",
+   "material": "pine_slat",
+   "technique": "bevelled pine slat 20 x 85 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "upper_side_rail_left",
+      "reference": "slat end sits in the rail rebate"
+     },
+     {
+      "kind": "attached_to",
+      "target": "upper_side_rail_right",
+      "reference": "slat end sits in the rail rebate"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "upper_side_rail_left",
+      "reference": "slat end is embedded in the rebate"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "upper_side_rail_right",
+      "reference": "slat end is embedded in the rebate"
+     }
+    ],
+    "orientation": {
+     "longAxis": "x"
+    }
+   }
+  },
+  {
+   "name": "upper_slat_2",
+   "level": "B",
+   "material": "pine_slat",
+   "technique": "bevelled pine slat 20 x 85 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "upper_side_rail_left",
+      "reference": "slat end sits in the rail rebate"
+     },
+     {
+      "kind": "attached_to",
+      "target": "upper_side_rail_right",
+      "reference": "slat end sits in the rail rebate"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "upper_side_rail_left",
+      "reference": "slat end is embedded in the rebate"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "upper_side_rail_right",
+      "reference": "slat end is embedded in the rebate"
+     }
+    ],
+    "orientation": {
+     "longAxis": "x"
+    }
+   }
+  },
+  {
+   "name": "upper_slat_3",
+   "level": "B",
+   "material": "pine_slat",
+   "technique": "bevelled pine slat 20 x 85 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "upper_side_rail_left",
+      "reference": "slat end sits in the rail rebate"
+     },
+     {
+      "kind": "attached_to",
+      "target": "upper_side_rail_right",
+      "reference": "slat end sits in the rail rebate"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "upper_side_rail_left",
+      "reference": "slat end is embedded in the rebate"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "upper_side_rail_right",
+      "reference": "slat end is embedded in the rebate"
+     }
+    ],
+    "orientation": {
+     "longAxis": "x"
+    }
+   }
+  },
+  {
+   "name": "upper_slat_4",
+   "level": "B",
+   "material": "pine_slat",
+   "technique": "bevelled pine slat 20 x 85 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "upper_side_rail_left",
+      "reference": "slat end sits in the rail rebate"
+     },
+     {
+      "kind": "attached_to",
+      "target": "upper_side_rail_right",
+      "reference": "slat end sits in the rail rebate"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "upper_side_rail_left",
+      "reference": "slat end is embedded in the rebate"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "upper_side_rail_right",
+      "reference": "slat end is embedded in the rebate"
+     }
+    ],
+    "orientation": {
+     "longAxis": "x"
+    }
+   }
+  },
+  {
+   "name": "guard_rail_lower_left",
+   "level": "B",
+   "material": "walnut_bunk_frame",
+   "technique": "bevelled guard rail 36 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_foot_left",
+      "reference": "guard rail is bolted to the foot post"
+     },
+     {
+      "kind": "attached_to",
+      "target": "post_head_left",
+      "reference": "guard rail is bolted to the head post"
+     }
+    ],
+    "orientation": {
+     "longAxis": "z"
+    }
+   }
+  },
+  {
+   "name": "guard_rail_upper_left",
+   "level": "B",
+   "material": "walnut_bunk_frame",
+   "technique": "bevelled guard rail 36 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_foot_left",
+      "reference": "guard rail is bolted to the foot post"
+     },
+     {
+      "kind": "attached_to",
+      "target": "post_head_left",
+      "reference": "guard rail is bolted to the head post"
+     }
+    ],
+    "orientation": {
+     "longAxis": "z"
+    }
+   }
+  },
+  {
+   "name": "guard_rail_lower_right",
+   "level": "B",
+   "material": "walnut_bunk_frame",
+   "technique": "bevelled guard rail 36 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_foot_right",
+      "reference": "guard rail is bolted to the foot post"
+     },
+     {
+      "kind": "attached_to",
+      "target": "post_head_right",
+      "reference": "guard rail is bolted to the head post"
+     }
+    ],
+    "orientation": {
+     "longAxis": "z"
+    }
+   }
+  },
+  {
+   "name": "guard_rail_upper_right",
+   "level": "B",
+   "material": "walnut_bunk_frame",
+   "technique": "bevelled guard rail 36 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_foot_right",
+      "reference": "guard rail is bolted to the foot post"
+     },
+     {
+      "kind": "attached_to",
+      "target": "post_head_right",
+      "reference": "guard rail is bolted to the head post"
+     }
+    ],
+    "orientation": {
+     "longAxis": "z"
+    }
+   }
+  },
+  {
+   "name": "top_end_board_foot",
+   "level": "B",
+   "material": "walnut_bunk_frame",
+   "technique": "solid walnut end board 180 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_foot_left",
+      "reference": "board is screwed to the posts"
+     },
+     {
+      "kind": "attached_to",
+      "target": "post_foot_right",
+      "reference": "board is screwed to the posts"
+     }
+    ],
+    "orientation": {
+     "longAxis": "x"
+    }
+   }
+  },
+  {
+   "name": "top_end_board_head",
+   "level": "B",
+   "material": "walnut_bunk_frame",
+   "technique": "solid walnut end board 180 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "post_head_left",
+      "reference": "board is screwed to the posts"
+     },
+     {
+      "kind": "attached_to",
+      "target": "post_head_right",
+      "reference": "board is screwed to the posts"
+     }
+    ],
+    "orientation": {
+     "longAxis": "x"
+    }
+   }
+  },
+  {
+   "name": "ladder_stile_front",
+   "level": "B",
+   "material": "walnut_bunk_frame",
+   "technique": "square stile 32 x 45 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "upper_side_rail_right",
+      "reference": "ladder hooks onto the right-hand side rail"
+     },
+     {
+      "kind": "attached_to",
+      "target": "ladder_rung_1",
+      "reference": "rungs are screwed into the stiles"
+     },
+     {
+      "kind": "attached_to",
+      "target": "ladder_rung_2",
+      "reference": "rungs are screwed into the stiles"
+     },
+     {
+      "kind": "attached_to",
+      "target": "ladder_rung_3",
+      "reference": "rungs are screwed into the stiles"
+     }
+    ],
+    "orientation": {
+     "longAxis": "y"
+    }
+   }
+  },
+  {
+   "name": "ladder_stile_rear",
+   "level": "B",
+   "material": "walnut_bunk_frame",
+   "technique": "square stile 32 x 45 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "upper_side_rail_right",
+      "reference": "ladder hooks onto the right-hand side rail"
+     },
+     {
+      "kind": "attached_to",
+      "target": "ladder_rung_1",
+      "reference": "rungs are screwed into the stiles"
+     },
+     {
+      "kind": "attached_to",
+      "target": "ladder_rung_2",
+      "reference": "rungs are screwed into the stiles"
+     },
+     {
+      "kind": "attached_to",
+      "target": "ladder_rung_3",
+      "reference": "rungs are screwed into the stiles"
+     }
+    ],
+    "orientation": {
+     "longAxis": "y"
+    }
+   }
+  },
+  {
+   "name": "ladder_rung_1",
+   "level": "B",
+   "material": "walnut_bunk_frame",
+   "technique": "flat rung 30 x 28 x 440 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "ladder_stile_front",
+      "reference": "rung is screwed into the front stile"
+     },
+     {
+      "kind": "attached_to",
+      "target": "ladder_stile_rear",
+      "reference": "rung is screwed into the rear stile"
+     }
+    ],
+    "orientation": {
+     "longAxis": "z"
+    }
+   }
+  },
+  {
+   "name": "ladder_rung_2",
+   "level": "B",
+   "material": "walnut_bunk_frame",
+   "technique": "flat rung 30 x 28 x 440 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "ladder_stile_front",
+      "reference": "rung is screwed into the front stile"
+     },
+     {
+      "kind": "attached_to",
+      "target": "ladder_stile_rear",
+      "reference": "rung is screwed into the rear stile"
+     }
+    ],
+    "orientation": {
+     "longAxis": "z"
+    }
+   }
+  },
+  {
+   "name": "ladder_rung_3",
+   "level": "B",
+   "material": "walnut_bunk_frame",
+   "technique": "flat rung 30 x 28 x 440 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "ladder_stile_front",
+      "reference": "rung is screwed into the front stile"
+     },
+     {
+      "kind": "attached_to",
+      "target": "ladder_stile_rear",
+      "reference": "rung is screwed into the rear stile"
+     }
+    ],
+    "orientation": {
+     "longAxis": "z"
+    }
+   }
+  }
+ ],
+ "intentionalIntersections": [
+  {
+   "parts": [
+    "post_foot_left",
+    "lower_side_rail_left"
+   ],
+   "reason": "mortise-and-tenon, flush as in the reference"
+  },
+  {
+   "parts": [
+    "post_foot_left",
+    "upper_side_rail_left"
+   ],
+   "reason": "mortise-and-tenon, flush"
+  },
+  {
+   "parts": [
+    "post_head_left",
+    "lower_side_rail_left"
+   ],
+   "reason": "mortise-and-tenon, flush"
+  },
+  {
+   "parts": [
+    "post_head_left",
+    "upper_side_rail_left"
+   ],
+   "reason": "mortise-and-tenon, flush"
+  },
+  {
+   "parts": [
+    "post_foot_right",
+    "lower_side_rail_right"
+   ],
+   "reason": "mortise-and-tenon, flush"
+  },
+  {
+   "parts": [
+    "post_foot_right",
+    "upper_side_rail_right"
+   ],
+   "reason": "mortise-and-tenon, flush"
+  },
+  {
+   "parts": [
+    "post_head_right",
+    "lower_side_rail_right"
+   ],
+   "reason": "mortise-and-tenon, flush"
+  },
+  {
+   "parts": [
+    "post_head_right",
+    "upper_side_rail_right"
+   ],
+   "reason": "mortise-and-tenon, flush"
+  },
+  {
+   "parts": [
+    "post_foot_left",
+    "lower_end_rail_foot"
+   ],
+   "reason": "mortise-and-tenon"
+  },
+  {
+   "parts": [
+    "post_foot_right",
+    "lower_end_rail_foot"
+   ],
+   "reason": "mortise-and-tenon"
+  },
+  {
+   "parts": [
+    "post_head_left",
+    "lower_end_rail_head"
+   ],
+   "reason": "mortise-and-tenon"
+  },
+  {
+   "parts": [
+    "post_head_right",
+    "lower_end_rail_head"
+   ],
+   "reason": "mortise-and-tenon"
+  },
+  {
+   "parts": [
+    "post_foot_left",
+    "upper_end_rail_foot"
+   ],
+   "reason": "mortise-and-tenon"
+  },
+  {
+   "parts": [
+    "post_foot_right",
+    "upper_end_rail_foot"
+   ],
+   "reason": "mortise-and-tenon"
+  },
+  {
+   "parts": [
+    "post_head_left",
+    "upper_end_rail_head"
+   ],
+   "reason": "mortise-and-tenon"
+  },
+  {
+   "parts": [
+    "post_head_right",
+    "upper_end_rail_head"
+   ],
+   "reason": "mortise-and-tenon"
+  },
+  {
+   "parts": [
+    "lower_mattress",
+    "lower_duvet"
+   ],
+   "reason": "duvet wraps the mattress"
+  },
+  {
+   "parts": [
+    "upper_mattress",
+    "upper_duvet"
+   ],
+   "reason": "duvet wraps the mattress"
+  },
+  {
+   "parts": [
+    "guard_rail_lower_left",
+    "upper_side_rail_left"
+   ],
+   "reason": "guard rail post is bolted through the side rail"
+  },
+  {
+   "parts": [
+    "guard_rail_upper_left",
+    "upper_side_rail_left"
+   ],
+   "reason": "guard rail post is bolted through the side rail"
+  },
+  {
+   "parts": [
+    "guard_rail_lower_right",
+    "upper_side_rail_right"
+   ],
+   "reason": "guard rail post is bolted through the side rail"
+  },
+  {
+   "parts": [
+    "guard_rail_upper_right",
+    "upper_side_rail_right"
+   ],
+   "reason": "guard rail post is bolted through the side rail"
+  }
+ ],
+ "spatialChecks": [
+  {
+   "id": "socks_on_floor",
+   "type": "ground_contact",
+   "parts": [
+    "post_foot_left_sock",
+    "post_foot_right_sock",
+    "post_head_left_sock",
+    "post_head_right_sock"
+   ],
+   "reference": "only the four brass socks touch the floor"
+  },
+  {
+   "id": "lower_mattress_on_slats",
+   "type": "rests_on",
+   "part": "lower_mattress",
+   "target": "lower_slat_2",
+   "tolerance": 0.006,
+   "reference": "mattress platform is the slat deck, never the rail top"
+  },
+  {
+   "id": "upper_mattress_on_slats",
+   "type": "rests_on",
+   "part": "upper_mattress",
+   "target": "upper_slat_2",
+   "tolerance": 0.006,
+   "reference": "mattress platform is the slat deck, never the rail top"
+  },
+  {
+   "id": "lower_pillow_on_mattress",
+   "type": "rests_on",
+   "part": "lower_pillow",
+   "target": "lower_mattress",
+   "tolerance": 0.03,
+   "reference": "pillow beds into the mattress"
+  },
+  {
+   "id": "upper_pillow_on_mattress",
+   "type": "rests_on",
+   "part": "upper_pillow",
+   "target": "upper_mattress",
+   "tolerance": 0.03,
+   "reference": "pillow beds into the mattress"
+  },
+  {
+   "id": "guard_rails_above_upper_mattress",
+   "type": "above_plane",
+   "parts": [
+    "guard_rail_lower_left",
+    "guard_rail_upper_left",
+    "guard_rail_lower_right",
+    "guard_rail_upper_right"
+   ],
+   "planeY": 1.45,
+   "reference": "the guard rails must sit above the top mattress surface (1.52 m)"
+  },
+  {
+   "id": "ladder_clear_of_lower_bunk",
+   "type": "clearance",
+   "part": "ladder_stile_front",
+   "target": "lower_side_rail_right",
+   "minGap": 0.015,
+   "reference": "the ladder hangs outside the lower mattress, not through it"
+  },
+  {
+   "id": "decks_above_floor",
+   "type": "above_plane",
+   "parts": [
+    "lower_side_rail_left",
+    "lower_mattress",
+    "lower_duvet",
+    "upper_mattress",
+    "upper_duvet"
+   ],
+   "planeY": 0.05
+  },
+  {
+   "id": "nothing_below_floor",
+   "type": "above_plane",
+   "planeY": -0.0005
+  }
+ ]
+}

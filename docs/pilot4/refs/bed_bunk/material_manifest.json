@@ -1,0 +1,69 @@
+{
+ "asset": "katil_dua_tingkat",
+ "textureBudgetKB": 600,
+ "materials": {
+  "walnut_bunk_frame": {
+   "preset": "wood",
+   "albedo": "textures/room/walnut_grain.png",
+   "maxDim": 512,
+   "jpegQuality": 84,
+   "roughness": 0.46,
+   "metallic": 0.0,
+   "regions": [
+    "four posts",
+    "side + end rails",
+    "guard rails",
+    "end boards",
+    "ladder stiles + rungs"
+   ]
+  },
+  "bunk_bedding": {
+   "preset": "bedding",
+   "albedo": "textures/room/bedding_white.png",
+   "maxDim": 512,
+   "jpegQuality": 86,
+   "roughness": 0.95,
+   "metallic": 0.0,
+   "regions": [
+    "two mattresses",
+    "two duvets",
+    "two pillows"
+   ],
+   "baseColor": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  "brass_sock": {
+   "preset": "metal",
+   "albedo": "textures/room/brass_satin.png",
+   "maxDim": 256,
+   "jpegQuality": 84,
+   "roughness": 0.3,
+   "metallic": 0.9,
+   "regions": [
+    "four brass post socks"
+   ]
+  },
+  "pine_slat": {
+   "preset": "wood",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 82,
+   "roughness": 0.72,
+   "metallic": 0.0,
+   "regions": [
+    "eight slats across the two decks"
+   ],
+   "baseColor": [
+    214,
+    186,
+    148,
+    255
+   ]
+  }
+ },
+ "note": "v1: 4 materials, 64 KB total, well inside the 600 KB budget."
+}

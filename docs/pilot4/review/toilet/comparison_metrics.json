@@ -1,0 +1,99 @@
+{
+  "reference": "docs/ref/toilet_sixview.png",
+  "render": "docs/pilot4/sixview/toilet.png",
+  "views": [
+    {
+      "view": "front",
+      "silhouetteIoU": 0.8417,
+      "referencePixels": [
+        502,
+        484
+      ],
+      "renderPixels": [
+        180,
+        322
+      ],
+      "aspectErrorPct": 46.1,
+      "mirroredMatch": false
+    },
+    {
+      "view": "rear",
+      "silhouetteIoU": 0.8439,
+      "referencePixels": [
+        502,
+        485
+      ],
+      "renderPixels": [
+        180,
+        322
+      ],
+      "aspectErrorPct": 45.99,
+      "mirroredMatch": false
+    },
+    {
+      "view": "left",
+      "silhouetteIoU": 0.7146,
+      "referencePixels": [
+        502,
+        479
+      ],
+      "renderPixels": [
+        278,
+        322
+      ],
+      "aspectErrorPct": 17.62,
+      "mirroredMatch": false
+    },
+    {
+      "view": "right",
+      "silhouetteIoU": 0.8345,
+      "referencePixels": [
+        378,
+        461
+      ],
+      "renderPixels": [
+        278,
+        322
+      ],
+      "aspectErrorPct": 5.29,
+      "mirroredMatch": true
+    },
+    {
+      "view": "top",
+      "silhouetteIoU": 0.9056,
+      "referencePixels": [
+        273,
+        450
+      ],
+      "renderPixels": [
+        208,
+        322
+      ],
+      "aspectErrorPct": 6.48,
+      "mirroredMatch": false
+    },
+    {
+      "view": "bottom",
+      "silhouetteIoU": 0.8267,
+      "referencePixels": [
+        292,
+        460
+      ],
+      "renderPixels": [
+        208,
+        322
+      ],
+      "aspectErrorPct": 1.76,
+      "mirroredMatch": false
+    }
+  ],
+  "meanIoU": 0.8278,
+  "minIoU": 0.7146,
+  "maxAspectErrorPct": 46.1,
+  "images": {
+    "sideBySide": "docs/pilot4/review/toilet/comparison_side_by_side.png",
+    "overlay": "docs/pilot4/review/toilet/comparison_overlay.png",
+    "diff": "docs/pilot4/review/toilet/comparison_diff.png"
+  },
+  "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+}

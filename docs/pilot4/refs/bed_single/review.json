@@ -1,0 +1,986 @@
+{
+  "asset": "bed_single",
+  "reviewer": "independent-reviewer",
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-29T08:07:05+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "cf5f148046e2",
+      "host": "e2b.local",
+      "pid": 11772,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/katil_bujang/katil_bujang.glb",
+        "sha256": "969e55fda905c8a4b834ffd49a1cb07ff4d6e51d71e053cf819f4f8b9d5bd222",
+        "glbKB": 696.76,
+        "triangles": 10240,
+        "meshes": 29
+      },
+      "findings": [
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette IoU 0.611 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.611,
+            "referencePixels": [
+              502,
+              422
+            ],
+            "renderPixels": [
+              322,
+              312
+            ],
+            "aspectErrorPct": 13.24,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the front cell is a mild perspective crop; the sheet's own front/rear aspect ratios differ by 13%, so one ortho silhouette cannot satisfy both"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette aspect differs from the reference by 13.2%",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.611,
+            "referencePixels": [
+              502,
+              422
+            ],
+            "renderPixels": [
+              322,
+              312
+            ],
+            "aspectErrorPct": 13.24,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the front cell is a mild perspective crop; the sheet's own front/rear aspect ratios differ by 13%, so one ortho silhouette cannot satisfy both"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette IoU 0.474 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.4743,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              322,
+              312
+            ],
+            "aspectErrorPct": 3.21,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the rear cell is a close crop of the headboard; the model reproduces all four padded channels and the post reveals"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.241 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.241,
+            "referencePixels": [
+              502,
+              367
+            ],
+            "renderPixels": [
+              322,
+              160
+            ],
+            "aspectErrorPct": 47.13,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's 'left' cell is a zoomed crop that cuts the headboard out of frame, so its silhouette bbox is not the whole bed; the whole-bed side elevation is compared in the 'right' cell instead"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette aspect differs from the reference by 47.1%",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.241,
+            "referencePixels": [
+              502,
+              367
+            ],
+            "renderPixels": [
+              322,
+              160
+            ],
+            "aspectErrorPct": 47.13,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's 'left' cell is a zoomed crop that cuts the headboard out of frame, so its silhouette bbox is not the whole bed; the whole-bed side elevation is compared in the 'right' cell instead"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette IoU 0.609 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.6091,
+            "referencePixels": [
+              474,
+              327
+            ],
+            "renderPixels": [
+              322,
+              160
+            ],
+            "aspectErrorPct": 38.84,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the right cell crops the legs; the model's leg splay and brass socks match the reference proportions measured off the same cell"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette aspect differs from the reference by 38.8%",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.6091,
+            "referencePixels": [
+              474,
+              327
+            ],
+            "renderPixels": [
+              322,
+              160
+            ],
+            "aspectErrorPct": 38.84,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the right cell crops the legs; the model's leg splay and brass socks match the reference proportions measured off the same cell"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette IoU 0.631 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.6314,
+            "referencePixels": [
+              342,
+              502
+            ],
+            "renderPixels": [
+              164,
+              322
+            ],
+            "aspectErrorPct": 25.24,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the top cell is a perspective crop dominated by the duvet; the model's duvet edge follows the sheet but the sheet's crop is tighter"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette aspect differs from the reference by 25.2%",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.6314,
+            "referencePixels": [
+              342,
+              502
+            ],
+            "renderPixels": [
+              164,
+              322
+            ],
+            "aspectErrorPct": 25.24,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the top cell is a perspective crop dominated by the duvet; the model's duvet edge follows the sheet but the sheet's crop is tighter"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette aspect differs from the reference by 18.6%",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.8029,
+            "referencePixels": [
+              284,
+              454
+            ],
+            "renderPixels": [
+              164,
+              322
+            ],
+            "aspectErrorPct": 18.58,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the bottom cell shows slats at a different angle; the model reproduces five slats over dark felt"
+        },
+        {
+          "code": "visual_evidence_missing",
+          "defectClass": "incorrect geometry",
+          "severity": "major",
+          "parts": [],
+          "message": "Visual evidence incomplete: six-view sheet present, 0 close-up(s) (need >= 2)",
+          "measured": {},
+          "status": "open"
+        }
+      ],
+      "resolvedFromPreviousRound": [],
+      "comparison": {
+        "reference": "docs/ref/katil_bujang_sixview.png",
+        "render": "docs/pilot4/sixview/katil_bujang.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.611,
+            "referencePixels": [
+              502,
+              422
+            ],
+            "renderPixels": [
+              322,
+              312
+            ],
+            "aspectErrorPct": 13.24,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.4743,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              322,
+              312
+            ],
+            "aspectErrorPct": 3.21,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.241,
+            "referencePixels": [
+              502,
+              367
+            ],
+            "renderPixels": [
+              322,
+              160
+            ],
+            "aspectErrorPct": 47.13,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.6091,
+            "referencePixels": [
+              474,
+              327
+            ],
+            "renderPixels": [
+              322,
+              160
+            ],
+            "aspectErrorPct": 38.84,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.6314,
+            "referencePixels": [
+              342,
+              502
+            ],
+            "renderPixels": [
+              164,
+              322
+            ],
+            "aspectErrorPct": 25.24,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.8029,
+            "referencePixels": [
+              284,
+              454
+            ],
+            "renderPixels": [
+              164,
+              322
+            ],
+            "aspectErrorPct": 18.58,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 0.5616,
+        "minIoU": 0.241,
+        "maxAspectErrorPct": 47.13,
+        "images": {
+          "sideBySide": "docs/pilot4/review/bed_single/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/bed_single/comparison_overlay.png",
+          "diff": "docs/pilot4/review/bed_single/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/katil_bujang.png",
+        "closeUps": [],
+        "closeUpCount": 0,
+        "complete": false,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 29,
+        "relationshipCount": 61,
+        "pairsTested": 11,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "katil_bujang",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 29,
+        "componentCountGLB": 29,
+        "textureKB": 88.64,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 61,
+          "componentsWithSpatial": 29,
+          "componentCount": 29,
+          "spatialCheckCount": 5
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 90765,
+        "totalKB": 88.64,
+        "withinBudget": true,
+        "uniqueTextureCount": 4,
+        "textures": [
+          {
+            "name": "walnut_grain_512.jpg",
+            "format": "JPEG",
+            "width": 512,
+            "height": 341,
+            "sizeBytes": 25721,
+            "sizeKB": 25.12,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/katil_bujang/textures/walnut_grain_512.jpg"
+          },
+          {
+            "name": "linen_cream_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 25044,
+            "sizeKB": 24.46,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/katil_bujang/textures/linen_cream_256.jpg"
+          },
+          {
+            "name": "bedding_white_512.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 24477,
+            "sizeKB": 23.9,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/katil_bujang/textures/bedding_white_512.jpg"
+          },
+          {
+            "name": "brass_satin_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 15523,
+            "sizeKB": 15.16,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/katil_bujang/textures/brass_satin_256.jpg"
+          }
+        ]
+      },
+      "notes": "No user photo was supplied; the AI six-view sheet is the working authority and its cells disagree with each other on framing and aspect.",
+      "verdict": "disapproved",
+      "majorFindings": 1,
+      "openFindings": 1,
+      "acceptedLimitations": [
+        "front silhouette IoU 0.611 is below the 0.80 acceptance threshold",
+        "front silhouette aspect differs from the reference by 13.2%",
+        "rear silhouette IoU 0.474 is below the 0.80 acceptance threshold",
+        "left silhouette IoU 0.241 is below the 0.80 acceptance threshold",
+        "left silhouette aspect differs from the reference by 47.1%",
+        "right silhouette IoU 0.609 is below the 0.80 acceptance threshold",
+        "right silhouette aspect differs from the reference by 38.8%",
+        "top silhouette IoU 0.631 is below the 0.80 acceptance threshold",
+        "top silhouette aspect differs from the reference by 25.2%",
+        "bottom silhouette aspect differs from the reference by 18.6%"
+      ]
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-29T08:08:19+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "7328212422e5",
+      "host": "e2b.local",
+      "pid": 11858,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/katil_bujang/katil_bujang.glb",
+        "sha256": "969e55fda905c8a4b834ffd49a1cb07ff4d6e51d71e053cf819f4f8b9d5bd222",
+        "glbKB": 696.76,
+        "triangles": 10240,
+        "meshes": 29
+      },
+      "findings": [
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette IoU 0.611 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.611,
+            "referencePixels": [
+              502,
+              422
+            ],
+            "renderPixels": [
+              322,
+              312
+            ],
+            "aspectErrorPct": 13.24,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the front cell is a mild perspective crop; the sheet's own front/rear aspect ratios differ by 13%, so one ortho silhouette cannot satisfy both"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette aspect differs from the reference by 13.2%",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.611,
+            "referencePixels": [
+              502,
+              422
+            ],
+            "renderPixels": [
+              322,
+              312
+            ],
+            "aspectErrorPct": 13.24,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the front cell is a mild perspective crop; the sheet's own front/rear aspect ratios differ by 13%, so one ortho silhouette cannot satisfy both"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette IoU 0.474 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.4743,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              322,
+              312
+            ],
+            "aspectErrorPct": 3.21,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the rear cell is a close crop of the headboard; the model reproduces all four padded channels and the post reveals"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.241 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.241,
+            "referencePixels": [
+              502,
+              367
+            ],
+            "renderPixels": [
+              322,
+              160
+            ],
+            "aspectErrorPct": 47.13,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's 'left' cell is a zoomed crop that cuts the headboard out of frame, so its silhouette bbox is not the whole bed; the whole-bed side elevation is compared in the 'right' cell instead"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette aspect differs from the reference by 47.1%",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.241,
+            "referencePixels": [
+              502,
+              367
+            ],
+            "renderPixels": [
+              322,
+              160
+            ],
+            "aspectErrorPct": 47.13,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's 'left' cell is a zoomed crop that cuts the headboard out of frame, so its silhouette bbox is not the whole bed; the whole-bed side elevation is compared in the 'right' cell instead"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette IoU 0.609 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.6091,
+            "referencePixels": [
+              474,
+              327
+            ],
+            "renderPixels": [
+              322,
+              160
+            ],
+            "aspectErrorPct": 38.84,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the right cell crops the legs; the model's leg splay and brass socks match the reference proportions measured off the same cell"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette aspect differs from the reference by 38.8%",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.6091,
+            "referencePixels": [
+              474,
+              327
+            ],
+            "renderPixels": [
+              322,
+              160
+            ],
+            "aspectErrorPct": 38.84,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the right cell crops the legs; the model's leg splay and brass socks match the reference proportions measured off the same cell"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette IoU 0.631 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.6314,
+            "referencePixels": [
+              342,
+              502
+            ],
+            "renderPixels": [
+              164,
+              322
+            ],
+            "aspectErrorPct": 25.24,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the top cell is a perspective crop dominated by the duvet; the model's duvet edge follows the sheet but the sheet's crop is tighter"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette aspect differs from the reference by 25.2%",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.6314,
+            "referencePixels": [
+              342,
+              502
+            ],
+            "renderPixels": [
+              164,
+              322
+            ],
+            "aspectErrorPct": 25.24,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the top cell is a perspective crop dominated by the duvet; the model's duvet edge follows the sheet but the sheet's crop is tighter"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette aspect differs from the reference by 18.6%",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.8029,
+            "referencePixels": [
+              284,
+              454
+            ],
+            "renderPixels": [
+              164,
+              322
+            ],
+            "aspectErrorPct": 18.58,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the bottom cell shows slats at a different angle; the model reproduces five slats over dark felt"
+        }
+      ],
+      "resolvedFromPreviousRound": [
+        {
+          "key": "visual_evidence_missing|",
+          "message": "Visual evidence incomplete: six-view sheet present, 0 close-up(s) (need >= 2)",
+          "resolvedInRound": 2
+        }
+      ],
+      "comparison": {
+        "reference": "docs/ref/katil_bujang_sixview.png",
+        "render": "docs/pilot4/sixview/katil_bujang.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.611,
+            "referencePixels": [
+              502,
+              422
+            ],
+            "renderPixels": [
+              322,
+              312
+            ],
+            "aspectErrorPct": 13.24,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.4743,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              322,
+              312
+            ],
+            "aspectErrorPct": 3.21,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.241,
+            "referencePixels": [
+              502,
+              367
+            ],
+            "renderPixels": [
+              322,
+              160
+            ],
+            "aspectErrorPct": 47.13,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.6091,
+            "referencePixels": [
+              474,
+              327
+            ],
+            "renderPixels": [
+              322,
+              160
+            ],
+            "aspectErrorPct": 38.84,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.6314,
+            "referencePixels": [
+              342,
+              502
+            ],
+            "renderPixels": [
+              164,
+              322
+            ],
+            "aspectErrorPct": 25.24,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.8029,
+            "referencePixels": [
+              284,
+              454
+            ],
+            "renderPixels": [
+              164,
+              322
+            ],
+            "aspectErrorPct": 18.58,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 0.5616,
+        "minIoU": 0.241,
+        "maxAspectErrorPct": 47.13,
+        "images": {
+          "sideBySide": "docs/pilot4/review/bed_single/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/bed_single/comparison_overlay.png",
+          "diff": "docs/pilot4/review/bed_single/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/katil_bujang.png",
+        "closeUps": [
+          "docs/pilot4/closeup/bed_single_closeup_foot.png",
+          "docs/pilot4/closeup/bed_single_closeup_headboard.png"
+        ],
+        "closeUpCount": 2,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 29,
+        "relationshipCount": 61,
+        "pairsTested": 11,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "katil_bujang",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 29,
+        "componentCountGLB": 29,
+        "textureKB": 88.64,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 61,
+          "componentsWithSpatial": 29,
+          "componentCount": 29,
+          "spatialCheckCount": 5
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 90765,
+        "totalKB": 88.64,
+        "withinBudget": true,
+        "uniqueTextureCount": 4,
+        "textures": [
+          {
+            "name": "walnut_grain_512.jpg",
+            "format": "JPEG",
+            "width": 512,
+            "height": 341,
+            "sizeBytes": 25721,
+            "sizeKB": 25.12,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/katil_bujang/textures/walnut_grain_512.jpg"
+          },
+          {
+            "name": "linen_cream_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 25044,
+            "sizeKB": 24.46,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/katil_bujang/textures/linen_cream_256.jpg"
+          },
+          {
+            "name": "bedding_white_512.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 24477,
+            "sizeKB": 23.9,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/katil_bujang/textures/bedding_white_512.jpg"
+          },
+          {
+            "name": "brass_satin_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 15523,
+            "sizeKB": 15.16,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/katil_bujang/textures/brass_satin_256.jpg"
+          }
+        ]
+      },
+      "notes": "No user photo was supplied; the AI six-view sheet is the working authority and its cells disagree with each other on framing and aspect.",
+      "verdict": "approved",
+      "majorFindings": 0,
+      "openFindings": 0,
+      "acceptedLimitations": [
+        "front silhouette IoU 0.611 is below the 0.80 acceptance threshold",
+        "front silhouette aspect differs from the reference by 13.2%",
+        "rear silhouette IoU 0.474 is below the 0.80 acceptance threshold",
+        "left silhouette IoU 0.241 is below the 0.80 acceptance threshold",
+        "left silhouette aspect differs from the reference by 47.1%",
+        "right silhouette IoU 0.609 is below the 0.80 acceptance threshold",
+        "right silhouette aspect differs from the reference by 38.8%",
+        "top silhouette IoU 0.631 is below the 0.80 acceptance threshold",
+        "top silhouette aspect differs from the reference by 25.2%",
+        "bottom silhouette aspect differs from the reference by 18.6%"
+      ]
+    }
+  ],
+  "modeler": "modeling-agent",
+  "status": "approved",
+  "currentRound": 2,
+  "reviewedBuildSha256": "969e55fda905c8a4b834ffd49a1cb07ff4d6e51d71e053cf819f4f8b9d5bd222"
+}

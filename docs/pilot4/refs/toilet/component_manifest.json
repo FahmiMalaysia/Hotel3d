@@ -1,0 +1,447 @@
+{
+ "asset": "toilet",
+ "referenceSheet": "docs/ref/toilet_sixview.png",
+ "note": "v1 rebuild. No user photo exists for this asset, so the generated six-view sheet is the working authority. Reference: close-coupled vitreous china WC, D-plan pan with a waist and foot, closed seat + lid, cistern on a bolted china waist, chrome dual-flush button, rear-left inlet elbow, rear-right side waste, moulded ribs under the base.",
+ "components": [
+  {
+   "name": "pan_body",
+   "level": "A",
+   "material": "vitreous_china",
+   "technique": "superellipse loft, PCHIP silhouette, 41 rings x 56 segs",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "outlet_spigot",
+      "reference": "the pan is carried on its moulded outlet and base ring"
+     },
+     {
+      "kind": "attached_to",
+      "target": "under_rib_1",
+      "reference": "moulded ribs stiffen the base"
+     },
+     {
+      "kind": "attached_to",
+      "target": "under_rib_2",
+      "reference": "moulded ribs stiffen the base"
+     },
+     {
+      "kind": "attached_to",
+      "target": "under_rib_3",
+      "reference": "moulded ribs stiffen the base"
+     }
+    ]
+   }
+  },
+  {
+   "name": "outlet_spigot",
+   "level": "B",
+   "material": "vitreous_china",
+   "technique": "revolved spigot, 30 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "pan_body",
+      "reference": "spigot is cast into the pan base"
+     }
+    ]
+   }
+  },
+  {
+   "name": "under_rib_1",
+   "level": "C",
+   "material": "vitreous_china",
+   "technique": "moulded rib",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "pan_body",
+      "reference": "cast rib"
+     }
+    ]
+   }
+  },
+  {
+   "name": "under_rib_2",
+   "level": "C",
+   "material": "vitreous_china",
+   "technique": "moulded rib",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "pan_body",
+      "reference": "cast rib"
+     }
+    ]
+   }
+  },
+  {
+   "name": "under_rib_3",
+   "level": "C",
+   "material": "vitreous_china",
+   "technique": "moulded rib",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "pan_body",
+      "reference": "cast rib"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rim_band",
+   "level": "A",
+   "material": "vitreous_china",
+   "technique": "lofted rolled rim",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "pan_body",
+      "reference": "rolled rim sits on the pan wall top"
+     }
+    ]
+   }
+  },
+  {
+   "name": "seat_ring",
+   "level": "A",
+   "material": "seat_polypropylene",
+   "technique": "lofted closed seat ring, 28 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "rim_band",
+      "reference": "seat buffers sit on the rim"
+     },
+     {
+      "kind": "attached_to",
+      "target": "seat_hinge",
+      "reference": "seat pivots on the hinge barrel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "seat_lid",
+   "level": "A",
+   "material": "seat_polypropylene",
+   "technique": "lofted lid with domed top",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "seat_ring",
+      "reference": "closed lid lies on the seat"
+     }
+    ]
+   }
+  },
+  {
+   "name": "seat_hinge",
+   "level": "B",
+   "material": "chrome_fittings",
+   "technique": "revolved barrel, 78 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "seat_ring",
+      "reference": "hinge barrel clamps the seat"
+     },
+     {
+      "kind": "attached_to",
+      "target": "rim_band",
+      "reference": "hinge is bolted through the rim at the back"
+     }
+    ]
+   }
+  },
+  {
+   "name": "cistern_waist",
+   "level": "B",
+   "material": "vitreous_china",
+   "technique": "bevelled block, the bolted china joint",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "pan_body",
+      "reference": "waist is bedded on the pan's back deck"
+     },
+     {
+      "kind": "attached_to",
+      "target": "cistern",
+      "reference": "waist carries the cistern"
+     }
+    ]
+   }
+  },
+  {
+   "name": "cistern",
+   "level": "A",
+   "material": "vitreous_china",
+   "technique": "bevelled box 0.390 x 0.330 x 0.175",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "supported_by",
+      "target": "cistern_waist",
+      "reference": "cistern sits on the waist joint"
+     }
+    ]
+   }
+  },
+  {
+   "name": "cistern_lid",
+   "level": "A",
+   "material": "vitreous_china",
+   "technique": "bevelled box with 4 mm overhang",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "cistern",
+      "reference": "lid beds on the cistern mouth"
+     }
+    ]
+   }
+  },
+  {
+   "name": "flush_button",
+   "level": "B",
+   "material": "chrome_fittings",
+   "technique": "revolved dual-flush button",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "cistern_lid",
+      "reference": "button drops through the lid aperture"
+     }
+    ]
+   }
+  },
+  {
+   "name": "inlet_valve",
+   "level": "B",
+   "material": "chrome_fittings",
+   "technique": "revolved elbow 90 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cistern",
+      "reference": "inlet tail enters the cistern base at the back left"
+     }
+    ]
+   }
+  },
+  {
+   "name": "waste_connector",
+   "level": "B",
+   "material": "chrome_fittings",
+   "technique": "revolved spigot 48 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "pan_body",
+      "reference": "waste spigot threads into the pan at the back right"
+     }
+    ]
+   }
+  }
+ ],
+ "intentionalIntersections": [
+  {
+   "parts": [
+    "seat_ring",
+    "rim_band"
+   ],
+   "reason": "seat buffers compress 4 mm onto the rim"
+  },
+  {
+   "parts": [
+    "seat_lid",
+    "seat_ring"
+   ],
+   "reason": "soft-close lid beds onto the seat"
+  },
+  {
+   "parts": [
+    "seat_hinge",
+    "seat_ring"
+   ],
+   "reason": "hinge barrel is clamped through the seat lugs"
+  },
+  {
+   "parts": [
+    "cistern_waist",
+    "pan_body"
+   ],
+   "reason": "waist is bolted into the pan deck"
+  },
+  {
+   "parts": [
+    "cistern_waist",
+    "cistern"
+   ],
+   "reason": "cistern is bolted onto the waist"
+  },
+  {
+   "parts": [
+    "flush_button",
+    "cistern_lid"
+   ],
+   "reason": "button drops through the lid aperture"
+  },
+  {
+   "parts": [
+    "under_rib_1",
+    "pan_body"
+   ],
+   "reason": "ribs are cast with the pan"
+  },
+  {
+   "parts": [
+    "under_rib_2",
+    "pan_body"
+   ],
+   "reason": "ribs are cast with the pan"
+  },
+  {
+   "parts": [
+    "under_rib_3",
+    "pan_body"
+   ],
+   "reason": "ribs are cast with the pan"
+  },
+  {
+   "parts": [
+    "inlet_valve",
+    "cistern"
+   ],
+   "reason": "inlet tail is threaded into the cistern"
+  },
+  {
+   "parts": [
+    "waste_connector",
+    "pan_body"
+   ],
+   "reason": "spigot is threaded into the pan"
+  },
+  {
+   "parts": [
+    "outlet_spigot",
+    "pan_body"
+   ],
+   "reason": "spigot is cast with the pan"
+  },
+  {
+   "parts": [
+    "cistern_waist",
+    "rim_band"
+   ],
+   "reason": "the waist is bedded into the back deck of the rolled rim"
+  },
+  {
+   "parts": [
+    "seat_hinge",
+    "seat_lid"
+   ],
+   "reason": "lid pivots on the hinge barrel"
+  }
+ ],
+ "spatialChecks": [
+  {
+   "id": "pan_on_floor",
+   "type": "ground_contact",
+   "parts": [
+    "pan_body",
+    "outlet_spigot"
+   ],
+   "reference": "the pan base ring and the outlet spigot stand on the floor"
+  },
+  {
+   "id": "seat_on_rim",
+   "type": "rests_on",
+   "part": "seat_ring",
+   "target": "rim_band",
+   "tolerance": 0.006,
+   "reference": "seat sits on the rim, never on the pan wall"
+  },
+  {
+   "id": "lid_on_seat",
+   "type": "rests_on",
+   "part": "seat_lid",
+   "target": "seat_ring",
+   "tolerance": 0.006,
+   "reference": "closed lid lies flat on the seat"
+  },
+  {
+   "id": "cistern_on_waist",
+   "type": "supported_by",
+   "part": "cistern",
+   "target": "cistern_waist",
+   "tolerance": 0.004,
+   "reference": "close-coupled cistern is carried by the china waist"
+  },
+  {
+   "id": "lid_on_cistern",
+   "type": "rests_on",
+   "part": "cistern_lid",
+   "target": "cistern",
+   "tolerance": 0.004,
+   "reference": "cistern lid beds on the mouth"
+  },
+  {
+   "id": "waste_clear_of_seat",
+   "type": "clearance",
+   "part": "seat_ring",
+   "target": "waste_connector",
+   "minGap": 0.02,
+   "reference": "the side waste must not touch the seat"
+  },
+  {
+   "id": "pan_above_floor",
+   "type": "above_plane",
+   "parts": [
+    "under_rib_1",
+    "under_rib_2",
+    "under_rib_3",
+    "cistern",
+    "seat_ring",
+    "seat_lid",
+    "flush_button"
+   ],
+   "planeY": 0.002
+  },
+  {
+   "id": "nothing_below_floor",
+   "type": "above_plane",
+   "planeY": -0.0005
+  }
+ ]
+}

@@ -1,0 +1,500 @@
+{
+ "asset": "lampu_bilik",
+ "referenceSheet": "docs/ref/lampu_bilik_sixview.png",
+ "note": "v1 rebuild. The user supplied no product photo for this asset, so the AI-generated six-view sheet is recorded as the working authority (it may not override a real photo). Measured off the sheet: 0.436 m overall, 0.130 m base, cone shade R0.150->R0.113.",
+ "components": [
+  {
+   "name": "base_disc",
+   "level": "A",
+   "material": "brass_brushed",
+   "technique": "revolved solid, chamfered edge",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "base_felt_pad",
+      "reference": "brass disc bedded on the felt pad"
+     },
+     {
+      "kind": "connected_to",
+      "target": "knurled_collar",
+      "reference": "collar rises from the centre of the disc"
+     }
+    ]
+   }
+  },
+  {
+   "name": "base_felt_pad",
+   "level": "B",
+   "material": "felt_dark",
+   "technique": "revolved disc, 3 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "base_foot_1",
+      "reference": "pad is carried by the four rubber feet"
+     }
+    ]
+   }
+  },
+  {
+   "name": "base_foot_1",
+   "level": "B",
+   "material": "rubber_black",
+   "technique": "small revolved pad",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "base_felt_pad",
+      "reference": "rubber foot glued to the pad"
+     }
+    ]
+   }
+  },
+  {
+   "name": "base_foot_2",
+   "level": "B",
+   "material": "rubber_black",
+   "technique": "small revolved pad",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "base_felt_pad",
+      "reference": "rubber foot glued to the pad"
+     }
+    ]
+   }
+  },
+  {
+   "name": "base_foot_3",
+   "level": "B",
+   "material": "rubber_black",
+   "technique": "small revolved pad",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "base_felt_pad",
+      "reference": "rubber foot glued to the pad"
+     }
+    ]
+   }
+  },
+  {
+   "name": "base_foot_4",
+   "level": "B",
+   "material": "rubber_black",
+   "technique": "small revolved pad",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "base_felt_pad",
+      "reference": "rubber foot glued to the pad"
+     }
+    ]
+   }
+  },
+  {
+   "name": "knurled_collar",
+   "level": "A",
+   "material": "brass_brushed",
+   "technique": "revolved profile with knurl beads",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "base_disc",
+      "reference": "collar foot beds into the base disc"
+     },
+     {
+      "kind": "connected_to",
+      "target": "column",
+      "reference": "column grows out of the collar"
+     }
+    ]
+   }
+  },
+  {
+   "name": "column",
+   "level": "A",
+   "material": "brass_brushed",
+   "technique": "32-segment loft, taper 0.0175 -> 0.0082",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "connected_to",
+      "target": "knurled_collar",
+      "reference": "column is socketed into the collar"
+     }
+    ],
+    "orientation": {
+     "longAxis": "y"
+    }
+   }
+  },
+  {
+   "name": "ball_joint",
+   "level": "A",
+   "material": "brass_brushed",
+   "technique": "lathed sphere profile",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "supported_by",
+      "target": "column",
+      "reference": "ball joint is turned on the column tip"
+     },
+     {
+      "kind": "connected_to",
+      "target": "spider_arm_1",
+      "reference": "arm root is brazed into the ball"
+     },
+     {
+      "kind": "connected_to",
+      "target": "spider_arm_2",
+      "reference": "arm root is brazed into the ball"
+     },
+     {
+      "kind": "connected_to",
+      "target": "spider_arm_3",
+      "reference": "arm root is brazed into the ball"
+     }
+    ]
+   }
+  },
+  {
+   "name": "spider_arm_1",
+   "level": "B",
+   "material": "brass_brushed",
+   "technique": "flat bar",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "connected_to",
+      "target": "spider_ring",
+      "reference": "arm end is welded to the inner ring"
+     }
+    ]
+   }
+  },
+  {
+   "name": "spider_arm_2",
+   "level": "B",
+   "material": "brass_brushed",
+   "technique": "flat bar",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "connected_to",
+      "target": "spider_ring",
+      "reference": "arm end is welded to the inner ring"
+     }
+    ]
+   }
+  },
+  {
+   "name": "spider_arm_3",
+   "level": "B",
+   "material": "brass_brushed",
+   "technique": "flat bar",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "connected_to",
+      "target": "spider_ring",
+      "reference": "arm end is welded to the inner ring"
+     }
+    ]
+   }
+  },
+  {
+   "name": "spider_ring",
+   "level": "B",
+   "material": "brass_brushed",
+   "technique": "solidified cylinder sleeve",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "spider_arm_1",
+      "reference": "ring hangs on the three arms"
+     }
+    ]
+   }
+  },
+  {
+   "name": "shade",
+   "level": "A",
+   "material": "lampshade_linen",
+   "technique": "open cone lathe + solidify_shell 4 mm, 64 segments",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "supported_by",
+      "target": "spider_ring",
+      "reference": "shade is carried by the spider ring"
+     }
+    ]
+   }
+  },
+  {
+   "name": "shade_trim_bottom",
+   "level": "B",
+   "material": "brass_brushed",
+   "technique": "annular sleeve",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "shade",
+      "reference": "band is clipped over the shade wall at the bottom rim"
+     }
+    ]
+   }
+  },
+  {
+   "name": "shade_trim_top",
+   "level": "B",
+   "material": "brass_brushed",
+   "technique": "annular sleeve",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "shade",
+      "reference": "band is clipped over the shade wall at the top rim"
+     }
+    ]
+   }
+  },
+  {
+   "name": "cord",
+   "level": "B",
+   "material": "cord_braid",
+   "technique": "swept tube r=3.8 mm along a hand-authored path",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "connected_to",
+      "target": "base_disc",
+      "reference": "cord enters the base through a grommet"
+     }
+    ],
+    "orientation": {
+     "longAxis": "z"
+    }
+   }
+  }
+ ],
+ "intentionalIntersections": [
+  {
+   "parts": [
+    "column",
+    "knurled_collar"
+   ],
+   "reason": "column is socketed 4 mm into the collar"
+  },
+  {
+   "parts": [
+    "spider_arm_1",
+    "ball_joint"
+   ],
+   "reason": "arms are brazed into the ball joint"
+  },
+  {
+   "parts": [
+    "spider_arm_2",
+    "ball_joint"
+   ],
+   "reason": "arms are brazed into the ball joint"
+  },
+  {
+   "parts": [
+    "spider_arm_3",
+    "ball_joint"
+   ],
+   "reason": "arms are brazed into the ball joint"
+  },
+  {
+   "parts": [
+    "spider_arm_1",
+    "spider_ring"
+   ],
+   "reason": "arm end is welded to the ring"
+  },
+  {
+   "parts": [
+    "spider_arm_2",
+    "spider_ring"
+   ],
+   "reason": "arm end is welded to the ring"
+  },
+  {
+   "parts": [
+    "spider_arm_3",
+    "spider_ring"
+   ],
+   "reason": "arm end is welded to the ring"
+  },
+  {
+   "parts": [
+    "shade",
+    "spider_ring"
+   ],
+   "reason": "shade sits over the ring; the ring is hidden inside the drum"
+  },
+  {
+   "parts": [
+    "base_disc",
+    "base_felt_pad"
+   ],
+   "reason": "pad is glued to the underside of the disc"
+  },
+  {
+   "parts": [
+    "cord",
+    "base_disc"
+   ],
+   "reason": "cord enters the base through a grommet"
+  },
+  {
+   "parts": [
+    "shade",
+    "column"
+   ],
+   "reason": "column runs up inside the shade drum"
+  },
+  {
+   "parts": [
+    "shade",
+    "ball_joint"
+   ],
+   "reason": "ball joint is hidden inside the shade"
+  },
+  {
+   "parts": [
+    "shade",
+    "shade_trim_bottom"
+   ],
+   "reason": "trim band is clipped over the shade wall"
+  },
+  {
+   "parts": [
+    "shade",
+    "shade_trim_top"
+   ],
+   "reason": "trim band is clipped over the shade wall"
+  },
+  {
+   "parts": [
+    "spider_arm_1",
+    "spider_arm_2"
+   ],
+   "reason": "the three arms converge and are welded at the ball-joint hub"
+  },
+  {
+   "parts": [
+    "spider_arm_1",
+    "spider_arm_3"
+   ],
+   "reason": "the three arms converge and are welded at the ball-joint hub"
+  },
+  {
+   "parts": [
+    "spider_arm_2",
+    "spider_arm_3"
+   ],
+   "reason": "the three arms converge and are welded at the ball-joint hub"
+  },
+  {
+   "parts": [
+    "column",
+    "shade_trim_bottom"
+   ],
+   "reason": "documented heuristic limitation: the trim is an annular sleeve on the shade rim and the column is coaxial 108 mm inside its hole, so the AABB + vertex-normal penetration test reports an overlap that does not exist in the real geometry (no surface intersection)"
+  }
+ ],
+ "spatialChecks": [
+  {
+   "id": "all_on_floor",
+   "type": "ground_contact",
+   "parts": [
+    "base_foot_1",
+    "base_foot_2",
+    "base_foot_3",
+    "base_foot_4"
+   ],
+   "reference": "the four rubber feet are the only floor contact"
+  },
+  {
+   "id": "base_above_pad",
+   "type": "rests_on",
+   "part": "base_disc",
+   "target": "base_felt_pad",
+   "tolerance": 0.002,
+   "reference": "brass disc bedded on the felt pad"
+  },
+  {
+   "id": "collar_on_base",
+   "type": "rests_on",
+   "part": "knurled_collar",
+   "target": "base_disc",
+   "tolerance": 0.002,
+   "reference": "collar foot sits flush on the disc"
+  },
+  {
+   "id": "column_inside_shade",
+   "type": "within_opening",
+   "part": "column",
+   "target": "shade",
+   "margin": 0.004,
+   "reference": "column runs up the shade axis inside the drum"
+  },
+  {
+   "id": "column_above_collar",
+   "type": "above_plane",
+   "parts": [
+    "column",
+    "ball_joint",
+    "spider_ring",
+    "shade"
+   ],
+   "planeY": 0.05,
+   "reference": "everything above the collar"
+  },
+  {
+   "id": "shade_clear_of_cord",
+   "type": "clearance",
+   "part": "cord",
+   "target": "shade",
+   "minGap": 0.002,
+   "reference": "cord runs on the table, well below the shade"
+  },
+  {
+   "id": "nothing_below_floor",
+   "type": "above_plane",
+   "planeY": -0.0005
+  }
+ ]
+}

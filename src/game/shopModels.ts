@@ -11,14 +11,14 @@ export interface ShopModelEntry {
 }
 
 export const SHOP_MODELS: Record<string, ShopModelEntry> = {
-  katil_single: { id: 'katil_single', label: "Katil Bujang", kind: 'bed_single', category: 'katil', glb: '/assets/models/shop/katil_single.glb', triangles: 2016 },
+  katil_single: { id: 'katil_single', label: "Katil Bujang", kind: 'bed_single', category: 'katil', glb: '/assets/models/shop/katil_single.glb', triangles: 10240 },
   katil_queen: { id: 'katil_queen', label: "Katil Queen", kind: 'bed_queen', category: 'katil', glb: '/assets/models/shop/katil_queen.glb', triangles: 2336 },
-  katil_bunk: { id: 'katil_bunk', label: "Katil Dua Tingkat", kind: 'bed_bunk', category: 'katil', glb: '/assets/models/shop/katil_bunk.glb', triangles: 1924 },
+  katil_bunk: { id: 'katil_bunk', label: "Katil Dua Tingkat", kind: 'bed_bunk', category: 'katil', glb: '/assets/models/shop/katil_bunk.glb', triangles: 14480 },
   lukisan_dinding: { id: 'lukisan_dinding', label: "Gambar Hiasan Dinding", kind: 'painting', category: 'hiasan', glb: '/assets/models/shop/lukisan_dinding.glb', triangles: 864 },
   pokok_hiasan: { id: 'pokok_hiasan', label: "Pokok Pasu Hiasan", kind: 'plant', category: 'hiasan', glb: '/assets/models/shop/pokok_hiasan.glb', triangles: 1572 },
   karpet_lantai: { id: 'karpet_lantai', label: "Karpet Bilik", kind: 'rug', category: 'hiasan', glb: '/assets/models/shop/karpet_lantai.glb', triangles: 832 },
   sinki_baru: { id: 'sinki_baru', label: "Sinki Bilik Air", kind: 'sink', category: 'bilik_air', glb: '/assets/models/shop/sinki_baru.glb', triangles: 1056 },
-  tandas_baru: { id: 'tandas_baru', label: "Mangkuk Tandas", kind: 'toilet', category: 'bilik_air', glb: '/assets/models/shop/tandas_baru.glb', triangles: 1220 },
+  tandas_baru: { id: 'tandas_baru', label: "Mangkuk Tandas", kind: 'toilet', category: 'bilik_air', glb: '/assets/models/shop/tandas_baru.glb', triangles: 7920 },
   pancuran_baru: { id: 'pancuran_baru', label: "Pancuran Mandian", kind: 'shower', category: 'bilik_air', glb: '/assets/models/shop/pancuran_baru.glb', triangles: 912 },
   cermin_bilik_air: { id: 'cermin_bilik_air', label: "Cermin Dinding", kind: 'mirror', category: 'bilik_air', glb: '/assets/models/shop/cermin_bilik_air.glb', triangles: 504 },
   meja_tulis: { id: 'meja_tulis', label: "Meja Bilik", kind: 'desk', category: 'perabot', glb: '/assets/models/shop/meja_tulis.glb', triangles: 936 },
@@ -32,7 +32,7 @@ export const SHOP_MODELS: Record<string, ShopModelEntry> = {
   set_tuala: { id: 'set_tuala', label: "Set Tuala Mandi", kind: 'towel_set', category: 'tekstil', glb: '/assets/models/shop/set_tuala.glb', triangles: 928 },
   mentol_led: { id: 'mentol_led', label: "Mentol Lampu LED", kind: 'lightbulb', category: 'pencahayaan', glb: '/assets/models/shop/mentol_led.glb', triangles: 488 },
   lampu_siling: { id: 'lampu_siling', label: "Lampu Siling Baharu", kind: 'ceiling_light', category: 'pencahayaan', glb: '/assets/models/shop/lampu_siling.glb', triangles: 576 },
-  lampu_meja: { id: 'lampu_meja', label: "Lampu Meja", kind: 'table_lamp', category: 'pencahayaan', glb: '/assets/models/shop/lampu_meja.glb', triangles: 492 },
+  lampu_meja: { id: 'lampu_meja', label: "Lampu Meja", kind: 'table_lamp', category: 'pencahayaan', glb: '/assets/models/shop/lampu_meja.glb', triangles: 5116 },
   cat_putih_sage: { id: 'cat_putih_sage', label: "Cat Dinding Hijau Lembut", kind: 'wall_paint', category: 'pembaikan', glb: '/assets/models/shop/cat_putih_sage.glb', triangles: 972 },
   cat_krim: { id: 'cat_krim', label: "Cat Dinding Krim Hangat", kind: 'wall_paint', category: 'pembaikan', glb: '/assets/models/shop/cat_krim.glb', triangles: 972 },
   cat_biru: { id: 'cat_biru', label: "Cat Dinding Biru Tenang", kind: 'wall_paint', category: 'pembaikan', glb: '/assets/models/shop/cat_biru.glb', triangles: 972 },

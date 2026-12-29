@@ -1,0 +1,909 @@
+{
+ "asset": "katil_bujang",
+ "referenceSheet": "docs/ref/katil_bujang_sixview.png",
+ "note": "v1 rebuild. No user photo exists for this asset, so the generated six-view sheet is the working authority. Reference: 4-channel padded headboard between square walnut posts, tapered legs with tall brass socks, walnut rails, white duvet with fold, 2 pillows, 6 pale slats over dark felt (underside view).",
+ "components": [
+  {
+   "name": "leg_foot_left_wood",
+   "level": "A",
+   "material": "walnut_bed_frame",
+   "technique": "tapered loft 0.046 -> 0.042 with bevel",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "leg_foot_left_sock",
+      "reference": "the brass sock is a telescoping sleeve over the foot"
+     },
+     {
+      "kind": "attached_to",
+      "target": "side_rail_left",
+      "reference": "leg top tenons into the side rail"
+     }
+    ]
+   }
+  },
+  {
+   "name": "leg_foot_left_sock",
+   "level": "B",
+   "material": "brass_sock",
+   "technique": "revolved sleeve 70 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "leg_foot_left_wood",
+      "reference": "sock slips over the leg foot and is glued"
+     }
+    ]
+   }
+  },
+  {
+   "name": "leg_foot_right_wood",
+   "level": "A",
+   "material": "walnut_bed_frame",
+   "technique": "tapered loft 0.046 -> 0.042 with bevel",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "leg_foot_right_sock",
+      "reference": "the brass sock is a telescoping sleeve over the foot"
+     },
+     {
+      "kind": "attached_to",
+      "target": "side_rail_right",
+      "reference": "leg top tenons into the side rail"
+     }
+    ]
+   }
+  },
+  {
+   "name": "leg_foot_right_sock",
+   "level": "B",
+   "material": "brass_sock",
+   "technique": "revolved sleeve 70 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "leg_foot_right_wood",
+      "reference": "sock slips over the leg foot and is glued"
+     }
+    ]
+   }
+  },
+  {
+   "name": "leg_head_left_wood",
+   "level": "A",
+   "material": "walnut_bed_frame",
+   "technique": "tapered loft 0.046 -> 0.042 with bevel",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "leg_head_left_sock",
+      "reference": "the brass sock is a telescoping sleeve over the foot"
+     },
+     {
+      "kind": "attached_to",
+      "target": "side_rail_left",
+      "reference": "leg top tenons into the side rail"
+     }
+    ]
+   }
+  },
+  {
+   "name": "leg_head_left_sock",
+   "level": "B",
+   "material": "brass_sock",
+   "technique": "revolved sleeve 70 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "leg_head_left_wood",
+      "reference": "sock slips over the leg foot and is glued"
+     }
+    ]
+   }
+  },
+  {
+   "name": "leg_head_right_wood",
+   "level": "A",
+   "material": "walnut_bed_frame",
+   "technique": "tapered loft 0.046 -> 0.042 with bevel",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "leg_head_right_sock",
+      "reference": "the brass sock is a telescoping sleeve over the foot"
+     },
+     {
+      "kind": "attached_to",
+      "target": "side_rail_right",
+      "reference": "leg top tenons into the side rail"
+     }
+    ]
+   }
+  },
+  {
+   "name": "leg_head_right_sock",
+   "level": "B",
+   "material": "brass_sock",
+   "technique": "revolved sleeve 70 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "leg_head_right_wood",
+      "reference": "sock slips over the leg foot and is glued"
+     }
+    ]
+   }
+  },
+  {
+   "name": "side_rail_left",
+   "level": "A",
+   "material": "walnut_bed_frame",
+   "technique": "bevelled board, 130 x 32 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "leg_head_left_wood",
+      "reference": "rail tenons into the head leg"
+     },
+     {
+      "kind": "attached_to",
+      "target": "leg_foot_left_wood",
+      "reference": "rail tenons into the foot leg"
+     }
+    ],
+    "orientation": {
+     "longAxis": "z"
+    }
+   }
+  },
+  {
+   "name": "side_rail_right",
+   "level": "A",
+   "material": "walnut_bed_frame",
+   "technique": "bevelled board, 130 x 32 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "leg_head_right_wood",
+      "reference": "rail tenons into the head leg"
+     },
+     {
+      "kind": "attached_to",
+      "target": "leg_foot_right_wood",
+      "reference": "rail tenons into the foot leg"
+     }
+    ],
+    "orientation": {
+     "longAxis": "z"
+    }
+   }
+  },
+  {
+   "name": "foot_rail",
+   "level": "A",
+   "material": "walnut_bed_frame",
+   "technique": "bevelled board, 175 x 30 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "leg_foot_left_wood",
+      "reference": "rail tenons into the foot leg"
+     },
+     {
+      "kind": "attached_to",
+      "target": "leg_foot_right_wood",
+      "reference": "rail tenons into the foot leg"
+     }
+    ],
+    "orientation": {
+     "longAxis": "x"
+    }
+   }
+  },
+  {
+   "name": "headboard_post_left",
+   "level": "A",
+   "material": "walnut_bed_frame",
+   "technique": "square staff 52 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "leg_head_left_wood",
+      "reference": "post continues the head leg upward"
+     },
+     {
+      "kind": "attached_to",
+      "target": "headboard_channel_1",
+      "reference": "channels are stapled between the two posts"
+     }
+    ],
+    "orientation": {
+     "longAxis": "y"
+    }
+   }
+  },
+  {
+   "name": "headboard_post_right",
+   "level": "A",
+   "material": "walnut_bed_frame",
+   "technique": "square staff 52 mm",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "embedded_in",
+      "target": "leg_head_right_wood",
+      "reference": "post continues the head leg upward"
+     },
+     {
+      "kind": "attached_to",
+      "target": "headboard_channel_1",
+      "reference": "channels are stapled between the two posts"
+     }
+    ],
+    "orientation": {
+     "longAxis": "y"
+    }
+   }
+  },
+  {
+   "name": "headboard_channel_1",
+   "level": "B",
+   "material": "headboard_linen",
+   "technique": "sculpted cushion channel, 26 mm crown",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "headboard_post_left",
+      "reference": "channel ends are fixed to the posts"
+     },
+     {
+      "kind": "attached_to",
+      "target": "headboard_post_right",
+      "reference": "channel ends are fixed to the posts"
+     }
+    ]
+   }
+  },
+  {
+   "name": "headboard_channel_2",
+   "level": "B",
+   "material": "headboard_linen",
+   "technique": "sculpted cushion channel, 26 mm crown",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "headboard_post_left",
+      "reference": "channel ends are fixed to the posts"
+     },
+     {
+      "kind": "attached_to",
+      "target": "headboard_post_right",
+      "reference": "channel ends are fixed to the posts"
+     }
+    ]
+   }
+  },
+  {
+   "name": "headboard_channel_3",
+   "level": "B",
+   "material": "headboard_linen",
+   "technique": "sculpted cushion channel, 26 mm crown",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "headboard_post_left",
+      "reference": "channel ends are fixed to the posts"
+     },
+     {
+      "kind": "attached_to",
+      "target": "headboard_post_right",
+      "reference": "channel ends are fixed to the posts"
+     }
+    ]
+   }
+  },
+  {
+   "name": "headboard_channel_4",
+   "level": "B",
+   "material": "headboard_linen",
+   "technique": "sculpted cushion channel, 26 mm crown",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "headboard_post_left",
+      "reference": "channel ends are fixed to the posts"
+     },
+     {
+      "kind": "attached_to",
+      "target": "headboard_post_right",
+      "reference": "channel ends are fixed to the posts"
+     }
+    ]
+   }
+  },
+  {
+   "name": "mattress",
+   "level": "A",
+   "material": "bed_white_linen",
+   "technique": "sculpted cushion 0.900 x 0.200 x 1.880",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "dust_cover",
+      "reference": "mattress sits on the slat platform",
+      "tolerance": 0.008
+     }
+    ]
+   }
+  },
+  {
+   "name": "duvet",
+   "level": "A",
+   "material": "bed_white_linen",
+   "technique": "draped duvet (fold + 240 mm drop)",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "mattress",
+      "reference": "duvet lies on the mattress and falls over the rails"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "mattress",
+      "reference": "soft bedding beds a few millimetres into the mattress top"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pillow_1",
+   "level": "B",
+   "material": "bed_white_linen",
+   "technique": "sculpted cushion 0.600 x 0.165 x 0.360",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "mattress",
+      "reference": "pillow lies on the head of the mattress"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "mattress",
+      "reference": "soft bedding beds a few millimetres into the mattress top"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pillow_2",
+   "level": "B",
+   "material": "bed_white_linen",
+   "technique": "sculpted cushion 0.545 x 0.150 x 0.325",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "pillow_1",
+      "reference": "second pillow is stacked on the first"
+     }
+    ]
+   }
+  },
+  {
+   "name": "dust_cover",
+   "level": "C",
+   "material": "underfelt",
+   "technique": "4 mm dark felt sheet",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "bed_slat_1",
+      "reference": "felt is stapled to the underside of the slats"
+     }
+    ]
+   }
+  },
+  {
+   "name": "slat_cleat_left",
+   "level": "C",
+   "material": "walnut_bed_frame",
+   "technique": "screwed cleat 35 x 35 mm on the inside of the side rail",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "side_rail_left",
+      "reference": "cleat is screwed to the inside of the rail"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "side_rail_left",
+      "reference": "cleat is bedded into the rail face"
+     }
+    ],
+    "orientation": {
+     "longAxis": "z"
+    }
+   }
+  },
+  {
+   "name": "slat_cleat_right",
+   "level": "C",
+   "material": "walnut_bed_frame",
+   "technique": "screwed cleat 35 x 35 mm on the inside of the side rail",
+   "status": "built",
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "side_rail_right",
+      "reference": "cleat is screwed to the inside of the rail"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "side_rail_right",
+      "reference": "cleat is bedded into the rail face"
+     }
+    ],
+    "orientation": {
+     "longAxis": "z"
+    }
+   }
+  },
+  {
+   "name": "bed_slat_1",
+   "level": "B",
+   "material": "pine_slat",
+   "technique": "bevelled pine slat 20 x 90 mm resting on the cleats",
+   "status": "built",
+   "spatial": {
+    "orientation": {
+     "longAxis": "x"
+    },
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "slat_cleat_left",
+      "reference": "slat end rests on the left cleat",
+      "tolerance": 0.004
+     },
+     {
+      "kind": "rests_on",
+      "target": "slat_cleat_right",
+      "reference": "slat end rests on the right cleat",
+      "tolerance": 0.004
+     },
+     {
+      "kind": "embedded_in",
+      "target": "slat_cleat_left",
+      "reference": "slat beds onto the cleat"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "slat_cleat_right",
+      "reference": "slat beds onto the cleat"
+     }
+    ]
+   }
+  },
+  {
+   "name": "bed_slat_2",
+   "level": "B",
+   "material": "pine_slat",
+   "technique": "bevelled pine slat 20 x 90 mm resting on the cleats",
+   "status": "built",
+   "spatial": {
+    "orientation": {
+     "longAxis": "x"
+    },
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "slat_cleat_left",
+      "reference": "slat end rests on the left cleat",
+      "tolerance": 0.004
+     },
+     {
+      "kind": "rests_on",
+      "target": "slat_cleat_right",
+      "reference": "slat end rests on the right cleat",
+      "tolerance": 0.004
+     },
+     {
+      "kind": "embedded_in",
+      "target": "slat_cleat_left",
+      "reference": "slat beds onto the cleat"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "slat_cleat_right",
+      "reference": "slat beds onto the cleat"
+     }
+    ]
+   }
+  },
+  {
+   "name": "bed_slat_3",
+   "level": "B",
+   "material": "pine_slat",
+   "technique": "bevelled pine slat 20 x 90 mm resting on the cleats",
+   "status": "built",
+   "spatial": {
+    "orientation": {
+     "longAxis": "x"
+    },
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "slat_cleat_left",
+      "reference": "slat end rests on the left cleat",
+      "tolerance": 0.004
+     },
+     {
+      "kind": "rests_on",
+      "target": "slat_cleat_right",
+      "reference": "slat end rests on the right cleat",
+      "tolerance": 0.004
+     },
+     {
+      "kind": "embedded_in",
+      "target": "slat_cleat_left",
+      "reference": "slat beds onto the cleat"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "slat_cleat_right",
+      "reference": "slat beds onto the cleat"
+     }
+    ]
+   }
+  },
+  {
+   "name": "bed_slat_4",
+   "level": "B",
+   "material": "pine_slat",
+   "technique": "bevelled pine slat 20 x 90 mm resting on the cleats",
+   "status": "built",
+   "spatial": {
+    "orientation": {
+     "longAxis": "x"
+    },
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "slat_cleat_left",
+      "reference": "slat end rests on the left cleat",
+      "tolerance": 0.004
+     },
+     {
+      "kind": "rests_on",
+      "target": "slat_cleat_right",
+      "reference": "slat end rests on the right cleat",
+      "tolerance": 0.004
+     },
+     {
+      "kind": "embedded_in",
+      "target": "slat_cleat_left",
+      "reference": "slat beds onto the cleat"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "slat_cleat_right",
+      "reference": "slat beds onto the cleat"
+     }
+    ]
+   }
+  },
+  {
+   "name": "bed_slat_5",
+   "level": "B",
+   "material": "pine_slat",
+   "technique": "bevelled pine slat 20 x 90 mm resting on the cleats",
+   "status": "built",
+   "spatial": {
+    "orientation": {
+     "longAxis": "x"
+    },
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "slat_cleat_left",
+      "reference": "slat end rests on the left cleat",
+      "tolerance": 0.004
+     },
+     {
+      "kind": "rests_on",
+      "target": "slat_cleat_right",
+      "reference": "slat end rests on the right cleat",
+      "tolerance": 0.004
+     },
+     {
+      "kind": "embedded_in",
+      "target": "slat_cleat_left",
+      "reference": "slat beds onto the cleat"
+     },
+     {
+      "kind": "embedded_in",
+      "target": "slat_cleat_right",
+      "reference": "slat beds onto the cleat"
+     }
+    ]
+   }
+  }
+ ],
+ "intentionalIntersections": [
+  {
+   "parts": [
+    "leg_head_left_wood",
+    "side_rail_left"
+   ],
+   "reason": "mortise-and-tenon joint, flush as in the reference"
+  },
+  {
+   "parts": [
+    "leg_head_right_wood",
+    "side_rail_right"
+   ],
+   "reason": "mortise-and-tenon joint, flush as in the reference"
+  },
+  {
+   "parts": [
+    "leg_foot_left_wood",
+    "side_rail_left"
+   ],
+   "reason": "mortise-and-tenon joint, flush as in the reference"
+  },
+  {
+   "parts": [
+    "leg_foot_right_wood",
+    "side_rail_right"
+   ],
+   "reason": "mortise-and-tenon joint, flush as in the reference"
+  },
+  {
+   "parts": [
+    "leg_foot_left_wood",
+    "foot_rail"
+   ],
+   "reason": "mortise-and-tenon joint"
+  },
+  {
+   "parts": [
+    "leg_foot_right_wood",
+    "foot_rail"
+   ],
+   "reason": "mortise-and-tenon joint"
+  },
+  {
+   "parts": [
+    "headboard_post_left",
+    "headboard_channel_1"
+   ],
+   "reason": "channel is stapled into the post face"
+  },
+  {
+   "parts": [
+    "headboard_post_right",
+    "headboard_channel_1"
+   ],
+   "reason": "channel is stapled into the post face"
+  },
+  {
+   "parts": [
+    "duvet",
+    "mattress"
+   ],
+   "reason": "duvet is draped over the mattress with a real drop"
+  },
+  {
+   "parts": [
+    "mattress",
+    "bed_slat_3"
+   ],
+   "reason": "mattress beds down 2 mm onto the slat"
+  },
+  {
+   "parts": [
+    "dust_cover",
+    "bed_slat_1"
+   ],
+   "reason": "felt is stapled under the slats"
+  },
+  {
+   "parts": [
+    "pillow_1",
+    "mattress"
+   ],
+   "reason": "pillow beds 26 mm into the soft mattress top"
+  },
+  {
+   "parts": [
+    "duvet",
+    "pillow_1"
+   ],
+   "reason": "duvet tucks under the pillow at the head"
+  },
+  {
+   "parts": [
+    "pillow_2",
+    "pillow_1"
+   ],
+   "reason": "upper pillow compresses the lower one"
+  },
+  {
+   "parts": [
+    "bed_slat_1",
+    "slat_cleat_left"
+   ],
+   "reason": "slat beds 10 mm onto the cleat"
+  },
+  {
+   "parts": [
+    "bed_slat_1",
+    "slat_cleat_right"
+   ],
+   "reason": "slat beds 10 mm onto the cleat"
+  },
+  {
+   "parts": [
+    "bed_slat_2",
+    "slat_cleat_left"
+   ],
+   "reason": "slat beds 10 mm onto the cleat"
+  },
+  {
+   "parts": [
+    "bed_slat_2",
+    "slat_cleat_right"
+   ],
+   "reason": "slat beds 10 mm onto the cleat"
+  },
+  {
+   "parts": [
+    "bed_slat_3",
+    "slat_cleat_left"
+   ],
+   "reason": "slat beds 10 mm onto the cleat"
+  },
+  {
+   "parts": [
+    "bed_slat_3",
+    "slat_cleat_right"
+   ],
+   "reason": "slat beds 10 mm onto the cleat"
+  },
+  {
+   "parts": [
+    "bed_slat_4",
+    "slat_cleat_left"
+   ],
+   "reason": "slat beds 10 mm onto the cleat"
+  },
+  {
+   "parts": [
+    "bed_slat_4",
+    "slat_cleat_right"
+   ],
+   "reason": "slat beds 10 mm onto the cleat"
+  },
+  {
+   "parts": [
+    "bed_slat_5",
+    "slat_cleat_left"
+   ],
+   "reason": "slat beds 10 mm onto the cleat"
+  },
+  {
+   "parts": [
+    "bed_slat_5",
+    "slat_cleat_right"
+   ],
+   "reason": "slat beds 10 mm onto the cleat"
+  },
+  {
+   "parts": [
+    "slat_cleat_left",
+    "side_rail_left"
+   ],
+   "reason": "cleat is screwed into the rail face"
+  },
+  {
+   "parts": [
+    "slat_cleat_right",
+    "side_rail_right"
+   ],
+   "reason": "cleat is screwed into the rail face"
+  }
+ ],
+ "spatialChecks": [
+  {
+   "id": "four_socks_on_floor",
+   "type": "ground_contact",
+   "parts": [
+    "leg_foot_left_sock",
+    "leg_foot_right_sock",
+    "leg_head_left_sock",
+    "leg_head_right_sock"
+   ],
+   "reference": "only the four brass socks touch the floor"
+  },
+  {
+   "id": "mattress_on_slats",
+   "type": "rests_on",
+   "part": "mattress",
+   "target": "dust_cover",
+   "tolerance": 0.008,
+   "reference": "mattress platform is the slat deck, not the rail top"
+  },
+  {
+   "id": "pillow_on_mattress",
+   "type": "rests_on",
+   "part": "pillow_1",
+   "target": "mattress",
+   "tolerance": 0.03,
+   "reference": "pillow at the head end"
+  },
+  {
+   "id": "frame_above_floor",
+   "type": "above_plane",
+   "parts": [
+    "side_rail_left",
+    "side_rail_right",
+    "foot_rail",
+    "mattress",
+    "duvet",
+    "dust_cover"
+   ],
+   "planeY": 0.001
+  },
+  {
+   "id": "nothing_below_floor",
+   "type": "above_plane",
+   "planeY": -0.0005
+  }
+ ]
+}

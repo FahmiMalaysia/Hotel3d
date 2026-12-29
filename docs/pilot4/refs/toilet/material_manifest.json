@@ -1,0 +1,68 @@
+{
+ "asset": "toilet",
+ "textureBudgetKB": 600,
+ "materials": {
+  "vitreous_china": {
+   "preset": "porcelain",
+   "albedo": "textures/room/ceramic_glaze.png",
+   "maxDim": 256,
+   "jpegQuality": 86,
+   "roughness": 0.08,
+   "metallic": 0.0,
+   "regions": [
+    "pan body",
+    "rolled rim",
+    "cistern",
+    "cistern lid",
+    "china waist",
+    "base ribs",
+    "outlet spigot"
+   ],
+   "baseColor": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  "seat_polypropylene": {
+   "preset": "ceramic",
+   "albedo": "textures/room/ceramic_glaze.png",
+   "maxDim": 128,
+   "jpegQuality": 84,
+   "roughness": 0.3,
+   "metallic": 0.0,
+   "regions": [
+    "seat ring",
+    "closed lid"
+   ],
+   "baseColor": [
+    255,
+    255,
+    255,
+    255
+   ]
+  },
+  "chrome_fittings": {
+   "preset": "metal",
+   "albedo": "textures/room/chrome_satin.png",
+   "maxDim": 256,
+   "jpegQuality": 84,
+   "roughness": 0.18,
+   "metallic": 0.95,
+   "regions": [
+    "dual-flush button",
+    "inlet valve",
+    "side waste connector",
+    "seat hinge"
+   ],
+   "baseColor": [
+    206,
+    210,
+    214,
+    255
+   ]
+  }
+ },
+ "note": "v1: 3 materials, 26 KB of texture, glossy glaze (roughness 0.08) on the china."
+}

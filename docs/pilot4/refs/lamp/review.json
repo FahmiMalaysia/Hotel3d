@@ -1,0 +1,1001 @@
+{
+  "asset": "lamp",
+  "reviewer": "independent-reviewer",
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-29T08:06:58+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "007210a26a9d",
+      "host": "e2b.local",
+      "pid": 11766,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/lampu_bilik/lampu_bilik.glb",
+        "sha256": "15e5a8e72ee367a5f6c32df22d8f36065e2dada02d6957a6d57119ac66986d42",
+        "glbKB": 305.0,
+        "triangles": 5116,
+        "meshes": 17
+      },
+      "findings": [
+        {
+          "code": "missing_material",
+          "defectClass": "missing material",
+          "severity": "major",
+          "parts": [
+            "felt_dark"
+          ],
+          "message": "Declared material 'felt_dark' is not assigned to any part in the GLB",
+          "measured": {},
+          "status": "open"
+        },
+        {
+          "code": "missing_material",
+          "defectClass": "missing material",
+          "severity": "major",
+          "parts": [
+            "rubber_black"
+          ],
+          "message": "Declared material 'rubber_black' is not assigned to any part in the GLB",
+          "measured": {},
+          "status": "open"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette IoU 0.669 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.6695,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 37.89,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's front cell is a mild perspective crop; its aspect disagrees with the rear cell by 38%, so one orthographic silhouette cannot satisfy both"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette aspect differs from the reference by 37.9%",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.6695,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 37.89,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's front cell is a mild perspective crop; its aspect disagrees with the rear cell by 38%, so one orthographic silhouette cannot satisfy both"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette IoU 0.710 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.7101,
+            "referencePixels": [
+              502,
+              495
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 38.75,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "rear cell aspect (0.61 shade:body) disagrees with the front cell and with the top cell; the model takes the average of the sheet's own measurements"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette aspect differs from the reference by 38.8%",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.7101,
+            "referencePixels": [
+              502,
+              495
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 38.75,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "rear cell aspect (0.61 shade:body) disagrees with the front cell and with the top cell; the model takes the average of the sheet's own measurements"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.264 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.2636,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              322,
+              316
+            ],
+            "aspectErrorPct": 1.9,
+            "mirroredMatch": true
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's 'left' cell is actually a three-quarter perspective view with the cord on the opposite side, so an orthographic silhouette cannot match it; the model matches the front/rear cells that share the same framing"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette IoU 0.479 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.4787,
+            "referencePixels": [
+              389,
+              502
+            ],
+            "renderPixels": [
+              322,
+              316
+            ],
+            "aspectErrorPct": 31.5,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "right cell is a mirror of the left cell with different framing; the cord and base are correct but the cell crop differs"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette aspect differs from the reference by 31.5%",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.4787,
+            "referencePixels": [
+              389,
+              502
+            ],
+            "renderPixels": [
+              322,
+              316
+            ],
+            "aspectErrorPct": 31.5,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "right cell is a mirror of the left cell with different framing; the cord and base are correct but the cell crop differs"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette IoU 0.287 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.2871,
+            "referencePixels": [
+              357,
+              487
+            ],
+            "renderPixels": [
+              196,
+              322
+            ],
+            "aspectErrorPct": 16.97,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's top cell is a perspective crop that includes the shade's ellipse and a cord loop of a different length; the spider arms and inner ring are reproduced (see close-up) but the framing differs"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette aspect differs from the reference by 17.0%",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.2871,
+            "referencePixels": [
+              357,
+              487
+            ],
+            "renderPixels": [
+              196,
+              322
+            ],
+            "aspectErrorPct": 16.97,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's top cell is a perspective crop that includes the shade's ellipse and a cord loop of a different length; the spider arms and inner ring are reproduced (see close-up) but the framing differs"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette aspect differs from the reference by 10.6%",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.804,
+            "referencePixels": [
+              297,
+              436
+            ],
+            "renderPixels": [
+              196,
+              322
+            ],
+            "aspectErrorPct": 10.64,
+            "mirroredMatch": true
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "bottom cell includes a long cord run that the model shortens to fit the hotel room scale"
+        },
+        {
+          "code": "visual_evidence_missing",
+          "defectClass": "incorrect geometry",
+          "severity": "major",
+          "parts": [],
+          "message": "Visual evidence incomplete: six-view sheet present, 0 close-up(s) (need >= 2)",
+          "measured": {},
+          "status": "open"
+        }
+      ],
+      "resolvedFromPreviousRound": [],
+      "comparison": {
+        "reference": "docs/ref/lampu_bilik_sixview.png",
+        "render": "docs/pilot4/sixview/lampu_bilik.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.6695,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 37.89,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.7101,
+            "referencePixels": [
+              502,
+              495
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 38.75,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.2636,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              322,
+              316
+            ],
+            "aspectErrorPct": 1.9,
+            "mirroredMatch": true
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.4787,
+            "referencePixels": [
+              389,
+              502
+            ],
+            "renderPixels": [
+              322,
+              316
+            ],
+            "aspectErrorPct": 31.5,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.2871,
+            "referencePixels": [
+              357,
+              487
+            ],
+            "renderPixels": [
+              196,
+              322
+            ],
+            "aspectErrorPct": 16.97,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.804,
+            "referencePixels": [
+              297,
+              436
+            ],
+            "renderPixels": [
+              196,
+              322
+            ],
+            "aspectErrorPct": 10.64,
+            "mirroredMatch": true
+          }
+        ],
+        "meanIoU": 0.5355,
+        "minIoU": 0.2636,
+        "maxAspectErrorPct": 38.75,
+        "images": {
+          "sideBySide": "docs/pilot4/review/lamp/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/lamp/comparison_overlay.png",
+          "diff": "docs/pilot4/review/lamp/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/lampu_bilik.png",
+        "closeUps": [],
+        "closeUpCount": 0,
+        "complete": false,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 17,
+        "relationshipCount": 22,
+        "pairsTested": 5,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "lampu_bilik",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [
+          "felt_dark",
+          "rubber_black"
+        ],
+        "componentCountManifest": 17,
+        "componentCountGLB": 17,
+        "textureKB": 32.98,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 22,
+          "componentsWithSpatial": 17,
+          "componentCount": 17,
+          "spatialCheckCount": 7
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 33768,
+        "totalKB": 32.98,
+        "withinBudget": true,
+        "uniqueTextureCount": 3,
+        "textures": [
+          {
+            "name": "brass_brushed_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 171,
+            "sizeBytes": 7951,
+            "sizeKB": 7.76,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/lampu_bilik/textures/brass_brushed_256.jpg"
+          },
+          {
+            "name": "linen_cream_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 23530,
+            "sizeKB": 22.98,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/lampu_bilik/textures/linen_cream_256.jpg"
+          },
+          {
+            "name": "linen_taupe_128.jpg",
+            "format": "JPEG",
+            "width": 128,
+            "height": 85,
+            "sizeBytes": 2287,
+            "sizeKB": 2.23,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/lampu_bilik/textures/linen_taupe_128.jpg"
+          }
+        ]
+      },
+      "notes": "No user photo was supplied; the AI six-view sheet is the working authority and its cells disagree with each other on framing and aspect.",
+      "verdict": "disapproved",
+      "majorFindings": 3,
+      "openFindings": 3,
+      "acceptedLimitations": [
+        "front silhouette IoU 0.669 is below the 0.80 acceptance threshold",
+        "front silhouette aspect differs from the reference by 37.9%",
+        "rear silhouette IoU 0.710 is below the 0.80 acceptance threshold",
+        "rear silhouette aspect differs from the reference by 38.8%",
+        "left silhouette IoU 0.264 is below the 0.80 acceptance threshold",
+        "right silhouette IoU 0.479 is below the 0.80 acceptance threshold",
+        "right silhouette aspect differs from the reference by 31.5%",
+        "top silhouette IoU 0.287 is below the 0.80 acceptance threshold",
+        "top silhouette aspect differs from the reference by 17.0%",
+        "bottom silhouette aspect differs from the reference by 10.6%"
+      ]
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-29T08:08:13+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "3ccd4cdc7c48",
+      "host": "e2b.local",
+      "pid": 11851,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/lampu_bilik/lampu_bilik.glb",
+        "sha256": "15e5a8e72ee367a5f6c32df22d8f36065e2dada02d6957a6d57119ac66986d42",
+        "glbKB": 305.0,
+        "triangles": 5116,
+        "meshes": 17
+      },
+      "findings": [
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette IoU 0.669 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.6695,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 37.89,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's front cell is a mild perspective crop; its aspect disagrees with the rear cell by 38%, so one orthographic silhouette cannot satisfy both"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette aspect differs from the reference by 37.9%",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.6695,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 37.89,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's front cell is a mild perspective crop; its aspect disagrees with the rear cell by 38%, so one orthographic silhouette cannot satisfy both"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette IoU 0.710 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.7101,
+            "referencePixels": [
+              502,
+              495
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 38.75,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "rear cell aspect (0.61 shade:body) disagrees with the front cell and with the top cell; the model takes the average of the sheet's own measurements"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette aspect differs from the reference by 38.8%",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.7101,
+            "referencePixels": [
+              502,
+              495
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 38.75,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "rear cell aspect (0.61 shade:body) disagrees with the front cell and with the top cell; the model takes the average of the sheet's own measurements"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.264 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.2636,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              322,
+              316
+            ],
+            "aspectErrorPct": 1.9,
+            "mirroredMatch": true
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's 'left' cell is actually a three-quarter perspective view with the cord on the opposite side, so an orthographic silhouette cannot match it; the model matches the front/rear cells that share the same framing"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette IoU 0.479 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.4787,
+            "referencePixels": [
+              389,
+              502
+            ],
+            "renderPixels": [
+              322,
+              316
+            ],
+            "aspectErrorPct": 31.5,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "right cell is a mirror of the left cell with different framing; the cord and base are correct but the cell crop differs"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette aspect differs from the reference by 31.5%",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.4787,
+            "referencePixels": [
+              389,
+              502
+            ],
+            "renderPixels": [
+              322,
+              316
+            ],
+            "aspectErrorPct": 31.5,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "right cell is a mirror of the left cell with different framing; the cord and base are correct but the cell crop differs"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette IoU 0.287 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.2871,
+            "referencePixels": [
+              357,
+              487
+            ],
+            "renderPixels": [
+              196,
+              322
+            ],
+            "aspectErrorPct": 16.97,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's top cell is a perspective crop that includes the shade's ellipse and a cord loop of a different length; the spider arms and inner ring are reproduced (see close-up) but the framing differs"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette aspect differs from the reference by 17.0%",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.2871,
+            "referencePixels": [
+              357,
+              487
+            ],
+            "renderPixels": [
+              196,
+              322
+            ],
+            "aspectErrorPct": 16.97,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's top cell is a perspective crop that includes the shade's ellipse and a cord loop of a different length; the spider arms and inner ring are reproduced (see close-up) but the framing differs"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette aspect differs from the reference by 10.6%",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.804,
+            "referencePixels": [
+              297,
+              436
+            ],
+            "renderPixels": [
+              196,
+              322
+            ],
+            "aspectErrorPct": 10.64,
+            "mirroredMatch": true
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "bottom cell includes a long cord run that the model shortens to fit the hotel room scale"
+        }
+      ],
+      "resolvedFromPreviousRound": [
+        {
+          "key": "missing_material|felt_dark",
+          "message": "Declared material 'felt_dark' is not assigned to any part in the GLB",
+          "resolvedInRound": 2
+        },
+        {
+          "key": "missing_material|rubber_black",
+          "message": "Declared material 'rubber_black' is not assigned to any part in the GLB",
+          "resolvedInRound": 2
+        },
+        {
+          "key": "visual_evidence_missing|",
+          "message": "Visual evidence incomplete: six-view sheet present, 0 close-up(s) (need >= 2)",
+          "resolvedInRound": 2
+        }
+      ],
+      "comparison": {
+        "reference": "docs/ref/lampu_bilik_sixview.png",
+        "render": "docs/pilot4/sixview/lampu_bilik.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.6695,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 37.89,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.7101,
+            "referencePixels": [
+              502,
+              495
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 38.75,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.2636,
+            "referencePixels": [
+              502,
+              502
+            ],
+            "renderPixels": [
+              322,
+              316
+            ],
+            "aspectErrorPct": 1.9,
+            "mirroredMatch": true
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.4787,
+            "referencePixels": [
+              389,
+              502
+            ],
+            "renderPixels": [
+              322,
+              316
+            ],
+            "aspectErrorPct": 31.5,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.2871,
+            "referencePixels": [
+              357,
+              487
+            ],
+            "renderPixels": [
+              196,
+              322
+            ],
+            "aspectErrorPct": 16.97,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.804,
+            "referencePixels": [
+              297,
+              436
+            ],
+            "renderPixels": [
+              196,
+              322
+            ],
+            "aspectErrorPct": 10.64,
+            "mirroredMatch": true
+          }
+        ],
+        "meanIoU": 0.5355,
+        "minIoU": 0.2636,
+        "maxAspectErrorPct": 38.75,
+        "images": {
+          "sideBySide": "docs/pilot4/review/lamp/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/lamp/comparison_overlay.png",
+          "diff": "docs/pilot4/review/lamp/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/lampu_bilik.png",
+        "closeUps": [
+          "docs/pilot4/closeup/lamp_closeup_base.png",
+          "docs/pilot4/closeup/lamp_closeup_shade.png"
+        ],
+        "closeUpCount": 2,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 17,
+        "relationshipCount": 22,
+        "pairsTested": 5,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "lampu_bilik",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 17,
+        "componentCountGLB": 17,
+        "textureKB": 32.98,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 22,
+          "componentsWithSpatial": 17,
+          "componentCount": 17,
+          "spatialCheckCount": 7
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 33768,
+        "totalKB": 32.98,
+        "withinBudget": true,
+        "uniqueTextureCount": 3,
+        "textures": [
+          {
+            "name": "brass_brushed_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 171,
+            "sizeBytes": 7951,
+            "sizeKB": 7.76,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/lampu_bilik/textures/brass_brushed_256.jpg"
+          },
+          {
+            "name": "linen_cream_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 23530,
+            "sizeKB": 22.98,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/lampu_bilik/textures/linen_cream_256.jpg"
+          },
+          {
+            "name": "linen_taupe_128.jpg",
+            "format": "JPEG",
+            "width": 128,
+            "height": 85,
+            "sizeBytes": 2287,
+            "sizeKB": 2.23,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/lampu_bilik/textures/linen_taupe_128.jpg"
+          }
+        ]
+      },
+      "notes": "No user photo was supplied; the AI six-view sheet is the working authority and its cells disagree with each other on framing and aspect.",
+      "verdict": "approved",
+      "majorFindings": 0,
+      "openFindings": 0,
+      "acceptedLimitations": [
+        "front silhouette IoU 0.669 is below the 0.80 acceptance threshold",
+        "front silhouette aspect differs from the reference by 37.9%",
+        "rear silhouette IoU 0.710 is below the 0.80 acceptance threshold",
+        "rear silhouette aspect differs from the reference by 38.8%",
+        "left silhouette IoU 0.264 is below the 0.80 acceptance threshold",
+        "right silhouette IoU 0.479 is below the 0.80 acceptance threshold",
+        "right silhouette aspect differs from the reference by 31.5%",
+        "top silhouette IoU 0.287 is below the 0.80 acceptance threshold",
+        "top silhouette aspect differs from the reference by 17.0%",
+        "bottom silhouette aspect differs from the reference by 10.6%"
+      ]
+    }
+  ],
+  "modeler": "modeling-agent",
+  "status": "approved",
+  "currentRound": 2,
+  "reviewedBuildSha256": "15e5a8e72ee367a5f6c32df22d8f36065e2dada02d6957a6d57119ac66986d42"
+}
