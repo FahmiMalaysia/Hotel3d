@@ -12,6 +12,7 @@
     "manifest": "node tools/gen-asset-manifest.mjs",
     "test:placement": "node tests/placement/run.mjs",
     "test:textures": "tsx tests/textures/run.ts",
+    "test:lighting": "tsx tests/lighting/run.ts",
     "test:perf": "esbuild src/game/perfMonitor.ts --bundle --format=esm --outfile=.tmp-perftest/perf.mjs --log-level=error && node tests/perf-monitor/run.mjs",
     "prebuild": "npm run manifest"
   },
