@@ -1149,6 +1149,11 @@ export class HotelEngine {
     // Keep reference to legacy procedural pcGroup so we can hide it when counter_pc.glb loads
     if (counter.pcHitMesh.parent && counter.pcHitMesh.parent !== counter.group) {
       this.counterLegacyPc = counter.pcHitMesh.parent;
+      // The GLB is the only truth: hide the procedural stand-in immediately so a
+      // refresh never renders the old PC while counter_pc.glb is streaming in.
+      this.counterLegacyPc.children.forEach((child) => {
+        if (child !== counter.pcHitMesh) child.visible = false;
+      });
     }
     this.counterPcGroup.position.set(0.0, 1.04, -0.05);
     this.counterPcGroup.rotation.y = Math.PI; // screen faces staff/behind counter just like original
