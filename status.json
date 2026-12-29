@@ -1,0 +1,10 @@
+{
+  "requestId": "req-0014",
+  "action": "capture",
+  "status": "error",
+  "branch": "arena/6f9c3a7e-hotel3d",
+  "commit": "10c4ffee5b36a736e9a1a2113658222a63df1fa3",
+  "finishedAt": "2026-12-29T02:57:19.263Z",
+  "screenshotCount": 0,
+  "error": "Error: Command failed: node tests/visual-qa/capture.mjs"
+}
