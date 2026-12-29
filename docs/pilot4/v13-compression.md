@@ -53,3 +53,24 @@ Zip yang dihantar: `build/belum-compress-v13.zip` (4.4 MB, 26 GLB + `BACA-DULU.m
 `asset_ledger.py --check` ok · `test_foundry.py` lulus · `vite preview` menyajikan
 `/draco/draco_decoder.wasm` (200, `application/wasm`) dan ketujuh-tujuh GLB.
 Vercel **tidak** di-deploy (arahan tuan punya).
+
+## Tekstur lantai Bilik 1 (diminta berasingan)
+
+Lantai Bilik 1 satu-satunya permukaan dalam game yang guna set PBR Poly Haven
+(`wood_floor_worn_*`, 1024×1024, ulangan 1 jubin = 2 m). Ketiga-tiga peta dikod semula
+sebagai **WebP** pada resolusi yang sama, dan fail `.jpg` lama **dibuang** (tiada salinan):
+
+| peta | sebelum (jpg) | sekarang (webp) | tetapan | PSNR |
+|---|---|---|---|---|
+| albedo `wood_floor_worn_diff` | 91.8 KB | **59.4 KB** | q82, 1024² | 40.20 dB |
+| normal `wood_floor_worn_nor_gl` | 73.1 KB | **53.9 KB** | q85, 1024² | 42.36 dB (ralat sudut min 1.09°) |
+| roughness `wood_floor_worn_rough` | 283.8 KB | **8.9 KB** | q82, 1024² | 45.84 dB |
+| **jumlah** | **448.7 KB** | **122.1 KB** | — | −73% |
+
+- `src/game/textures.ts` (`loadBilik1PBRTextures`) kini memuatkan tiga fail `.webp` itu.
+- Resolusi tak diturunkan: 1024² kekal, jadi ketajaman lantai masa kamera dekat sama.
+- Peta roughness paling banyak dijimatkan sebab isinya hampir rata — 283.8 → 8.9 KB.
+- Perbandingan visual (crop 280×280 @ 2×): `docs/catalogue/tex-floor-compare-v13.png`.
+- `vite preview` menyajikan ketiga-tiganya sebagai `image/webp`; fail `.jpg` lama sudah tiada
+  dalam `dist`.
+- Peta dinding (`beige_wall_001_*`, 186 KB) belum disentuh — boleh dibuat sama bila diminta.

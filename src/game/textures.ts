@@ -553,9 +553,11 @@ export async function loadBilik1PBRTextures(maxAniso: number): Promise<Bilik1PBR
     });
 
   const [floorMap, floorNormal, floorRough, wallMap, wallNormal] = await Promise.all([
-    loadOne('wood_floor_worn_diff.jpg', true),
-    loadOne('wood_floor_worn_nor_gl.jpg', false),
-    loadOne('wood_floor_worn_rough.jpg', false),
+    // Bilik 1 wood floor, re-encoded as WebP (same 1024x1024, 448.7 -> 122.1 KB).
+    // Keep these in sync with public/assets/textures/: the .jpg originals are deleted.
+    loadOne('wood_floor_worn_diff.webp', true),
+    loadOne('wood_floor_worn_nor_gl.webp', false),
+    loadOne('wood_floor_worn_rough.webp', false),
     loadOne('beige_wall_001_diff.jpg', true),
     loadOne('beige_wall_001_nor_gl.jpg', false),
   ]);
