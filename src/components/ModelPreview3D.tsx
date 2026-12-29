@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { createGLTFLoader } from '../game/gltfLoader';
 import { SHOP_MODELS } from '../game/shopModels';
 import { assetUrl } from '../game/assetUrl';
 
@@ -76,7 +76,7 @@ export function ModelPreview3D({ itemId, className = '' }: ModelPreview3DProps) 
     rim.position.set(-2.5, 1.8, -2.5);
     scene.add(rim);
 
-    const loader = new GLTFLoader();
+    const loader = createGLTFLoader();
     let disposed = false;
     let loadedRoot: THREE.Object3D | null = null;
 

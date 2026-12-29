@@ -25,6 +25,18 @@ export const SHOP_CATEGORIES: ShopCategoryMeta[] = [
 export const SHOP_ITEMS: ShopItemDef[] = [
   // Katil
   {
+    id: 'katil_bunk',
+    name: 'Katil Dua Tingkat',
+    category: 'katil',
+    kind: 'bed_bunk',
+    price: 290,
+    qualityPoints: 28,
+    boxSize: 'large',
+    bedCapacity: 2,
+    bedSizeLabel: 'Dua Tingkat',
+    description: 'Muat 2 tetamu, jimat ruang bilik.',
+  },
+  {
     id: 'katil_single',
     name: 'Katil Bujang',
     category: 'katil',

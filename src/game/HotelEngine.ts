@@ -4,7 +4,7 @@ import { roundedBox } from './geo';
 import { loadShopModels } from './shopModelLoader';
 import { assetUrl } from './assetUrl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { createGLTFLoader } from './gltfLoader';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 import { ProceduralGuest, GUEST_LOOKS } from './proceduralGuest';
 import { findGuestPath, simplifyPath, GUEST_RADIUS } from './guestNav';
@@ -349,7 +349,7 @@ export class HotelEngine {
     this.scene.add(this.placementGhostGroup);
 
     // Load Asset Foundry reference-driven Room 1 GLB models
-    const gltfLoader = new GLTFLoader();
+    const gltfLoader = createGLTFLoader();
     const glbMap: Record<string, string> = {
       bed_queen: '/assets/models/hotel_bed_ref.glb',
       bedside_table: '/assets/models/bedside_table.glb',

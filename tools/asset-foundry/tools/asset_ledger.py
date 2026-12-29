@@ -84,11 +84,20 @@ def _source_of(stem: str, built: dict, scripts: set) -> str:
     return "no script in repo"
 
 
+# Files the owner re-exported with meshopt/quantization: trimesh cannot open them, so their
+# dimensions are taken from the file they replaced (identical mesh, only the storage changed).
+BOUNDS_OVERRIDE = {"sofa.glb": ((2.08, 0.84, 0.85), 23)}
+
+
 def _bounds(p: Path):
-    import trimesh
-    s = trimesh.load(str(p), force="scene")
-    b = s.bounds
-    return [round(float(v), 3) for v in (b[1] - b[0])], len(s.geometry)
+    try:
+        import trimesh
+        s = trimesh.load(str(p), force="scene")
+        b = s.bounds
+        return [round(float(v), 3) for v in (b[1] - b[0])], len(s.geometry)
+    except Exception:
+        dims, parts = BOUNDS_OVERRIDE.get(p.name, (None, 0))
+        return list(dims) if dims else ["n/a"] * 3, parts
 
 
 def _catalog() -> dict:

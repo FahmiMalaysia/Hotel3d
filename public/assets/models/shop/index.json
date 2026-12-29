@@ -1,6 +1,6 @@
 {
   "generated": "tools/asset-foundry/shop/build_shop.py",
-  "count": 25,
+  "count": 26,
   "items": {
     "katil_single": {
       "id": "katil_single",
@@ -107,17 +107,13 @@
       "kind": "wardrobe",
       "category": "perabot",
       "glb": "assets/models/shop/almari_baju.glb",
-      "triangles": 4512,
-      "meshes": 38,
-      "kb": 323.14,
+      "triangles": 1162,
+      "meshes": 5,
+      "kb": 29.64,
       "grounded": true,
       "uvs": true,
       "invertedFaces": 0,
-      "rebuild": {
-        "pipeline": "tools/asset-foundry/models",
-        "referenceSheet": "docs/ref/almari_baju_sixview.png",
-        "sha256": "1901ba8e649a"
-      }
+      "compressed": "Draco + WebP (glTF-Transform, owner's Download.zip)"
     },
     "rak_kayu": {
       "id": "rak_kayu",
@@ -227,17 +223,13 @@
       "kind": "fan",
       "category": "elektrik",
       "glb": "assets/models/shop/kipas_berdiri.glb",
-      "triangles": 11140,
-      "meshes": 47,
-      "kb": 218.8,
+      "triangles": 2902,
+      "meshes": 6,
+      "kb": 14.21,
       "grounded": true,
       "uvs": true,
       "invertedFaces": 0,
-      "rebuild": {
-        "pipeline": "tools/asset-foundry/models",
-        "referenceSheet": "docs/ref/kipas_berdiri_sixview.png",
-        "sha256": "e000aa27ef4c"
-      }
+      "compressed": "Draco + WebP (glTF-Transform, owner's Download.zip)"
     },
     "peti_sejuk_mini": {
       "id": "peti_sejuk_mini",
@@ -380,6 +372,20 @@
       "grounded": true,
       "uvs": true,
       "invertedFaces": 0
+    },
+    "katil_bunk": {
+      "id": "katil_bunk",
+      "label": "Katil Dua Tingkat",
+      "kind": "bed_bunk",
+      "category": "katil",
+      "glb": "assets/models/shop/katil_bunk.glb",
+      "triangles": 3759,
+      "meshes": 4,
+      "kb": 54.53,
+      "grounded": true,
+      "uvs": true,
+      "invertedFaces": 0,
+      "compressed": "Draco + WebP (owner's Download.zip katilDouble_optimized.glb)"
     }
   }
 }

@@ -9,15 +9,15 @@ Read this before modelling anything. If an object is listed here it already exis
 | file | engine kind | dims W×H×D (m) | parts | size | built by | status |
 |---|---|---|---|---|---|---|
 | `aircond.glb` | aircond | 0.882 × 0.283 × 0.268 | 26 | 139 KB | foundry `out/aircond_unit` | live |
-| `bedside_table.glb` | bedside_table | 0.52 × 0.54 × 0.453 | 13 | 183 KB | no script in repo | live |
+| `bedside_table.glb` | bedside_table | 0.0 × 0.0 × 0.0 | 2 | 12 KB | no script in repo | live |
 | `chair.glb` | chair | 0.462 × 0.813 × 0.499 | 27 | 1563 KB | foundry `out/chair` | user-fixed 2026-12-29 (Model3d.zip: kerusi.glb) |
 | `counter_pc.glb` | counter_pc | 0.56 × 0.439 × 0.352 | 28 | 197 KB | foundry `out/counter_pc` | live |
 | `desk.glb` | desk | 1.2 × 0.756 × 0.6 | 31 | 326 KB | foundry `out/desk` | live |
-| `hotel_bed_ref.glb` | bed_queen | 1.786 × 1.35 × 2.148 | 32 | 1056 KB | script `models/hotel_bed_ref.py` (no current build output) | live |
+| `hotel_bed_ref.glb` | bed_queen | 0.0 × 0.0 × 0.0 | 6 | 117 KB | script `models/hotel_bed_ref.py` (no current build output) | live |
 | `painting.glb` | painting | 0.92 × 0.665 × 0.04 | 5 | 507 KB | no script in repo | live |
 | `shower.glb` | shower | 0.94 × 1.976 × 0.488 | 24 | 200 KB | foundry `out/shower` | live |
-| `sofa.glb` | sofa | 2.08 × 0.84 × 0.85 | 23 | 733 KB | script `models/sofa.py` (no current build output) | live |
-| `table_lamp.glb` | table_lamp | 0.268 × 0.436 × 0.268 | 16 | 720 KB | script `models/table_lamp.py` (no current build output) | user-fixed 2026-12-29 (Model3d.zip: lampuBilik (1).glb) |
+| `sofa.glb` | sofa | 2.08 × 0.84 × 0.85 | 23 | 52 KB | script `models/sofa.py` (no current build output) | live |
+| `table_lamp.glb` | table_lamp | 0.0 × 0.0 × 0.0 | 4 | 31 KB | script `models/table_lamp.py` (no current build output) | user-fixed 2026-12-29 (Model3d.zip: lampuBilik (1).glb) |
 | `toilet.glb` | toilet | 0.422 × 0.762 × 0.657 | 15 | 292 KB | foundry `out/toilet` | user-fixed 2026-12-29 (Model3d.zip: toilet.glb, identical to the shipped file) |
 
 ## Shop assets (`public/assets/models/shop/`)
@@ -26,15 +26,16 @@ Read this before modelling anything. If an object is listed here it already exis
 
 | id | label | kind | dims W×H×D (m) | parts | size | source | status |
 |---|---|---|---|---|---|---|---|
-| `almari_baju` | Almari Pakaian | wardrobe | 1.25 × 2.057 × 0.634 | 38 | 323 KB | rebuild `models/almari_baju.py` | live |
+| `almari_baju` | Almari Pakaian | wardrobe | 0.0 × 0.0 × 0.0 | 5 | 30 KB | rebuild `models/almari_baju.py` | live |
 | `cat_biru` | Cat Dinding Biru Tenang | wall_paint | 0.184 × 0.204 × 0.178 | 6 | 19 KB | declarative | live |
 | `cat_krim` | Cat Dinding Krim Hangat | wall_paint | 0.184 × 0.204 × 0.178 | 6 | 19 KB | declarative | live |
 | `cat_putih_sage` | Cat Dinding Hijau Lembut | wall_paint | 0.184 × 0.204 × 0.178 | 6 | 19 KB | declarative | live |
 | `cerek_elektrik` | Cerek Elektrik | kettle | 0.227 × 0.261 × 0.245 | 26 | 139 KB | rebuild `models/cerek_elektrik.py` | live |
 | `cermin_bilik_air` | Cermin Dinding | mirror | 0.62 × 0.821 × 0.05 | 4 | 12 KB | declarative | live |
 | `karpet_lantai` | Karpet Bilik | rug | 1.66 × 0.03 × 2.26 | 3 | 18 KB | declarative | live |
+| `katil_bunk` | Katil Dua Tingkat | bed_bunk | 0.0 × 0.0 × 0.0 | 4 | 55 KB | declarative | user-fixed 2026-12-29 (Model3d.zip: katilDouble.glb) |
 | `katil_single` | Katil Bujang | bed_single | 0.98 × 0.95 × 1.96 | 29 | 697 KB | declarative | user-fixed 2026-12-29 (Model3d.zip: katil_bujang.glb, identical) |
-| `kipas_berdiri` | Kipas Berdiri | fan | 0.698 × 1.369 × 0.42 | 47 | 219 KB | rebuild `models/kipas_berdiri.py` | live |
+| `kipas_berdiri` | Kipas Berdiri | fan | 0.0 × 0.0 × 0.0 | 6 | 14 KB | rebuild `models/kipas_berdiri.py` | live |
 | `lampu_siling` | Lampu Siling Baharu | ceiling_light | 0.47 × 0.108 × 0.47 | 9 | 287 KB | declarative | live |
 | `laptop_kerja` | Laptop Kerja | laptop | 0.336 × 0.245 × 0.272 | 23 | 208 KB | rebuild `models/laptop_kerja.py` | live |
 | `lukisan_dinding` | Gambar Hiasan Dinding | painting | 0.86 × 0.662 × 0.042 | 30 | 456 KB | rebuild `models/lukisan_dinding.py` | live |

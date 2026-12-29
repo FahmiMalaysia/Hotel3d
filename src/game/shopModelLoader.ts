@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { createGLTFLoader } from './gltfLoader';
 import { SHOP_ITEMS } from './catalog';
 import { SHOP_MODELS } from './shopModels';
 import { assetUrl } from './assetUrl';
@@ -80,7 +80,7 @@ export async function loadShopModels(
   onEach?: (kind: PropKind, template: THREE.Group) => void,
   onProgress?: (done: number, total: number) => void,
 ): Promise<Map<string, THREE.Group>> {
-  const loader = new GLTFLoader();
+  const loader = createGLTFLoader();
   const templates = new Map<string, THREE.Group>();
   const kinds = Object.keys(KIND_TO_SHOP_GLB) as PropKind[];
   const CONCURRENCY = 6;

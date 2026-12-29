@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "hashAlgorithm": "sha256",
-  "assetCount": 38,
-  "totalBytes": 15221959,
+  "assetCount": 39,
+  "totalBytes": 12228537,
   "assets": {
     "models/aircond.glb": {
       "path": "models/aircond.glb",
@@ -14,8 +14,8 @@
     "models/bedside_table.glb": {
       "path": "models/bedside_table.glb",
       "url": "/assets/models/bedside_table.glb",
-      "sizeBytes": 187540,
-      "sha256": "8ae0b851ae6da3c91041c159c054d415ac2b893e56d50ad95175ee09cc39c2d7",
+      "sizeBytes": 12212,
+      "sha256": "e5ce4a23d5d5fffd45af2f03c663af3c54eea15f7ab3f6334caadcd2641f325e",
       "mimeType": "model/gltf-binary"
     },
     "models/chair.glb": {
@@ -42,8 +42,8 @@
     "models/hotel_bed_ref.glb": {
       "path": "models/hotel_bed_ref.glb",
       "url": "/assets/models/hotel_bed_ref.glb",
-      "sizeBytes": 1081340,
-      "sha256": "3cd503d398c3fc72b5a5d38e8c193137ca23fa3689ac98d367cf7dcb5b2eea35",
+      "sizeBytes": 120140,
+      "sha256": "94e907495e8ac764c10ab021f5f1382cdd2cb85b134a34d01a9a2b2ddc86e10f",
       "mimeType": "model/gltf-binary"
     },
     "models/painting.glb": {
@@ -56,8 +56,8 @@
     "models/shop/almari_baju.glb": {
       "path": "models/shop/almari_baju.glb",
       "url": "/assets/models/shop/almari_baju.glb",
-      "sizeBytes": 330896,
-      "sha256": "1901ba8e649a76d1e6c87cf70788c2b1b6dbe685b26c073fa6becc9445cb9490",
+      "sizeBytes": 30352,
+      "sha256": "961ba8903ae4236c9db20e3271c2899af523fe0cb04183284855a019fab8882f",
       "mimeType": "model/gltf-binary"
     },
     "models/shop/cat_biru.glb": {
@@ -98,8 +98,8 @@
     "models/shop/index.json": {
       "path": "models/shop/index.json",
       "url": "/assets/models/shop/index.json",
-      "sizeBytes": 10376,
-      "sha256": "219a4fd2e67a309fdd72268ef7731ea3474052b8f39d9444ddf3fd266b1167db",
+      "sizeBytes": 10582,
+      "sha256": "b7a4f30a46c4b80ce6d8467289af6b4df0b280467f0db547122348c2d8448e30",
       "mimeType": "application/json"
     },
     "models/shop/karpet_lantai.glb": {
@@ -107,6 +107,13 @@
       "url": "/assets/models/shop/karpet_lantai.glb",
       "sizeBytes": 18808,
       "sha256": "491155696e07a28c36e406bcac9b6d78a46dc8a91d66f92c6dc61611069c5e94",
+      "mimeType": "model/gltf-binary"
+    },
+    "models/shop/katil_bunk.glb": {
+      "path": "models/shop/katil_bunk.glb",
+      "url": "/assets/models/shop/katil_bunk.glb",
+      "sizeBytes": 55840,
+      "sha256": "02310d781e0aa9456be54b885007f3c6b407ffa69b424c229a6866c66c40438c",
       "mimeType": "model/gltf-binary"
     },
     "models/shop/katil_single.glb": {
@@ -119,8 +126,8 @@
     "models/shop/kipas_berdiri.glb": {
       "path": "models/shop/kipas_berdiri.glb",
       "url": "/assets/models/shop/kipas_berdiri.glb",
-      "sizeBytes": 224052,
-      "sha256": "e000aa27ef4c8ef423d21da7381ff7cbaa8d4b04442873fcc45a6d1f3632b011",
+      "sizeBytes": 14548,
+      "sha256": "497df93f45577b6fadd6ca4e5292ed40c07b05d3dd46db42e98c4c618e599fa1",
       "mimeType": "model/gltf-binary"
     },
     "models/shop/lampu_siling.glb": {
@@ -217,15 +224,15 @@
     "models/sofa.glb": {
       "path": "models/sofa.glb",
       "url": "/assets/models/sofa.glb",
-      "sizeBytes": 750336,
-      "sha256": "2388d1eadd9af4197c0f47926aae6242d307c7a56dae8c1adaa51d54b4639170",
+      "sizeBytes": 53284,
+      "sha256": "b4182591eb9327e1c6502746e0f1ab4e63befbc0b6aa136639edf3818517a9cc",
       "mimeType": "model/gltf-binary"
     },
     "models/table_lamp.glb": {
       "path": "models/table_lamp.glb",
       "url": "/assets/models/table_lamp.glb",
-      "sizeBytes": 737736,
-      "sha256": "4bd45dffdaadaf0b831541808127b4ad858ebacb8471c4339ee5909b9fa33f80",
+      "sizeBytes": 31896,
+      "sha256": "89d5cfc8d88e3afe8f0851813df559ced0b7b0759730ec009403eef417b36ceb",
       "mimeType": "model/gltf-binary"
     },
     "models/toilet.glb": {

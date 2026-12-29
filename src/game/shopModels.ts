@@ -11,6 +11,7 @@ export interface ShopModelEntry {
 }
 
 export const SHOP_MODELS: Record<string, ShopModelEntry> = {
+  katil_bunk: { id: 'katil_bunk', label: "Katil Dua Tingkat", kind: 'bed_bunk', category: 'katil', glb: '/assets/models/shop/katil_bunk.glb', triangles: 3759 },
   katil_single: { id: 'katil_single', label: "Katil Bujang", kind: 'bed_single', category: 'katil', glb: '/assets/models/shop/katil_single.glb', triangles: 10240 },
   lukisan_dinding: { id: 'lukisan_dinding', label: "Gambar Hiasan Dinding", kind: 'painting', category: 'hiasan', glb: '/assets/models/shop/lukisan_dinding.glb', triangles: 3520 },
   karpet_lantai: { id: 'karpet_lantai', label: "Karpet Bilik", kind: 'rug', category: 'hiasan', glb: '/assets/models/shop/karpet_lantai.glb', triangles: 832 },
@@ -18,7 +19,7 @@ export const SHOP_MODELS: Record<string, ShopModelEntry> = {
   cermin_bilik_air: { id: 'cermin_bilik_air', label: "Cermin Dinding", kind: 'mirror', category: 'bilik_air', glb: '/assets/models/shop/cermin_bilik_air.glb', triangles: 504 },
   meja_tulis: { id: 'meja_tulis', label: "Meja Bilik", kind: 'desk', category: 'perabot', glb: '/assets/models/desk.glb', triangles: 7536 },
   kerusi_kayu: { id: 'kerusi_kayu', label: "Kerusi", kind: 'chair', category: 'perabot', glb: '/assets/models/chair.glb', triangles: 7404 },
-  almari_baju: { id: 'almari_baju', label: "Almari Pakaian", kind: 'wardrobe', category: 'perabot', glb: '/assets/models/shop/almari_baju.glb', triangles: 4512 },
+  almari_baju: { id: 'almari_baju', label: "Almari Pakaian", kind: 'wardrobe', category: 'perabot', glb: '/assets/models/shop/almari_baju.glb', triangles: 1162 },
   rak_kayu: { id: 'rak_kayu', label: "Rak Barang", kind: 'shelf', category: 'perabot', glb: '/assets/models/shop/rak_kayu.glb', triangles: 2752 },
   mentol_led: { id: 'mentol_led', label: "Mentol Lampu LED", kind: 'lightbulb', category: 'pencahayaan', glb: '/assets/models/shop/mentol_led.glb', triangles: 488 },
   lampu_siling: { id: 'lampu_siling', label: "Lampu Siling Baharu", kind: 'ceiling_light', category: 'pencahayaan', glb: '/assets/models/shop/lampu_siling.glb', triangles: 576 },
@@ -26,7 +27,7 @@ export const SHOP_MODELS: Record<string, ShopModelEntry> = {
   cat_krim: { id: 'cat_krim', label: "Cat Dinding Krim Hangat", kind: 'wall_paint', category: 'pembaikan', glb: '/assets/models/shop/cat_krim.glb', triangles: 972 },
   cat_biru: { id: 'cat_biru', label: "Cat Dinding Biru Tenang", kind: 'wall_paint', category: 'pembaikan', glb: '/assets/models/shop/cat_biru.glb', triangles: 972 },
   aircond_unit: { id: 'aircond_unit', label: "Aircond Inverter 1.0HP", kind: 'aircond', category: 'pendingin', glb: '/assets/models/aircond.glb', triangles: 3776 },
-  kipas_berdiri: { id: 'kipas_berdiri', label: "Kipas Berdiri", kind: 'fan', category: 'elektrik', glb: '/assets/models/shop/kipas_berdiri.glb', triangles: 11140 },
+  kipas_berdiri: { id: 'kipas_berdiri', label: "Kipas Berdiri", kind: 'fan', category: 'elektrik', glb: '/assets/models/shop/kipas_berdiri.glb', triangles: 2902 },
   peti_sejuk_mini: { id: 'peti_sejuk_mini', label: "Peti Sejuk Mini", kind: 'fridge', category: 'dapur', glb: '/assets/models/shop/peti_sejuk_mini.glb', triangles: 4384 },
   cerek_elektrik: { id: 'cerek_elektrik', label: "Cerek Elektrik", kind: 'kettle', category: 'dapur', glb: '/assets/models/shop/cerek_elektrik.glb', triangles: 5512 },
   mikro_ketuhar: { id: 'mikro_ketuhar', label: "Mikro Ketuhar", kind: 'microwave', category: 'dapur', glb: '/assets/models/shop/mikro_ketuhar.glb', triangles: 5296 },

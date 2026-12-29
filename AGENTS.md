@@ -52,6 +52,13 @@ Rules that follow from it:
    `chair.glb`, `table_lamp.glb`, `sink.glb`, `toilet.glb`, `shop/katil_bunk.glb` and
    `shop/katil_single.glb` (from `Model3d.zip` on `main`). Never regenerate, "improve" or overwrite
    them; if a rebuild would change one, stop and ask. They are marked `user-fixed` in the ledger.
+6. **Compressed GLBs need the decoders.** Several shipped models are Draco/meshopt compressed
+   with WebP textures (the owner re-exported them in `Download.zip`). They only load through
+   `src/game/gltfLoader.ts` (`setDRACOLoader` + `setMeshoptDecoder`, decoder files in
+   `public/draco/`). A plain `new GLTFLoader()` silently drops their geometry, so never create one
+   by hand. `trimesh` cannot open the meshopt file either — `asset_ledger.py` has a documented
+   `BOUNDS_OVERRIDE` for it.
+
 5. **Built but not shipped is not done.** An asset that exists only under
    `tools/asset-foundry/out/` is invisible to the game. Either ship it (`integrate_rebuilt.py` for
    shop ids, a copy + `glbMap` entry for room assets) or record in the ledger why it is parked.
