@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { roundedBox } from './geo';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
@@ -24,6 +24,7 @@ import {
   ROOM_BATHROOMS,
   ROOM_ZONES,
   TRASH_BIN_POS,
+  STATIC_OBSTACLES,
   WALL_SEGMENTS,
   getRoomAt,
   isRoomId,
@@ -140,10 +141,15 @@ export class HotelEngine {
 
   // Held-object 3D preview attached to camera
   private heldPreviewGroup = new THREE.Group();
+  /** Rotates in place: the model inside is centred on the pivot, so X/Y/Z spins
+   *  the item without moving it out of the hand. */
+  private heldPivot = new THREE.Group();
   private heldPreviewKey = '';
 
   // World-space translucent ghost preview showing exact placement position & angle
   private placementGhostGroup = new THREE.Group();
+  /** Ghost body materials, recoloured red when the spot is blocked. */
+  private placementGhostMats: THREE.MeshBasicMaterial[] = [];
   private placementGhostKey = '';
 
   // Asset Foundry GLB templates (replaces old procedural Room 1 furniture)
@@ -328,7 +334,9 @@ export class HotelEngine {
 
     // Held-object 3D preview mounted in lower-right foreground
     this.heldPreviewGroup.position.set(0.42, -0.34, -0.82);
+    this.heldPreviewGroup.rotation.set(0, 0, 0);
     this.heldPreviewGroup.visible = false;
+    this.heldPreviewGroup.add(this.heldPivot);
     this.camera.add(this.heldPreviewGroup);
     this.scene.add(this.camera);
 
@@ -523,7 +531,8 @@ export class HotelEngine {
     const slot = this.state.inventory[this.state.activeSlot];
     if (slot.kind !== 'box' && slot.kind !== 'prop') return;
     this.heldRot[axis] = (this.heldRot[axis] + Math.PI / 4) % (Math.PI * 2);
-    this.heldPreviewGroup.rotation.set(this.heldRot.x, this.heldRot.y, this.heldRot.z);
+    this.heldPivot.rotation.set(this.heldRot.x, this.heldRot.y, this.heldRot.z);
+    this.updatePlacementGhostTransform();
     const deg = Math.round((this.heldRot[axis] * 180) / Math.PI);
     this.callbacks.onToast({
       id: nextUid('t'),
@@ -827,7 +836,7 @@ export class HotelEngine {
         const skirtMat = new THREE.MeshStandardMaterial({ color: 0x6d4c33, roughness: 0.62, metalness: 0.02 });
         const frameMat = new THREE.MeshStandardMaterial({ color: 0x5d3f29, roughness: 0.58, metalness: 0.02 });
         const addSkirt = (sx: number, sz: number, cx: number, cz: number) => {
-          const sk = new THREE.Mesh(new RoundedBoxGeometry(sx, 0.12, sz, 2, 0.01), skirtMat);
+          const sk = new THREE.Mesh(roundedBox(sx, 0.12, sz, 0.01), skirtMat);
           sk.position.set(cx, 0.06, cz);
           this.scene.add(sk);
         };
@@ -869,12 +878,12 @@ export class HotelEngine {
 
         // Door frame architrave around Bilik 1 main doorway & bathroom doorway
         const addArchitrave = (dx: number, dz: number, dw: number, dh = 2.15) => {
-          const jambGeo = new RoundedBoxGeometry(0.085, dh, 0.27, 2, 0.012);
+          const jambGeo = roundedBox(0.085, dh, 0.27, 0.012);
           const jL = new THREE.Mesh(jambGeo, frameMat);
           jL.position.set(dx - dw / 2 - 0.02, dh / 2, dz);
           const jR = new THREE.Mesh(jambGeo, frameMat);
           jR.position.set(dx + dw / 2 + 0.02, dh / 2, dz);
-          const header = new THREE.Mesh(new RoundedBoxGeometry(dw + 0.19, 0.095, 0.28, 2, 0.012), frameMat);
+          const header = new THREE.Mesh(roundedBox(dw + 0.19, 0.095, 0.28, 0.012), frameMat);
           header.position.set(dx, dh + 0.02, dz);
           this.scene.add(jL, jR, header);
         };
@@ -883,12 +892,12 @@ export class HotelEngine {
 
         // Wall light switch beside Bilik 1 door (inside room, right side of door)
         const swPlate = new THREE.Mesh(
-          new RoundedBoxGeometry(0.09, 0.09, 0.022, 2, 0.008),
+          roundedBox(0.09, 0.09, 0.022, 0.008),
           new THREE.MeshStandardMaterial({ color: 0xf4f1eb, roughness: 0.42, metalness: 0.05 })
         );
         swPlate.position.set(-5.52, 1.28, z.z2 - 0.138);
         const swRocker = new THREE.Mesh(
-          new RoundedBoxGeometry(0.032, 0.05, 0.016, 2, 0.005),
+          roundedBox(0.032, 0.05, 0.016, 0.005),
           new THREE.MeshStandardMaterial({ color: 0xe2ddd4, roughness: 0.36, metalness: 0.05 })
         );
         swRocker.position.set(-5.52, 1.28, z.z2 - 0.152);
@@ -1524,8 +1533,8 @@ export class HotelEngine {
     if (!shouldShow) {
       this.heldPreviewGroup.visible = false;
       this.heldPreviewKey = '';
-      while (this.heldPreviewGroup.children.length > 0) {
-        this.heldPreviewGroup.remove(this.heldPreviewGroup.children[0]);
+      while (this.heldPivot.children.length > 0) {
+        this.heldPivot.remove(this.heldPivot.children[0]);
       }
       this.placementGhostGroup.visible = false;
       this.placementGhostKey = '';
@@ -1538,8 +1547,8 @@ export class HotelEngine {
     const key = `${slot.kind}|${slot.refId ?? slot.label}`;
     if (key !== this.heldPreviewKey) {
       this.heldPreviewKey = key;
-      while (this.heldPreviewGroup.children.length > 0) {
-        this.heldPreviewGroup.remove(this.heldPreviewGroup.children[0]);
+      while (this.heldPivot.children.length > 0) {
+        this.heldPivot.remove(this.heldPivot.children[0]);
       }
       let model: THREE.Object3D | null = null;
       if (slot.kind === 'box' && slot.boxData) {
@@ -1557,10 +1566,11 @@ export class HotelEngine {
         const scale = 0.38 / maxDim;
         model.position.set(-center.x * scale, -center.y * scale, -center.z * scale);
         model.scale.setScalar(scale);
-        this.heldPreviewGroup.add(model);
+        this.heldPivot.add(model);
       }
     }
-    this.heldPreviewGroup.rotation.set(this.heldRot.x, this.heldRot.y, this.heldRot.z);
+    // Rotation lives on the inner pivot: the item spins where it is held.
+    this.heldPivot.rotation.set(this.heldRot.x, this.heldRot.y, this.heldRot.z);
     this.heldPreviewGroup.visible = true;
 
     // Update world-space translucent ghost preview at exact placement position & angle
@@ -1582,6 +1592,7 @@ export class HotelEngine {
           opacity: 0.42,
           depthWrite: false,
         });
+        this.placementGhostMats = [ghostMat];
         ghostModel.traverse((child) => {
           if ((child as THREE.Mesh).isMesh) {
             const m = child as THREE.Mesh;
@@ -1637,11 +1648,45 @@ export class HotelEngine {
       }
     }
 
-    const px = this.playerX - Math.sin(this.yaw) * 1.4;
-    const pz = this.playerZ - Math.cos(this.yaw) * 1.4;
-    this.placementGhostGroup.position.set(px, 0, pz);
+    this.updatePlacementGhostTransform();
+  }
+
+  /**
+   * Keeps the world ghost on the crosshair. Runs every frame (it used to run only
+   * on a state change, so the preview froze while you looked around): the crosshair
+   * ray is intersected with the floor, clamped to reach, and the ghost is rotated
+   * to the same X/Y/Z the held item is using.
+   */
+  private updatePlacementGhostTransform(): void {
+    const slot = this.state.inventory[this.state.activeSlot];
+    const holding = this.screenState === 'playing' && (slot.kind === 'box' || slot.kind === 'prop');
+    if (!holding) {
+      this.placementGhostGroup.visible = false;
+      return;
+    }
+    const cosP = Math.cos(this.pitch);
+    const fx = -Math.sin(this.yaw) * cosP;
+    const fy = Math.sin(this.pitch);
+    const fz = -Math.cos(this.yaw) * cosP;
+    let dist = 1.5;
+    if (fy < -0.06) dist = -EYE_HEIGHT / fy; // hit the floor with the crosshair
+    dist = Math.max(0.65, Math.min(2.6, dist));
+    const gx = this.playerX + fx * dist;
+    const gz = this.playerZ + fz * dist;
+    this.placementGhostGroup.position.set(gx, 0, gz);
     this.placementGhostGroup.rotation.set(this.heldRot.x, this.heldRot.y, this.heldRot.z);
     this.placementGhostGroup.visible = true;
+
+    // Red ghost = the spot is inside furniture or outside the building.
+    const blocked = this.isGhostSpotBlocked(gx, gz);
+    const tint = blocked ? 0xef4444 : 0x34d399;
+    for (const m of this.placementGhostMats) m.color.setHex(tint);
+  }
+
+  private isGhostSpotBlocked(x: number, z: number): boolean {
+    if (x < BUILDING.xMin + 0.35 || x > BUILDING.xMax - 0.35) return true;
+    if (z < BUILDING.zMin + 0.35 || z > BUILDING.zMax - 0.35) return true;
+    return STATIC_OBSTACLES.some((o) => x > o.x1 - 0.2 && x < o.x2 + 0.2 && z > o.z1 - 0.2 && z < o.z2 + 0.2);
   }
 
   private spawnBurst(x: number, y: number, z: number, count = 10): void {
@@ -2292,6 +2337,7 @@ export class HotelEngine {
     }
 
     this.updateNpc(dt);
+    this.updatePlacementGhostTransform();
 
     // Update particle pool
     let pDirty = false;

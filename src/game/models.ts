@@ -1,7 +1,8 @@
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { roundedBox } from './geo';
 import type { BoxSize, DeliveryBox, PlacedProp } from './types';
 import type { TextureBundle } from './textures';
+
 
 // Section 11: Lightweight MeshLambertMaterial instead of heavy PBR MeshStandardMaterial
 function lambertMat(color: number, extra?: THREE.MeshLambertMaterialParameters): THREE.MeshLambertMaterial {
@@ -409,7 +410,7 @@ function buildBilik1Prop(prop: PlacedProp, tex: TextureBundle): THREE.Group | nu
       g.add(createContactShadow(1.02, tex.blobShadow, 1.05, 1.18));
 
       // 4 tapered cylindrical legs
-      const legGeo = new THREE.CylinderGeometry(0.046, 0.03, 0.14, 14);
+      const legGeo = new THREE.CylinderGeometry(0.046, 0.03, 0.14, 8);
       [
         [-w / 2 + 0.11, -len / 2 + 0.11],
         [w / 2 - 0.11, -len / 2 + 0.11],
@@ -422,27 +423,27 @@ function buildBilik1Prop(prop: PlacedProp, tex: TextureBundle): THREE.Group | nu
       });
 
       // Wooden bed frame (RoundedBoxGeometry radius 0.03)
-      const frame = new THREE.Mesh(new RoundedBoxGeometry(w, 0.22, len, 3, 0.03), oakWood);
+      const frame = new THREE.Mesh(roundedBox(w, 0.22, len, 0.03), oakWood);
       frame.position.y = 0.23;
       g.add(frame);
 
       // Headboard (radius 0.03)
-      const hb = new THREE.Mesh(new RoundedBoxGeometry(w + 0.06, 0.96, 0.11, 3, 0.03), oakWood);
+      const hb = new THREE.Mesh(roundedBox(w + 0.06, 0.96, 0.11, 0.03), oakWood);
       hb.position.set(0, 0.56, -len / 2 + 0.055);
       g.add(hb);
 
       // Subtle upholstered headboard cushion panel
-      const hbPad = new THREE.Mesh(new RoundedBoxGeometry(w - 0.16, 0.56, 0.05, 3, 0.025), sageBlanket);
+      const hbPad = new THREE.Mesh(roundedBox(w - 0.16, 0.56, 0.05, 0.025), sageBlanket);
       hbPad.position.set(0, 0.72, -len / 2 + 0.125);
       g.add(hbPad);
 
       // Thick rounded mattress (radius 0.08)
-      const mattress = new THREE.Mesh(new RoundedBoxGeometry(w - 0.08, 0.26, len - 0.12, 4, 0.08), linen);
+      const mattress = new THREE.Mesh(roundedBox(w - 0.08, 0.26, len - 0.12, 0.08), linen);
       mattress.position.set(0, 0.44, 0.02);
       g.add(mattress);
 
       // 2 puffy pillows (radius 0.07)
-      const pGeo = new RoundedBoxGeometry(0.58, 0.18, 0.38, 4, 0.07);
+      const pGeo = roundedBox(0.58, 0.18, 0.38, 0.07);
       [-0.36, 0.36].forEach((px, idx) => {
         const pillow = new THREE.Mesh(pGeo, pillowMat);
         pillow.position.set(px, 0.62, -0.62);
@@ -452,7 +453,7 @@ function buildBilik1Prop(prop: PlacedProp, tex: TextureBundle): THREE.Group | nu
       });
 
       // Draped blanket overhanging slightly on left, right, and foot edge
-      const bTop = new THREE.Mesh(new RoundedBoxGeometry(w + 0.06, 0.07, 1.18, 3, 0.03), sageBlanket);
+      const bTop = new THREE.Mesh(roundedBox(w + 0.06, 0.07, 1.18, 0.03), sageBlanket);
       bTop.position.set(0, 0.575, 0.36);
       if (prop.unmade) {
         bTop.rotation.y = 0.18;
@@ -461,7 +462,7 @@ function buildBilik1Prop(prop: PlacedProp, tex: TextureBundle): THREE.Group | nu
       g.add(bTop);
 
       // Draped side overhangs (left & right)
-      const sideFlapGeo = new RoundedBoxGeometry(0.065, 0.3, 1.14, 3, 0.025);
+      const sideFlapGeo = roundedBox(0.065, 0.3, 1.14, 0.025);
       const leftFlap = new THREE.Mesh(sideFlapGeo, sageBlanket);
       leftFlap.position.set(-w / 2 - 0.015, 0.455, 0.36);
       leftFlap.rotation.z = 0.12;
@@ -472,13 +473,13 @@ function buildBilik1Prop(prop: PlacedProp, tex: TextureBundle): THREE.Group | nu
       g.add(rightFlap);
 
       // Draped foot overhang
-      const footFlap = new THREE.Mesh(new RoundedBoxGeometry(w + 0.04, 0.28, 0.065, 3, 0.025), sageBlanket);
+      const footFlap = new THREE.Mesh(roundedBox(w + 0.04, 0.28, 0.065, 0.025), sageBlanket);
       footFlap.position.set(0, 0.455, 0.96);
       footFlap.rotation.x = 0.1;
       g.add(footFlap);
 
       // Folded cream bed runner stripe near head of blanket
-      const fold = new THREE.Mesh(new RoundedBoxGeometry(w + 0.08, 0.045, 0.24, 3, 0.02), pillowMat);
+      const fold = new THREE.Mesh(roundedBox(w + 0.08, 0.045, 0.24, 0.02), pillowMat);
       fold.position.set(0, 0.605, -0.12);
       g.add(fold);
 
@@ -488,12 +489,12 @@ function buildBilik1Prop(prop: PlacedProp, tex: TextureBundle): THREE.Group | nu
     case 'desk': {
       g.add(createContactShadow(0.72, tex.blobShadow, 1.16, 0.68));
       // Rounded desk top (radius 0.02)
-      const top = new THREE.Mesh(new RoundedBoxGeometry(1.26, 0.06, 0.64, 3, 0.02), oakWood);
+      const top = new THREE.Mesh(roundedBox(1.26, 0.06, 0.64, 0.02), oakWood);
       top.position.set(0, 0.74, 0);
       g.add(top);
 
       // 4 tapered cylindrical legs
-      const legGeo = new THREE.CylinderGeometry(0.032, 0.019, 0.72, 12);
+      const legGeo = new THREE.CylinderGeometry(0.032, 0.019, 0.72, 8);
       [
         [-0.55, -0.24],
         [0.55, -0.24],
@@ -506,10 +507,10 @@ function buildBilik1Prop(prop: PlacedProp, tex: TextureBundle): THREE.Group | nu
       });
 
       // Rounded side drawer + brass handle
-      const drawer = new THREE.Mesh(new RoundedBoxGeometry(0.38, 0.22, 0.52, 3, 0.02), oakWood);
+      const drawer = new THREE.Mesh(roundedBox(0.38, 0.22, 0.52, 0.02), oakWood);
       drawer.position.set(0.35, 0.6, 0);
       g.add(drawer);
-      const knob = new THREE.Mesh(new THREE.SphereGeometry(0.018, 10, 8), brass);
+      const knob = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 6), brass);
       knob.position.set(0.35, 0.6, 0.275);
       g.add(knob);
       return g;
@@ -518,13 +519,13 @@ function buildBilik1Prop(prop: PlacedProp, tex: TextureBundle): THREE.Group | nu
     case 'chair': {
       g.add(createContactShadow(0.38, tex.blobShadow));
       // Rounded seat & backrest (radius 0.02)
-      const seat = new THREE.Mesh(new RoundedBoxGeometry(0.48, 0.065, 0.46, 3, 0.02), oakWood);
+      const seat = new THREE.Mesh(roundedBox(0.48, 0.065, 0.46, 0.02), oakWood);
       seat.position.set(0, 0.45, 0);
       g.add(seat);
-      const seatPad = new THREE.Mesh(new RoundedBoxGeometry(0.42, 0.035, 0.4, 3, 0.018), sageBlanket);
+      const seatPad = new THREE.Mesh(roundedBox(0.42, 0.035, 0.4, 0.018), sageBlanket);
       seatPad.position.set(0, 0.495, 0);
       g.add(seatPad);
-      const back = new THREE.Mesh(new RoundedBoxGeometry(0.48, 0.44, 0.055, 3, 0.02), oakWood);
+      const back = new THREE.Mesh(roundedBox(0.48, 0.44, 0.055, 0.02), oakWood);
       back.position.set(0, 0.72, -0.2);
       back.rotation.x = -0.08;
       g.add(back);
@@ -557,7 +558,7 @@ function buildBilik1Prop(prop: PlacedProp, tex: TextureBundle): THREE.Group | nu
         leg.position.set(lx, 0.07, lz);
         g.add(leg);
       });
-      const body = new THREE.Mesh(new RoundedBoxGeometry(0.48, 0.4, 0.44, 3, 0.02), oakWood);
+      const body = new THREE.Mesh(roundedBox(0.48, 0.4, 0.44, 0.02), oakWood);
       body.position.y = 0.34;
       g.add(body);
       const knob = new THREE.Mesh(new THREE.SphereGeometry(0.02, 10, 8), brass);
@@ -609,7 +610,7 @@ function buildBilik1Prop(prop: PlacedProp, tex: TextureBundle): THREE.Group | nu
     }
 
     case 'painting': {
-      const frame = new THREE.Mesh(new RoundedBoxGeometry(0.96, 0.7, 0.05, 3, 0.018), oakWood);
+      const frame = new THREE.Mesh(roundedBox(0.96, 0.7, 0.05, 0.018), oakWood);
       g.add(frame);
       const art = new THREE.Mesh(
         new THREE.PlaneGeometry(0.84, 0.58),
