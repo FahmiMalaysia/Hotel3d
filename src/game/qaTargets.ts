@@ -13,7 +13,7 @@ export interface QACameraView {
 export interface QATargetSpec {
   id: QATargetId;
   label: string;
-  requiredGlb: string;
+  requiredGlb: string | null;
   supportedViews: QAViewId[];
   views: Record<QAViewId, QACameraView>;
 }
@@ -43,7 +43,7 @@ export const QA_TARGETS: Record<QATargetId, QATargetSpec> = {
   guest_npc: {
     id: 'guest_npc',
     label: 'Hotel guest — the user\'s rigged walk-in characters',
-    requiredGlb: 'guest_tourist',
+    requiredGlb: null,
     supportedViews: ['wide', 'medium', 'close', 'gameplay'],
     views: {
       // Wide: whole creature with the lobby behind it
