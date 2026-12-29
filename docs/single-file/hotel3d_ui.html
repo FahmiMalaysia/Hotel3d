@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hotel3D — UI Window (single file)</title>
+<style>
+  :root { --panel: rgba(22,19,16,.88); --amber:#fcd34d; }
+  * { box-sizing: border-box; }
+  body { margin:0; overflow:hidden; font-family: system-ui, "Segoe UI", Roboto, sans-serif; background:#1b1714; }
+  canvas { display:block; }
+
+  /* ---- HUD window (sama gaya dengan game) ---- */
+  .hud { position:fixed; inset:0; pointer-events:none; }
+
+  /* crosshair: pinned dead-centre, NEVER moves or grows */
+  .cross { position:absolute; left:50%; top:50%; width:12px; height:12px; transform:translate(-50%,-50%);
+           border-radius:50%; background:#fff; border:1px solid rgba(0,0,0,.4); transition:background .12s; }
+  .cross.on { background:var(--amber); }
+
+  .stat { position:absolute; left:12px; top:10px; display:flex; gap:18px; padding:8px 14px;
+          background:var(--panel); border:1px solid rgba(255,255,255,.12); border-radius:10px; color:#fff; }
+  .stat b { display:block; font-size:9px; letter-spacing:.08em; color:#d6d3d1; font-weight:600; }
+  .stat span { font-size:17px; font-weight:700; }
+  .amber { color:var(--amber); }
+
+  .misi { position:absolute; left:12px; top:74px; width:250px; padding:10px 12px; background:var(--panel);
+          border:1px solid rgba(255,255,255,.12); border-radius:10px; color:#fff; }
+  .misi b { font-size:10px; letter-spacing:.1em; color:var(--amber); }
+  .misi p { margin:4px 0 0; font-size:12px; line-height:1.35; color:#e7e5e4; }
+
+  .slots { position:absolute; bottom:12px; left:50%; transform:translateX(-50%); display:flex; gap:6px; pointer-events:auto; }
+  .slot { width:74px; height:54px; border-radius:9px; border:1px solid rgba(255,255,255,.15);
+          background:rgba(22,19,16,.88); color:#e7e5e4; font-size:11px; display:flex; flex-direction:column;
+          align-items:center; justify-content:center; gap:2px; cursor:pointer; }
+  .slot.active { border-color:var(--amber); background:rgba(252,211,77,.18); color:#fff; }
+
+  .panel { position:absolute; right:12px; top:10px; width:236px; padding:12px; background:var(--panel);
+           border:1px solid rgba(255,255,255,.12); border-radius:10px; color:#fff; pointer-events:auto; font-size:12px; }
+  .panel button { width:100%; margin:3px 0; padding:7px; border-radius:7px; border:1px solid rgba(255,255,255,.18);
+                  background:#292524; color:#fff; font-size:12px; cursor:pointer; }
+  .panel button:hover { background:#3f3a36; }
+  .panel input[type=range] { width:100%; }
+  #msg { margin-top:6px; color:var(--amber); font-size:11px; min-height:14px; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+}}
+</script>
+</head>
+<body>
+<div class="hud">
+  <div class="cross" id="cross"></div>
+
+  <div class="stat">
+    <div><b>DUIT</b><span class="amber">RM 450</span></div>
+    <div><b>RATING</b><span>★ 4.2</span></div>
+    <div><b>LOKASI</b><span id="loc">Lobi</span></div>
+  </div>
+
+  <div class="misi">
+    <b>MISI</b>
+    <p id="misiText">Tekan "Tetamu datang" — tetamu masuk pintu, daftar di kaunter, jalan ke Bilik 1 dan tutup pintu.</p>
+  </div>
+
+  <div class="slots">
+    <div class="slot active" data-slot="0">1<br>Kamera</div>
+    <div class="slot" data-slot="1">2<br>Kunci</div>
+    <div class="slot" data-slot="2">3<br>Kosong</div>
+    <div class="slot" data-slot="3">4<br>Kosong</div>
+  </div>
+
+  <div class="panel">
+    <button id="btn1">Tetamu datang (1 orang)</button>
+    <button id="btn2">Tetamu datang (2 orang)</button>
+    <button id="btnClear">Kosongkan bilik</button>
+    <label>Kelajuan <input id="speed" type="range" min="0.3" max="3" step="0.1" value="1"></label>
+    <div id="msg">Sedia.</div>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const PI = Math.PI, V3 = THREE.Vector3;
+const { lerp: mix, clamp } = THREE.MathUtils;
+const smooth = t => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
+const angleDiff = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
+
+/* ---------------- scene ---------------- */
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x2b2433);
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, .1, 200);
+camera.position.set(9, 11, 15);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+document.body.appendChild(renderer.domElement);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(-2, 0, -1);
+
+scene.add(new THREE.HemisphereLight(0xfff4e0, 0x554433, 1.7));
+const sun = new THREE.DirectionalLight(0xffffff, 1.3);
+sun.position.set(6, 16, 10);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16 });
+scene.add(sun);
+
+const std = (c, e) => new THREE.MeshStandardMaterial({ color: c, roughness: .85, ...e });
+function box(w, h, d, mat, x, y, z, parent = scene) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y, z);
+  m.castShadow = m.receiveShadow = true;
+  parent.add(m);
+  return m;
+}
+
+/* lantai: lobi + 2 bilik */
+box(18, .1, 10, std(0xcdbb9a), 0, -.05, 4);        // lobi  z  -1 .. 9
+box(9, .1, 10, std(0x8b5e4a), -4.5, -.05, -6);     // bilik 1
+box(9, .1, 10, std(0x4f6478), 4.5, -.05, -6);      // bilik 2
+
+const wall = std(0xe8d8b8);
+box(18, 3.2, .2, wall, 0, 1.6, -11.1);             // dinding belakang
+for (const x of [-9, 0, 9]) box(.2, 3.2, 10, wall, x, 1.6, -6);
+box(18, 3.2, .2, wall, 0, 1.6, 9.1);               // dinding depan (pintu masuk di tengah)
+
+/* kaunter */
+box(1, 1.4, 3, std(0x5a3820), -6, .7, 5.5);
+box(1.2, .1, 3.2, std(0xd4af37), -6, 1.45, 5.5);
+
+/* ---------------- pintu (daun TINDIH jamb, tiada celah) ---------------- */
+const DOORS = [
+  { id: 'entrance', x: 0, z: 9, width: 1.8, hinge: -1 },
+  { id: 'bilik1',   x: -4.5, z: -1, width: 1.15, hinge: -1 },
+  { id: 'bilik2',   x: 4.5, z: -1, width: 1.15, hinge: 1 },
+];
+const doors = DOORS.map(d => {
+  const pivot = new THREE.Group();
+  pivot.position.set(d.x + d.hinge * d.width / 2, 0, d.z);
+  scene.add(pivot);
+  // daun = bukaan + 6 cm (3 cm tindih setiap sisi), tinggi 2.17 (tindih kepala 2.15)
+  box(d.width + .06, 2.17, .055, std(0x7c5333), -d.hinge * d.width / 2, 1.085, 0, pivot);
+  box(.05, .05, .05, std(0xd4a656), -d.hinge * (d.width - .22), 1.02, .06, pivot);
+  return { ...d, pivot, open: d.id === 'entrance' ? 0 : 0 };
+});
+const doorAt = id => doors.find(d => d.id === id);
+function setDoor(id, open) {
+  const d = doorAt(id); if (!d) return;
+  d.target = open ? (d.hinge < 0 ? -1 : 1) * (PI / 2 - .12) : 0;
+}
+
+/* ---------------- tetamu prosedural ---------------- */
+const L1 = .62, L2 = .58, SOLE = .16, HEEL = -.14, TOE = .38, STRIDE = 1.4, STANCE = .6;
+const SPEED = 1.25;
+
+function footPath(p) {
+  const A = STRIDE * STANCE / 2;
+  if (p < STANCE) {
+    let pitch = 0;
+    if (p < .1) pitch = mix(-.3, 0, smooth(p / .1));
+    else if (p > .4) pitch = mix(0, .55, smooth((p - .4) / (STANCE - .4)));
+    return { z: A - STRIDE * p, lift: 0, pitch };
+  }
+  const t = (p - STANCE) / (1 - STANCE), t2 = t * t, t3 = t2 * t, m = -STRIDE * (1 - STANCE);
+  const z = (2*t3-3*t2+1)*-A + (t3-2*t2+t)*m + (-2*t3+3*t2)*A + (t3-t2)*m;
+  return { z, lift: .15 * Math.sin(PI * t), pitch: mix(.55, -.3, smooth(t)) };
+}
+function legIK(leg, z, y, hipY, pitch) {
+  const dy = y - hipY, d = Math.min(Math.hypot(z, dy), L1 + L2 - .001);
+  const hipA = Math.atan2(z, -dy) + Math.acos((L1*L1 + d*d - L2*L2) / (2*L1*d));
+  const kneeA = PI - Math.acos((L1*L1 + L2*L2 - d*d) / (2*L1*L2));
+  leg.hip.rotation.x = -hipA;
+  leg.knee.rotation.x = kneeA;
+  leg.ankle.rotation.x = pitch + hipA - kneeA;
+}
+function canvasTex(w, draw) {
+  const c = Object.assign(document.createElement('canvas'), { width: w, height: 128 });
+  const g = c.getContext('2d');
+  draw((col, x, y, W, H) => { g.fillStyle = col; g.fillRect(x, y, W, H); });
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.magFilter = THREE.NearestFilter;
+  return t;
+}
+
+const LOOKS = [
+  { shirt:'#2f4f7f', tie:'#c0392b', pants:'#2b2f3a', skin:'#f1c27d', hair:'#2b1b12' },
+  { shirt:'#b5476b', tie:'#ffffff', pants:'#4a3f55', skin:'#ffdbac', hair:'#8a4b22', long:true },
+  { shirt:'#3f7a55', tie:'#e0b84c', pants:'#5b4a3a', skin:'#a8703f', hair:'#141216' },
+];
+
+function makeGuest(look) {
+  const shirt = canvasTex(512, r => {
+    r(look.shirt,0,0,512,128); r('#fff',46,0,36,22); r(look.tie,58,8,12,80);
+    r('#0003',14,80,34,28); r('#0003',80,80,34,28);
+  });
+  const pants = canvasTex(512, r => { r(look.pants,0,0,512,128); r('#0003',0,62,128,4); });
+  const face = canvasTex(512, r => {
+    r(look.skin,0,0,512,128);
+    for (const x of [30,80]) { r('#fff',x,52,18,20); r('#222',x+4,56,10,14); r(look.hair,x-2,40,22,6); }
+    r('#0002',60,70,8,14); r('#8a3b3b',48,96,32,6);
+  });
+  const mat = {
+    shirt: std(0xffffff, { map: shirt }), pants: std(0xffffff, { map: pants }),
+    face: std(0xffffff, { map: face }), hair: std(new THREE.Color(look.hair).getHex()),
+  };
+  const skin = std(new THREE.Color(look.skin).getHex()), shoe = std(0x221c1c);
+
+  const root = new THREE.Group();
+  const body = new THREE.Group(); body.position.y = 1.33; root.add(body);
+  box(.82,.26,.46, mat.pants, 0,.06,0, body);
+  const torso = new THREE.Group(); torso.position.y = .15; body.add(torso);
+  box(.92,1,.5, mat.shirt, 0,.52,0, torso);
+  const head = new THREE.Group(); head.position.y = 1.06; torso.add(head);
+  box(.84,.82,.8, mat.face, 0,.45,0, head);
+  box(.94,.24,.9, mat.hair, 0,.93,0, head);
+  box(.94, look.long ? 1 : .6, .14, mat.hair, 0, look.long ? .4 : .6, -.45, head);
+
+  const legs = [-1, 1].map(s => {
+    const hip = new THREE.Group(); hip.position.set(s * .23, 0, 0); body.add(hip);
+    box(.38, L1 + .06, .42, mat.pants, 0, -L1/2, 0, hip);
+    const knee = new THREE.Group(); knee.position.y = -L1; hip.add(knee);
+    box(.36, L2, .39, mat.pants, 0, -L2/2, 0, knee);
+    const ankle = new THREE.Group(); ankle.position.y = -L2; knee.add(ankle);
+    box(.4,.2,TOE-HEEL, shoe, 0, .1-SOLE, (TOE+HEEL)/2, ankle);
+    return { hip, knee, ankle };
+  });
+  const arms = [-1, 1].map(s => {
+    const up = new THREE.Group(); up.position.set(s * .61, .94, 0); torso.add(up);
+    box(.27,.52,.34, mat.shirt, 0,-.2,0, up);
+    const low = new THREE.Group(); low.position.y = -.46; up.add(low);
+    box(.26,.42,.32, mat.shirt, 0,-.19,0, low);
+    box(.24,.22,.28, skin, 0,-.5,0, low);
+    return { up, low, side: s };
+  });
+
+  return { root, body, torso, head, legs, arms, phase: 0, blend: 0, move: 0, turn: 0,
+    update(dt) {
+      const v = dt ? this.move / dt : 0;
+      const k = .5 + .5 * Math.min(1, v / SPEED);
+      const step = Math.max(v, dt ? Math.abs(this.turn) / dt * .25 : 0);
+      this.blend = mix(this.blend, smooth(step / .35), Math.min(1, dt * 8));
+      const w = this.blend;
+      this.phase = (this.phase + this.move / (STRIDE * k) + Math.abs(this.turn) / 2) % 1;
+      const hipY = mix(1.33, 1.255 + .025 * Math.cos(4 * PI * (this.phase - .3)), w);
+      this.body.position.y = hipY;
+      this.legs.forEach((leg, i) => {
+        const f = footPath((this.phase + i * .5) % 1), a = f.pitch * w * k;
+        const p = a > 0 ? TOE : HEEL;
+        const y = f.lift * w + SOLE * Math.cos(a) + Math.max(HEEL * Math.sin(a), TOE * Math.sin(a));
+        const z = f.z * w * k + p - (p * Math.cos(a) - SOLE * Math.sin(a));
+        legIK(leg, z, y, hipY, a);
+      });
+      const swing = Math.cos(this.phase * PI * 2) * w * k;
+      this.arms.forEach((arm, i) => {
+        arm.up.rotation.set(swing * (i ? -.45 : .45), 0, arm.side * .03);
+        arm.low.rotation.set(-.15, 0, 0);
+      });
+      this.torso.rotation.y = swing * .07;
+      this.head.rotation.y = -swing * .07;
+    } };
+}
+
+/* ---------------- journey: pintu -> kaunter -> bilik -> tutup pintu ---------------- */
+const PATH = [
+  { x: 0,   z: 10.6 },
+  { x: 0,   z: 9.2,  door: 'entrance', open: true,  wait: .9 },
+  { x: 0,   z: 8.0,  door: 'entrance', open: false, wait: .7 },
+  { x: -3.2, z: 6.4 },
+  { x: -5.1, z: 5.7, wait: 2.6, face: -PI / 2 },   // di kaunter
+  { x: -5.1, z: 5.7, wait: 2.2, face: -PI / 2 },   // tandatangan
+  { x: -4.5, z: 2.4 },
+  { x: -4.5, z: .2,  door: 'bilik1', open: true,  wait: .8 },
+  { x: -4.5, z: -1.6, door: 'bilik1', open: false, wait: .6 },
+  { x: -5.6, z: -5.0, wait: 1.6 },
+  { x: -5.6, z: -5.0 },                            // tamat (loop balik ke 0)
+];
+
+let guests = [], task = null, lookIdx = 0, speedMul = 1;
+const $ = id => document.getElementById(id);
+const say = t => $('msg').textContent = t;
+
+function* walkTo(g, p, last) {
+  const pos = g.root.position;
+  while (true) {
+    const dx = p.x - pos.x, dz = p.z - pos.z, d = Math.hypot(dx, dz);
+    if (d < (last ? .05 : .05)) break;
+    const goal = Math.atan2(dx, dz);
+    const sharp = Math.abs(angleDiff(goal, g.root.rotation.y)) > .6;
+    const turnStep = clamp(angleDiff(goal, g.root.rotation.y), -5 * dt, 5 * dt);
+    g.root.rotation.y += turnStep;
+    g.turn = sharp ? 0 : turnStep;
+    const v = sharp ? 0 : Math.min(SPEED, Math.sqrt(2 * d) + .1);
+    const stepLen = Math.min(v * dt, d);
+    pos.x += dx / d * stepLen;
+    pos.z += dz / d * stepLen;
+    g.move = stepLen;
+    yield;
+  }
+}
+
+function* stay() {
+  const g = guests[0];
+  say('Tetamu masuk lobi...');
+  for (let i = 0; i < PATH.length; i++) {
+    const p = PATH[i];
+    yield* walkTo(g, p, true);
+    if (p.face !== undefined) {
+      while (Math.abs(angleDiff(p.face, g.root.rotation.y)) > .04) {
+        const s = clamp(angleDiff(p.face, g.root.rotation.y), -4 * dt, 4 * dt);
+        g.root.rotation.y += s; g.turn = s; yield;
+      }
+    }
+    if (p.door) setDoor(p.door, p.open);
+    if (p.wait) {
+      $('cross').classList.add('on');
+      if (i <= 5) say('Check-in di kaunter...');
+      for (let t = 0; t < p.wait; t += dt) { g.move = 0; g.turn = 0; yield; }
+      $('cross').classList.remove('on');
+    }
+    if (i === PATH.length - 2) say('Tetamu masuk Bilik 1 dan tutup pintu.');
+  }
+  say('Tetamu sudah daftar masuk. Siap.');
+}
+
+/* ---------------- UI ---------------- */
+document.querySelectorAll('.slot').forEach(el => el.onclick = () => {
+  document.querySelectorAll('.slot').forEach(s => s.classList.remove('active'));
+  el.classList.add('active');
+});
+$('btn1').onclick = () => spawn(1);
+$('btn2').onclick = () => spawn(2);
+$('btnClear').onclick = () => {
+  guests.forEach(g => scene.remove(g.root));
+  guests = []; task = null;
+  setDoor('entrance', false); setDoor('bilik1', false); setDoor('bilik2', false);
+  say('Bilik kosong.');
+};
+$('speed').oninput = e => speedMul = +e.target.value;
+
+function spawn(n) {
+  if (task) return say('Tunggu tetamu tadi habis dulu.');
+  guests.forEach(g => scene.remove(g.root));
+  guests = [];
+  for (let i = 0; i < n; i++) {
+    const g = makeGuest(LOOKS[(lookIdx + i) % LOOKS.length]);
+    g.root.position.set(-i * 1.5, 0, 10.6);
+    g.root.rotation.y = PI;
+    scene.add(g.root);
+    guests.push(g);
+  }
+  lookIdx += n;
+  task = stay();
+  say('Tetamu tiba.');
+}
+
+/* ---------------- loop ---------------- */
+const clock = new THREE.Clock();
+let dt = 1 / 60;
+renderer.setAnimationLoop(() => {
+  const total = Math.min(clock.getDelta(), .05) * speedMul;
+  const steps = Math.max(1, Math.ceil(total / .03));
+  for (let i = 0; i < steps; i++) {
+    dt = total / steps;
+    guests.forEach(g => { g.move = 0; g.turn = 0; });
+    if (task && task.next().done) task = null;
+    guests.forEach(g => g.update(dt));
+  }
+  // pintu: damping ke sudut sasaran
+  doors.forEach(d => {
+    d.target = d.target || 0;
+    d.pivot.rotation.y = THREE.MathUtils.damp(d.pivot.rotation.y, d.target, 7.5, total);
+  });
+  $('loc').textContent = guests[0] && guests[0].root.position.z < -1 ? 'Bilik 1' : 'Lobi';
+  controls.update();
+  renderer.render(scene, camera);
+});
+
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script>
+</body>
+</html>
