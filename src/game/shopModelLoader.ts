@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { SHOP_ITEMS } from './catalog';
 import { SHOP_MODELS } from './shopModels';
+import { assetUrl } from './assetUrl';
 import type { PropKind } from './types';
 
 /**
@@ -25,7 +26,9 @@ export const KIND_TO_SHOP_GLB: Record<string, string> = (() => {
 function resolveUrl(glb: string): string {
   const base = (import.meta as unknown as { env?: { BASE_URL?: string } }).env?.BASE_URL ?? '/';
   const clean = glb.replace(/^\/+/, '');
-  return `${base}${base.endsWith('/') ? '' : '/'}${clean}`;
+  // `assetUrl` stamps the build id so a rebuilt GLB can never be served from an
+  // old browser/CDN copy at the same path.
+  return assetUrl(`${base}${base.endsWith('/') ? '' : '/'}${clean}`);
 }
 
 /** Kinds that hang on a wall/ceiling: their origin must be the visual centre
@@ -67,8 +70,11 @@ function prepare(root: THREE.Object3D, kind: string): THREE.Group {
 }
 
 /**
- * Sequentially loads every shop GLB. `onEach` fires per finished model so the
- * caller can swap it in right away instead of waiting for the whole catalogue.
+ * Loads every shop GLB with a small concurrency window (6 at a time).
+ *
+ * It used to load one model per await, which meant the wardrobe / beds could still
+ * be showing their procedural stand-in a minute after the room appeared. `onEach`
+ * still fires the moment a single model is ready, so the room upgrades progressively.
  */
 export async function loadShopModels(
   onEach?: (kind: PropKind, template: THREE.Group) => void,
@@ -77,9 +83,11 @@ export async function loadShopModels(
   const loader = new GLTFLoader();
   const templates = new Map<string, THREE.Group>();
   const kinds = Object.keys(KIND_TO_SHOP_GLB) as PropKind[];
+  const CONCURRENCY = 6;
+  let cursor = 0;
+  let done = 0;
 
-  for (let i = 0; i < kinds.length; i += 1) {
-    const kind = kinds[i];
+  const loadOne = async (kind: PropKind) => {
     const url = resolveUrl(KIND_TO_SHOP_GLB[kind]);
     try {
       const gltf = await loader.loadAsync(url);
@@ -88,11 +96,24 @@ export async function loadShopModels(
       templates.set(kind, template);
       onEach?.(kind, template);
     } catch (err) {
-      // Model missing/blocked: the procedural builder stays in place, so the
-      // room is never empty. Log once per kind instead of spamming.
+      // Model missing/blocked: the procedural builder stays in place, so the room is
+      // never empty. One warning per kind, not per frame.
       console.warn(`[shop] ${kind} gagal dimuat (${url})`, err);
     }
-    onProgress?.(i + 1, kinds.length);
-  }
+    done += 1;
+    onProgress?.(done, kinds.length);
+  };
+
+  const worker = async () => {
+    while (cursor < kinds.length) {
+      const kind = kinds[cursor];
+      cursor += 1;
+      await loadOne(kind);
+    }
+  };
+
+  await Promise.all(
+    Array.from({ length: Math.min(CONCURRENCY, kinds.length) }, () => worker()),
+  );
   return templates;
 }

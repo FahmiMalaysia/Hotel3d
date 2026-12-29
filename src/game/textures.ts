@@ -1,3 +1,4 @@
+import { assetUrl } from './assetUrl';
 import * as THREE from 'three';
 
 function makeCanvas(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
@@ -526,7 +527,9 @@ export async function loadBilik1PBRTextures(maxAniso: number): Promise<Bilik1PBR
 
   const loadOne = (file: string, isColor: boolean): Promise<THREE.Texture | null> =>
     new Promise((resolve) => {
-      const url = `${POLY_HAVEN_LOCAL_BASE}${file}`;
+      // Stamped with the build id: a texture replaced by a rebuild must not be served
+      // from an older browser/CDN copy at the same path.
+      const url = assetUrl(`${POLY_HAVEN_LOCAL_BASE}${file}`);
       loader.load(
         url,
         (tex) => {

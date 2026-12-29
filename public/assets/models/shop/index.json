@@ -143,36 +143,28 @@
       "label": "Meja Bilik",
       "kind": "desk",
       "category": "perabot",
-      "glb": "assets/models/shop/meja_tulis.glb",
-      "triangles": 4352,
-      "meshes": 29,
-      "kb": 350.06,
+      "glb": "assets/models/desk.glb",
+      "triangles": 7536,
+      "meshes": 31,
+      "kb": 325.67,
       "grounded": true,
       "uvs": true,
       "invertedFaces": 0,
-      "rebuild": {
-        "pipeline": "tools/asset-foundry/models",
-        "referenceSheet": "docs/ref/meja_tulis_sixview.png",
-        "sha256": "c21da9835571"
-      }
+      "sharedWith": "assets/models/desk.glb (model bilik yang sama, tiada pendua)"
     },
     "kerusi_kayu": {
       "id": "kerusi_kayu",
       "label": "Kerusi",
       "kind": "chair",
       "category": "perabot",
-      "glb": "assets/models/shop/kerusi_kayu.glb",
-      "triangles": 3752,
-      "meshes": 26,
-      "kb": 339.87,
+      "glb": "assets/models/chair.glb",
+      "triangles": 7404,
+      "meshes": 27,
+      "kb": 1563.05,
       "grounded": true,
       "uvs": true,
       "invertedFaces": 0,
-      "rebuild": {
-        "pipeline": "tools/asset-foundry/models",
-        "referenceSheet": "docs/ref/kerusi_kayu_sixview.png",
-        "sha256": "e7ec8abc95b1"
-      }
+      "sharedWith": "assets/models/chair.glb (model bilik yang sama, tiada pendua)"
     },
     "meja_sisi": {
       "id": "meja_sisi",

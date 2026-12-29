@@ -1,10 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { SHOP_MODELS } from '../game/shopModels';
+import { assetUrl } from '../game/assetUrl';
 
 /**
- * Verified mapping from ShopItemDef.id -> existing GLB in public/assets/models/.
- * Items NOT listed here intentionally render an empty preview area.
+ * Fallback map for legacy ids that do not have their own shop GLB.
+ * The primary source is `SHOP_MODELS[id].glb`, so a product always previews the
+ * exact file the game places in the room (the old map pointed at room files, so
+ * the wardrobe / beds showed nothing or an outdated model).
  */
 export const VERIFIED_PRODUCT_GLBS: Record<string, string> = {
   katil_queen: '/assets/models/hotel_bed_ref.glb',
@@ -26,7 +30,7 @@ interface ModelPreview3DProps {
 }
 
 export function ModelPreview3D({ itemId, className = '' }: ModelPreview3DProps) {
-  const glbUrl = VERIFIED_PRODUCT_GLBS[itemId];
+  const glbUrl = assetUrl(SHOP_MODELS[itemId]?.glb ?? VERIFIED_PRODUCT_GLBS[itemId] ?? '');
   const hostRef = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
 

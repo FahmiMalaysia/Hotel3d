@@ -46,12 +46,17 @@ USER_FIXED = {
 
 # ids that were built twice under two names — recorded so it does not happen again
 DUPLICATES = [
-    ("chair", "kerusi_kayu", "room chair (`chair.glb`) vs shop chair; the shop one is the newer "
-     "reference rebuild and the room file is user-fixed"),
-    ("desk", "meja_tulis", "room desk (`desk.glb`) vs shop desk; same story"),
     ("katil_bujang", "katil_single", "single bed built as a room model and as a shop item"),
     ("katil_dua_tingkat", "katil_bunk", "bunk bed built as a room model and as a shop item"),
     ("lampu_bilik", "table_lamp", "room lamp: one procedural ceiling light, one table lamp GLB"),
+]
+
+# Duplicates that were deleted (2026-12-29) after the owner pointed them out. The shop ids
+# still exist but point at the room file, so no second model is shipped.
+REMOVED = [
+    ("shop/kerusi_kayu.glb", "shop id `kerusi_kayu` now uses `chair.glb` (the owner's own file)"),
+    ("shop/meja_tulis.glb", "shop id `meja_tulis` now uses `desk.glb`"),
+    ("hotel_bed.glb", "old bed, referenced by nothing; the room bed is `hotel_bed_ref.glb`"),
 ]
 
 
@@ -191,6 +196,9 @@ def build() -> str:
             "katil_dua_tingkat": "superseded by the user-fixed `shop/katil_bunk.glb`",
             "human_character_v5": "NPC experiment; not wired into the game",
             "roblox_npc": "NPC experiment; not wired into the game",
+            "hotel_bed": "old bed, deleted from `public/` — the room bed is `hotel_bed_ref.glb`",
+            "kerusi_kayu": "shop GLB deleted as a duplicate — the catalogue uses `chair.glb`",
+            "meja_tulis": "shop GLB deleted as a duplicate — the catalogue uses `desk.glb`",
         }
         for stem, glb in orphans:
             lines.append(f"| `{stem}` | {glb.stat().st_size / 1024:.0f} KB | "
@@ -202,6 +210,12 @@ def build() -> str:
     lines.append("|---|---|---|")
     for a, b, note in DUPLICATES:
         lines.append(f"| `{a}` | `{b}` | {note} |")
+
+    lines.append("\n## Deleted duplicates (do not recreate)\n")
+    lines.append("| file | why it went |")
+    lines.append("|---|---|")
+    for f, note in REMOVED:
+        lines.append(f"| `{f}` | {note} |")
 
     # ---------------- user supplied ----------------
     lines.append("\n## Files supplied or fixed by the project owner\n")

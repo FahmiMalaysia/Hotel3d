@@ -21,8 +21,10 @@ export interface AssetManifest {
 }
 
 // Version in the name: a rename drops the whole stale binary cache in one go.
-const DB_NAME = 'hotel3d_asset_cache_v2';
-const LEGACY_DB_NAMES = ['hotel3d_asset_cache'];
+// Bumped whenever shipped binaries change meaning: opening the store deletes the older
+// databases, so a browser can never keep serving a model from a previous build.
+const DB_NAME = 'hotel3d_asset_cache_v3';
+const LEGACY_DB_NAMES = ['hotel3d_asset_cache', 'hotel3d_asset_cache_v2'];
 const STORE_NAME = 'binaries';
 const DB_VERSION = 1;
 

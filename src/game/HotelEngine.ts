@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { roundedBox } from './geo';
 import { loadShopModels } from './shopModelLoader';
+import { assetUrl } from './assetUrl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
@@ -367,7 +368,10 @@ export class HotelEngine {
     };
     const glbEntries = Object.entries(glbMap);
     this.qaGlbTotal = glbEntries.length;
-    glbEntries.forEach(([kind, url]) => {
+    glbEntries.forEach(([kind, rawUrl]) => {
+      // A stale CDN/browser copy of a rebuilt GLB is what keeps old models on screen,
+      // so the URL always carries the build id.
+      const url = assetUrl(rawUrl);
       gltfLoader.load(
         url,
         (gltf) => {
@@ -387,7 +391,7 @@ export class HotelEngine {
         },
         undefined,
         (err) => {
-          const msg = `Failed to load ${url}: ${String(err)}`;
+          const msg = `Failed to load ${rawUrl}: ${String(err)}`;
           console.warn(msg);
           this.qaGlbFailed.push(kind);
           this.qaErrors.push(msg);

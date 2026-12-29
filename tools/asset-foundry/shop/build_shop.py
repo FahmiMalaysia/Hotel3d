@@ -39,6 +39,10 @@ REBUILT = {
 # a full shop rebuild must never overwrite them.
 USER_FIXED = {"katil_bunk", "katil_single"}
 
+# Ids whose shop entry reuses an existing room GLB (no shop file of its own), see
+# tools/asset-foundry/shop/integrate_rebuilt.py ALIASED.
+ALIASED = {"kerusi_kayu": "public/assets/models/chair.glb", "meja_tulis": "public/assets/models/desk.glb"}
+
 SPEC_DIR = FOUNDRY / "specs" / "shop"
 OUT_DIR = FOUNDRY / "out" / "shop"
 GLB_DIR = ROOT / "public" / "assets" / "models" / "shop"
@@ -588,7 +592,7 @@ def main() -> int:
     args = ap.parse_args()
 
     only = [s for s in args.only.split(",") if s]
-    ids = [i for i in SPECS if (not only or i in only) and i not in REBUILT and i not in USER_FIXED]
+    ids = [i for i in SPECS if (not only or i in only) and i not in REBUILT and i not in USER_FIXED and i not in ALIASED]
     if not only:
         print(f"skipping {len(REBUILT)} reference-rebuilt ids: {', '.join(sorted(REBUILT))}")
         print(f"skipping {len(USER_FIXED)} owner-fixed ids: {', '.join(sorted(USER_FIXED))}")

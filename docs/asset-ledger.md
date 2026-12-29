@@ -13,7 +13,6 @@ Read this before modelling anything. If an object is listed here it already exis
 | `chair.glb` | chair | 0.462 × 0.813 × 0.499 | 27 | 1563 KB | foundry `out/chair` | user-fixed 2026-12-29 (Model3d.zip: kerusi.glb) |
 | `counter_pc.glb` | counter_pc | 0.56 × 0.439 × 0.352 | 28 | 197 KB | foundry `out/counter_pc` | live |
 | `desk.glb` | desk | 1.2 × 0.756 × 0.6 | 31 | 326 KB | foundry `out/desk` | live |
-| `hotel_bed.glb` | — | 1.786 × 1.32 × 2.148 | 13 | 1001 KB | foundry `out/hotel_bed` | live |
 | `hotel_bed_ref.glb` | bed_queen | 1.786 × 1.35 × 2.148 | 32 | 1056 KB | script `models/hotel_bed_ref.py` (no current build output) | live |
 | `human_character.glb` | human_character | 0.676 × 1.756 × 0.462 | 13 | 594 KB | foundry `out/human_character` | live |
 | `mirror.glb` | mirror | 0.68 × 0.9 × 0.042 | 2 | 8 KB | no script in repo | live |
@@ -43,14 +42,12 @@ Read this before modelling anything. If an object is listed here it already exis
 | `katil_bunk` | Katil Dua Tingkat | bed_bunk | 1.009 × 1.84 × 2.019 | 44 | 2051 KB | declarative | user-fixed 2026-12-29 (Model3d.zip: katilDouble.glb) |
 | `katil_queen` | Katil Queen | bed_queen | 1.68 × 1.08 × 2.055 | 12 | 39 KB | declarative | live |
 | `katil_single` | Katil Bujang | bed_single | 0.98 × 0.95 × 1.96 | 29 | 697 KB | declarative | user-fixed 2026-12-29 (Model3d.zip: katil_bujang.glb, identical) |
-| `kerusi_kayu` | Kerusi | chair | 0.441 × 0.901 × 0.454 | 26 | 340 KB | rebuild `models/kerusi_kayu.py` | live |
 | `kipas_berdiri` | Kipas Berdiri | fan | 0.698 × 1.369 × 0.42 | 47 | 219 KB | rebuild `models/kipas_berdiri.py` | live |
 | `lampu_meja` | Lampu Meja | table_lamp | 0.268 × 0.436 × 0.445 | 17 | 305 KB | declarative | live |
 | `lampu_siling` | Lampu Siling Baharu | ceiling_light | 0.47 × 0.108 × 0.47 | 9 | 287 KB | declarative | live |
 | `laptop_kerja` | Laptop Kerja | laptop | 0.336 × 0.245 × 0.272 | 23 | 208 KB | rebuild `models/laptop_kerja.py` | live |
 | `lukisan_dinding` | Gambar Hiasan Dinding | painting | 0.86 × 0.662 × 0.042 | 30 | 456 KB | rebuild `models/lukisan_dinding.py` | live |
 | `meja_sisi` | Meja Sisi Katil | bedside_table | 0.5 × 0.587 × 0.492 | 8 | 21 KB | declarative | live |
-| `meja_tulis` | Meja Bilik | desk | 1.264 × 0.75 × 0.65 | 29 | 350 KB | rebuild `models/meja_tulis.py` | live |
 | `mentol_led` | Mentol Lampu LED | lightbulb | 0.09 × 0.13 × 0.09 | 4 | 13 KB | declarative | live |
 | `mikro_ketuhar` | Mikro Ketuhar | microwave | 0.52 × 0.317 × 0.42 | 51 | 123 KB | rebuild `models/mikro_ketuhar.py` | live |
 | `pancuran_baru` | Pancuran Mandian | shower | 0.23 × 1.08 × 0.35 | 7 | 22 KB | declarative | live |
@@ -74,21 +71,30 @@ Read this before modelling anything. If an object is listed here it already exis
 
 | out/<id> | size | note |
 |---|---|---|
+| `hotel_bed` | 1001 KB | old bed, deleted from `public/` — the room bed is `hotel_bed_ref.glb` |
 | `human_character_v5` | 594 KB | NPC experiment; not wired into the game |
 | `katil_bujang` | 697 KB | same bytes as the shipped `shop/katil_single.glb` |
 | `katil_dua_tingkat` | 570 KB | superseded by the user-fixed `shop/katil_bunk.glb` |
+| `kerusi_kayu` | 340 KB | shop GLB deleted as a duplicate — the catalogue uses `chair.glb` |
 | `lampu_bilik` | 305 KB | ceiling light GLB; the engine still builds the ceiling light procedurally (`buildCeilingLight`) |
+| `meja_tulis` | 350 KB | shop GLB deleted as a duplicate — the catalogue uses `desk.glb` |
 | `roblox_npc` | 80 KB | NPC experiment; not wired into the game |
 
 ## Built twice — do not repeat
 
 | older | newer | note |
 |---|---|---|
-| `chair` | `kerusi_kayu` | room chair (`chair.glb`) vs shop chair; the shop one is the newer reference rebuild and the room file is user-fixed |
-| `desk` | `meja_tulis` | room desk (`desk.glb`) vs shop desk; same story |
 | `katil_bujang` | `katil_single` | single bed built as a room model and as a shop item |
 | `katil_dua_tingkat` | `katil_bunk` | bunk bed built as a room model and as a shop item |
 | `lampu_bilik` | `table_lamp` | room lamp: one procedural ceiling light, one table lamp GLB |
+
+## Deleted duplicates (do not recreate)
+
+| file | why it went |
+|---|---|
+| `shop/kerusi_kayu.glb` | shop id `kerusi_kayu` now uses `chair.glb` (the owner's own file) |
+| `shop/meja_tulis.glb` | shop id `meja_tulis` now uses `desk.glb` |
+| `hotel_bed.glb` | old bed, referenced by nothing; the room bed is `hotel_bed_ref.glb` |
 
 ## Files supplied or fixed by the project owner
 

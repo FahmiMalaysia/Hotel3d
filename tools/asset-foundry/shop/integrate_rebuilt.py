@@ -40,9 +40,16 @@ REBUILT = {
     "laptop_kerja": "docs/ref/laptop_kerja_sixview.png",
     "lukisan_dinding": "docs/ref/lukisan_dinding_sixview.png",
     "aircond_unit": "docs/ref/aircond_unit_sixview.png",
-    "meja_tulis": "docs/ref/meja_tulis_sixview.png",
-    "kerusi_kayu": "docs/ref/kerusi_kayu_sixview.png",
     "rak_kayu": "docs/ref/rak_kayu_sixview.png",
+}
+
+# Shop ids that must NOT get a file of their own: the project owner already had the chair
+# and the desk, so the v8 rebuilds were deleted as duplicates and the catalogue points at the
+# room GLBs instead (chair.glb is the owner's own fixed file). Shipping them again would
+# recreate the two-models-for-one-object problem.
+ALIASED = {
+    "kerusi_kayu": "public/assets/models/chair.glb",
+    "meja_tulis": "public/assets/models/desk.glb",
 }
 
 # shop ids that are also used outside the shop catalogue: the same rebuilt indoor unit is the
