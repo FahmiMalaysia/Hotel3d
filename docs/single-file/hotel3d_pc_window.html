@@ -3,122 +3,75 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hotel3D — Tetingkap PC (single file)</title>
+<title>Hotel3D — Tetingkap PC (lengkap, satu fail)</title>
 <!--
-  ============================================================================
-  HOTEL3D · TETINGKAP PC  (satu fail, tiada React, tiada build)
-  ----------------------------------------------------------------------------
-  Ini mock statik tetingkap PC dalam game (WindowsPC.tsx) supaya senang
-  disemak dan diubah oleh AI/designer lain.
-
-  STRUKTUR (ikut komponen React asal):
-    .desktop          -> latar OS
-    .dock             -> ikon app di kiri (harga / gambar / booking / beli)
-    .win              -> tetingkap: .win-bar (tajuk + duit/rating + tutup), .win-body
-    .app              -> kandungan setiap app (4 seksyen, satu aktif)
-    .banner           -> bar biru "Foto bilik belum dihantar" (boleh tutup)
-
-  UNTUK UBAH UI: semua warna dalam :root, semua saiz dalam .win / .card.
-  ============================================================================
+  TETINGKAP PC HOTEL3D · satu fail · tiada React/Tailwind/CDN
+  Data (6 bilik, 13 kategori, 39 barang) diambil terus dari
+  src/game/catalog.ts + src/game/floorPlan.ts → objek PC_DATA di bawah.
+  Ubah UI: :root (warna), .win (saiz), .card / .kv (kad bilik).
 -->
 <style>
-  :root{
-    --bg:#0f172a; --win:#f8fafc; --bar:#1e293b; --ink:#0f172a; --muted:#64748b;
-    --line:#e2e8f0; --ok:#047857; --warn:#b45309; --accent:#f59e0b; --sky:#e0f2fe;
-    --radius:6px; --bar-h:40px; --dock-w:88px;
-  }
-  *{box-sizing:border-box}
-  html,body{height:100%}
-  body{margin:0;font-family:system-ui,"Segoe UI",Roboto,sans-serif;background:#0b1120;color:var(--ink)}
-  .mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,Consolas,monospace}
-
-  /* ---------- desktop ---------- */
-  .desktop{
-    position:fixed;inset:0;display:flex;flex-direction:column;
-    background:
-      radial-gradient(1200px 600px at 20% 0%, #1e3a8a55, transparent),
-      linear-gradient(160deg,#0b1120,#111827 55%,#0f172a);
-    padding:10px;gap:8px;
-  }
-
-  /* ---------- dock (kiri) ---------- */
-  .dock{display:flex;flex-direction:row;gap:8px;flex-shrink:0}
-  @media(min-width:640px){ .dock{flex-direction:column;width:var(--dock-w)} }
-  .dock button{
-    width:64px;display:flex;flex-direction:column;align-items:center;gap:4px;
-    padding:8px 4px;border-radius:10px;border:1px solid transparent;background:transparent;
-    color:#e2e8f0;font-size:10px;line-height:1.15;text-align:center;cursor:pointer;
-  }
-  .dock button:hover{background:#ffffff14}
-  .dock button.active{background:#ffffff1f;border-color:#ffffff33}
-  .dock .ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:17px}
-
-  /* ---------- window ---------- */
-  .win{
-    flex:1;display:flex;flex-direction:column;min-height:0;
-    background:var(--win);border:1px solid #475569aa;border-radius:var(--radius) var(--radius) 0 0;
-    box-shadow:0 24px 60px #0008;overflow:hidden;
-  }
-  .win-bar{
-    height:var(--bar-h);flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
-    gap:10px;padding:0 12px;background:var(--bar);color:#e2e8f0;font-size:13px;font-weight:600;
-  }
-  .win-bar .meta{display:flex;align-items:center;gap:8px}
-  .win-bar .dot{color:#64748b;font-weight:400}
-  .win-bar .money{color:#6ee7b7}
-  .win-bar .rating{color:#fcd34d}
-  .win-bar .close{width:40px;height:var(--bar-h);display:grid;place-items:center;cursor:pointer}
-  .win-bar .close:hover{background:#dc2626;color:#fff}
-
-  .banner{
-    display:flex;align-items:center;justify-content:space-between;gap:8px;
-    padding:8px 16px;background:var(--sky);border-bottom:1px solid #bae6fd;
-    color:#0c4a6e;font-size:12px;
-  }
-  .banner b{font-weight:700}
-  .banner .x{cursor:pointer;color:#0369a1;font-weight:700}
-
-  .win-body{flex:1;overflow:auto;padding:16px;background:#f1f5f9}
-
-  /* ---------- app content ---------- */
-  .app{display:none}
-  .app.on{display:block}
-  .h2{margin:0;font-size:17px;font-weight:800}
-  .sub{margin:4px 0 14px;font-size:12px;color:var(--muted)}
-
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px}
-  .card h3{margin:0;font-size:14px;font-weight:800}
-  .card .cap{font-size:11px;color:var(--muted)}
-  .pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;
-        color:var(--ok);background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:2px 7px}
-  .kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f8fafc;border:1px solid var(--line);
-      border-radius:6px;padding:10px;font-size:11px}
-  .kv div span{display:block;color:var(--muted);margin-bottom:2px}
-  .kv div b{font-size:12px}
-  .ok{color:var(--ok)} .warn{color:var(--warn)}
-
-  .row{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
-  .row label{font-size:11px;font-weight:600;color:#334155}
-  .row input{width:78px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:13px}
-  .btn{padding:6px 12px;border-radius:6px;border:1px solid #1d4ed8;background:#2563eb;color:#fff;
-       font-size:11px;font-weight:700;cursor:pointer}
-  .btn.ghost{background:#fff;color:#1e293b;border-color:#cbd5e1}
-  .btn.warn{background:#f59e0b;border-color:#d97706;color:#1c1917}
-  .btn:active{transform:translateY(1px)}
-
-  table{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
-  th{background:#f8fafc;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-  tr:last-child td{border-bottom:none}
-
-  .kicker{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+:root{--bar:#1e293b;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--ok:#047857;--warn:#b45309;
+--accent:#f59e0b;--sky:#e0f2fe;--bar-h:40px}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;font-family:system-ui,"Segoe UI",Roboto,sans-serif;color:var(--ink);
+background:radial-gradient(1200px 600px at 20% 0%,#1e3a8a55,transparent),linear-gradient(160deg,#0b1120,#111827 55%,#0f172a)}
+.mono{font-variant-numeric:tabular-nums;font-family:ui-monospace,Menlo,Consolas,monospace}
+.desktop{position:fixed;inset:0;display:flex;flex-direction:column;padding:10px;gap:8px}
+.dock{display:flex;gap:8px;flex-shrink:0}
+@media(min-width:700px){.dock{flex-direction:column;width:92px}}
+.dock button{width:68px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;
+border-radius:10px;border:1px solid transparent;background:transparent;color:#e2e8f0;font-size:10px;
+line-height:1.15;text-align:center;cursor:pointer}
+.dock button:hover{background:#ffffff14}.dock button.active{background:#ffffff1f;border-color:#ffffff33}
+.dock .ico{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;font-size:17px}
+.win{flex:1;display:flex;flex-direction:column;min-height:0;background:#f8fafc;
+border:1px solid #475569aa;border-radius:6px 6px 0 0;box-shadow:0 24px 60px #0008;overflow:hidden}
+.win-bar{height:var(--bar-h);flex-shrink:0;display:flex;align-items:center;justify-content:space-between;
+gap:10px;padding:0 12px;background:var(--bar);color:#e2e8f0;font-size:13px;font-weight:600}
+.win-bar .meta{display:flex;align-items:center;gap:8px}.win-bar .dot{color:#64748b;font-weight:400}
+.win-bar .money{color:#6ee7b7}.win-bar .rating{color:#fcd34d}
+.win-bar .close{width:40px;height:var(--bar-h);display:grid;place-items:center;cursor:pointer}
+.win-bar .close:hover{background:#dc2626;color:#fff}
+.banner{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 16px;
+background:var(--sky);border-bottom:1px solid #bae6fd;color:#0c4a6e;font-size:12px}
+.banner .x{cursor:pointer;font-weight:700;color:#0369a1}
+.win-body{flex:1;overflow:auto;padding:16px;background:#f1f5f9}
+.app{display:none}.app.on{display:block}
+h2.h2{margin:0;font-size:17px;font-weight:800}.sub{margin:4px 0 14px;font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;
+flex-direction:column;gap:10px}
+.card h3{margin:0;font-size:14px;font-weight:800}.cap{font-size:11px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;color:var(--ok);
+background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:2px 7px}
+.pill.warn{color:#b45309;background:#fffbeb;border-color:#fde68a}
+.pill.grey{color:#475569;background:#f1f5f9;border-color:#cbd5e1}
+.kv{display:grid;grid-template-columns:1fr 1fr;gap:8px;background:#f8fafc;border:1px solid var(--line);
+border-radius:6px;padding:10px;font-size:11px}
+.kv span{display:block;color:var(--muted);margin-bottom:2px}.kv b{font-size:12px}
+.ok{color:var(--ok)}.warn{color:var(--warn)}
+.row{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.row label{font-size:11px;font-weight:600;color:#334155}
+.row input{width:78px;padding:4px 6px;border:1px solid #cbd5e1;border-radius:4px;font-size:13px}
+.btn{padding:6px 12px;border-radius:6px;border:1px solid #1d4ed8;background:#2563eb;color:#fff;
+font-size:11px;font-weight:700;cursor:pointer}.btn.ghost{background:#fff;color:#1e293b;border-color:#cbd5e1}
+.btn.warn{background:var(--accent);border-color:#d97706;color:#1c1917}.btn:active{transform:translateY(1px)}
+table{width:100%;border-collapse:collapse;font-size:12px;background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f8fafc;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.tabs button{padding:5px 10px;border-radius:999px;border:1px solid #cbd5e1;background:#fff;font-size:11px;
+font-weight:600;cursor:pointer;color:#334155}
+.tabs button.on{background:#1e293b;color:#fff;border-color:#1e293b}
+.kicker{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.stat{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.stat div{background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px 12px;min-width:110px}
+.stat b{display:block;font-size:9px;letter-spacing:.08em;color:var(--muted)}
 </style>
 </head>
 <body>
 <div class="desktop">
-
-  <!-- ===== dock: ikon app (kiri) ===== -->
   <div class="dock">
     <button class="active" data-app="harga"><span class="ico" style="background:#1d4ed8">▤</span>Harga &amp; Bilik</button>
     <button data-app="gambar"><span class="ico" style="background:#0d9488">◉</span>Gambar Bilik</button>
@@ -126,162 +79,178 @@
     <button data-app="beli"><span class="ico" style="background:#b45309">▧</span>Beli Barang</button>
   </div>
 
-  <!-- ===== tetingkap ===== -->
   <div class="win">
     <div class="win-bar">
       <div class="meta">
-        <span style="width:20px;height:20px;background:#0ea5e9;border-radius:4px;display:inline-block"></span>
-        <strong>Hotel3D OS</strong>
-        <span class="dot">·</span>
-        <span class="money mono">RM 450</span>
-        <span class="dot">·</span>
+        <span style="width:20px;height:20px;background:#0ea5e9;border-radius:4px"></span>
+        <strong>Hotel3D OS</strong><span class="dot">·</span>
+        <span class="money mono">RM 450</span><span class="dot">·</span>
         <span class="rating mono">★ 4.2</span>
       </div>
-      <div class="close" title="Tutup (Esc)">✕</div>
+      <div class="close" title="Esc">✕</div>
     </div>
-
-    <div class="banner">
-      <span><b>Foto bilik belum dihantar</b> — ambil Gambar Bilik 1 &amp; hantar melalui aplikasi Gambar Bilik.</span>
-      <span class="x">✕</span>
-    </div>
-
+    <div class="banner"><span><b>Foto bilik belum dihantar</b> — ambil gambar di Bilik 1 &amp; hantar melalui aplikasi Gambar Bilik.</span><span class="x">✕</span></div>
     <div class="win-body">
-
-      <!-- ---------- app 1: Harga & Bilik ---------- -->
-      <section class="app on" id="app-harga">
-        <h2 class="h2">Harga &amp; Bilik</h2>
-        <p class="sub">Tetapkan harga sewa. Harga terlalu tinggi menurunkan peluang booking.</p>
-
-        <div class="grid">
-          <!-- kad bilik (ulang untuk Bilik 1..6) -->
-          <article class="card">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-              <div><h3>Bilik 1</h3><div class="cap">Double · 2 tetamu</div></div>
-              <span class="pill">✓ Foto</span>
-            </div>
-            <div class="kv">
-              <div><span>Point Kualiti</span><b class="ok mono">92</b></div>
-              <div><span>Point Alasan</span><b class="warn mono">8</b></div>
-              <div><span>Kapasiti Katil</span><b>2</b></div>
-              <div><span>Harga Wajar</span><b class="mono">RM 160</b></div>
-            </div>
-            <div class="row">
-              <label>Harga</label>
-              <input class="mono" value="160" type="number">
-              <span class="mono" style="margin-left:auto;font-size:11px;color:var(--muted)">Peluang: <b class="ok">78%</b></span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-              <div><h3>Bilik 2</h3><div class="cap">Double · 2 tetamu</div></div>
-              <span class="pill">✓ Foto</span>
-            </div>
-            <div class="kv">
-              <div><span>Point Kualiti</span><b class="ok mono">84</b></div>
-              <div><span>Point Alasan</span><b class="warn mono">16</b></div>
-              <div><span>Kapasiti Katil</span><b>2</b></div>
-              <div><span>Harga Wajar</span><b class="mono">RM 150</b></div>
-            </div>
-            <div class="row">
-              <label>Harga</label>
-              <input class="mono" value="150" type="number">
-              <span class="mono" style="margin-left:auto;font-size:11px;color:var(--muted)">Peluang: <b class="ok">71%</b></span>
-            </div>
-          </article>
-
-          <article class="card">
-            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-              <div><h3>Bilik 3</h3><div class="cap">Single · 1 tetamu</div></div>
-              <span class="pill" style="color:#b45309;background:#fffbeb;border-color:#fde68a">! Foto lama</span>
-            </div>
-            <div class="kv">
-              <div><span>Point Kualiti</span><b class="ok mono">67</b></div>
-              <div><span>Point Alasan</span><b class="warn mono">33</b></div>
-              <div><span>Kapasiti Katil</span><b>1</b></div>
-              <div><span>Harga Wajar</span><b class="mono">RM 95</b></div>
-            </div>
-            <div class="row">
-              <label>Harga</label>
-              <input class="mono" value="110" type="number">
-              <span class="mono" style="margin-left:auto;font-size:11px;color:var(--muted)">Peluang: <b class="warn">42%</b></span>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- ---------- app 2: Gambar Bilik ---------- -->
-      <section class="app" id="app-gambar">
-        <h2 class="h2">Gambar Bilik</h2>
-        <p class="sub">Gambar terkini menaikkan Point Kualiti dan peluang booking.</p>
-        <div class="grid">
-          <article class="card">
-            <h3>Slot 1 · Bilik 1</h3>
-            <div class="kv"><div><span>Status</span><b class="ok">Terisi</b></div><div><span>Umur foto</span><b>Baru</b></div></div>
-            <div class="row"><button class="btn">Hantar ke PC</button><button class="btn ghost">Padam</button></div>
-          </article>
-          <article class="card">
-            <h3>Slot 2 · Kosong</h3>
-            <div class="kv"><div><span>Status</span><b class="warn">Kosong</b></div><div><span>Umur foto</span><b>—</b></div></div>
-            <div class="row"><button class="btn">Hantar ke PC</button></div>
-          </article>
-        </div>
-      </section>
-
-      <!-- ---------- app 3: Booking ---------- -->
-      <section class="app" id="app-booking">
-        <h2 class="h2">Aplikasi Booking</h2>
-        <p class="sub">Permintaan tetamu masuk di sini. Daftar masuk / keluar dari sini.</p>
-        <table>
-          <thead><tr><th>Tetamu</th><th>Bilik</th><th>Harga</th><th>Status</th><th></th></tr></thead>
-          <tbody>
-            <tr><td>Aiman Hakim · 2 org</td><td>Bilik 1</td><td class="mono">RM 160</td><td><span class="pill">Menunggu</span></td>
-                <td><button class="btn">Daftar masuk</button></td></tr>
-            <tr><td>Nurul Aisyah · 1 org</td><td>Bilik 3</td><td class="mono">RM 110</td><td><span class="pill" style="color:#b45309;background:#fffbeb;border-color:#fde68a">Tawaran</span></td>
-                <td><button class="btn warn">Terima</button></td></tr>
-            <tr><td>Daniel Tan · 2 org</td><td>Bilik 2</td><td class="mono">RM 150</td><td><span class="pill" style="color:#475569;background:#f1f5f9;border-color:#cbd5e1">Daftar masuk</span></td>
-                <td><button class="btn ghost">Daftar keluar</button></td></tr>
-          </tbody>
-        </table>
-      </section>
-
-      <!-- ---------- app 4: Beli Barang ---------- -->
-      <section class="app" id="app-beli">
-        <h2 class="h2">Kedai Online</h2>
-        <p class="sub">Beli cat, langsir, lampu dan aircond untuk naikkan Point Kualiti.</p>
-        <div class="grid">
-          <article class="card">
-            <div class="kicker">Cat</div>
-            <h3>Cat Dinding 5L</h3>
-            <div class="kv"><div><span>Harga</span><b class="mono">RM 45</b></div><div><span>Kesan</span><b class="ok">+12 kualiti</b></div></div>
-            <div class="row"><button class="btn">Beli</button><span class="mono" style="margin-left:auto;font-size:11px;color:var(--muted)">Stok: 3</span></div>
-          </article>
-          <article class="card">
-            <div class="kicker">Lampu</div>
-            <h3>Lampu Siling LED</h3>
-            <div class="kv"><div><span>Harga</span><b class="mono">RM 30</b></div><div><span>Kesan</span><b class="ok">+8 kualiti</b></div></div>
-            <div class="row"><button class="btn">Beli</button><span class="mono" style="margin-left:auto;font-size:11px;color:var(--muted)">Stok: 5</span></div>
-          </article>
-        </div>
-      </section>
-
+      <section class="app on" id="a-harga"></section>
+      <section class="app" id="a-gambar"></section>
+      <section class="app" id="a-booking"></section>
+      <section class="app" id="a-beli"></section>
     </div>
   </div>
 </div>
 
 <script>
-  // Tukar app (sama macam klik ikon di dock dalam game)
-  const apps = ['harga','gambar','booking','beli'];
-  function show(id){
-    apps.forEach(a => {
-      document.getElementById('app-' + a).classList.toggle('on', a === id);
-      document.querySelector('.dock button[data-app="' + a + '"]').classList.toggle('active', a === id);
-    });
-  }
-  document.querySelectorAll('.dock button').forEach(b => b.onclick = () => show(b.dataset.app));
-  document.querySelector('.banner .x').onclick = e => e.target.closest('.banner').remove();
-  document.querySelector('.win-bar .close').onclick = () => alert('Dalam game: tutup tetingkap PC (Esc).');
-  addEventListener('keydown', e => { if (e.key === 'Escape') show('harga'); });
+const PC_DATA = {"categories": [{"id": "katil", "label": "Katil"}, {"id": "hiasan", "label": "Hiasan"}, {"id": "bilik_air", "label": "Bilik air"}, {"id": "perabot", "label": "Perabot"}, {"id": "tekstil", "label": "Tekstil"}, {"id": "pencahayaan", "label": "Pencahayaan"}, {"id": "pembaikan", "label": "Pembaikan"}, {"id": "pendingin", "label": "Pendingin"}, {"id": "elektrik", "label": "Elektrik", "suggested": true}, {"id": "dapur", "label": "Dapur", "suggested": true}, {"id": "teknologi", "label": "Teknologi", "suggested": true}, {"id": "pembersihan", "label": "Pembersihan", "suggested": true}, {"id": "keselamatan", "label": "Keselamatan", "suggested": true}], "items": [{"id": "katil_single", "name": "Katil Bujang", "category": "katil", "kind": "bed_single", "price": 180, "qualityPoints": 18, "boxSize": "large", "bedCapacity": 1, "bedSizeLabel": "Bujang", "description": "Muat 1 tetamu. Sesuai untuk bilik asas."}, {"id": "katil_queen", "name": "Katil Queen", "category": "katil", "kind": "bed_queen", "price": 320, "qualityPoints": 34, "boxSize": "large", "bedCapacity": 2, "bedSizeLabel": "Queen", "description": "Muat 2 tetamu. Nilai sewa lebih tinggi."}, {"id": "katil_bunk", "name": "Katil Dua Tingkat", "category": "katil", "kind": "bed_bunk", "price": 290, "qualityPoints": 28, "boxSize": "large", "bedCapacity": 2, "bedSizeLabel": "Dua Tingkat", "description": "Muat 2 tetamu, jimat ruang bilik."}, {"id": "lukisan_dinding", "name": "Gambar Hiasan Dinding", "category": "hiasan", "kind": "painting", "price": 55, "qualityPoints": 10, "boxSize": "small", "description": "Menambah seri suasana bilik."}, {"id": "pokok_hiasan", "name": "Pokok Pasu Hiasan", "category": "hiasan", "kind": "plant", "price": 45, "qualityPoints": 8, "boxSize": "medium", "description": "Suasana segar dan menenangkan."}, {"id": "karpet_lantai", "name": "Karpet Bilik", "category": "hiasan", "kind": "rug", "price": 65, "qualityPoints": 11, "boxSize": "medium", "description": "Lantai lebih selesa dipijak."}, {"id": "sinki_baru", "name": "Sinki Bilik Air", "category": "bilik_air", "kind": "sink", "price": 110, "qualityPoints": 12, "boxSize": "medium", "description": "Kemudahan asas bilik air."}, {"id": "tandas_baru", "name": "Mangkuk Tandas", "category": "bilik_air", "kind": "toilet", "price": 140, "qualityPoints": 14, "boxSize": "medium", "description": "Wajib ada untuk bilik kosong."}, {"id": "pancuran_baru", "name": "Pancuran Mandian", "category": "bilik_air", "kind": "shower", "price": 125, "qualityPoints": 13, "boxSize": "medium", "description": "Set pancuran air dan kaca."}, {"id": "cermin_bilik_air", "name": "Cermin Dinding", "category": "bilik_air", "kind": "mirror", "price": 65, "qualityPoints": 9, "boxSize": "small", "description": "Pasang di bilik air atau ruang bilik."}, {"id": "meja_tulis", "name": "Meja Bilik", "category": "perabot", "kind": "desk", "price": 95, "qualityPoints": 15, "boxSize": "medium", "description": "Meja penting untuk sistem point & bilik khas."}, {"id": "kerusi_kayu", "name": "Kerusi", "category": "perabot", "kind": "chair", "price": 45, "qualityPoints": 8, "boxSize": "small", "description": "Pasangan terbaik dengan meja."}, {"id": "meja_sisi", "name": "Meja Sisi Katil", "category": "perabot", "kind": "bedside_table", "price": 50, "qualityPoints": 7, "boxSize": "small", "description": "Letak di sebelah katil untuk lampu meja."}, {"id": "almari_baju", "name": "Almari Pakaian", "category": "perabot", "kind": "wardrobe", "price": 165, "qualityPoints": 17, "boxSize": "large", "description": "Ruang simpan pakaian tetamu."}, {"id": "rak_kayu", "name": "Rak Barang", "category": "perabot", "kind": "shelf", "price": 75, "qualityPoints": 10, "boxSize": "medium", "description": "Kemaskan ruang bilik atau stor."}, {"id": "cadar_baru", "name": "Cadar Kapas", "category": "tekstil", "kind": "bedsheet", "price": 35, "qualityPoints": 6, "boxSize": "small", "description": "Tukar cadar lama kepada lebih kemas."}, {"id": "set_bantal", "name": "Set Bantal Empuk", "category": "tekstil", "kind": "pillow_set", "price": 30, "qualityPoints": 6, "boxSize": "small", "description": "Keselesaan tidur tambahan."}, {"id": "selimut_tebal", "name": "Selimut Hotel", "category": "tekstil", "kind": "blanket", "price": 40, "qualityPoints": 7, "boxSize": "small", "description": "Selimut putih bersih."}, {"id": "set_tuala", "name": "Set Tuala Mandi", "category": "tekstil", "kind": "towel_set", "price": 25, "qualityPoints": 5, "boxSize": "small", "description": "Tuala bersih untuk bilik air."}, {"id": "mentol_led", "name": "Mentol Lampu LED", "category": "pencahayaan", "kind": "lightbulb", "price": 20, "qualityPoints": 8, "boxSize": "small", "isConsumable": true, "description": "Pasang pada lampu siling rosak atau kosong."}, {"id": "lampu_siling", "name": "Lampu Siling Baharu", "category": "pencahayaan", "kind": "ceiling_light", "price": 60, "qualityPoints": 12, "boxSize": "small", "isConsumable": true, "description": "Ganti lampu siling rosak terus berfungsi."}, {"id": "lampu_meja", "name": "Lampu Meja", "category": "pencahayaan", "kind": "table_lamp", "price": 40, "qualityPoints": 9, "boxSize": "small", "description": "Pencahayaan lembut tepi katil/meja."}, {"id": "cat_putih_sage", "name": "Cat Dinding Hijau Lembut", "category": "pembaikan", "kind": "wall_paint", "price": 55, "qualityPoints": 12, "boxSize": "small", "paintColor": "#dce8df", "isConsumable": true, "description": "Cat semula dinding bilik yang pudar/kotor."}, {"id": "cat_krim", "name": "Cat Dinding Krim Hangat", "category": "pembaikan", "kind": "wall_paint", "price": 55, "qualityPoints": 12, "boxSize": "small", "paintColor": "#ede6d8", "isConsumable": true, "description": "Suasana bilik hangat dan mewah."}, {"id": "cat_biru", "name": "Cat Dinding Biru Tenang", "category": "pembaikan", "kind": "wall_paint", "price": 55, "qualityPoints": 12, "boxSize": "small", "paintColor": "#d9e5ed", "isConsumable": true, "description": "Warna segar untuk bilik rehat."}, {"id": "cermin_ganti", "name": "Cermin Ganti (Anti Pecah)", "category": "pembaikan", "kind": "mirror_replace", "price": 70, "qualityPoints": 10, "boxSize": "small", "isConsumable": true, "description": "Ganti cermin yang pecah dengan duit."}, {"id": "aircond_unit", "name": "Aircond Inverter 1.0HP", "category": "pendingin", "kind": "aircond", "price": 220, "qualityPoints": 26, "boxSize": "medium", "isConsumable": true, "description": "Ganti unit aircond rosak di bilik 2-6."}, {"id": "suis_dinding", "name": "Suis & Soket Baharu", "category": "elektrik", "kind": "wall_switch", "price": 30, "qualityPoints": 5, "boxSize": "small", "suggested": true, "description": "Kemasan elektrik dinding yang selamat."}, {"id": "kipas_berdiri", "name": "Kipas Berdiri", "category": "elektrik", "kind": "fan", "price": 85, "qualityPoints": 10, "boxSize": "medium", "suggested": true, "description": "Pengudaraan tambahan untuk bilik."}, {"id": "peti_sejuk_mini", "name": "Peti Sejuk Mini", "category": "dapur", "kind": "fridge", "price": 190, "qualityPoints": 18, "boxSize": "medium", "suggested": true, "description": "Kemudahan minuman sejuk tetamu."}, {"id": "cerek_elektrik", "name": "Cerek Elektrik", "category": "dapur", "kind": "kettle", "price": 45, "qualityPoints": 7, "boxSize": "small", "suggested": true, "description": "Untuk air panas kopi atau teh."}, {"id": "mikro_ketuhar", "name": "Mikro Ketuhar", "category": "dapur", "kind": "microwave", "price": 150, "qualityPoints": 14, "boxSize": "medium", "suggested": true, "description": "Panaskan makanan dengan mudah."}, {"id": "tv_led", "name": "TV Pintar 40\"", "category": "teknologi", "kind": "tv", "price": 260, "qualityPoints": 22, "boxSize": "medium", "suggested": true, "description": "Hiburan utama untuk tetamu."}, {"id": "pc_bilik_khas", "name": "Set PC Meja", "category": "teknologi", "kind": "pc_setup", "price": 380, "qualityPoints": 30, "boxSize": "medium", "suggested": true, "description": "Sesuai untuk bina bilik khas jana duit."}, {"id": "laptop_kerja", "name": "Laptop Kerja", "category": "teknologi", "kind": "laptop", "price": 290, "qualityPoints": 24, "boxSize": "small", "suggested": true, "description": "Sesuai untuk bilik kerja khas."}, {"id": "router_wifi", "name": "Router WiFi", "category": "teknologi", "kind": "router", "price": 75, "qualityPoints": 12, "boxSize": "small", "suggested": true, "description": "Sambungan internet pantas."}, {"id": "set_mop_penyapu", "name": "Set Penyapu & Mop", "category": "pembersihan", "kind": "broom_mop", "price": 35, "qualityPoints": 4, "boxSize": "small", "suggested": true, "description": "Kelengkapan kemas stor hotel."}, {"id": "penggera_asap", "name": "Penggera Asap", "category": "keselamatan", "kind": "smoke_alarm", "price": 45, "qualityPoints": 8, "boxSize": "small", "suggested": true, "description": "Keselamatan asas bilik hotel."}, {"id": "peti_selamat", "name": "Peti Selamat Mini", "category": "keselamatan", "kind": "safe_box", "price": 120, "qualityPoints": 13, "boxSize": "small", "suggested": true, "description": "Simpan barangan berharga tetamu."}], "rooms": [{"id": "bilik_1", "name": "Bilik 1", "x1": -10, "z1": -12, "x2": -5, "z2": -6}, {"id": "bilik_2", "name": "Bilik 2", "x1": -5, "z1": -12, "x2": 0, "z2": -6}, {"id": "bilik_3", "name": "Bilik 3", "x1": 0, "z1": -12, "x2": 5, "z2": -6}, {"id": "bilik_4", "name": "Bilik 4", "x1": 5, "z1": -12, "x2": 10, "z2": -6}, {"id": "bilik_5", "name": "Bilik 5", "x1": 0, "z1": -3.6, "x2": 5, "z2": 2.2}, {"id": "bilik_6", "name": "Bilik 6", "x1": 5, "z1": -3.6, "x2": 10, "z2": 2.2}]};
+
+/* ---------- app 1: Harga & Bilik (semua bilik dari ROOM_ZONES) ---------- */
+const roomState = PC_DATA.rooms.map((r, i) => ({
+  ...r,
+  capacity: i % 3 === 2 ? 1 : 2,
+  quality: [92, 84, 67, 78, 88, 61][i] || 70,
+  reason: [8, 16, 33, 22, 12, 39][i] || 20,
+  fair: [160, 150, 95, 140, 155, 100][i] || 120,
+  price: [160, 150, 110, 140, 155, 100][i] || 120,
+  hasPhoto: i < 4,
+}));
+document.getElementById('a-harga').innerHTML = `
+  <h2 class="h2">Harga &amp; Bilik</h2>
+  <p class="sub">Tetapkan harga sewa setiap bilik. Harga terlalu tinggi menurunkan peluang booking.</p>
+  <div class="stat">
+    <div><b>BILIK</b><span class="mono">${roomState.length}</span></div>
+    <div><b>PURATA KUALITI</b><span class="mono ok">${Math.round(roomState.reduce((s,r)=>s+r.quality,0)/roomState.length)}</span></div>
+    <div><b>PURATA HARGA</b><span class="mono">RM ${Math.round(roomState.reduce((s,r)=>s+r.price,0)/roomState.length)}</span></div>
+  </div>
+  <div class="grid">
+    ${roomState.map(r => {
+      const chance = Math.max(5, Math.min(98, Math.round(100 - (r.price - r.fair) * 0.6 - r.reason * 0.4)));
+      return `<article class="card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+          <div><h3>${r.name}</h3><div class="cap">${r.capacity === 1 ? 'Single' : 'Double'} · ${r.capacity} tetamu</div></div>
+          <span class="pill ${r.hasPhoto ? '' : 'warn'}">${r.hasPhoto ? '✓ Foto' : '! Tiada foto'}</span>
+        </div>
+        <div class="kv">
+          <div><span>Point Kualiti</span><b class="ok mono">${r.quality}</b></div>
+          <div><span>Point Alasan</span><b class="warn mono">${r.reason}</b></div>
+          <div><span>Kapasiti Katil</span><b>${r.capacity}</b></div>
+          <div><span>Harga Wajar</span><b class="mono">RM ${r.fair}</b></div>
+        </div>
+        <div class="row"><label>Harga</label>
+          <input class="mono" type="number" value="${r.price}" data-room="${r.id}">
+          <span class="mono" style="margin-left:auto;font-size:11px;color:var(--muted)">Peluang: <b class="${chance > 60 ? 'ok' : 'warn'}">${chance}%</b></span>
+        </div>
+      </article>`;
+    }).join('')}
+  </div>`;
+
+/* ---------- app 2: Gambar Bilik (4 slot, macam game) ---------- */
+const slots = [1,2,3,4].map((n, i) => ({ n, room: i < 4 ? PC_DATA.rooms[i].name : '—', filled: i < 2 }));
+document.getElementById('a-gambar').innerHTML = `
+  <h2 class="h2">Gambar Bilik</h2>
+  <p class="sub">Hantar gambar dari slot kamera. Gambar lama menurunkan Point Kualiti.</p>
+  <div class="grid">
+    ${slots.map(s => `<article class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3>Slot ${s.n}</h3>
+        <span class="pill ${s.filled ? '' : 'warn'}">${s.filled ? 'Terisi' : 'Kosong'}</span>
+      </div>
+      <div class="kv"><div><span>Bilik</span><b>${s.room}</b></div>
+        <div><span>Umur foto</span><b>${s.filled ? 'Baru' : '—'}</b></div></div>
+      <div class="row">
+        <button class="btn" ${s.filled ? '' : 'disabled'}>Hantar ke PC</button>
+        ${s.filled ? '<button class="btn ghost">Padam</button>' : ''}
+      </div>
+    </article>`).join('')}
+  </div>`;
+
+/* ---------- app 3: Booking ---------- */
+const bookings = [
+  { guest: 'Aiman Hakim', pax: 2, room: 'Bilik 1', price: 160, state: 'Menunggu' },
+  { guest: 'Nurul Aisyah', pax: 1, room: 'Bilik 3', price: 110, state: 'Tawaran' },
+  { guest: 'Daniel Tan', pax: 2, room: 'Bilik 2', price: 150, state: 'Daftar masuk' },
+  { guest: 'Siti Mariam', pax: 2, room: 'Bilik 5', price: 155, state: 'Daftar masuk' },
+  { guest: 'Lee Chong', pax: 1, room: 'Bilik 6', price: 100, state: 'Tamat' },
+];
+document.getElementById('a-booking').innerHTML = `
+  <h2 class="h2">Aplikasi Booking</h2>
+  <p class="sub">Permintaan tetamu masuk di sini. Daftar masuk / keluar dari sini.</p>
+  <div class="stat">
+    <div><b>MENUNGGU</b><span class="mono">${bookings.filter(b=>b.state==='Menunggu').length}</span></div>
+    <div><b>DALAM BILIK</b><span class="mono">${bookings.filter(b=>b.state==='Daftar masuk').length}</span></div>
+    <div><b>PENDAPATAN</b><span class="mono ok">RM ${bookings.filter(b=>b.state!=='Menunggu').reduce((s,b)=>s+b.price,0)}</span></div>
+  </div>
+  <table>
+    <thead><tr><th>Tetamu</th><th>Bilik</th><th>Harga</th><th>Status</th><th>Tindakan</th></tr></thead>
+    <tbody>
+      ${bookings.map(b => `<tr>
+        <td>${b.guest} <span class="cap">· ${b.pax} org</span></td>
+        <td>${b.room}</td><td class="mono">RM ${b.price}</td>
+        <td><span class="pill ${b.state==='Tawaran'?'warn':b.state==='Tamat'?'grey':''}">${b.state}</span></td>
+        <td>${b.state==='Menunggu' ? '<button class="btn">Daftar masuk</button>'
+             : b.state==='Tawaran' ? '<button class="btn warn">Terima</button>'
+             : b.state==='Daftar masuk' ? '<button class="btn ghost">Daftar keluar</button>'
+             : '—'}</td>
+      </tr>`).join('')}
+    </tbody>
+  </table>
+  <div style="margin-top:12px"><button class="btn ghost">Minta booking baru</button></div>`;
+
+/* ---------- app 4: Kedai (13 kategori, 39 barang dari catalog.ts) ---------- */
+const cats = PC_DATA.categories;
+document.getElementById('a-beli').innerHTML = `
+  <h2 class="h2">Kedai Online</h2>
+  <p class="sub">Beli perabot, tekstil, pencahayaan dan pendingin untuk naikkan Point Kualiti. ${PC_DATA.items.length} barang dalam ${cats.length} kategori.</p>
+  <div class="tabs">${cats.map((c,i)=>`<button class="${i===0?'on':''}" data-cat="${c.id}">${c.label}${c.suggested?' ✳':''}</button>`).join('')}</div>
+  <div class="grid" id="shopGrid"></div>`;
+
+function renderShop(cat) {
+  const items = PC_DATA.items.filter(i => i.category === cat);
+  document.getElementById('shopGrid').innerHTML = items.length ? items.map(i => `
+    <article class="card">
+      <div class="kicker">${cats.find(c=>c.id===i.category)?.label || i.category}</div>
+      <h3>${i.name}</h3>
+      <div class="cap">${i.description || ''}</div>
+      <div class="kv">
+        <div><span>Harga</span><b class="mono">RM ${i.price}</b></div>
+        <div><span>Kualiti</span><b class="ok">+${i.qualityPoints}</b></div>
+        ${i.bedCapacity ? `<div><span>Kapasiti</span><b>${i.bedCapacity}</b></div>` : ''}
+        ${i.bedSizeLabel ? `<div><span>Saiz</span><b>${i.bedSizeLabel}</b></div>` : ''}
+      </div>
+      <div class="row"><button class="btn">Beli</button>
+        <span class="mono" style="margin-left:auto;font-size:11px;color:var(--muted)">Stok: 3</span></div>
+    </article>`).join('')
+    : '<p class="sub">Tiada barang dalam kategori ini.</p>';
+}
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on');
+  renderShop(b.dataset.cat);
+});
+renderShop(cats[0].id);
+
+/* ---------- dock + banner ---------- */
+const apps = ['harga','gambar','booking','beli'];
+function show(id) {
+  apps.forEach(a => {
+    document.getElementById('a-' + a).classList.toggle('on', a === id);
+    document.querySelector(`.dock button[data-app="${a}"]`).classList.toggle('active', a === id);
+  });
+}
+document.querySelectorAll('.dock button').forEach(b => b.onclick = () => show(b.dataset.app));
+document.querySelector('.banner .x').onclick = e => e.target.closest('.banner').remove();
+document.querySelector('.win-bar .close').onclick = () => show('harga');
+addEventListener('keydown', e => { if (e.key === 'Escape') show('harga'); });
+
+/* harga -> peluang dikira semula */
+document.querySelectorAll('#a-harga input[data-room]').forEach(inp => inp.oninput = () => {
+  const r = roomState.find(x => x.id === inp.dataset.room);
+  if (r) r.price = +inp.value || 0;
+  document.getElementById('a-harga').querySelectorAll('.card').forEach((card, i) => {
+    const room = roomState[i];
+    const chance = Math.max(5, Math.min(98, Math.round(100 - (room.price - room.fair) * 0.6 - room.reason * 0.4)));
+    const el = card.querySelector('.row span b');
+    if (el) { el.textContent = chance + '%'; el.className = chance > 60 ? 'ok' : 'warn'; }
+  });
+});
 </script>
 </body>
 </html>
