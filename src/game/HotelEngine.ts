@@ -173,6 +173,7 @@ export class HotelEngine {
     clip?: string;
     door?: string;
     doorAction?: 'open' | 'close';
+    face?: number; // yaw to hold while paused (radians)
   }> = [
     // --- arriving from the street -------------------------------------
     { x: -7.2, z: 14.2 },
@@ -184,11 +185,11 @@ export class HotelEngine {
     // --- at the counter: greet, hand over IC, sign, collect the key ----
     // Stands square on the customer side of the reception desk
     // (desk body runs x -9.0..-5.0, front face z 0.51).
-    { x: -6.25, z: 1.05, pause: 3.2, clip: 'wave' },
-    { x: -6.25, z: 1.05, pause: 5.0, clip: 'idle' },
-    { x: -6.25, z: 1.05, pause: 3.0, clip: 'wave' },
-    { x: -6.25, z: 1.05, pause: 3.4, clip: 'idle' },
-    { x: -6.25, z: 1.05, pause: 1.6, clip: 'wave' },
+    { x: -6.25, z: 1.05, pause: 3.2, clip: 'wave', face: Math.PI },
+    { x: -6.25, z: 1.05, pause: 5.0, clip: 'idle', face: Math.PI },
+    { x: -6.25, z: 1.05, pause: 3.0, clip: 'wave', face: Math.PI },
+    { x: -6.25, z: 1.05, pause: 3.4, clip: 'idle', face: Math.PI },
+    { x: -6.25, z: 1.05, pause: 1.6, clip: 'wave', face: Math.PI },
     // --- walking to Bilik 1 -------------------------------------------
     { x: -5.55, z: -1.4 },
     { x: -5.75, z: -3.1 },
@@ -2572,6 +2573,10 @@ export class HotelEngine {
       const index = Math.max(0, Math.min(this.npcPath.length - 1, this.qaConfig.npcWarp));
       const wp = this.npcPath[index];
       this.npcGroup.position.set(wp.x, 0, wp.z);
+      if (wp.face !== undefined) {
+        this.npcYaw = wp.face;
+        this.npcGroup.rotation.y = wp.face;
+      }
       this.npcPathIndex = (index + 1) % this.npcPath.length;
       this.npcPauseTimer = 0;
       this.npcPauseClip = '';
@@ -2590,6 +2595,14 @@ export class HotelEngine {
     const speed = 0.62;
     if (this.npcPauseTimer > 0) {
       this.npcPauseTimer -= dt;
+      const holdFace = this.npcPath[this.npcPathIndex]?.face;
+      if (holdFace !== undefined) {
+        let turn = holdFace - this.npcYaw;
+        while (turn > Math.PI) turn -= Math.PI * 2;
+        while (turn < -Math.PI) turn += Math.PI * 2;
+        this.npcYaw += turn * Math.min(1, dt * 6);
+        this.npcGroup.rotation.y = this.npcYaw;
+      }
       if (this.npcPauseClip) this.playNpcClip(this.npcPauseClip);
       if (this.npcPauseTimer <= 0) {
         this.npcPauseClip = '';
