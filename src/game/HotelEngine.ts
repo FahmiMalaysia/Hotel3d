@@ -4,6 +4,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
+import { ProceduralGuest, GUEST_LOOKS } from './proceduralGuest';
 import {
   QA_TARGETS,
   parseQAConfigFromLocation,
@@ -151,6 +152,7 @@ export class HotelEngine {
   private npcPauseTimer = 0;
   private npcPauseClip = '';
   private npcYaw = 0;
+  private npcTurnAmount = 0;
   private npcHandBone: THREE.Object3D | null = null;
   private npcTriangles = 0;
   private npcBoneCount = 0;
@@ -160,11 +162,12 @@ export class HotelEngine {
   private npcLastError = '';
   private npcMixerTime = -1;
   private npcWarpDone = false;
-  // Guest cast (the user's own rigged models). One walks in per stay.
-  private readonly guestTemplates = new Map<string, { template: THREE.Group; animations: THREE.AnimationClip[] }>();
-  private readonly guestOrder = ['guest_tourist', 'guest_businessman', 'guest_woman_casual', 'guest_woman_dress'];
+  // Guest cast is fully procedural now (no GLB, no downloads, no cache).
+  private procGuest: ProceduralGuest | null = null;
   private guestCursor = 0;
-  private guestName = '';
+  private guestName = 'procedural';
+  private npcLastX = 0;
+  private npcLastZ = 0;
   // Full reception journey, matched to the floor plan:
   //   street -> entrance door -> lobby counter -> (long check-in) -> hallway
   //   -> Bilik 1 door -> inside the room -> door closes -> rest -> door opens
@@ -376,10 +379,6 @@ export class HotelEngine {
       aircond: '/assets/models/aircond.glb',
       counter_pc: '/assets/models/counter_pc.glb',
       human_character: '/assets/models/human_character.glb',
-      guest_businessman: '/assets/models/guest_businessman.glb',
-      guest_tourist: '/assets/models/guest_tourist.glb',
-      guest_woman_casual: '/assets/models/guest_woman_casual.glb',
-      guest_woman_dress: '/assets/models/guest_woman_dress.glb',
     };
     const glbEntries = Object.entries(glbMap);
     this.qaGlbTotal = glbEntries.length;
@@ -397,7 +396,6 @@ export class HotelEngine {
           });
           this.glbTemplates.set(kind, root);
           if (kind === 'bed_queen') this.customBedTemplate = root;
-          if (kind.startsWith('guest_')) this.registerGuest(kind, root, gltf.animations || []);
           this.qaGlbLoaded += 1;
           this.syncWorldFromState();
           this.publishQAState();
@@ -1166,6 +1164,7 @@ export class HotelEngine {
 
     // Myth NPC (Bunian Kecil) starts at the first path waypoint
     this.npcGroup.position.set(this.npcPath[0].x, 0, this.npcPath[0].z);
+    this.equipGuest(0);
     this.scene.add(this.npcGroup);
 
     const counterSign = new THREE.Mesh(
@@ -2490,92 +2489,50 @@ export class HotelEngine {
   }
 
   /** Instantiate the skinned Myth NPC + its animation mixer. */
-  /** Clip names in the guest GLBs are 'Idle' / 'Walk'; the journey asks for
-   *  lowercase keys and for a couple of clips the guests do not have. */
-  private normaliseGuestClips(animations: THREE.AnimationClip[]): THREE.AnimationClip[] {
-    const out: THREE.AnimationClip[] = [];
-    const seen = new Set<string>();
-    for (const clip of animations) {
-      const name = clip.name.toLowerCase();
-      if (seen.has(name)) continue;
-      seen.add(name);
-      clip.name = name; // 'Idle' -> 'idle', 'Walk' -> 'walk'
-      out.push(clip);
-    }
-    return out;
-  }
-
-  private registerGuest(kind: string, template: THREE.Group, animations: THREE.AnimationClip[]): void {
-    this.guestTemplates.set(kind, { template, animations: this.normaliseGuestClips(animations) });
-    // First guest on the wire becomes the walker immediately.
-    if (!this.npcReady) this.equipGuest(kind);
-  }
-
-  private equipGuest(kind: string): void {
-    const entry = this.guestTemplates.get(kind);
-    if (!entry) return;
-    this.guestName = kind;
-    this.setupNpc(entry.template, entry.animations);
+  /** Builds the walking guest. Called once at start-up and per stay change. */
+  private equipGuest(index = this.guestCursor): void {
+    this.guestCursor = index % GUEST_LOOKS.length;
+    const look = GUEST_LOOKS[this.guestCursor];
+    while (this.npcGroup.children.length > 0) this.npcGroup.remove(this.npcGroup.children[0]);
+    this.procGuest?.dispose();
+    const guest = new ProceduralGuest(look);
+    guest.root.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (mesh.isMesh) {
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+      }
+    });
+    this.procGuest = guest;
+    this.npcGroup.add(guest.root);
+    this.npcReady = true;
+    this.npcClipName = 'walk';
+    this.npcWantClip = 'walk';
+    this.npcLastX = this.npcGroup.position.x;
+    this.npcLastZ = this.npcGroup.position.z;
   }
 
   /** Next guest walks in on the following stay. */
   private nextGuest(): void {
-    if (this.guestTemplates.size < 2) return;
-    for (let i = 0; i < this.guestOrder.length; i += 1) {
-      this.guestCursor = (this.guestCursor + 1) % this.guestOrder.length;
-      const name = this.guestOrder[this.guestCursor];
-      if (this.guestTemplates.has(name)) {
-        this.equipGuest(name);
-        return;
-      }
-    }
+    this.equipGuest(this.guestCursor + 1);
   }
 
-  private setupNpc(template: THREE.Group, animations: THREE.AnimationClip[]): void {
-    while (this.npcGroup.children.length > 0) this.npcGroup.remove(this.npcGroup.children[0]);
-    const instance = cloneSkinned(template) as THREE.Group;
-    let tris = 0;
-    instance.traverse((obj) => {
-      const mesh = obj as THREE.Mesh;
-      if ((mesh as unknown as { isSkinnedMesh?: boolean }).isSkinnedMesh) {
-        // animated bounds drift from the static ones -> never cull
-        mesh.frustumCulled = false;
-      }
-      if (mesh.isMesh) {
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
-        const geo = mesh.geometry as THREE.BufferGeometry;
-        const index = geo.getIndex();
-        const posAttr = geo.getAttribute('position');
-        tris += index ? index.count / 3 : (posAttr?.count ?? 0) / 3;
-        const skinned = mesh as unknown as THREE.SkinnedMesh;
-        if (skinned.isSkinnedMesh && skinned.skeleton) {
-          this.npcBoneCount = skinned.skeleton.bones.length;
-        }
-      }
-      if ((obj as THREE.Bone).isBone && !this.npcHandBone && /hand_R/i.test(obj.name)) {
-        this.npcHandBone = obj;
-      }
-    });
-    this.npcTriangles = Math.round(tris);
-    this.npcGroup.add(instance);
-
-    this.npcActions.clear();
-    this.npcMixer = new THREE.AnimationMixer(instance);
-    animations.forEach((clip) => {
-      const action = this.npcMixer!.clipAction(clip);
-      action.enabled = true;
-      action.setLoop(THREE.LoopRepeat, Infinity);
-      this.npcActions.set(clip.name, action);
-    });
-    this.npcReady = this.npcActions.size > 0;
-    this.npcClipName = '';
-    const firstClip = this.npcActions.has('idle') ? 'idle' : [...this.npcActions.keys()][0];
-    if (firstClip) this.playNpcClip(firstClip, 0);
-    console.info(
-      `[npc] guest ready: ${this.guestName} - ${animations.length} clips ` +
-        `(${[...this.npcActions.keys()].join(', ')}), ${this.npcBoneCount} bones, ${this.npcTriangles} tris`
-    );
+  /** One place that advances guest animation, whatever drives it. */
+  private advanceNpcAnimation(dt: number): void {
+    const guest = this.procGuest;
+    if (guest) {
+      const dx = this.npcGroup.position.x - this.npcLastX;
+      const dz = this.npcGroup.position.z - this.npcLastZ;
+      const moved = Math.hypot(dx, dz);
+      this.npcLastX = this.npcGroup.position.x;
+      this.npcLastZ = this.npcGroup.position.z;
+      guest.move = moved;
+      guest.turn = this.npcTurnAmount;
+      guest.update(dt, moved / Math.max(dt, 1e-4));
+      this.npcWalked += moved;
+      return;
+    }
+    this.npcMixer?.update(dt);
   }
 
   private playNpcClip(name: string, fade = 0.22): void {
@@ -2615,17 +2572,17 @@ export class HotelEngine {
 
   private updateNpc(dt: number): void {
     this.npcUpdateCalls += 1;
-    if (!this.npcReady || !this.npcMixer) return;
+    if (!this.npcReady) return;
     try {
       this.updateNpcInner(dt);
     } catch (err) {
       this.npcLastError = String(err);
     }
-    this.npcMixerTime = this.npcMixer.time;
+    this.npcMixerTime += dt;
   }
 
   private updateNpcInner(dt: number): void {
-    if (!this.npcReady || !this.npcMixer) return;
+    if (!this.npcReady) return;
 
     const qaPatrol = this.qaConfig.enabled && this.qaConfig.npcMode === 'patrol';
     const qaShowcase = this.qaConfig.enabled && this.qaConfig.target === 'guest_npc' && !qaPatrol;
@@ -2652,7 +2609,7 @@ export class HotelEngine {
       this.npcGroup.rotation.y = 0;
       const forced = this.qaConfig.npcClip;
       this.playNpcClip(forced && this.npcActions.has(forced) ? forced : 'idle', 0);
-      this.npcMixer.update(dt);
+      this.advanceNpcAnimation(dt);
       return;
     }
 
@@ -2674,7 +2631,7 @@ export class HotelEngine {
         if (this.npcPathIndex === 0 && !this.qaConfig.enabled) this.nextGuest();
         this.playNpcClip('walk');
       }
-      this.npcMixer.update(dt);
+      this.advanceNpcAnimation(dt);
       return;
     }
 
@@ -2701,7 +2658,7 @@ export class HotelEngine {
       } else {
         this.npcPathIndex = (this.npcPathIndex + 1) % this.npcPath.length;
       }
-      this.npcMixer.update(dt);
+      this.advanceNpcAnimation(dt);
       return;
     }
 
@@ -2712,10 +2669,12 @@ export class HotelEngine {
     let delta = wantYaw - this.npcYaw;
     while (delta > Math.PI) delta -= Math.PI * 2;
     while (delta < -Math.PI) delta += Math.PI * 2;
-    this.npcYaw += delta * Math.min(1, dt * 9);
+    const applied = delta * Math.min(1, dt * 9);
+    this.npcYaw += applied;
+    this.npcTurnAmount = applied;
     this.npcGroup.rotation.y = this.npcYaw;
     this.playNpcClip(target.clip === 'enter' ? 'enter' : 'walk');
-    this.npcMixer.update(dt);
+    this.advanceNpcAnimation(dt);
   }
 
   private resolveQATargetObject(targetId: QATargetId): THREE.Object3D | null {
