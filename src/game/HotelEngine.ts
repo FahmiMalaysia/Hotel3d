@@ -5,6 +5,8 @@ import { loadShopModels } from './shopModelLoader';
 import { assetUrl } from './assetUrl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createGLTFLoader } from './gltfLoader';
+import { perfMonitor } from './perfMonitor';
+import { BUILD_ID } from './buildStamp';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 import { ProceduralGuest, GUEST_LOOKS } from './proceduralGuest';
 import { findGuestPath, simplifyPath, GUEST_RADIUS } from './guestNav';
@@ -443,6 +445,20 @@ export class HotelEngine {
     this.resizeObserver.observe(container);
 
     this.lastTime = performance.now();
+    // Panel prestasi (skrin jeda) membaca dari sini. attach() murah: rekod hanya
+    // bermula bila panel dibuka, kalau tidak setiap bingkai cuma satu semakan boolean.
+    perfMonitor.attach({
+      renderer: this.renderer,
+      scene: this.scene,
+      camera: this.camera,
+      roomAt: (x, z) => getRoomAt(x, z),
+      roomLabel: (id) => {
+        const rooms = this.state.rooms as unknown as Record<string, { name?: string } | undefined>;
+        return rooms[id]?.name ?? EXTRA_ZONES.find((zone) => String(zone.id) === id)?.label ?? id;
+      },
+      buildId: BUILD_ID,
+    });
+
     this.tick();
     void this.loadShopModelTemplates();
   }
@@ -505,6 +521,7 @@ export class HotelEngine {
     const prev = this.screenState;
     this.screenState = next;
     this.paused = next === 'paused' || next === 'pc';
+    perfMonitor.setSimPaused(this.paused);
     if (next !== 'playing') {
       this.keys.clear();
       this.holdingE = false;
@@ -691,6 +708,18 @@ export class HotelEngine {
         this.bilik1FloorMat.needsUpdate = true;
       }
 
+      // Pre-warm the GPU. Uploading the 1024x1024 PBR maps and compiling the
+      // MeshStandardMaterial shader variant happens on the first frame the room is drawn —
+      // exactly when the player walks through the door. That single stall is what feels like
+      // "lag masuk bilik 1", so we pay it here, behind the title screen.
+      const warmTextures: THREE.Texture[] = [];
+      if (bundle.floorMap) warmTextures.push(bundle.floorMap);
+      if (bundle.floorNormal) warmTextures.push(bundle.floorNormal);
+      if (bundle.floorRough) warmTextures.push(bundle.floorRough);
+      if (bundle.wallMap) warmTextures.push(bundle.wallMap);
+      if (bundle.wallNormal) warmTextures.push(bundle.wallNormal);
+      warmTextures.forEach((tex) => this.renderer.initTexture(tex));
+
       if (bundle.wallMap || bundle.wallNormal) {
         this.bilik1WallMats.forEach(({ mat, w, h }) => {
           const rx = Math.max(0.25, w / 2);
@@ -713,6 +742,11 @@ export class HotelEngine {
           mat.needsUpdate = true;
         });
       }
+
+      // The per-panel wall maps are separate texture objects, so upload those too, then compile
+      // every shader variant this room needs (one-time cost, off the player's critical path).
+      this.bilik1ClonedTex.forEach((tex) => this.renderer.initTexture(tex));
+      this.renderer.compile(this.scene, this.camera);
     });
   }
 
@@ -890,10 +924,14 @@ export class HotelEngine {
       if (isBilik1) {
         const skirtMat = new THREE.MeshStandardMaterial({ color: 0x6d4c33, roughness: 0.62, metalness: 0.02 });
         const frameMat = new THREE.MeshStandardMaterial({ color: 0x5d3f29, roughness: 0.58, metalness: 0.02 });
+        // Skirting boards are static decoration sharing one material, so they are baked into a
+        // single merged geometry: 7 meshes -> 1 draw call. Bilik 1 is the most draw-call-heavy
+        // room in the hotel, so every merge here is felt at the door.
+        const skirtGeos: THREE.BufferGeometry[] = [];
         const addSkirt = (sx: number, sz: number, cx: number, cz: number) => {
-          const sk = new THREE.Mesh(roundedBox(sx, 0.12, sz, 0.01), skirtMat);
-          sk.position.set(cx, 0.06, cz);
-          this.scene.add(sk);
+          const geo = roundedBox(sx, 0.12, sz, 0.01);
+          geo.translate(cx, 0.06, cz);
+          skirtGeos.push(geo);
         };
         // North (bedroom segment), West, South (left & right of door), Bathroom bedroom-facing walls
         addSkirt(b.x1 - z.x1 - 0.24, 0.032, (z.x1 + b.x1) / 2, z.z1 + 0.132);
@@ -903,6 +941,15 @@ export class HotelEngine {
         addSkirt(0.032, z.z2 - b.z2 - 0.26, z.x2 - 0.132, (b.z2 + z.z2) / 2); // east wall below bath
         addSkirt(0.032, b.z2 - b.z1 - 0.02, b.x1 - 0.125, (b.z1 + b.z2) / 2 + 0.05); // bath west face
         addSkirt(0.39, 0.032, -5.305, b.z2 + 0.125); // bath south-right face
+        const skirtMerged = mergeGeometries(skirtGeos, false);
+        if (skirtMerged) {
+          skirtGeos.forEach((g) => g.dispose());
+          const skirt = new THREE.Mesh(skirtMerged, skirtMat);
+          skirt.name = 'bilik1_skirting';
+          this.scene.add(skirt);
+        } else {
+          skirtGeos.forEach((g) => this.scene.add(new THREE.Mesh(g, skirtMat)));
+        }
 
         // Bathroom doorway overhead transom header (closes open gap above brown frame!)
         const bathTopH = H - 2.15;
@@ -932,18 +979,28 @@ export class HotelEngine {
         addBathPanel(b.doorX, b.z2 + 0.122, b.doorWidth + 0.04, bathTopH, 2.15 + bathTopH / 2, 0); // above bath door
 
         // Door frame architrave around Bilik 1 main doorway & bathroom doorway
+        // Door architraves: same trick, 6 pieces (2 doors x 3) merged into 1 draw call.
+        const frameGeos: THREE.BufferGeometry[] = [];
         const addArchitrave = (dx: number, dz: number, dw: number, dh = 2.15) => {
-          const jambGeo = roundedBox(0.085, dh, 0.27, 0.012);
-          const jL = new THREE.Mesh(jambGeo, frameMat);
-          jL.position.set(dx - dw / 2 - 0.02, dh / 2, dz);
-          const jR = new THREE.Mesh(jambGeo, frameMat);
-          jR.position.set(dx + dw / 2 + 0.02, dh / 2, dz);
-          const header = new THREE.Mesh(roundedBox(dw + 0.19, 0.095, 0.28, 0.012), frameMat);
-          header.position.set(dx, dh + 0.02, dz);
-          this.scene.add(jL, jR, header);
+          const jambLeft = roundedBox(0.085, dh, 0.27, 0.012);
+          jambLeft.translate(dx - dw / 2 - 0.02, dh / 2, dz);
+          const jambRight = roundedBox(0.085, dh, 0.27, 0.012);
+          jambRight.translate(dx + dw / 2 + 0.02, dh / 2, dz);
+          const header = roundedBox(dw + 0.19, 0.095, 0.28, 0.012);
+          header.translate(dx, dh + 0.02, dz);
+          frameGeos.push(jambLeft, jambRight, header);
         };
         addArchitrave(-6.35, -6.0, 1.15);
         addArchitrave(b.doorX, b.z2, b.doorWidth);
+        const architraveMerged = mergeGeometries(frameGeos, false);
+        if (architraveMerged) {
+          frameGeos.forEach((g) => g.dispose());
+          const architrave = new THREE.Mesh(architraveMerged, frameMat);
+          architrave.name = 'bilik1_architrave';
+          this.scene.add(architrave);
+        } else {
+          frameGeos.forEach((g) => this.scene.add(new THREE.Mesh(g, frameMat)));
+        }
 
         // Wall light switch beside Bilik 1 door (inside room, right side of door)
         const swPlate = new THREE.Mesh(
@@ -3105,8 +3162,11 @@ export class HotelEngine {
       const now = performance.now();
       const dt = Math.min(0.05, Math.max(0.001, (now - this.lastTime) / 1000));
       this.lastTime = now;
+      const perfStart = perfMonitor.beginFrame();
       this.updateSimulation(dt);
+      const perfSimEnd = performance.now();
       this.renderer.render(this.scene, this.camera);
+      perfMonitor.record(perfStart, perfSimEnd, performance.now());
       if (this.qaConfig.enabled) {
         this.qaFirstFrameRendered = true;
         this.publishQAState();
@@ -3124,8 +3184,11 @@ export class HotelEngine {
     const dt = Math.min(0.05, Math.max(0.001, (now - this.lastTime) / 1000));
     this.lastTime = now;
 
+    const perfStart = perfMonitor.beginFrame();
     this.updateSimulation(dt);
+    const perfSimEnd = performance.now();
     this.renderer.render(this.scene, this.camera);
+    perfMonitor.record(perfStart, perfSimEnd, performance.now());
     if (this.qaConfig.enabled) {
       this.qaFirstFrameRendered = true;
       this.publishQAState();
@@ -3139,6 +3202,7 @@ export class HotelEngine {
     this.unbindEvents();
     this.resizeObserver.disconnect();
     this.tex.dispose();
+    perfMonitor.detach();
     this.bilik1ClonedTex.forEach((t) => t.dispose());
     this.bilik1PBR?.dispose();
     this.envRT?.dispose();

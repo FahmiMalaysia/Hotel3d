@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Maximize2, Minimize2 } from 'lucide-react';
+import { Activity, Maximize2, Minimize2 } from 'lucide-react';
+import { PerfPanel } from './PerfPanel';
 
 interface PauseModalProps {
   money: number;
@@ -11,6 +12,7 @@ interface PauseModalProps {
 
 export function PauseModal({ money, averageRating, onResume, onRestart, onTitle }: PauseModalProps) {
   const [isFullscreen, setIsFullscreen] = useState<boolean>(() => Boolean(document.fullscreenElement));
+  const [showPerf, setShowPerf] = useState(false);
 
   useEffect(() => {
     const onFsChange = () => setIsFullscreen(Boolean(document.fullscreenElement));
@@ -35,6 +37,9 @@ export function PauseModal({ money, averageRating, onResume, onRestart, onTitle 
       className="fixed inset-0 z-40 flex items-center justify-center p-4 pointer-events-auto"
       style={{ backgroundColor: 'rgba(18, 16, 14, 0.72)' }}
     >
+      {showPerf ? (
+        <PerfPanel onClose={() => setShowPerf(false)} />
+      ) : (
       <div className="w-full max-w-sm bg-[#faf8f4] text-stone-900 rounded-xl shadow-2xl border border-stone-300 p-6">
         <h2 className="font-display text-2xl font-bold tracking-tight">Permainan Dijeda</h2>
         <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
@@ -66,6 +71,14 @@ export function PauseModal({ money, averageRating, onResume, onRestart, onTitle 
           </button>
           <button
             type="button"
+            onClick={() => setShowPerf(true)}
+            className="w-full py-2.5 px-4 bg-stone-800 hover:bg-stone-700 text-white font-medium rounded-lg transition-colors cursor-pointer flex items-center justify-center gap-2"
+          >
+            <Activity className="w-4 h-4" />
+            Semakan Prestasi (CPU / GPU / Draw Call)
+          </button>
+          <button
+            type="button"
             onClick={onRestart}
             className="w-full py-2.5 px-4 bg-stone-200 hover:bg-stone-300 text-stone-800 font-medium rounded-lg transition-colors cursor-pointer"
           >
@@ -79,7 +92,12 @@ export function PauseModal({ money, averageRating, onResume, onRestart, onTitle 
             Skrin Utama
           </button>
         </div>
+        <p className="mt-3 text-[11px] text-stone-500 leading-snug">
+          Rasa lag? Buka Semakan Prestasi: ia tunjuk FPS, masa CPU/GPU, draw call, triangle, memori tekstur
+          dan bilik mana yang paling berat — ada butang “Salin laporan”.
+        </p>
       </div>
+      )}
     </div>
   );
 }

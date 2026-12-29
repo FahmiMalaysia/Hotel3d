@@ -24,3 +24,4 @@ __pycache__/
 # Generated catalogue exports (PDF/zip/contact sheets). Regenerate with the commands in
 # docs/pilot4/model_catalogue.md — not committed, they are build artefacts.
 docs/catalogue/
+.tmp-perftest/

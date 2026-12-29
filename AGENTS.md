@@ -52,6 +52,13 @@ Rules that follow from it:
    `chair.glb`, `table_lamp.glb`, `sink.glb`, `toilet.glb`, `shop/katil_bunk.glb` and
    `shop/katil_single.glb` (from `Model3d.zip` on `main`). Never regenerate, "improve" or overwrite
    them; if a rebuild would change one, stop and ask. They are marked `user-fixed` in the ledger.
+7. **Performance questions start at the pause screen.** ESC/P -> "Semakan Prestasi" shows
+   live FPS, frame time, CPU/sim ms, GPU ms (when the browser exposes the timer query),
+   draw calls, triangles, texture VRAM, per-room frame history and a one-line verdict. It is
+   the only sanctioned way to claim something is slow or fast — quote its numbers, not a
+   feeling. Bilik 1 is the heaviest room (only PBR surfaces, ~40 extra small meshes), so keep
+   its decorations merged and its maps pre-warmed; see docs/pilot4/perf-panel.md.
+
 6. **Compressed GLBs need the decoders.** Several shipped models are Draco/meshopt compressed
    with WebP textures (the owner re-exported them in `Download.zip`). They only load through
    `src/game/gltfLoader.ts` (`setDRACOLoader` + `setMeshoptDecoder`, decoder files in
