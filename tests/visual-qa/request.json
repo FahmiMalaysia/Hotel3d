@@ -1,5 +1,5 @@
 {
-  "id": "req-0012",
+  "id": "req-0013",
   "action": "capture",
   "targets": [
     "guest_npc"
@@ -10,5 +10,5 @@
   ],
   "npcMode": "patrol",
   "npcWarp": 6,
-  "note": "user guests: at the reception desk mid check-in"
+  "note": "user guests in the live flow: at the reception desk"
 }
