@@ -58,3 +58,44 @@ akan tunjuk sama ada perlu turun kualiti atau kurangkan objek.
 tekstur + anggaran VRAM, sejarah bilik, diagnosa, format laporan) tanpa perlu browser.
 `npx tsc --noEmit`, `npm run build`, `python3 tools/asset-foundry/tests/test_foundry.py`
 juga hijau.
+
+## Laporan sebenar: Adreno 610 (telefon) — analisis
+
+Laporan pertama dari mesin pemilik (ANGLE, Adreno 610, kanvas 609×1066 @ ratio 1.5):
+
+```
+FPS 41.7 | bingkai 24.0 ms (p95 47.6, max 51.6) | jank 59% | 9 bingkai tersekat
+CPU/JS 12.8 ms — simulasi 0.2 ms, hantar render 12.6 ms
+Draw call 142 | triangle dilukis 36,008 (scene 184,634) | program 16
+Tekstur 88 dalam scene (~108 MB) | geometri 1189 | 1008 mesh dalam scene
+```
+
+Kesimpulan (berdasarkan angka, bukan andaian):
+
+1. **Triangle & draw call bukan punca.** 36k triangle dan 142 draw call itu kecil; GPU moden
+   telan 10× ganda. Jadi mengurangkan model lagi tidak akan naikkan FPS dengan banyak.
+2. **Compress model ≠ FPS.** Draco/WebP mengecilkan *fail* (3.1 MB → 311 KB) dan menjimatkan
+   RAM/CPU masa muat turun, tetapi GPU tetap menerima tekstur sebagai RGBA: satu peta 1024²
+   = 4 MB dalam VRAM walau fail asalnya 54 KB. 88 tekstur = ~108 MB (belum kira mipmap +33%).
+   Untuk turunkan itu, resolusi tekstur perlu diturunkan (1024 → 512) atau guna KTX2/Basis.
+3. **"CPU hantar render 12.6 ms" untuk 142 draw call itu tidak masuk akal sebagai kerja JS.**
+   Pada Android, `renderer.render()` **menunggu** bila baris gilir GPU penuh — jadi masa itu
+   sebenarnya CPU tunggu GPU (back-pressure). Ertinya mesin ini *GPU/fill-bound*, bukan JS-bound.
+4. Beban GPU di sini datang dari: `pixelRatio 1.5` × MSAA (2.25× piksel berbanding 1×),
+   shader PBR bilik 1, 3 lampu per piksel (termasuk SpotLight yang padam tetapi masih dikira),
+   dan 88 tekstur yang perlu di-sample.
+
+Tindakan dalam commit ini:
+
+- **Kualiti render (pixel ratio) jadi tetapan.** Lalai untuk GPU kelas rendah (Adreno 4xx–63x,
+  Mali-G5x–G7x, PowerVR, SwiftShader) ialah **1×** — 2.25× kurang piksel untuk diisi; GPU kuat
+  kekal 1.5×. Pemain boleh tukar Tinggi/Sederhana/Rendah dalam panel, pilihan disimpan
+  (`localStorage: hotel3d_render_quality`).
+- **Lampu suluh yang padam disorok** (`flashlight.visible = false`) supaya SpotLight keluar
+  dari senarai lampu — setiap material tak lagi buat matematik spot light untuk semua piksel.
+- Panel kini melapor **bilangan lampu** (dan berapa yang padam tetapi masih dalam adegan),
+  **objek lutsinar** (overdraw), kos imbas scene, dan ada **Ujian A/B** (sorok bilik lain /
+  sorok objek lutsinar) untuk mengesahkan punca dalam 30 saat.
+- Sejarah ikut bilik kini direkod juga semasa jeda (dulu kosong bila panel dibuka dari menu
+  jeda), dan bingkai imbas scene tidak lagi dikira sebagai "tersekat" — panel tak menunding
+  jari pada dirinya sendiri.

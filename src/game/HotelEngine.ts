@@ -6,6 +6,7 @@ import { assetUrl } from './assetUrl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createGLTFLoader } from './gltfLoader';
 import { perfMonitor } from './perfMonitor';
+import { QUALITY_RATIO, loadQuality, pickDefaultQuality, saveQuality, type QualityLevel } from './renderQuality';
 import { BUILD_ID } from './buildStamp';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
 import { ProceduralGuest, GUEST_LOOKS } from './proceduralGuest';
@@ -128,6 +129,8 @@ export class HotelEngine {
   private camera: THREE.PerspectiveCamera;
   private tex: TextureBundle;
   private isSoftwareGl: boolean;
+  private gpuName = '';
+  private quality: QualityLevel = 'tinggi';
   private callbacks: EngineCallbacks;
 
   private state: GameState;
@@ -296,6 +299,7 @@ export class HotelEngine {
         const ext = probe.getExtension('WEBGL_debug_renderer_info');
         const param = ext ? ext.UNMASKED_RENDERER_WEBGL : probe.RENDERER;
         const gpu = String(probe.getParameter(param));
+        this.gpuName = gpu;
         probe.getExtension('WEBGL_lose_context')?.loseContext();
         return /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
       } catch {
@@ -311,8 +315,13 @@ export class HotelEngine {
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.0;
-    // Pixel ratio strictly capped at 1.5x (1x on software GL)
-    this.renderer.setPixelRatio(this.isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 1.5));
+    // Pixel ratio comes from the quality setting: a weak mobile GPU (Adreno 610-class) cannot
+    // afford 1.5x + MSAA, and filling 2.25x more pixels is the most expensive knob available.
+    // A stored choice wins; otherwise low-end GPUs start at 1x.
+    this.quality = loadQuality() ?? pickDefaultQuality(this.gpuName, window.devicePixelRatio || 1);
+    this.renderer.setPixelRatio(
+      this.isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, QUALITY_RATIO[this.quality])
+    );
     // All real-time shadows disabled; use soft blob shadow planes at y = 0.005
     this.renderer.shadowMap.enabled = false;
     this.renderer.domElement.style.width = '100%';
@@ -447,6 +456,10 @@ export class HotelEngine {
     this.lastTime = performance.now();
     // Panel prestasi (skrin jeda) membaca dari sini. attach() murah: rekod hanya
     // bermula bila panel dibuka, kalau tidak setiap bingkai cuma satu semakan boolean.
+    perfMonitor.setQualityHandler(
+      (level) => this.setQuality(level),
+      () => this.quality
+    );
     perfMonitor.attach({
       renderer: this.renderer,
       scene: this.scene,
@@ -622,7 +635,7 @@ export class HotelEngine {
       ...this.state,
       flashlightOn: !this.state.flashlightOn,
     };
-    this.flashlight.intensity = this.state.flashlightOn ? 9.5 : 0;
+    this.setFlashlight(this.state.flashlightOn ? 9.5 : 0);
     soundEngine.flashlightClick();
     this.callbacks.onStateChange(this.state);
   }
@@ -633,7 +646,7 @@ export class HotelEngine {
       activeSlot: slot,
     };
     // Auto-disable flashlight when switching away unless user wants it on
-    this.flashlight.intensity = this.state.flashlightOn && slot === 1 ? 9.5 : this.state.flashlightOn ? 6.5 : 0;
+    this.setFlashlight(this.state.flashlightOn && slot === 1 ? 9.5 : this.state.flashlightOn ? 6.5 : 0);
     this.updateHeldPreview();
     this.callbacks.onStateChange(this.state);
   }
@@ -675,6 +688,17 @@ export class HotelEngine {
       tone: 'good',
     });
     this.callbacks.onStateChange(this.state);
+  }
+
+  /**
+   * Lampu suluh dengan intensity 0 tetap masuk ke dalam shader setiap material
+   * (NUM_SPOT_LIGHTS = 1), jadi matematik spot light berjalan untuk semua piksel tanpa
+   * memberi cahaya. Sorok lampu itu bila padam: ia keluar dari senarai lampu, shader
+   * jadi lebih murah — pada telefon kelas rendah itu bermakna.
+   */
+  private setFlashlight(intensity: number): void {
+    this.flashlight.intensity = intensity;
+    this.flashlight.visible = intensity > 0.01;
   }
 
   private initBilik1Textures(maxAniso: number): void {
@@ -1640,7 +1664,7 @@ export class HotelEngine {
     });
 
     // Update flashlight intensity & held-object 3D preview
-    this.flashlight.intensity = this.state.flashlightOn ? 9.5 : 0;
+    this.setFlashlight(this.state.flashlightOn ? 9.5 : 0);
     this.updateHeldPreview();
   }
 
@@ -2399,6 +2423,27 @@ export class HotelEngine {
     this.camera.aspect = w / Math.max(1, h);
     this.camera.updateProjectionMatrix();
     this.renderer.setSize(w, h);
+    this.renderer.setPixelRatio(
+      this.isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, QUALITY_RATIO[this.quality])
+    );
+  }
+
+  /** Ubah kualiti render semasa bermain (dipanggil dari panel Semakan Prestasi). */
+  public setQuality(level: QualityLevel): void {
+    this.quality = level;
+    saveQuality(level);
+    this.renderer.setPixelRatio(
+      this.isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, QUALITY_RATIO[level])
+    );
+    this.renderer.setSize(
+      this.container.clientWidth || window.innerWidth,
+      this.container.clientHeight || window.innerHeight
+    );
+    this.renderer.render(this.scene, this.camera);
+  }
+
+  public getQuality(): QualityLevel {
+    return this.quality;
   }
 
   private afterDraw(cb: () => void): void {

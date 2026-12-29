@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Activity, Copy, Check, X, AlertTriangle } from 'lucide-react';
 import { perfMonitor, type PerfSnapshot } from '../game/perfMonitor';
+import { QUALITY_LABEL, QUALITY_ORDER, type QualityLevel } from '../game/renderQuality';
 
 interface PerfPanelProps {
   onClose: () => void;
@@ -36,6 +37,9 @@ function Row({ label, value }: { label: string; value: string }) {
 export function PerfPanel({ onClose }: PerfPanelProps) {
   const [snap, setSnap] = useState<PerfSnapshot>(() => perfMonitor.snapshot());
   const [copied, setCopied] = useState(false);
+  const [quality, setQuality] = useState<QualityLevel>(perfMonitor.quality());
+  const [hideRooms, setHideRooms] = useState(false);
+  const [hideTransparent, setHideTransparent] = useState(false);
   const scrollRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -43,6 +47,8 @@ export function PerfPanel({ onClose }: PerfPanelProps) {
     const id = window.setInterval(() => setSnap(perfMonitor.snapshot()), 250);
     return () => {
       window.clearInterval(id);
+      perfMonitor.setDiagnostic('rooms', false);
+      perfMonitor.setDiagnostic('transparent', false);
       perfMonitor.disable();
     };
   }, []);
@@ -152,6 +158,57 @@ export function PerfPanel({ onClose }: PerfPanelProps) {
         <div className="mt-2 rounded-lg bg-emerald-500/10 border border-emerald-500/25 px-3 py-2 text-[11px] text-emerald-200">
           <span className="font-semibold">Diagnosa: </span>
           {snap.verdict}
+        </div>
+
+        <div className="mt-2 grid gap-2 sm:grid-cols-2">
+          <div className="rounded-lg bg-stone-800/70 px-3 py-2">
+            <div className="text-[10px] uppercase tracking-wide text-stone-400 mb-1">Kualiti render (pixel ratio)</div>
+            <div className="flex gap-1.5">
+              {QUALITY_ORDER.map((level) => (
+                <button
+                  key={level}
+                  type="button"
+                  onClick={() => {
+                    perfMonitor.setQuality(level);
+                    setQuality(level);
+                  }}
+                  className={`flex-1 px-1.5 py-1 rounded text-[10px] font-medium transition-colors cursor-pointer ${
+                    quality === level ? 'bg-emerald-600 text-white' : 'bg-stone-700 text-stone-300 hover:bg-stone-600'
+                  }`}
+                >
+                  {QUALITY_LABEL[level]}
+                </button>
+              ))}
+            </div>
+            <div className="mt-1 text-[10px] text-stone-500 font-mono-num">
+              Kanvas {snap.canvas.w}×{snap.canvas.h} — {n1(megapixels)} MP
+            </div>
+          </div>
+          <div className="rounded-lg bg-stone-800/70 px-3 py-2">
+            <div className="text-[10px] uppercase tracking-wide text-stone-400 mb-1">Ujian A/B (sementara)</div>
+            <label className="flex items-center gap-2 text-[11px] text-stone-300 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={hideRooms}
+                onChange={(e) => {
+                  setHideRooms(e.target.checked);
+                  perfMonitor.setDiagnostic('rooms', e.target.checked);
+                }}
+              />
+              Sorok bilik lain (kecuali bilik semasa)
+            </label>
+            <label className="flex items-center gap-2 text-[11px] text-stone-300 cursor-pointer">
+              <input
+                type="checkbox"
+                checked={hideTransparent}
+                onChange={(e) => {
+                  setHideTransparent(e.target.checked);
+                  perfMonitor.setDiagnostic('transparent', e.target.checked);
+                }}
+              />
+              Sorok objek lutsinar (bayang blob, glow)
+            </label>
+          </div>
         </div>
 
         {snap.canvas.software ? (
@@ -275,6 +332,16 @@ export function PerfPanel({ onClose }: PerfPanelProps) {
           <div className="text-[10px] uppercase tracking-wide text-stone-500 mb-1">Perkakasan</div>
           <Row label="GPU" value={snap.gpu} />
           <Row label="Timer GPU" value={snap.gpuStatus} />
+          <Row
+            label="Lampu"
+            value={`${snap.lights.total} (${snap.lights.types || '—'})${snap.lights.dark > 0 ? ` · ${snap.lights.dark} padam masih dalam adegan` : ''}`}
+          />
+          <Row
+            label="Objek lutsinar"
+            value={`${snap.transparent.meshes} mesh · ${Math.round(snap.transparent.triangles).toLocaleString()} tri`}
+          />
+          <Row label="CPU hantar render" value={`${n1(snap.cpuRender)} ms`} />
+          <Row label="Kos imbas scene (setiap 2 s)" value={`${n1(snap.scanMs)} ms`} />
           <Row
             label="Kualiti render"
             value={`pixelRatio ${scale}× · antialias ${snap.canvas.antialias ? 'ya' : 'tidak'} · DPR ${snap.canvas.dpr}`}

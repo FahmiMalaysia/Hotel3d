@@ -1,5 +1,6 @@
 import { Vector3 } from 'three';
 import type * as THREE from 'three';
+import { type QualityLevel, QUALITY_LABEL } from './renderQuality';
 
 /**
  * Pemantau prestasi untuk skrin jeda.
@@ -81,6 +82,13 @@ export interface PerfSnapshot {
   groups: PerfGroup[];
   heaviest: PerfMeshWeight[];
   topTextures: PerfTextureWeight[];
+  /** Kualiti render (pixel ratio) yang sedang dipakai. */
+  quality: QualityLevel;
+  qualityLabel: string;
+  lights: { total: number; types: string; dark: number };
+  transparent: { meshes: number; triangles: number };
+  cpuRender: number;
+  scanMs: number;
   /** Purata masa bingkai setiap bilik sejak panel dibuka — bukti "bilik mana lambat". */
   roomHistory: RoomHistoryEntry[];
   build: string;
@@ -182,6 +190,18 @@ class PerfMonitor {
   private sceneTextures = 0;
   private simPaused = false;
   private roomStats = new Map<string, { label: string; frames: number; totalMs: number; worstMs: number; spikes: number }>();
+  private lightTotal = 0;
+  private lightTypes = new Map<string, number>();
+  private darkLights = 0;
+  private transparentMeshes = 0;
+  private transparentTriangles = 0;
+  private qualitySet: ((level: QualityLevel) => void) | null = null;
+  private qualityGet: (() => QualityLevel) | null = null;
+  private hideOtherRooms = false;
+  private hideTransparent = false;
+  private savedVisibility = new Map<THREE.Object3D, boolean>();
+  private scanMs = 0;
+  private skipSpikeFrame = false;
 
   attach(ctx: AttachContext): void {
     this.ctx = ctx;
@@ -223,6 +243,58 @@ class PerfMonitor {
     this.simPaused = value;
   }
 
+  setQualityHandler(set: (level: QualityLevel) => void, get: () => QualityLevel): void {
+    this.qualitySet = set;
+    this.qualityGet = get;
+  }
+
+  quality(): QualityLevel {
+    return this.qualityGet?.() ?? 'tinggi';
+  }
+
+  setQuality(level: QualityLevel): void {
+    this.qualitySet?.(level);
+    this.scan();
+  }
+
+  /** Ujian A/B: sorok bahagian scene untuk lihat apa yang sebenarnya makan masa. */
+  setDiagnostic(name: 'rooms' | 'transparent', value: boolean): void {
+    if (name === 'rooms') this.hideOtherRooms = value;
+    else this.hideTransparent = value;
+    this.applyDiagnostics();
+    this.scan();
+  }
+
+  private applyDiagnostics(): void {
+    const ctx = this.ctx;
+    if (!ctx) return;
+    this.savedVisibility.forEach((visible, object) => {
+      object.visible = visible;
+    });
+    this.savedVisibility.clear();
+    if (!this.hideOtherRooms && !this.hideTransparent) return;
+    const room = ctx.roomAt(ctx.camera.position.x, ctx.camera.position.z);
+    const position = new Vector3();
+    ctx.scene.traverse((object) => {
+      const mesh = object as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      let hide = false;
+      if (this.hideTransparent) {
+        const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        hide = materials.some((m) => Boolean(m && (m as THREE.Material).transparent));
+      }
+      if (!hide && this.hideOtherRooms) {
+        mesh.getWorldPosition(position);
+        const id = (mesh.userData?.roomId as string | undefined) ?? ctx.roomAt(position.x, position.z);
+        hide = id !== room;
+      }
+      if (hide && mesh.visible) {
+        this.savedVisibility.set(mesh, mesh.visible);
+        mesh.visible = false;
+      }
+    });
+  }
+
   /** Dipanggil di awal bingkai; pulang timestamp untuk `record()`. */
   beginFrame(): number {
     if (!this.enabled) return 0;
@@ -249,16 +321,16 @@ class PerfMonitor {
       points: info.render.points,
     });
     if (this.samples.length > MAX_SAMPLES) this.samples.shift();
-    if (frameMs > 33) {
+    // The 2-second scene scan is the tool's own cost, not the game's: do not report it as a
+    // stutter, or the panel blames the game for the panel.
+    const scanFrame = this.skipSpikeFrame;
+    this.skipSpikeFrame = false;
+    if (frameMs > 33 && !scanFrame) {
       this.spikeCount += 1;
       this.lastSpike = Math.round(frameMs);
     }
-    if (this.simPaused) {
-      this.pollGpuQueries();
-      if (renderedAt - this.lastScanAt > SCAN_INTERVAL_MS) this.scan();
-      return;
-    }
-    // attribute this frame to the room the camera is standing in
+    // attribute this frame to the room the camera is standing in (also while paused: the
+    // render cost is what the player is complaining about, so the history is still useful)
     const pos = this.ctx.camera.position;
     const roomKey = this.ctx.roomAt(pos.x, pos.z);
     const stat = this.roomStats.get(roomKey) ?? {
@@ -274,7 +346,10 @@ class PerfMonitor {
     if (frameMs > 33) stat.spikes += 1;
     this.roomStats.set(roomKey, stat);
     this.pollGpuQueries();
-    if (renderedAt - this.lastScanAt > SCAN_INTERVAL_MS) this.scan();
+    if (renderedAt - this.lastScanAt > SCAN_INTERVAL_MS) {
+      this.scan();
+      this.skipSpikeFrame = true;
+    }
   }
 
   snapshot(): PerfSnapshot {
@@ -327,6 +402,16 @@ class PerfMonitor {
       groups: this.groups,
       heaviest: this.heaviest,
       topTextures: this.topTextures,
+      quality: this.quality(),
+      qualityLabel: QUALITY_LABEL[this.quality()],
+      lights: {
+        total: this.lightTotal,
+        types: [...this.lightTypes.entries()].map(([k, v]) => `${k}×${v}`).join(' '),
+        dark: this.darkLights,
+      },
+      transparent: { meshes: this.transparentMeshes, triangles: this.transparentTriangles },
+      scanMs: this.scanMs,
+      cpuRender: cpus.length ? cpus.reduce((a, b) => a + b, 0) / cpus.length - s.reduce((a, b) => a + b.simMs, 0) / s.length : 0,
       roomHistory: [...this.roomStats.entries()]
         .map(([key, v]) => ({
           key,
@@ -354,6 +439,9 @@ class PerfMonitor {
     const renderCpu = cpuAvg - simAvg;
     if (frameAvg <= 18 && cpuAvg <= 8) return 'Sihat — bingkai di bawah 18 ms, CPU lega.';
     if (simAvg >= 8) return `Simulasi JS berat: ${simAvg.toFixed(1)} ms/bingkai (NPC, audit bilik, raycast).`;
+    if (renderCpu >= 8 && calls < 260) {
+      return `CPU render ${renderCpu.toFixed(1)} ms untuk hanya ${calls} draw call — pada Android ini selalunya CPU tunggu GPU (back-pressure), bukan JS. Uji: turunkan Kualiti render ke 1× atau 0.75× dan bandingkan.`;
+    }
     if (renderCpu >= 8) return `Penyediaan render di CPU berat: ${renderCpu.toFixed(1)} ms/bingkai.`;
     if (calls >= 220) return `Draw call tinggi (${calls}) — banyak objek kecil berasingan; elok digabung.`;
     if (gpuAvg !== null && gpuAvg >= 12) return `GPU berat: ${gpuAvg.toFixed(1)} ms kerja GPU setiap bingkai.`;
@@ -398,6 +486,11 @@ class PerfMonitor {
       '',
       'MESH TERBERAT (triangle):',
       ...s.heaviest.map((m) => `  ${Math.round(m.triangles).toLocaleString().padStart(9)} tri  ${m.room.padEnd(14)} ${m.name}`),
+      '',
+      '',
+      `Kualiti render: ${QUALITY_LABEL[this.quality()]} (pixel ratio ${(this.ctx?.renderer.getPixelRatio() ?? 1).toFixed(2)}×)`,
+      `Lampu: ${this.lightTotal} (${[...this.lightTypes.entries()].map(([k, v]) => `${k}x${v}`).join(' ')}) — ${this.darkLights} padam tapi masih dalam adegan`,
+      `Objek lutsinar: ${this.transparentMeshes} mesh, ${Math.round(this.transparentTriangles).toLocaleString()} triangle (overdraw)`,
       '',
       'TEKSTUR TERBESAR:',
       ...s.topTextures.map((t) => `  ${t.mb.toFixed(2).padStart(6)} MB  ${t.size.padStart(11)}  ${t.name}`),
@@ -524,7 +617,8 @@ class PerfMonitor {
   private scan(): void {
     const ctx = this.ctx;
     if (!ctx) return;
-    this.lastScanAt = performance.now();
+    const scanStarted = performance.now();
+    this.lastScanAt = scanStarted;
     const groups = new Map<string, PerfGroup>();
     const textures = new Map<string, PerfTextureWeight>();
     const heaviest: PerfMeshWeight[] = [];
@@ -533,8 +627,22 @@ class PerfMonitor {
     let drawCalls = 0;
     const position = new Vector3();
 
+    let lightTotal = 0;
+    let darkLights = 0;
+    const lightTypes = new Map<string, number>();
+    let transparentMeshes = 0;
+    let transparentTriangles = 0;
+
     ctx.scene.updateMatrixWorld(false);
     ctx.scene.traverse((object) => {
+      const light = object as THREE.Light;
+      if (light.isLight) {
+        lightTotal += 1;
+        const type = light.type.replace('Light', '');
+        lightTypes.set(type, (lightTypes.get(type) ?? 0) + 1);
+        if (!light.visible || light.intensity <= 0.01) darkLights += 1;
+        return;
+      }
       const mesh = object as THREE.Mesh;
       if (!mesh.isMesh || !mesh.visible) return;
       meshes += 1;
@@ -563,6 +671,10 @@ class PerfMonitor {
       });
 
       const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      if (mats.some((m) => Boolean(m && (m as THREE.Material).transparent))) {
+        transparentMeshes += 1;
+        transparentTriangles += tris;
+      }
       for (const mat of mats) {
         if (!mat) continue;
         for (const slot of TEXTURE_SLOTS) {
@@ -584,6 +696,11 @@ class PerfMonitor {
       }
     });
 
+    this.lightTotal = lightTotal;
+    this.lightTypes = lightTypes;
+    this.darkLights = darkLights;
+    this.transparentMeshes = transparentMeshes;
+    this.transparentTriangles = transparentTriangles;
     this.sceneMeshes = meshes;
     this.sceneTriangles = triangles;
     this.drawCallEstimate = drawCalls;
@@ -596,6 +713,7 @@ class PerfMonitor {
 
     const playerRoom = ctx.roomAt(ctx.camera.position.x, ctx.camera.position.z);
     this.roomGroup = this.groups.find((g) => g.key === playerRoom) ?? null;
+    this.scanMs = performance.now() - scanStarted;
   }
 }
 
