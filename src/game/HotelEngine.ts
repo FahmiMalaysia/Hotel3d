@@ -70,11 +70,13 @@ import type {
   GameScreenState,
   GameState,
   InteractionPrompt,
+  InventorySlot,
   MessSpot,
   PlacedProp,
   PlayerPose,
   RoomId,
   ToastNotice,
+  ZoneId,
 } from './types';
 
 export interface EngineCallbacks {
@@ -111,8 +113,6 @@ interface DoorRuntime {
 const _forward = new THREE.Vector3();
 const _right = new THREE.Vector3();
 const _up = new THREE.Vector3(0, 1, 0);
-const _groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-const _hitPoint = new THREE.Vector3();
 const _reachHandle = new THREE.Vector3();
 const _reachShoulder = new THREE.Vector3();
 const _centerNdc = new THREE.Vector2(0, 0);
@@ -121,6 +121,24 @@ const EYE_HEIGHT = 1.62;
 const WALK_SPEED = 4.15;
 const MAX_PARTICLES = 20;
 const TARGET_FRAME_MS = 1000 / 60;
+
+/** Ketinggian gantungan lukisan dinding (lantai ke tengah karya). */
+const WALL_MOUNT_Y = 1.65;
+
+/**
+ * Posisi & putaran yang ditunjuk ghost (demo visual) — dan yang dipakai semasa objek
+ * benar-benar diletakkan. Satu struktur, satu pengiraan, jadi tiada lagi objek yang
+ * "bergeser" berbanding preview.
+ */
+interface PlacementTarget {
+  x: number;
+  y: number;
+  z: number;
+  rotX: number;
+  rotY: number;
+  rotZ: number;
+  blocked: boolean;
+}
 
 export class HotelEngine {
   private container: HTMLElement;
@@ -1668,6 +1686,106 @@ export class HotelEngine {
     this.updateHeldPreview();
   }
 
+  /**
+   * `PlacedProp` yang bakal lahir daripada item yang dipegang — sama persis dengan apa
+   * `placeHeldItem()` akan simpan, termasuk `roomId` sasaran. Ghost membina modelnya
+   * daripada objek ini, jadi preview = hasil sebenar (bukan kotak kosong).
+   */
+  private futurePropFor(slot: InventorySlot, target: PlacementTarget): PlacedProp | null {
+    const zone = getRoomAt(target.x, target.z);
+    const roomId = (isRoomId(zone) ? zone : 'lobi') as ZoneId;
+    if (slot.kind === 'prop' && slot.propData) {
+      return {
+        ...slot.propData,
+        roomId,
+        x: target.x,
+        y: target.y,
+        z: target.z,
+        rotX: target.rotX,
+        rotY: target.rotY,
+        rotZ: target.rotZ,
+      };
+    }
+    if (slot.kind === 'box' && slot.boxData) {
+      const box = slot.boxData;
+      return {
+        id: 'ghost',
+        kind: box.kind,
+        label: box.label,
+        roomId,
+        x: target.x,
+        y: target.y,
+        z: target.z,
+        rotX: target.rotX,
+        rotY: target.rotY,
+        rotZ: target.rotZ,
+        broken: false,
+        dirty: false,
+        qualityPoints: box.qualityPoints,
+        bedCapacity: box.bedCapacity,
+        bedSizeLabel: box.bedSizeLabel,
+        inBathroom: box.kind === 'sink' || box.kind === 'toilet' || box.kind === 'shower',
+        movable: true,
+        removable: true,
+      };
+    }
+    return null;
+  }
+
+  /**
+   * Model 1:1 untuk `PlacedProp` — logik yang sama seperti `syncWorldFromState()`
+   * (klon GLB kalau ada, kalau tidak model prosedur). Ini yang menjamin ghost dan
+   * objek yang diletakkan menggunakan mesh yang sama, bukan dua model berlainan.
+   */
+  private modelForProp(prop: PlacedProp): THREE.Object3D {
+    const tpl = this.glbTemplates.get(prop.kind);
+    return tpl ? tpl.clone(true) : buildPropModel(prop, this.tex);
+  }
+
+  /** Model di tangan: kotak kekal kotak, perabot kekal perabot. */
+  private heldModelFor(slot: InventorySlot): THREE.Object3D | null {
+    if (slot.kind === 'box' && slot.boxData) return buildDeliveryBox(slot.boxData, this.tex);
+    if (slot.kind === 'prop' && slot.propData) return this.modelForProp(slot.propData);
+    return null;
+  }
+
+  /** Ketinggian objek semasa diletakkan: lukisan digantung, yang lain atas lantai. */
+  private placementHeightFor(slot: InventorySlot): number {
+    if (slot.kind === 'box') return slot.boxData?.kind === 'painting' ? WALL_MOUNT_Y : 0;
+    return slot.propData?.y ?? 0;
+  }
+
+  /**
+   * Satu sumber kebenaran untuk posisi & putaran penempatan.
+   *
+   * Ghost (demo visual) dan `placeHeldItem()` sama-sama panggil fungsi ini, jadi apa yang
+   * pemain nampak sebelum tekan E ialah tepat apa yang akan jatuh — dulu kedua-duanya
+   * mengira sendiri (ghost: sinar silang ke lantai 0.65–2.6 m; penempatan: 1.4–1.5 m tetap)
+   * dan lukisan melompat ke 1.65 m sedangkan ghost-nya di lantai.
+   */
+  private placementTargetFor(slotIndex: number): PlacementTarget | null {
+    const slot = this.state.inventory[slotIndex];
+    if (slot.kind !== 'box' && slot.kind !== 'prop') return null;
+    const cosP = Math.cos(this.pitch);
+    const fx = -Math.sin(this.yaw) * cosP;
+    const fy = Math.sin(this.pitch);
+    const fz = -Math.cos(this.yaw) * cosP;
+    let dist = 1.5;
+    if (fy < -0.06) dist = -EYE_HEIGHT / fy; // sinar silang bertemu lantai
+    dist = Math.max(0.65, Math.min(2.6, dist));
+    const x = this.playerX + fx * dist;
+    const z = this.playerZ + fz * dist;
+    return {
+      x,
+      y: this.placementHeightFor(slot),
+      z,
+      rotX: this.heldRot.x,
+      rotY: this.heldRot.y,
+      rotZ: this.heldRot.z,
+      blocked: this.isGhostSpotBlocked(x, z),
+    };
+  }
+
   private updateHeldPreview(): void {
     const slot = this.state.inventory[this.state.activeSlot];
     const shouldShow =
@@ -1686,18 +1804,20 @@ export class HotelEngine {
       return;
     }
 
-    const key = `${slot.kind}|${slot.refId ?? slot.label}`;
+    // Kunci ghost mesti berubah bila model yang bakal diletakkan berubah: jenis item,
+    // bilik sasaran (model bilik 1 berbeza) dan sama ada GLB sudah selesai dimuat.
+    const targetKey = this.state.inventory[this.state.activeSlot];
+    const ghostZone = getRoomAt(this.playerX, this.playerZ);
+    const ghostKind = targetKey.kind === 'prop' ? targetKey.propData?.kind : targetKey.boxData?.kind;
+    const key = `${slot.kind}|${slot.refId ?? slot.label}|${ghostKind ?? ''}|${ghostZone}|${
+      ghostKind && this.glbTemplates.has(ghostKind) ? 'glb' : 'proc'
+    }`;
     if (key !== this.heldPreviewKey) {
       this.heldPreviewKey = key;
       while (this.heldPivot.children.length > 0) {
         this.heldPivot.remove(this.heldPivot.children[0]);
       }
-      let model: THREE.Object3D | null = null;
-      if (slot.kind === 'box' && slot.boxData) {
-        model = buildDeliveryBox(slot.boxData, this.tex);
-      } else if (slot.kind === 'prop' && slot.propData) {
-        model = buildPropModel(slot.propData, this.tex);
-      }
+      const model = this.heldModelFor(slot);
       if (model) {
         const box = new THREE.Box3().setFromObject(model);
         const size = new THREE.Vector3();
@@ -1721,12 +1841,9 @@ export class HotelEngine {
       while (this.placementGhostGroup.children.length > 0) {
         this.placementGhostGroup.remove(this.placementGhostGroup.children[0]);
       }
-      let ghostModel: THREE.Object3D | null = null;
-      if (slot.kind === 'prop' && slot.propData) {
-        ghostModel = buildPropModel(slot.propData, this.tex);
-      } else if (slot.kind === 'box' && slot.boxData) {
-        ghostModel = buildDeliveryBox(slot.boxData, this.tex);
-      }
+      const ghostTarget = this.placementTargetFor(this.state.activeSlot);
+      const futureProp = ghostTarget ? this.futurePropFor(slot, ghostTarget) : null;
+      const ghostModel = futureProp ? this.modelForProp(futureProp) : null;
       if (ghostModel) {
         const ghostMat = new THREE.MeshBasicMaterial({
           color: 0x34d399,
@@ -1806,22 +1923,17 @@ export class HotelEngine {
       this.placementGhostGroup.visible = false;
       return;
     }
-    const cosP = Math.cos(this.pitch);
-    const fx = -Math.sin(this.yaw) * cosP;
-    const fy = Math.sin(this.pitch);
-    const fz = -Math.cos(this.yaw) * cosP;
-    let dist = 1.5;
-    if (fy < -0.06) dist = -EYE_HEIGHT / fy; // hit the floor with the crosshair
-    dist = Math.max(0.65, Math.min(2.6, dist));
-    const gx = this.playerX + fx * dist;
-    const gz = this.playerZ + fz * dist;
-    this.placementGhostGroup.position.set(gx, 0, gz);
-    this.placementGhostGroup.rotation.set(this.heldRot.x, this.heldRot.y, this.heldRot.z);
+    const target = this.placementTargetFor(this.state.activeSlot);
+    if (!target) {
+      this.placementGhostGroup.visible = false;
+      return;
+    }
+    this.placementGhostGroup.position.set(target.x, target.y, target.z);
+    this.placementGhostGroup.rotation.set(target.rotX, target.rotY, target.rotZ);
     this.placementGhostGroup.visible = true;
 
     // Red ghost = the spot is inside furniture or outside the building.
-    const blocked = this.isGhostSpotBlocked(gx, gz);
-    const tint = blocked ? 0xef4444 : 0x34d399;
+    const tint = target.blocked ? 0xef4444 : 0x34d399;
     for (const m of this.placementGhostMats) m.color.setHex(tint);
   }
 
@@ -2018,17 +2130,11 @@ export class HotelEngine {
         return;
       }
 
-      // General unboxing on floor right in front of player!
-      this.raycaster.setFromCamera(_centerNdc, this.camera);
-      let px = this.playerX - Math.sin(this.yaw) * 1.5;
-      let pz = this.playerZ - Math.cos(this.yaw) * 1.5;
-      if (this.raycaster.ray.intersectPlane(_groundPlane, _hitPoint)) {
-        const dist = Math.hypot(_hitPoint.x - this.playerX, _hitPoint.z - this.playerZ);
-        if (dist > 0.6 && dist < 3.6) {
-          px = _hitPoint.x;
-          pz = _hitPoint.z;
-        }
-      }
+      // General unboxing: exactly where the ghost was standing.
+      const spot = this.placementTargetFor(slot.index);
+      if (!spot) return;
+      const px = spot.x;
+      const pz = spot.z;
       const targetZone = getRoomAt(px, pz);
       const isBathroomItem = box.kind === 'sink' || box.kind === 'toilet' || box.kind === 'shower';
       const newProp: PlacedProp = {
@@ -2036,12 +2142,12 @@ export class HotelEngine {
         kind: box.kind,
         label: box.label,
         roomId: targetZone,
-        x: px,
-        y: box.kind === 'painting' ? 1.65 : 0,
-        z: pz,
-        rotX: this.heldRot.x,
-        rotY: this.heldRot.y,
-        rotZ: this.heldRot.z,
+        x: spot.x,
+        y: spot.y,
+        z: spot.z,
+        rotX: spot.rotX,
+        rotY: spot.rotY,
+        rotZ: spot.rotZ,
         broken: false,
         dirty: false,
         qualityPoints: box.qualityPoints,
@@ -2069,19 +2175,22 @@ export class HotelEngine {
       return;
     }
 
-    // Re-placing a moved furniture prop
+    // Re-placing a moved furniture prop — same spot the ghost was showing.
     if (slot.kind === 'prop' && slot.propData) {
-      const px = this.playerX - Math.sin(this.yaw) * 1.4;
-      const pz = this.playerZ - Math.cos(this.yaw) * 1.4;
+      const spot = this.placementTargetFor(slot.index);
+      if (!spot) return;
+      const px = spot.x;
+      const pz = spot.z;
       const targetZone = getRoomAt(px, pz);
       const moved: PlacedProp = {
         ...slot.propData,
         roomId: targetZone,
-        x: px,
-        z: pz,
-        rotX: this.heldRot.x,
-        rotY: this.heldRot.y,
-        rotZ: this.heldRot.z,
+        x: spot.x,
+        y: spot.y,
+        z: spot.z,
+        rotX: spot.rotX,
+        rotY: spot.rotY,
+        rotZ: spot.rotZ,
       };
       this.heldRot = { x: 0, y: 0, z: 0 };
       const inv = [...this.state.inventory] as GameState['inventory'];
