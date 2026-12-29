@@ -1035,12 +1035,14 @@ export class HotelEngine {
       const hingeZ = d.orientation === 'v' ? d.z + d.hingeSide * (d.width / 2) : d.z;
       pivot.position.set(hingeX, 0, hingeZ);
 
-      const leafW = d.orientation === 'h' ? d.width - 0.06 : 0.055;
-      const leafD = d.orientation === 'v' ? d.width - 0.06 : 0.055;
-      const leaf = new THREE.Mesh(new THREE.BoxGeometry(leafW, 2.1, leafD), doorWoodMat);
-      const offsetX = d.orientation === 'h' ? -d.hingeSide * (d.width / 2 - 0.03) : 0;
-      const offsetZ = d.orientation === 'v' ? -d.hingeSide * (d.width / 2 - 0.03) : 0;
-      leaf.position.set(offsetX, 1.05, offsetZ);
+      // The leaf must overlap both jambs and the head, otherwise the closed door
+      // leaves a 3 cm slit on each side and a 5 cm strip above (the old bug).
+      const leafW = d.orientation === 'h' ? d.width + 0.06 : 0.055;
+      const leafD = d.orientation === 'v' ? d.width + 0.06 : 0.055;
+      const leaf = new THREE.Mesh(new THREE.BoxGeometry(leafW, 2.14, leafD), doorWoodMat);
+      const offsetX = d.orientation === 'h' ? -d.hingeSide * (d.width / 2) : 0;
+      const offsetZ = d.orientation === 'v' ? -d.hingeSide * (d.width / 2) : 0;
+      leaf.position.set(offsetX, 1.07, offsetZ);
       pivot.add(leaf);
 
       // Brass door handle
