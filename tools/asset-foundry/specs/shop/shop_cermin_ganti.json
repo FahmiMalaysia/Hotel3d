@@ -1,0 +1,258 @@
+{
+  "asset": "shop_cermin_ganti",
+  "label": "Cermin Ganti (Anti Pecah)",
+  "category": "pembaikan",
+  "kind": "mirror_replace",
+  "ground_to_y0": true,
+  "materials": {
+    "wood_oak": {
+      "preset": "wood",
+      "baseColor": [
+        150,
+        102,
+        61,
+        255
+      ]
+    },
+    "wood_walnut": {
+      "preset": "wood",
+      "baseColor": [
+        124,
+        84,
+        52,
+        255
+      ]
+    },
+    "wood_dark": {
+      "preset": "wood",
+      "baseColor": [
+        79,
+        53,
+        32,
+        255
+      ]
+    },
+    "metal_brass": {
+      "preset": "metal",
+      "baseColor": [
+        200,
+        157,
+        84,
+        255
+      ]
+    },
+    "metal_steel": {
+      "preset": "metal",
+      "baseColor": [
+        176,
+        182,
+        190,
+        255
+      ],
+      "roughness": 0.35,
+      "metallic": 0.9
+    },
+    "fabric_linen": {
+      "preset": "bedding",
+      "baseColor": [
+        244,
+        240,
+        232,
+        255
+      ]
+    },
+    "fabric_teal": {
+      "preset": "fabric",
+      "baseColor": [
+        74,
+        115,
+        101,
+        255
+      ]
+    },
+    "fabric_sage": {
+      "preset": "fabric",
+      "baseColor": [
+        156,
+        168,
+        146,
+        255
+      ]
+    },
+    "fabric_cream": {
+      "preset": "fabric",
+      "baseColor": [
+        236,
+        229,
+        214,
+        255
+      ]
+    },
+    "ceramic_white": {
+      "preset": "porcelain",
+      "baseColor": [
+        248,
+        248,
+        244,
+        255
+      ]
+    },
+    "plastic_white": {
+      "preset": "fabric",
+      "baseColor": [
+        246,
+        246,
+        243,
+        255
+      ],
+      "roughness": 0.4
+    },
+    "plastic_black": {
+      "preset": "fabric",
+      "baseColor": [
+        38,
+        40,
+        44,
+        255
+      ],
+      "roughness": 0.42
+    },
+    "plastic_grey": {
+      "preset": "fabric",
+      "baseColor": [
+        120,
+        124,
+        130,
+        255
+      ],
+      "roughness": 0.5
+    },
+    "glass": {
+      "preset": "glass"
+    },
+    "screen": {
+      "preset": "fabric",
+      "baseColor": [
+        18,
+        20,
+        26,
+        255
+      ],
+      "roughness": 0.22
+    },
+    "foliage": {
+      "preset": "fabric",
+      "baseColor": [
+        72,
+        118,
+        74,
+        255
+      ],
+      "roughness": 0.8
+    }
+  },
+  "components": [
+    {
+      "name": "frame",
+      "op": "beveled_box",
+      "material": "wood_dark",
+      "size": [
+        0.66,
+        0.86,
+        0.032
+      ],
+      "position": [
+        0,
+        1.4,
+        0
+      ],
+      "bevel": 0.012,
+      "level": "A"
+    },
+    {
+      "name": "glass",
+      "op": "beveled_box",
+      "material": "glass",
+      "size": [
+        0.6,
+        0.8,
+        0.008
+      ],
+      "position": [
+        0,
+        1.4,
+        0.024
+      ],
+      "bevel": 0.01,
+      "level": "A"
+    },
+    {
+      "name": "shatter_film",
+      "op": "beveled_box",
+      "material": "plastic_grey",
+      "size": [
+        0.62,
+        0.82,
+        0.004
+      ],
+      "position": [
+        0,
+        1.4,
+        -0.02
+      ],
+      "bevel": 0.01,
+      "level": "C"
+    },
+    {
+      "name": "clip_1",
+      "op": "beveled_box",
+      "material": "metal_steel",
+      "size": [
+        0.05,
+        0.02,
+        0.03
+      ],
+      "position": [
+        -0.3,
+        1.0,
+        0.02
+      ],
+      "bevel": 0.01,
+      "level": "C"
+    },
+    {
+      "name": "clip_2",
+      "op": "beveled_box",
+      "material": "metal_steel",
+      "size": [
+        0.05,
+        0.02,
+        0.03
+      ],
+      "position": [
+        0.3,
+        1.0,
+        0.02
+      ],
+      "bevel": 0.01,
+      "level": "C"
+    },
+    {
+      "name": "clip_3",
+      "op": "beveled_box",
+      "material": "metal_steel",
+      "size": [
+        0.05,
+        0.02,
+        0.03
+      ],
+      "position": [
+        0,
+        1.79,
+        0.02
+      ],
+      "bevel": 0.01,
+      "level": "C"
+    }
+  ]
+}

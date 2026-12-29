@@ -1,0 +1,336 @@
+{
+  "asset": "shop_lampu_siling",
+  "label": "Lampu Siling Baharu",
+  "category": "pencahayaan",
+  "kind": "ceiling_light",
+  "ground_to_y0": true,
+  "materials": {
+    "wood_oak": {
+      "preset": "wood",
+      "baseColor": [
+        150,
+        102,
+        61,
+        255
+      ]
+    },
+    "wood_walnut": {
+      "preset": "wood",
+      "baseColor": [
+        124,
+        84,
+        52,
+        255
+      ]
+    },
+    "wood_dark": {
+      "preset": "wood",
+      "baseColor": [
+        79,
+        53,
+        32,
+        255
+      ]
+    },
+    "metal_brass": {
+      "preset": "metal",
+      "baseColor": [
+        200,
+        157,
+        84,
+        255
+      ]
+    },
+    "metal_steel": {
+      "preset": "metal",
+      "baseColor": [
+        176,
+        182,
+        190,
+        255
+      ],
+      "roughness": 0.35,
+      "metallic": 0.9
+    },
+    "fabric_linen": {
+      "preset": "bedding",
+      "baseColor": [
+        244,
+        240,
+        232,
+        255
+      ]
+    },
+    "fabric_teal": {
+      "preset": "fabric",
+      "baseColor": [
+        74,
+        115,
+        101,
+        255
+      ]
+    },
+    "fabric_sage": {
+      "preset": "fabric",
+      "baseColor": [
+        156,
+        168,
+        146,
+        255
+      ]
+    },
+    "fabric_cream": {
+      "preset": "fabric",
+      "baseColor": [
+        236,
+        229,
+        214,
+        255
+      ]
+    },
+    "ceramic_white": {
+      "preset": "porcelain",
+      "baseColor": [
+        248,
+        248,
+        244,
+        255
+      ]
+    },
+    "plastic_white": {
+      "preset": "fabric",
+      "baseColor": [
+        246,
+        246,
+        243,
+        255
+      ],
+      "roughness": 0.4
+    },
+    "plastic_black": {
+      "preset": "fabric",
+      "baseColor": [
+        38,
+        40,
+        44,
+        255
+      ],
+      "roughness": 0.42
+    },
+    "plastic_grey": {
+      "preset": "fabric",
+      "baseColor": [
+        120,
+        124,
+        130,
+        255
+      ],
+      "roughness": 0.5
+    },
+    "glass": {
+      "preset": "glass"
+    },
+    "screen": {
+      "preset": "fabric",
+      "baseColor": [
+        18,
+        20,
+        26,
+        255
+      ],
+      "roughness": 0.22
+    },
+    "foliage": {
+      "preset": "fabric",
+      "baseColor": [
+        72,
+        118,
+        74,
+        255
+      ],
+      "roughness": 0.8
+    }
+  },
+  "components": [
+    {
+      "name": "housing",
+      "op": "lathe",
+      "material": "plastic_grey",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.22,
+          0.0
+        ],
+        [
+          0.21,
+          0.07
+        ],
+        [
+          0.0,
+          0.07
+        ]
+      ],
+      "segments": 24,
+      "position": [
+        0,
+        0.03,
+        0
+      ],
+      "level": "B"
+    },
+    {
+      "name": "diffuser",
+      "op": "lathe",
+      "material": "glass",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.2,
+          0.0
+        ],
+        [
+          0.2,
+          0.012
+        ],
+        [
+          0.0,
+          0.012
+        ]
+      ],
+      "segments": 24,
+      "position": [
+        0,
+        0.012,
+        0
+      ],
+      "level": "A"
+    },
+    {
+      "name": "rim",
+      "op": "lathe",
+      "material": "metal_steel",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.23,
+          0.0
+        ],
+        [
+          0.23,
+          0.012
+        ],
+        [
+          0.0,
+          0.012
+        ]
+      ],
+      "segments": 24,
+      "position": [
+        0,
+        0.09,
+        0
+      ],
+      "level": "B"
+    },
+    {
+      "name": "screw_1",
+      "op": "lathe",
+      "material": "metal_steel",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.007,
+          0.0
+        ],
+        [
+          0.007,
+          0.01
+        ],
+        [
+          0.0,
+          0.01
+        ]
+      ],
+      "segments": 8,
+      "position": [
+        -0.16,
+        0.1,
+        0
+      ],
+      "level": "C"
+    },
+    {
+      "name": "screw_2",
+      "op": "lathe",
+      "material": "metal_steel",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.007,
+          0.0
+        ],
+        [
+          0.007,
+          0.01
+        ],
+        [
+          0.0,
+          0.01
+        ]
+      ],
+      "segments": 8,
+      "position": [
+        0.16,
+        0.1,
+        0
+      ],
+      "level": "C"
+    },
+    {
+      "name": "screw_3",
+      "op": "lathe",
+      "material": "metal_steel",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.007,
+          0.0
+        ],
+        [
+          0.007,
+          0.01
+        ],
+        [
+          0.0,
+          0.01
+        ]
+      ],
+      "segments": 8,
+      "position": [
+        0,
+        0.1,
+        0.16
+      ],
+      "level": "C"
+    }
+  ]
+}

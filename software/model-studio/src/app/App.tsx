@@ -32,6 +32,7 @@ import {
 import { createHistory, pushHistory, redoHistory, undoHistory } from '../history/history';
 import { exportSceneToGLB } from '../import-export/glb';
 import { runStudioProject } from '../scripting/runner';
+import { ShopCatalog } from './ShopCatalog';
 
 function createInitialState(): StudioSceneState {
   const initialCube: StudioObject = {
@@ -66,6 +67,7 @@ const nextId = (prefix: string) => `${prefix}_${Date.now().toString(36)}_${uid++
 export const App: React.FC = () => {
   const [history, setHistory] = useState(() => createHistory(createInitialState()));
   const [logs, setLogs] = useState<string[]>(['Hotel3D Model Studio ready.']);
+  const [showCatalog, setShowCatalog] = useState(false);
   const [showScriptPane, setShowScriptPane] = useState(true);
 
   const state = history.present;
@@ -222,6 +224,7 @@ export const App: React.FC = () => {
             </button>
           ))}
           <button style={state.showGrid ? activeBtn : btn} onClick={() => commit((s) => ({ ...s, showGrid: !s.showGrid }))} title="Toggle Grid"><Grid3x3 size={14} /></button>
+          <button style={btn} onClick={() => setShowCatalog(true)}>Katalog Kedai</button>
           <button style={btn} onClick={() => setShowScriptPane((v) => !v)}>Scripts</button>
           <button style={{ ...btn, background: '#16a34a', borderColor: '#22c55e' }} onClick={handleExportGLB}><Download size={14} />Export GLB</button>
         </div>
@@ -442,6 +445,7 @@ export const App: React.FC = () => {
           </div>
         </section>
       )}
+      {showCatalog && <ShopCatalog onClose={() => setShowCatalog(false)} />}
     </div>
   );
 };

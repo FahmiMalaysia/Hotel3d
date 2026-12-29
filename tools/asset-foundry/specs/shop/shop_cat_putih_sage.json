@@ -1,0 +1,315 @@
+{
+  "asset": "shop_cat_putih_sage",
+  "label": "Cat Dinding Hijau Lembut",
+  "category": "pembaikan",
+  "kind": "wall_paint",
+  "ground_to_y0": true,
+  "materials": {
+    "wood_oak": {
+      "preset": "wood",
+      "baseColor": [
+        150,
+        102,
+        61,
+        255
+      ]
+    },
+    "wood_walnut": {
+      "preset": "wood",
+      "baseColor": [
+        124,
+        84,
+        52,
+        255
+      ]
+    },
+    "wood_dark": {
+      "preset": "wood",
+      "baseColor": [
+        79,
+        53,
+        32,
+        255
+      ]
+    },
+    "metal_brass": {
+      "preset": "metal",
+      "baseColor": [
+        200,
+        157,
+        84,
+        255
+      ]
+    },
+    "metal_steel": {
+      "preset": "metal",
+      "baseColor": [
+        176,
+        182,
+        190,
+        255
+      ],
+      "roughness": 0.35,
+      "metallic": 0.9
+    },
+    "fabric_linen": {
+      "preset": "bedding",
+      "baseColor": [
+        244,
+        240,
+        232,
+        255
+      ]
+    },
+    "fabric_teal": {
+      "preset": "fabric",
+      "baseColor": [
+        74,
+        115,
+        101,
+        255
+      ]
+    },
+    "fabric_sage": {
+      "preset": "fabric",
+      "baseColor": [
+        156,
+        168,
+        146,
+        255
+      ]
+    },
+    "fabric_cream": {
+      "preset": "fabric",
+      "baseColor": [
+        236,
+        229,
+        214,
+        255
+      ]
+    },
+    "ceramic_white": {
+      "preset": "porcelain",
+      "baseColor": [
+        248,
+        248,
+        244,
+        255
+      ]
+    },
+    "plastic_white": {
+      "preset": "fabric",
+      "baseColor": [
+        246,
+        246,
+        243,
+        255
+      ],
+      "roughness": 0.4
+    },
+    "plastic_black": {
+      "preset": "fabric",
+      "baseColor": [
+        38,
+        40,
+        44,
+        255
+      ],
+      "roughness": 0.42
+    },
+    "plastic_grey": {
+      "preset": "fabric",
+      "baseColor": [
+        120,
+        124,
+        130,
+        255
+      ],
+      "roughness": 0.5
+    },
+    "glass": {
+      "preset": "glass"
+    },
+    "screen": {
+      "preset": "fabric",
+      "baseColor": [
+        18,
+        20,
+        26,
+        255
+      ],
+      "roughness": 0.22
+    },
+    "foliage": {
+      "preset": "fabric",
+      "baseColor": [
+        72,
+        118,
+        74,
+        255
+      ],
+      "roughness": 0.8
+    },
+    "paint_tin": {
+      "preset": "paint",
+      "baseColor": [
+        156,
+        168,
+        146,
+        255
+      ]
+    },
+    "paint_label": {
+      "preset": "fabric",
+      "baseColor": [
+        250,
+        250,
+        248,
+        255
+      ]
+    }
+  },
+  "components": [
+    {
+      "name": "tin_body",
+      "op": "lathe",
+      "material": "paint_tin",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.085,
+          0.0
+        ],
+        [
+          0.085,
+          0.16
+        ],
+        [
+          0.0,
+          0.16
+        ]
+      ],
+      "segments": 22,
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "level": "B"
+    },
+    {
+      "name": "tin_lid",
+      "op": "lathe",
+      "material": "metal_steel",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.09,
+          0.0
+        ],
+        [
+          0.09,
+          0.012
+        ],
+        [
+          0.0,
+          0.012
+        ]
+      ],
+      "segments": 22,
+      "position": [
+        0,
+        0.16,
+        0
+      ],
+      "level": "B"
+    },
+    {
+      "name": "label_band",
+      "op": "lathe",
+      "material": "paint_label",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.087,
+          0.0
+        ],
+        [
+          0.087,
+          0.06
+        ],
+        [
+          0.0,
+          0.06
+        ]
+      ],
+      "segments": 22,
+      "position": [
+        0,
+        0.05,
+        0
+      ],
+      "level": "B"
+    },
+    {
+      "name": "bail_lug_l",
+      "op": "beveled_box",
+      "material": "metal_steel",
+      "size": [
+        0.014,
+        0.03,
+        0.02
+      ],
+      "position": [
+        -0.085,
+        0.15,
+        0
+      ],
+      "bevel": 0.01,
+      "level": "C"
+    },
+    {
+      "name": "bail_lug_r",
+      "op": "beveled_box",
+      "material": "metal_steel",
+      "size": [
+        0.014,
+        0.03,
+        0.02
+      ],
+      "position": [
+        0.085,
+        0.15,
+        0
+      ],
+      "bevel": 0.01,
+      "level": "C"
+    },
+    {
+      "name": "bail_handle",
+      "op": "beveled_box",
+      "material": "metal_steel",
+      "size": [
+        0.18,
+        0.008,
+        0.008
+      ],
+      "position": [
+        0,
+        0.2,
+        0
+      ],
+      "bevel": 0.01,
+      "level": "C"
+    }
+  ]
+}

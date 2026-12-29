@@ -1,0 +1,271 @@
+{
+  "asset": "shop_tv_led",
+  "label": "TV Pintar 40\"",
+  "category": "teknologi",
+  "kind": "tv",
+  "ground_to_y0": true,
+  "materials": {
+    "wood_oak": {
+      "preset": "wood",
+      "baseColor": [
+        150,
+        102,
+        61,
+        255
+      ]
+    },
+    "wood_walnut": {
+      "preset": "wood",
+      "baseColor": [
+        124,
+        84,
+        52,
+        255
+      ]
+    },
+    "wood_dark": {
+      "preset": "wood",
+      "baseColor": [
+        79,
+        53,
+        32,
+        255
+      ]
+    },
+    "metal_brass": {
+      "preset": "metal",
+      "baseColor": [
+        200,
+        157,
+        84,
+        255
+      ]
+    },
+    "metal_steel": {
+      "preset": "metal",
+      "baseColor": [
+        176,
+        182,
+        190,
+        255
+      ],
+      "roughness": 0.35,
+      "metallic": 0.9
+    },
+    "fabric_linen": {
+      "preset": "bedding",
+      "baseColor": [
+        244,
+        240,
+        232,
+        255
+      ]
+    },
+    "fabric_teal": {
+      "preset": "fabric",
+      "baseColor": [
+        74,
+        115,
+        101,
+        255
+      ]
+    },
+    "fabric_sage": {
+      "preset": "fabric",
+      "baseColor": [
+        156,
+        168,
+        146,
+        255
+      ]
+    },
+    "fabric_cream": {
+      "preset": "fabric",
+      "baseColor": [
+        236,
+        229,
+        214,
+        255
+      ]
+    },
+    "ceramic_white": {
+      "preset": "porcelain",
+      "baseColor": [
+        248,
+        248,
+        244,
+        255
+      ]
+    },
+    "plastic_white": {
+      "preset": "fabric",
+      "baseColor": [
+        246,
+        246,
+        243,
+        255
+      ],
+      "roughness": 0.4
+    },
+    "plastic_black": {
+      "preset": "fabric",
+      "baseColor": [
+        38,
+        40,
+        44,
+        255
+      ],
+      "roughness": 0.42
+    },
+    "plastic_grey": {
+      "preset": "fabric",
+      "baseColor": [
+        120,
+        124,
+        130,
+        255
+      ],
+      "roughness": 0.5
+    },
+    "glass": {
+      "preset": "glass"
+    },
+    "screen": {
+      "preset": "fabric",
+      "baseColor": [
+        18,
+        20,
+        26,
+        255
+      ],
+      "roughness": 0.22
+    },
+    "foliage": {
+      "preset": "fabric",
+      "baseColor": [
+        72,
+        118,
+        74,
+        255
+      ],
+      "roughness": 0.8
+    }
+  },
+  "components": [
+    {
+      "name": "screen",
+      "op": "beveled_box",
+      "material": "screen",
+      "size": [
+        0.9,
+        0.52,
+        0.03
+      ],
+      "position": [
+        0,
+        0.72,
+        0
+      ],
+      "bevel": 0.006,
+      "level": "A"
+    },
+    {
+      "name": "bezel",
+      "op": "beveled_box",
+      "material": "plastic_black",
+      "size": [
+        0.94,
+        0.56,
+        0.02
+      ],
+      "position": [
+        0,
+        0.72,
+        -0.02
+      ],
+      "bevel": 0.008,
+      "level": "B"
+    },
+    {
+      "name": "neck",
+      "op": "beveled_box",
+      "material": "plastic_black",
+      "size": [
+        0.1,
+        0.12,
+        0.06
+      ],
+      "position": [
+        0,
+        0.4,
+        -0.03
+      ],
+      "bevel": 0.008,
+      "level": "B"
+    },
+    {
+      "name": "foot",
+      "op": "beveled_box",
+      "material": "plastic_black",
+      "size": [
+        0.44,
+        0.02,
+        0.2
+      ],
+      "position": [
+        0,
+        0.34,
+        -0.03
+      ],
+      "bevel": 0.008,
+      "level": "A"
+    },
+    {
+      "name": "led",
+      "op": "lathe",
+      "material": "fabric_cream",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.004,
+          0.0
+        ],
+        [
+          0.004,
+          0.004
+        ],
+        [
+          0.0,
+          0.004
+        ]
+      ],
+      "segments": 8,
+      "position": [
+        0.42,
+        0.46,
+        0.02
+      ],
+      "level": "C"
+    },
+    {
+      "name": "brand",
+      "op": "beveled_box",
+      "material": "plastic_grey",
+      "size": [
+        0.06,
+        0.012,
+        0.004
+      ],
+      "position": [
+        0,
+        0.45,
+        0.018
+      ],
+      "bevel": 0.01,
+      "level": "C"
+    }
+  ]
+}

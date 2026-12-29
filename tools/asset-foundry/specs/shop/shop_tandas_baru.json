@@ -1,0 +1,296 @@
+{
+  "asset": "shop_tandas_baru",
+  "label": "Mangkuk Tandas",
+  "category": "bilik_air",
+  "kind": "toilet",
+  "ground_to_y0": true,
+  "materials": {
+    "wood_oak": {
+      "preset": "wood",
+      "baseColor": [
+        150,
+        102,
+        61,
+        255
+      ]
+    },
+    "wood_walnut": {
+      "preset": "wood",
+      "baseColor": [
+        124,
+        84,
+        52,
+        255
+      ]
+    },
+    "wood_dark": {
+      "preset": "wood",
+      "baseColor": [
+        79,
+        53,
+        32,
+        255
+      ]
+    },
+    "metal_brass": {
+      "preset": "metal",
+      "baseColor": [
+        200,
+        157,
+        84,
+        255
+      ]
+    },
+    "metal_steel": {
+      "preset": "metal",
+      "baseColor": [
+        176,
+        182,
+        190,
+        255
+      ],
+      "roughness": 0.35,
+      "metallic": 0.9
+    },
+    "fabric_linen": {
+      "preset": "bedding",
+      "baseColor": [
+        244,
+        240,
+        232,
+        255
+      ]
+    },
+    "fabric_teal": {
+      "preset": "fabric",
+      "baseColor": [
+        74,
+        115,
+        101,
+        255
+      ]
+    },
+    "fabric_sage": {
+      "preset": "fabric",
+      "baseColor": [
+        156,
+        168,
+        146,
+        255
+      ]
+    },
+    "fabric_cream": {
+      "preset": "fabric",
+      "baseColor": [
+        236,
+        229,
+        214,
+        255
+      ]
+    },
+    "ceramic_white": {
+      "preset": "porcelain",
+      "baseColor": [
+        248,
+        248,
+        244,
+        255
+      ]
+    },
+    "plastic_white": {
+      "preset": "fabric",
+      "baseColor": [
+        246,
+        246,
+        243,
+        255
+      ],
+      "roughness": 0.4
+    },
+    "plastic_black": {
+      "preset": "fabric",
+      "baseColor": [
+        38,
+        40,
+        44,
+        255
+      ],
+      "roughness": 0.42
+    },
+    "plastic_grey": {
+      "preset": "fabric",
+      "baseColor": [
+        120,
+        124,
+        130,
+        255
+      ],
+      "roughness": 0.5
+    },
+    "glass": {
+      "preset": "glass"
+    },
+    "screen": {
+      "preset": "fabric",
+      "baseColor": [
+        18,
+        20,
+        26,
+        255
+      ],
+      "roughness": 0.22
+    },
+    "foliage": {
+      "preset": "fabric",
+      "baseColor": [
+        72,
+        118,
+        74,
+        255
+      ],
+      "roughness": 0.8
+    }
+  },
+  "components": [
+    {
+      "name": "bowl",
+      "op": "lathe",
+      "material": "ceramic_white",
+      "segments": 24,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.16,
+          0.0
+        ],
+        [
+          0.18,
+          0.06
+        ],
+        [
+          0.2,
+          0.34
+        ],
+        [
+          0.24,
+          0.4
+        ],
+        [
+          0.0,
+          0.4
+        ]
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "level": "A"
+    },
+    {
+      "name": "seat",
+      "op": "sculpted_cushion",
+      "material": "ceramic_white",
+      "size": [
+        0.42,
+        0.05,
+        0.5
+      ],
+      "segments": [
+        16,
+        10
+      ],
+      "roundness": 0.4,
+      "position": [
+        0,
+        0.42,
+        0.03
+      ],
+      "level": "B"
+    },
+    {
+      "name": "cistern",
+      "op": "beveled_box",
+      "material": "ceramic_white",
+      "size": [
+        0.44,
+        0.36,
+        0.18
+      ],
+      "position": [
+        0,
+        0.58,
+        -0.22
+      ],
+      "bevel": 0.03,
+      "level": "A"
+    },
+    {
+      "name": "flush_button",
+      "op": "lathe",
+      "material": "metal_steel",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.026,
+          0.0
+        ],
+        [
+          0.026,
+          0.012
+        ],
+        [
+          0.0,
+          0.012
+        ]
+      ],
+      "segments": 14,
+      "position": [
+        0,
+        0.96,
+        -0.22
+      ],
+      "level": "C"
+    },
+    {
+      "name": "seat_hinge_l",
+      "op": "beveled_box",
+      "material": "metal_steel",
+      "size": [
+        0.04,
+        0.02,
+        0.06
+      ],
+      "position": [
+        -0.16,
+        0.44,
+        -0.16
+      ],
+      "bevel": 0.01,
+      "level": "C"
+    },
+    {
+      "name": "seat_hinge_r",
+      "op": "beveled_box",
+      "material": "metal_steel",
+      "size": [
+        0.04,
+        0.02,
+        0.06
+      ],
+      "position": [
+        0.16,
+        0.44,
+        -0.16
+      ],
+      "bevel": 0.01,
+      "level": "C"
+    }
+  ]
+}

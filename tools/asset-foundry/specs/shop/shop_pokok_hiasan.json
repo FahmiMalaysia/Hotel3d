@@ -1,0 +1,358 @@
+{
+  "asset": "shop_pokok_hiasan",
+  "label": "Pokok Pasu Hiasan",
+  "category": "hiasan",
+  "kind": "plant",
+  "ground_to_y0": true,
+  "materials": {
+    "wood_oak": {
+      "preset": "wood",
+      "baseColor": [
+        150,
+        102,
+        61,
+        255
+      ]
+    },
+    "wood_walnut": {
+      "preset": "wood",
+      "baseColor": [
+        124,
+        84,
+        52,
+        255
+      ]
+    },
+    "wood_dark": {
+      "preset": "wood",
+      "baseColor": [
+        79,
+        53,
+        32,
+        255
+      ]
+    },
+    "metal_brass": {
+      "preset": "metal",
+      "baseColor": [
+        200,
+        157,
+        84,
+        255
+      ]
+    },
+    "metal_steel": {
+      "preset": "metal",
+      "baseColor": [
+        176,
+        182,
+        190,
+        255
+      ],
+      "roughness": 0.35,
+      "metallic": 0.9
+    },
+    "fabric_linen": {
+      "preset": "bedding",
+      "baseColor": [
+        244,
+        240,
+        232,
+        255
+      ]
+    },
+    "fabric_teal": {
+      "preset": "fabric",
+      "baseColor": [
+        74,
+        115,
+        101,
+        255
+      ]
+    },
+    "fabric_sage": {
+      "preset": "fabric",
+      "baseColor": [
+        156,
+        168,
+        146,
+        255
+      ]
+    },
+    "fabric_cream": {
+      "preset": "fabric",
+      "baseColor": [
+        236,
+        229,
+        214,
+        255
+      ]
+    },
+    "ceramic_white": {
+      "preset": "porcelain",
+      "baseColor": [
+        248,
+        248,
+        244,
+        255
+      ]
+    },
+    "plastic_white": {
+      "preset": "fabric",
+      "baseColor": [
+        246,
+        246,
+        243,
+        255
+      ],
+      "roughness": 0.4
+    },
+    "plastic_black": {
+      "preset": "fabric",
+      "baseColor": [
+        38,
+        40,
+        44,
+        255
+      ],
+      "roughness": 0.42
+    },
+    "plastic_grey": {
+      "preset": "fabric",
+      "baseColor": [
+        120,
+        124,
+        130,
+        255
+      ],
+      "roughness": 0.5
+    },
+    "glass": {
+      "preset": "glass"
+    },
+    "screen": {
+      "preset": "fabric",
+      "baseColor": [
+        18,
+        20,
+        26,
+        255
+      ],
+      "roughness": 0.22
+    },
+    "foliage": {
+      "preset": "fabric",
+      "baseColor": [
+        72,
+        118,
+        74,
+        255
+      ],
+      "roughness": 0.8
+    }
+  },
+  "components": [
+    {
+      "name": "pot",
+      "op": "lathe",
+      "material": "ceramic_white",
+      "segments": 24,
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.16,
+          0.0
+        ],
+        [
+          0.19,
+          0.1
+        ],
+        [
+          0.22,
+          0.34
+        ],
+        [
+          0.2,
+          0.34
+        ],
+        [
+          0.0,
+          0.32
+        ]
+      ],
+      "position": [
+        0,
+        0,
+        0
+      ],
+      "level": "A"
+    },
+    {
+      "name": "soil",
+      "op": "lathe",
+      "material": "wood_dark",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.19,
+          0.0
+        ],
+        [
+          0.19,
+          0.03
+        ],
+        [
+          0.0,
+          0.03
+        ]
+      ],
+      "segments": 20,
+      "position": [
+        0,
+        0.3,
+        0
+      ],
+      "level": "C"
+    },
+    {
+      "name": "trunk",
+      "op": "lathe",
+      "material": "wood_dark",
+      "profile": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          0.034,
+          0.0
+        ],
+        [
+          0.026,
+          0.42
+        ],
+        [
+          0.0,
+          0.42
+        ]
+      ],
+      "segments": 10,
+      "position": [
+        0,
+        0.32,
+        0
+      ],
+      "level": "B"
+    },
+    {
+      "name": "leaf_1",
+      "op": "sculpted_cushion",
+      "material": "foliage",
+      "size": [
+        0.34,
+        0.05,
+        0.16
+      ],
+      "segments": [
+        16,
+        10
+      ],
+      "roundness": 0.45,
+      "position": [
+        0.12,
+        0.72,
+        0.02
+      ],
+      "level": "B",
+      "rotation_deg": [
+        0,
+        20,
+        12
+      ]
+    },
+    {
+      "name": "leaf_2",
+      "op": "sculpted_cushion",
+      "material": "foliage",
+      "size": [
+        0.34,
+        0.05,
+        0.16
+      ],
+      "segments": [
+        16,
+        10
+      ],
+      "roundness": 0.45,
+      "position": [
+        -0.13,
+        0.78,
+        0.0
+      ],
+      "level": "B",
+      "rotation_deg": [
+        0,
+        -25,
+        -10
+      ]
+    },
+    {
+      "name": "leaf_3",
+      "op": "sculpted_cushion",
+      "material": "foliage",
+      "size": [
+        0.3,
+        0.05,
+        0.15
+      ],
+      "segments": [
+        16,
+        10
+      ],
+      "roundness": 0.45,
+      "position": [
+        0.02,
+        0.95,
+        0.05
+      ],
+      "level": "B",
+      "rotation_deg": [
+        8,
+        40,
+        0
+      ]
+    },
+    {
+      "name": "leaf_4",
+      "op": "sculpted_cushion",
+      "material": "foliage",
+      "size": [
+        0.28,
+        0.05,
+        0.14
+      ],
+      "segments": [
+        16,
+        10
+      ],
+      "roundness": 0.45,
+      "position": [
+        -0.02,
+        0.62,
+        -0.1
+      ],
+      "level": "C",
+      "rotation_deg": [
+        -14,
+        -60,
+        0
+      ]
+    }
+  ]
+}
