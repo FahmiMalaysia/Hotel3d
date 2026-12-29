@@ -1,0 +1,99 @@
+{
+  "reference": "docs/ref/cerek_elektrik_sixview.png",
+  "render": "docs/pilot4/sixview/cerek_elektrik.png",
+  "views": [
+    {
+      "view": "front",
+      "silhouetteIoU": 0.6404,
+      "referencePixels": [
+        502,
+        502
+      ],
+      "renderPixels": [
+        280,
+        322
+      ],
+      "aspectErrorPct": 13.04,
+      "mirroredMatch": false
+    },
+    {
+      "view": "rear",
+      "silhouetteIoU": 0.661,
+      "referencePixels": [
+        377,
+        449
+      ],
+      "renderPixels": [
+        280,
+        322
+      ],
+      "aspectErrorPct": 3.56,
+      "mirroredMatch": false
+    },
+    {
+      "view": "left",
+      "silhouetteIoU": 0.6204,
+      "referencePixels": [
+        502,
+        502
+      ],
+      "renderPixels": [
+        302,
+        322
+      ],
+      "aspectErrorPct": 6.21,
+      "mirroredMatch": false
+    },
+    {
+      "view": "right",
+      "silhouetteIoU": 0.7392,
+      "referencePixels": [
+        428,
+        445
+      ],
+      "renderPixels": [
+        302,
+        322
+      ],
+      "aspectErrorPct": 2.49,
+      "mirroredMatch": true
+    },
+    {
+      "view": "top",
+      "silhouetteIoU": 0.5355,
+      "referencePixels": [
+        429,
+        296
+      ],
+      "renderPixels": [
+        298,
+        322
+      ],
+      "aspectErrorPct": 36.15,
+      "mirroredMatch": true
+    },
+    {
+      "view": "bottom",
+      "silhouetteIoU": 0.5713,
+      "referencePixels": [
+        434,
+        341
+      ],
+      "renderPixels": [
+        298,
+        322
+      ],
+      "aspectErrorPct": 27.28,
+      "mirroredMatch": true
+    }
+  ],
+  "meanIoU": 0.628,
+  "minIoU": 0.5355,
+  "maxAspectErrorPct": 36.15,
+  "images": {
+    "sideBySide": "docs/pilot4/review/cerek_elektrik/comparison_side_by_side.png",
+    "overlay": "docs/pilot4/review/cerek_elektrik/comparison_overlay.png",
+    "diff": "docs/pilot4/review/cerek_elektrik/comparison_diff.png"
+  },
+  "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+}

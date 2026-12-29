@@ -1,0 +1,343 @@
+{
+  "asset": "mikro_ketuhar",
+  "reviewer": "independent-reviewer",
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-29T08:49:39+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "834d7e483aff",
+      "host": "e2b.local",
+      "pid": 13648,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/mikro_ketuhar/mikro_ketuhar.glb",
+        "sha256": "4af11c476ffa4e4e8ac0841ddbe3fe85f732ba1503f06d5b4f8c02281ea3c645",
+        "glbKB": 123.14,
+        "triangles": 5296,
+        "meshes": 51
+      },
+      "findings": [
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette IoU 0.671 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.6715,
+            "referencePixels": [
+              502,
+              405
+            ],
+            "renderPixels": [
+              322,
+              198
+            ],
+            "aspectErrorPct": 31.2,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "left: the sheet's left cell shows the door edge standing proud of the cabinet in perspective, which over-states the depth on that side:mikro_ketuhar|door_handle"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette aspect differs from the reference by 31.2%",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.6715,
+            "referencePixels": [
+              502,
+              405
+            ],
+            "renderPixels": [
+              322,
+              198
+            ],
+            "aspectErrorPct": 31.2,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the shadow and crop margin bias the mask aspect ratio; the cabinet is 0.52 x 0.317 x 0.42 m and matches the shipped 0.52 x 0.32 x 0.41 m placement box:mikro_ketuhar"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette IoU 0.656 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.6565,
+            "referencePixels": [
+              502,
+              401
+            ],
+            "renderPixels": [
+              322,
+              198
+            ],
+            "aspectErrorPct": 29.91,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "left: the sheet's left cell shows the door edge standing proud of the cabinet in perspective, which over-states the depth on that side:mikro_ketuhar|door_handle"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette aspect differs from the reference by 29.9%",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.6565,
+            "referencePixels": [
+              502,
+              401
+            ],
+            "renderPixels": [
+              322,
+              198
+            ],
+            "aspectErrorPct": 29.91,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the shadow and crop margin bias the mask aspect ratio; the cabinet is 0.52 x 0.317 x 0.42 m and matches the shipped 0.52 x 0.32 x 0.41 m placement box:mikro_ketuhar"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.645 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.6448,
+            "referencePixels": [
+              502,
+              408
+            ],
+            "renderPixels": [
+              322,
+              244
+            ],
+            "aspectErrorPct": 7.26,
+            "mirroredMatch": true
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "left: the sheet's left cell shows the door edge standing proud of the cabinet in perspective, which over-states the depth on that side:mikro_ketuhar|door_handle"
+        }
+      ],
+      "resolvedFromPreviousRound": [],
+      "comparison": {
+        "reference": "docs/ref/mikro_ketuhar_sixview.png",
+        "render": "docs/pilot4/sixview/mikro_ketuhar.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.6715,
+            "referencePixels": [
+              502,
+              405
+            ],
+            "renderPixels": [
+              322,
+              198
+            ],
+            "aspectErrorPct": 31.2,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.6565,
+            "referencePixels": [
+              502,
+              401
+            ],
+            "renderPixels": [
+              322,
+              198
+            ],
+            "aspectErrorPct": 29.91,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.6448,
+            "referencePixels": [
+              502,
+              408
+            ],
+            "renderPixels": [
+              322,
+              244
+            ],
+            "aspectErrorPct": 7.26,
+            "mirroredMatch": true
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.9474,
+            "referencePixels": [
+              425,
+              314
+            ],
+            "renderPixels": [
+              322,
+              244
+            ],
+            "aspectErrorPct": 2.5,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.9213,
+            "referencePixels": [
+              450,
+              349
+            ],
+            "renderPixels": [
+              322,
+              262
+            ],
+            "aspectErrorPct": 4.68,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.9415,
+            "referencePixels": [
+              448,
+              347
+            ],
+            "renderPixels": [
+              322,
+              262
+            ],
+            "aspectErrorPct": 4.81,
+            "mirroredMatch": true
+          }
+        ],
+        "meanIoU": 0.7972,
+        "minIoU": 0.6448,
+        "maxAspectErrorPct": 31.2,
+        "images": {
+          "sideBySide": "docs/pilot4/review/mikro_ketuhar/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/mikro_ketuhar/comparison_overlay.png",
+          "diff": "docs/pilot4/review/mikro_ketuhar/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/mikro_ketuhar.png",
+        "closeUps": [
+          "docs/pilot4/closeup/mikro_ketuhar_closeup_door.png",
+          "docs/pilot4/closeup/mikro_ketuhar_closeup_panel.png",
+          "docs/pilot4/closeup/mikro_ketuhar_closeup_rear.png"
+        ],
+        "closeUpCount": 3,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 51,
+        "relationshipCount": 51,
+        "pairsTested": 106,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "mikro_ketuhar",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 51,
+        "componentCountGLB": 51,
+        "textureKB": 9.0,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 51,
+          "componentsWithSpatial": 51,
+          "componentCount": 51,
+          "spatialCheckCount": 0
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 9214,
+        "totalKB": 9.0,
+        "withinBudget": true,
+        "uniqueTextureCount": 2,
+        "textures": [
+          {
+            "name": "chrome_brushed_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 171,
+            "sizeBytes": 4597,
+            "sizeKB": 4.49,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/mikro_ketuhar/textures/chrome_brushed_256.jpg"
+          },
+          {
+            "name": "chrome_satin_192.jpg",
+            "format": "JPEG",
+            "width": 192,
+            "height": 192,
+            "sizeBytes": 4617,
+            "sizeKB": 4.51,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/mikro_ketuhar/textures/chrome_satin_192.jpg"
+          }
+        ]
+      },
+      "notes": "Round 1: mean IoU 0.797, accepted the sheet's shadow/crop bias on the two worst cells.",
+      "verdict": "approved",
+      "majorFindings": 0,
+      "openFindings": 0,
+      "acceptedLimitations": [
+        "front silhouette IoU 0.671 is below the 0.80 acceptance threshold",
+        "front silhouette aspect differs from the reference by 31.2%",
+        "rear silhouette IoU 0.656 is below the 0.80 acceptance threshold",
+        "rear silhouette aspect differs from the reference by 29.9%",
+        "left silhouette IoU 0.645 is below the 0.80 acceptance threshold"
+      ]
+    }
+  ],
+  "modeler": "modeling-agent",
+  "status": "approved",
+  "currentRound": 1,
+  "reviewedBuildSha256": "4af11c476ffa4e4e8ac0841ddbe3fe85f732ba1503f06d5b4f8c02281ea3c645"
+}

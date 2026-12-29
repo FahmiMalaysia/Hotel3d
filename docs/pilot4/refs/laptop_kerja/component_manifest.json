@@ -1,0 +1,520 @@
+{
+ "asset": "laptop_kerja",
+ "referenceSheet": "docs/ref/laptop_kerja_sixview.png",
+ "note": "14 inch aluminium laptop with the lid open about 100 degrees, 0.336 x 0.245 x 0.272 m. Reference sheet generated for this rebuild (no user photo supplied) and recorded as the working authority.",
+ "components": [
+  {
+   "name": "chassis",
+   "level": "A",
+   "material": "laptop_aluminium",
+   "technique": "rounded-rect loft (3 rings)",
+   "status": "built",
+   "dimensionsM": [
+    0.335,
+    0.016,
+    0.232
+   ],
+   "triangles": 120,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "underside_vent"
+     }
+    ]
+   }
+  },
+  {
+   "name": "keyboard_well",
+   "level": "A",
+   "material": "laptop_aluminium",
+   "technique": "shallow recessed deck",
+   "status": "built",
+   "dimensionsM": [
+    0.3,
+    0.0025,
+    0.104
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "chassis"
+     }
+    ]
+   }
+  },
+  {
+   "name": "keycaps",
+   "level": "A",
+   "material": "laptop_keycaps",
+   "technique": "joined keycap grid",
+   "status": "built",
+   "dimensionsM": [
+    0.29,
+    0.0038,
+    0.089
+   ],
+   "triangles": 6720,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "chassis"
+     }
+    ]
+   }
+  },
+  {
+   "name": "spacebar",
+   "level": "A",
+   "material": "laptop_keycaps",
+   "technique": "beveled spacebar",
+   "status": "built",
+   "dimensionsM": [
+    0.096,
+    0.0038,
+    0.013
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "chassis"
+     }
+    ]
+   }
+  },
+  {
+   "name": "trackpad_gap",
+   "level": "A",
+   "material": "laptop_black_plastic",
+   "technique": "hairline gap plate",
+   "status": "built",
+   "dimensionsM": [
+    0.106,
+    0.001,
+    0.066
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "chassis"
+     }
+    ]
+   }
+  },
+  {
+   "name": "trackpad",
+   "level": "A",
+   "material": "laptop_aluminium",
+   "technique": "recessed touch plate",
+   "status": "built",
+   "dimensionsM": [
+    0.102,
+    0.0012,
+    0.062
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "chassis"
+     }
+    ]
+   }
+  },
+  {
+   "name": "hinge_barrel",
+   "level": "A",
+   "material": "laptop_hinge_chrome",
+   "technique": "revolved hinge barrel",
+   "status": "built",
+   "dimensionsM": [
+    0.305,
+    0.0136,
+    0.0136
+   ],
+   "triangles": 160,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "chassis"
+     }
+    ]
+   }
+  },
+  {
+   "name": "lid",
+   "level": "A",
+   "material": "laptop_aluminium",
+   "technique": "rounded-rect loft, tipped open by one transform",
+   "status": "built",
+   "dimensionsM": [
+    0.335,
+    0.2285,
+    0.0478
+   ],
+   "triangles": 80,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "chassis"
+     }
+    ]
+   }
+  },
+  {
+   "name": "screen_bezel",
+   "level": "A",
+   "material": "laptop_black_plastic",
+   "technique": "beveled bezel frame",
+   "status": "built",
+   "dimensionsM": [
+    0.32,
+    0.209,
+    0.0402
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "lid"
+     }
+    ]
+   }
+  },
+  {
+   "name": "screen",
+   "level": "A",
+   "material": "laptop_display",
+   "technique": "flat display pane",
+   "status": "built",
+   "dimensionsM": [
+    0.3,
+    0.1833,
+    0.0345
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "lid"
+     }
+    ]
+   }
+  },
+  {
+   "name": "camera_dot",
+   "level": "A",
+   "material": "laptop_black_plastic",
+   "technique": "revolved camera lens",
+   "status": "built",
+   "dimensionsM": [
+    0.0036,
+    0.0018,
+    0.0038
+   ],
+   "triangles": 72,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "lid"
+     }
+    ]
+   }
+  },
+  {
+   "name": "foot_1",
+   "level": "A",
+   "material": "laptop_rubber",
+   "technique": "small revolved foot",
+   "status": "built",
+   "dimensionsM": [
+    0.015,
+    0.0022,
+    0.015
+   ],
+   "triangles": 128,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "chassis"
+     }
+    ]
+   }
+  },
+  {
+   "name": "foot_2",
+   "level": "A",
+   "material": "laptop_rubber",
+   "technique": "small revolved foot",
+   "status": "built",
+   "dimensionsM": [
+    0.015,
+    0.0022,
+    0.015
+   ],
+   "triangles": 128,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "chassis"
+     }
+    ]
+   }
+  },
+  {
+   "name": "foot_3",
+   "level": "A",
+   "material": "laptop_rubber",
+   "technique": "small revolved foot",
+   "status": "built",
+   "dimensionsM": [
+    0.015,
+    0.0022,
+    0.015
+   ],
+   "triangles": 128,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "chassis"
+     }
+    ]
+   }
+  },
+  {
+   "name": "foot_4",
+   "level": "A",
+   "material": "laptop_rubber",
+   "technique": "small revolved foot",
+   "status": "built",
+   "dimensionsM": [
+    0.015,
+    0.0022,
+    0.015
+   ],
+   "triangles": 128,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "chassis"
+     }
+    ]
+   }
+  },
+  {
+   "name": "port_usbc_1",
+   "level": "A",
+   "material": "laptop_hinge_chrome",
+   "technique": "recessed side port",
+   "status": "built",
+   "dimensionsM": [
+    0.0035,
+    0.0055,
+    0.011
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "chassis"
+     }
+    ]
+   }
+  },
+  {
+   "name": "port_usbc_2",
+   "level": "A",
+   "material": "laptop_hinge_chrome",
+   "technique": "recessed side port",
+   "status": "built",
+   "dimensionsM": [
+    0.0035,
+    0.0055,
+    0.011
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "chassis"
+     }
+    ]
+   }
+  },
+  {
+   "name": "port_jack",
+   "level": "A",
+   "material": "laptop_black_plastic",
+   "technique": "recessed side port",
+   "status": "built",
+   "dimensionsM": [
+    0.0035,
+    0.0035,
+    0.0035
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "chassis"
+     }
+    ]
+   }
+  },
+  {
+   "name": "port_hdmi",
+   "level": "A",
+   "material": "laptop_hinge_chrome",
+   "technique": "recessed side port",
+   "status": "built",
+   "dimensionsM": [
+    0.0035,
+    0.0045,
+    0.015
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "chassis"
+     }
+    ]
+   }
+  },
+  {
+   "name": "port_usba",
+   "level": "A",
+   "material": "laptop_hinge_chrome",
+   "technique": "recessed side port",
+   "status": "built",
+   "dimensionsM": [
+    0.0035,
+    0.0038,
+    0.013
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "chassis"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_vents",
+   "level": "A",
+   "material": "laptop_black_plastic",
+   "technique": "joined vent slots",
+   "status": "built",
+   "dimensionsM": [
+    0.126,
+    0.0018,
+    0.002
+   ],
+   "triangles": 576,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "chassis"
+     }
+    ]
+   }
+  },
+  {
+   "name": "underside_vent",
+   "level": "A",
+   "material": "laptop_black_plastic",
+   "technique": "recessed intake slot",
+   "status": "built",
+   "dimensionsM": [
+    0.15,
+    0.0016,
+    0.02
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "chassis"
+     }
+    ]
+   }
+  },
+  {
+   "name": "deck_brand",
+   "level": "A",
+   "material": "laptop_hinge_chrome",
+   "technique": "thin metal brand strip",
+   "status": "built",
+   "dimensionsM": [
+    0.032,
+    0.0008,
+    0.008
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "chassis"
+     }
+    ]
+   }
+  }
+ ],
+ "intentionalIntersections": [
+  {
+   "parts": [
+    "screen",
+    "screen_bezel"
+   ],
+   "reason": "bezel, display and camera stack on the inside face of the lid"
+  },
+  {
+   "parts": [
+    "camera_dot",
+    "screen_bezel"
+   ],
+   "reason": "bezel, display and camera stack on the inside face of the lid"
+  },
+  {
+   "parts": [
+    "hinge_barrel",
+    "lid"
+   ],
+   "reason": "bezel, display and camera stack on the inside face of the lid"
+  },
+  {
+   "parts": [
+    "trackpad",
+    "trackpad_gap"
+   ],
+   "reason": "trackpad plate sits inside its hairline gap ring"
+  }
+ ]
+}

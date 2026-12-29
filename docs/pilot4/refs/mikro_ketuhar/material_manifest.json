@@ -1,0 +1,92 @@
+{
+ "asset": "mikro_ketuhar",
+ "textureBudgetKB": 600,
+ "materials": {
+  "microwave_steel": {
+   "preset": "metal",
+   "albedo": "textures/room/chrome_brushed.png",
+   "maxDim": 256,
+   "jpegQuality": 84,
+   "roughness": 0.34,
+   "metallic": 0.86,
+   "regions": [
+    "cabinet"
+   ]
+  },
+  "microwave_black_plastic": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.46,
+   "metallic": 0.0,
+   "regions": [
+    "door rails",
+    "shielding mesh",
+    "control column",
+    "buttons",
+    "door release",
+    "rear panel",
+    "louvres",
+    "feet",
+    "base recess",
+    "cord",
+    "plug",
+    "top seam"
+   ],
+   "baseColor": [
+    34,
+    34,
+    36,
+    255
+   ]
+  },
+  "microwave_glass": {
+   "preset": "glass",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.1,
+   "metallic": 0.2,
+   "regions": [
+    "door window"
+   ],
+   "baseColor": [
+    40,
+    43,
+    46,
+    255
+   ]
+  },
+  "microwave_chrome": {
+   "preset": "metal",
+   "albedo": "textures/room/chrome_satin.png",
+   "maxDim": 192,
+   "jpegQuality": 82,
+   "roughness": 0.24,
+   "metallic": 0.94,
+   "regions": [
+    "door handle",
+    "handle standoffs",
+    "brand plate"
+   ]
+  },
+  "microwave_display": {
+   "preset": "glass",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.16,
+   "metallic": 0.0,
+   "regions": [
+    "LED window"
+   ],
+   "baseColor": [
+    18,
+    42,
+    34,
+    255
+   ]
+  }
+ }
+}

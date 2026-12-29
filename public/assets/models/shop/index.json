@@ -47,12 +47,17 @@
       "kind": "painting",
       "category": "hiasan",
       "glb": "assets/models/shop/lukisan_dinding.glb",
-      "triangles": 864,
-      "meshes": 6,
-      "kb": 16.82,
+      "triangles": 3520,
+      "meshes": 30,
+      "kb": 456.3,
       "grounded": true,
       "uvs": true,
-      "invertedFaces": 0
+      "invertedFaces": 0,
+      "rebuild": {
+        "pipeline": "tools/asset-foundry/models",
+        "referenceSheet": "docs/ref/lukisan_dinding_sixview.png",
+        "sha256": "69293c691961"
+      }
     },
     "pokok_hiasan": {
       "id": "pokok_hiasan",
@@ -413,12 +418,17 @@
       "kind": "kettle",
       "category": "dapur",
       "glb": "assets/models/shop/cerek_elektrik.glb",
-      "triangles": 1128,
-      "meshes": 7,
-      "kb": 27.25,
+      "triangles": 5512,
+      "meshes": 26,
+      "kb": 138.7,
       "grounded": true,
       "uvs": true,
-      "invertedFaces": 0
+      "invertedFaces": 0,
+      "rebuild": {
+        "pipeline": "tools/asset-foundry/models",
+        "referenceSheet": "docs/ref/cerek_elektrik_sixview.png",
+        "sha256": "65abb6e89303"
+      }
     },
     "mikro_ketuhar": {
       "id": "mikro_ketuhar",
@@ -426,12 +436,17 @@
       "kind": "microwave",
       "category": "dapur",
       "glb": "assets/models/shop/mikro_ketuhar.glb",
-      "triangles": 1296,
-      "meshes": 8,
-      "kb": 21.13,
+      "triangles": 5296,
+      "meshes": 51,
+      "kb": 123.14,
       "grounded": true,
       "uvs": true,
-      "invertedFaces": 0
+      "invertedFaces": 0,
+      "rebuild": {
+        "pipeline": "tools/asset-foundry/models",
+        "referenceSheet": "docs/ref/mikro_ketuhar_sixview.png",
+        "sha256": "4af11c476ffa"
+      }
     },
     "tv_led": {
       "id": "tv_led",
@@ -470,12 +485,17 @@
       "kind": "laptop",
       "category": "teknologi",
       "glb": "assets/models/shop/laptop_kerja.glb",
-      "triangles": 1152,
-      "meshes": 6,
-      "kb": 18.68,
+      "triangles": 9424,
+      "meshes": 23,
+      "kb": 208.28,
       "grounded": true,
       "uvs": true,
-      "invertedFaces": 0
+      "invertedFaces": 0,
+      "rebuild": {
+        "pipeline": "tools/asset-foundry/models",
+        "referenceSheet": "docs/ref/laptop_kerja_sixview.png",
+        "sha256": "485fd82ef1db"
+      }
     },
     "router_wifi": {
       "id": "router_wifi",

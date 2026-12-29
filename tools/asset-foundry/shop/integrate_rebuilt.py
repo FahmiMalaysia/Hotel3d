@@ -35,6 +35,10 @@ REBUILT = {
     "tv_led": "docs/ref/tv_led_sixview.png",
     "peti_sejuk_mini": "docs/ref/peti_sejuk_mini_sixview.png",
     "kipas_berdiri": "docs/ref/kipas_berdiri_sixview.png",
+    "cerek_elektrik": "docs/ref/cerek_elektrik_sixview.png",
+    "mikro_ketuhar": "docs/ref/mikro_ketuhar_sixview.png",
+    "laptop_kerja": "docs/ref/laptop_kerja_sixview.png",
+    "lukisan_dinding": "docs/ref/lukisan_dinding_sixview.png",
 }
 
 

@@ -61,6 +61,9 @@ def main() -> None:
         dict(src="quartz_white.png", dst="quartz_fine.png", crop=(760, 760), out_size=(512, 512),
              brightness=1.02, contrast=1.0),
     ]
+    # framed-art print: keep the whole landscape, it is looked at square-on
+    jobs.append(dict(src="art_landscape_src.png", dst="art_landscape.png", crop=(1400, 980),
+                     out_size=(384, 269), brightness=1.02, contrast=1.0, saturation=1.02))
     for job in jobs:
         print(derive(**job))
 

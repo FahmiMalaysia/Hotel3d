@@ -29,7 +29,10 @@ from foundry.manifest_validator import validate_against_manifests  # noqa: E402
 # These four shop items were rebuilt from reference sheets with the modern
 # `models/*.py` pipeline and are shipped by `shop/integrate_rebuilt.py`. Keep them
 # out of the declarative path so a full rebuild cannot silently downgrade them.
-REBUILT = {"almari_baju", "tv_led", "peti_sejuk_mini", "kipas_berdiri"}
+REBUILT = {
+    "almari_baju", "tv_led", "peti_sejuk_mini", "kipas_berdiri",
+    "cerek_elektrik", "mikro_ketuhar", "laptop_kerja", "lukisan_dinding",
+}
 
 SPEC_DIR = FOUNDRY / "specs" / "shop"
 OUT_DIR = FOUNDRY / "out" / "shop"

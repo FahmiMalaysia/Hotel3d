@@ -42,6 +42,32 @@ ASSETS = {
         "Minibar refrigerator, 0.50 x 0.865 x 0.571 m. Reference sheet generated for this "
         "rebuild (no user photo supplied) and recorded as the working authority.",
     ),
+    "cerek_elektrik": (
+        "cerek_elektrik",
+        "docs/ref/cerek_elektrik_sixview.png",
+        "Cordless 1.7 litre electric kettle, 0.23 x 0.26 x 0.25 m. Reference sheet generated "
+        "for this rebuild (no user photo supplied) and recorded as the working authority.",
+    ),
+    "mikro_ketuhar": (
+        "mikro_ketuhar",
+        "docs/ref/mikro_ketuhar_sixview.png",
+        "20 litre countertop microwave, 0.52 x 0.32 x 0.41 m. Reference sheet generated for "
+        "this rebuild (no user photo supplied) and recorded as the working authority.",
+    ),
+    "laptop_kerja": (
+        "laptop_kerja",
+        "docs/ref/laptop_kerja_sixview.png",
+        "14 inch aluminium laptop with the lid open about 100 degrees, 0.336 x 0.245 x 0.272 m. "
+        "Reference sheet generated for this rebuild (no user photo supplied) and recorded as "
+        "the working authority.",
+    ),
+    "lukisan_dinding": (
+        "lukisan_dinding",
+        "docs/ref/lukisan_dinding_sixview.png",
+        "Framed landscape print, 0.86 x 0.662 m, 54 mm deep including the hanging hardware. "
+        "Reference sheet generated for this rebuild (no user photo supplied) and recorded as "
+        "the working authority.",
+    ),
     "kipas_berdiri": (
         "kipas_berdiri",
         "docs/ref/kipas_berdiri_sixview.png",
@@ -97,6 +123,52 @@ MATERIALS = {
                           ["base pad ring", "pole socket", "rear motor cap", "tilt knobs",
                            "speed buttons", "oscillation knob", "brand plate"]),
     "fan_blade_pa": ("paint", None, 128, 80, 0.26, 0.02, [210, 212, 214, 255], ["three blades"]),
+    # kettle
+    "kettle_steel": ("metal", "textures/room/chrome_brushed.png", 256, 84, 0.30, 0.90, None,
+                     ["body", "body rim", "lid", "lid hinge", "spout"]),
+    "kettle_white_plastic": ("paint", None, 128, 80, 0.36, 0.02, [238, 238, 234, 255],
+                             ["power base", "lower shell", "level marks"]),
+    "kettle_black_plastic": ("paint", None, 128, 80, 0.48, 0.0, [32, 32, 34, 255],
+                             ["lid knob", "handle", "handle pads", "base connector", "base slots",
+                              "power cord", "switch body", "spout lip", "spout filter"]),
+    "kettle_water_window": ("glass", None, 128, 80, 0.14, 0.0, [196, 214, 218, 255],
+                            ["water-level window"]),
+    "kettle_switch_amber": ("glass", None, 128, 80, 0.22, 0.0, [246, 168, 62, 255], ["illuminated rocker"]),
+    # microwave
+    "microwave_steel": ("metal", "textures/room/chrome_brushed.png", 256, 84, 0.34, 0.86, None,
+                        ["cabinet"]),
+    "microwave_black_plastic": ("paint", None, 128, 80, 0.46, 0.0, [34, 34, 36, 255],
+                                ["door rails", "shielding mesh", "control column", "buttons",
+                                 "door release", "rear panel", "louvres", "feet", "base recess",
+                                 "cord", "plug", "top seam"]),
+    "microwave_glass": ("glass", None, 128, 80, 0.10, 0.20, [40, 43, 46, 255], ["door window"]),
+    "microwave_chrome": ("metal", "textures/room/chrome_satin.png", 192, 82, 0.24, 0.94, None,
+                         ["door handle", "handle standoffs", "brand plate"]),
+    "microwave_display": ("glass", None, 128, 80, 0.16, 0.0, [18, 42, 34, 255], ["LED window"]),
+    # laptop
+    "laptop_aluminium": ("metal", None, 128, 80, 0.34, 0.62, [206, 208, 210, 255],
+                         ["chassis", "keyboard well", "trackpad", "lid"]),
+    "laptop_black_plastic": ("paint", None, 128, 80, 0.52, 0.0, [28, 28, 30, 255],
+                             ["screen bezel", "camera dot", "rear vents", "underside vent",
+                              "headphone jack", "trackpad gap"]),
+    "laptop_keycaps": ("paint", None, 128, 80, 0.60, 0.0, [44, 44, 48, 255], ["key grid", "spacebar"]),
+    "laptop_display": ("glass", None, 128, 80, 0.06, 0.25, [16, 18, 22, 255], ["display"]),
+    "laptop_hinge_chrome": ("metal", None, 128, 80, 0.30, 0.90, [178, 180, 184, 255],
+                            ["hinge barrel", "USB-C ports", "HDMI port", "USB-A port", "deck brand"]),
+    "laptop_rubber": ("paint", None, 128, 80, 0.85, 0.0, [24, 24, 26, 255], ["four feet"]),
+    # painting
+    "painting_walnut_frame": ("wood", "textures/room/walnut_satin.png", 256, 86, 0.48, 0.0, None,
+                              ["frame rails", "front lips"]),
+    "painting_gold_slip": ("metal", "textures/room/brass_satin.png", 128, 84, 0.36, 0.86, None,
+                           ["gold slip"]),
+    "painting_linen_mount": ("fabric", "textures/room/linen_cream.png", 256, 86, 0.94, 0.0, None,
+                             ["mount board"]),
+    "painting_landscape_print": ("paint", "textures/room/art_landscape.png", 384, 90, 0.62, 0.0, None,
+                                 ["artwork print"]),
+    "painting_kraft_backing": ("paint", None, 128, 80, 0.92, 0.0, [176, 138, 96, 255], ["backing board"]),
+    "painting_hardware": ("metal", "textures/room/chrome_satin.png", 128, 80, 0.34, 0.92, None,
+                          ["D-rings", "hanging wire", "frame screws"]),
+    "painting_clip_black": ("paint", None, 128, 80, 0.60, 0.0, [28, 28, 30, 255], ["retaining clips"]),
 }
 
 # hand-written construction notes, keyed by node-name prefix (longest match wins)
@@ -169,6 +241,71 @@ TECHNIQUES = {
     "guard_band": "chamfered torus rim band",
     "guard_badge": "revolved badge disc",
     "guard_brand_plate": "beveled brand plate",
+    # kettle
+    "power_base": "revolved base plate with rolled edge",
+    "base_connector": "revolved connector puck",
+    "base_slot": "recessed locating slot",
+    "power_cord": "swept tube with real caps",
+    "lower_shell": "revolved shell with rolled edge",
+    "body": "revolved body with shoulder taper",
+    "body_rim": "revolved trim ring",
+    "lid": "revolved dome lid",
+    "lid_knob": "revolved knob",
+    "lid_hinge": "beveled hinge block",
+    "spout": "swept tube with a tapering radius profile",
+    "spout_lip": "revolved lip",
+    "spout_filter": "beveled filter plate",
+    "handle": "swept D-handle with a varying radius",
+    "handle_pad": "beveled mounting pad",
+    "water_window": "beveled translucent window",
+    "level_mark": "beveled level tick",
+    "switch_body": "beveled switch housing",
+    "switch_rocker": "beveled illuminated rocker",
+    # microwave
+    "cabinet": "beveled box with broken vertical edges",
+    "base_recess": "recessed base plate",
+    "foot": "small revolved foot",
+    "door_rail": "beveled door rail",
+    "door_glass": "flat tinted pane",
+    "door_mesh": "thin shielding bar (welded grid)",
+    "door_handle": "revolved bar handle",
+    "handle_standoff": "beveled standoff",
+    "control_column": "beveled control panel",
+    "control_display": "recessed LED window",
+    "control_button": "beveled membrane button",
+    "door_release": "beveled release button",
+    "rear_panel": "beveled vented panel",
+    "rear_louvre": "beveled louvre slat",
+    "cord_plug": "beveled plug body",
+    "top_seam": "hairline panel seam",
+    "brand_plate": "brushed brand plate",
+    # laptop
+    "chassis": "rounded-rect loft (3 rings)",
+    "keyboard_well": "shallow recessed deck",
+    "keycaps": "joined keycap grid",
+    "spacebar": "beveled spacebar",
+    "trackpad": "recessed touch plate",
+    "trackpad_gap": "hairline gap plate",
+    "hinge_barrel": "revolved hinge barrel",
+    "lid": "rounded-rect loft, tipped open by one transform",
+    "screen_bezel": "beveled bezel frame",
+    "screen": "flat display pane",
+    "camera_dot": "revolved camera lens",
+    "port_": "recessed side port",
+    "rear_vents": "joined vent slots",
+    "underside_vent": "recessed intake slot",
+    "deck_brand": "thin metal brand strip",
+    # painting
+    "frame_rail": "beveled walnut rail (mitred corners)",
+    "frame_lip": "stepped front lip",
+    "slip_": "thin gold slip bar",
+    "mount_board": "flat linen mount",
+    "artwork_print": "flat print with single-tile UVs",
+    "backing_board": "kraft backing panel",
+    "hanging_dring": "revolved D-ring",
+    "hanging_wire": "swept wire with sag",
+    "retaining_clip": "beveled back clip",
+    "frame_screw": "revolved screw head",
 }
 
 
@@ -201,6 +338,93 @@ INTENTIONAL = {
         ]),
         ("door tucks under the raised top rim of the cabinet", [
             ["door", "top_panel_rim"],
+        ]),
+    ],
+    "cerek_elektrik": [
+        ("handle is mortised into the body wall and its pads sit inside the handle roots", [
+            ["body", "handle"], ["handle", "handle_pad_1"], ["handle", "handle_pad_2"],
+        ]),
+        ("water-level window is let into the body wall behind the handle", [
+            ["body", "water_window"], ["handle", "water_window"], ["handle_pad_2", "water_window"],
+            ["handle_pad_2", "body"],
+        ]),
+        ("level ticks are printed on the water window", [
+            ["level_mark_1", "water_window"], ["level_mark_2", "water_window"],
+            ["handle", "level_mark_2"],
+        ]),
+        ("lid hinge, lid and trim ring share the shoulder joint", [
+            ["lid", "lid_hinge"], ["body_rim", "lid_hinge"],
+        ]),
+        ("switch housing is let into the shell and the rocker sits in the housing", [
+            ["switch_body", "switch_rocker"],
+        ]),
+        ("filter plate is pressed into the spout mouth", [
+            ["spout", "spout_filter"],
+        ]),
+        ("cord leaves through the underside of the power base", [
+            ["power_base", "power_cord"],
+        ]),
+    ],
+    "mikro_ketuhar": [
+        ("door rails overlay the cabinet face, as on a real drop-down door", [
+            ["cabinet", "door_rail_top"], ["cabinet", "door_rail_bottom"],
+            ["cabinet", "door_rail_left"], ["cabinet", "door_rail_right"],
+        ]),
+        ("door rails mitre at the corners", [
+            ["door_rail_left", "door_rail_top"], ["door_rail_right", "door_rail_top"],
+            ["door_rail_bottom", "door_rail_left"], ["door_rail_bottom", "door_rail_right"],
+        ]),
+        ("window glass is captured under the rails and the shielding grid is welded to its face", [
+            ["door_glass", "door_rail_left"], ["door_glass", "door_rail_right"],
+            ["door_glass", "door_mesh_v_1"], ["door_glass", "door_mesh_v_2"], ["door_glass", "door_mesh_v_3"],
+            ["door_glass", "door_mesh_v_4"], ["door_glass", "door_mesh_v_5"], ["door_glass", "door_mesh_v_6"],
+            ["door_glass", "door_mesh_v_7"], ["door_glass", "door_mesh_v_8"], ["door_glass", "door_mesh_v_9"],
+            ["door_glass", "door_mesh_v_10"], ["door_glass", "door_mesh_v_11"],
+            ["door_mesh_h_1", "door_mesh_v_6"], ["door_mesh_h_2", "door_mesh_v_6"],
+            ["door_mesh_h_3", "door_mesh_v_6"], ["door_mesh_h_4", "door_mesh_v_6"],
+            ["door_mesh_h_5", "door_mesh_v_6"], ["door_mesh_h_6", "door_mesh_v_6"],
+            ["door_mesh_h_7", "door_mesh_v_6"],
+        ]),
+        ("buttons and the LED window stand proud of the moulded control column", [
+            ["control_button_6", "control_column"],
+        ]),
+        ("recessed base plate is inset into the underside of the cabinet", [
+            ["base_recess", "cabinet"], ["base_recess", "foot_2"], ["base_recess", "foot_3"],
+            ["base_recess", "foot_4"],
+        ]),
+        ("cord enters through the rear panel and lies on the floor beside the base (AABB overlap "
+         "of the thin cord against the wide base plate is a bounding-box artefact)", [
+            ["power_cord", "rear_panel"], ["base_recess", "cord_plug"],
+        ]),
+    ],
+    "laptop_kerja": [
+        ("bezel, display and camera stack on the inside face of the lid", [
+            ["screen", "screen_bezel"], ["camera_dot", "screen_bezel"], ["hinge_barrel", "lid"],
+        ]),
+        ("trackpad plate sits inside its hairline gap ring", [
+            ["trackpad", "trackpad_gap"],
+        ]),
+    ],
+    "lukisan_dinding": [
+        ("rails mitre at the corners and the gold slip is let into the rabbit", [
+            ["frame_rail_left", "frame_rail_top"], ["frame_rail_right", "frame_rail_top"],
+            ["frame_rail_left", "frame_rail_bottom"], ["frame_rail_right", "frame_rail_bottom"],
+            ["frame_rail_top", "slip_left"], ["frame_rail_top", "slip_right"], ["frame_rail_top", "slip_top"],
+            ["frame_rail_left", "slip_bottom"], ["frame_rail_right", "slip_bottom"],
+            ["frame_rail_right", "slip_top"],
+            ["slip_bottom", "slip_left"], ["slip_bottom", "slip_right"],
+            ["slip_left", "slip_top"], ["slip_right", "slip_top"],
+        ]),
+        ("retaining clips press the backing board into the frame rabbit", [
+            ["backing_board", "retaining_clip_1"], ["backing_board", "retaining_clip_2"],
+            ["backing_board", "retaining_clip_3"], ["backing_board", "retaining_clip_4"],
+            ["backing_board", "retaining_clip_5"], ["backing_board", "retaining_clip_6"],
+            ["backing_board", "retaining_clip_7"], ["backing_board", "retaining_clip_8"],
+            ["frame_rail_left", "retaining_clip_1"], ["frame_rail_left", "retaining_clip_7"],
+            ["frame_rail_right", "retaining_clip_2"], ["frame_rail_right", "retaining_clip_8"],
+        ]),
+        ("hanging wire is threaded through both D-rings", [
+            ["hanging_dring_1", "hanging_wire"], ["hanging_dring_2", "hanging_wire"],
         ]),
     ],
     "kipas_berdiri": [

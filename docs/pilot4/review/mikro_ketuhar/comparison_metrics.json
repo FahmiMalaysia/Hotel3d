@@ -1,0 +1,99 @@
+{
+  "reference": "docs/ref/mikro_ketuhar_sixview.png",
+  "render": "docs/pilot4/sixview/mikro_ketuhar.png",
+  "views": [
+    {
+      "view": "front",
+      "silhouetteIoU": 0.6715,
+      "referencePixels": [
+        502,
+        405
+      ],
+      "renderPixels": [
+        322,
+        198
+      ],
+      "aspectErrorPct": 31.2,
+      "mirroredMatch": false
+    },
+    {
+      "view": "rear",
+      "silhouetteIoU": 0.6565,
+      "referencePixels": [
+        502,
+        401
+      ],
+      "renderPixels": [
+        322,
+        198
+      ],
+      "aspectErrorPct": 29.91,
+      "mirroredMatch": false
+    },
+    {
+      "view": "left",
+      "silhouetteIoU": 0.6448,
+      "referencePixels": [
+        502,
+        408
+      ],
+      "renderPixels": [
+        322,
+        244
+      ],
+      "aspectErrorPct": 7.26,
+      "mirroredMatch": true
+    },
+    {
+      "view": "right",
+      "silhouetteIoU": 0.9474,
+      "referencePixels": [
+        425,
+        314
+      ],
+      "renderPixels": [
+        322,
+        244
+      ],
+      "aspectErrorPct": 2.5,
+      "mirroredMatch": false
+    },
+    {
+      "view": "top",
+      "silhouetteIoU": 0.9213,
+      "referencePixels": [
+        450,
+        349
+      ],
+      "renderPixels": [
+        322,
+        262
+      ],
+      "aspectErrorPct": 4.68,
+      "mirroredMatch": false
+    },
+    {
+      "view": "bottom",
+      "silhouetteIoU": 0.9415,
+      "referencePixels": [
+        448,
+        347
+      ],
+      "renderPixels": [
+        322,
+        262
+      ],
+      "aspectErrorPct": 4.81,
+      "mirroredMatch": true
+    }
+  ],
+  "meanIoU": 0.7972,
+  "minIoU": 0.6448,
+  "maxAspectErrorPct": 31.2,
+  "images": {
+    "sideBySide": "docs/pilot4/review/mikro_ketuhar/comparison_side_by_side.png",
+    "overlay": "docs/pilot4/review/mikro_ketuhar/comparison_overlay.png",
+    "diff": "docs/pilot4/review/mikro_ketuhar/comparison_diff.png"
+  },
+  "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+}

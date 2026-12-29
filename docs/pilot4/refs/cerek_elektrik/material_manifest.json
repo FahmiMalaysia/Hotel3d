@@ -1,0 +1,99 @@
+{
+ "asset": "cerek_elektrik",
+ "textureBudgetKB": 600,
+ "materials": {
+  "kettle_white_plastic": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.36,
+   "metallic": 0.02,
+   "regions": [
+    "power base",
+    "lower shell",
+    "level marks"
+   ],
+   "baseColor": [
+    238,
+    238,
+    234,
+    255
+   ]
+  },
+  "kettle_black_plastic": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.48,
+   "metallic": 0.0,
+   "regions": [
+    "lid knob",
+    "handle",
+    "handle pads",
+    "base connector",
+    "base slots",
+    "power cord",
+    "switch body",
+    "spout lip",
+    "spout filter"
+   ],
+   "baseColor": [
+    32,
+    32,
+    34,
+    255
+   ]
+  },
+  "kettle_steel": {
+   "preset": "metal",
+   "albedo": "textures/room/chrome_brushed.png",
+   "maxDim": 256,
+   "jpegQuality": 84,
+   "roughness": 0.3,
+   "metallic": 0.9,
+   "regions": [
+    "body",
+    "body rim",
+    "lid",
+    "lid hinge",
+    "spout"
+   ]
+  },
+  "kettle_water_window": {
+   "preset": "glass",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.14,
+   "metallic": 0.0,
+   "regions": [
+    "water-level window"
+   ],
+   "baseColor": [
+    196,
+    214,
+    218,
+    255
+   ]
+  },
+  "kettle_switch_amber": {
+   "preset": "glass",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.22,
+   "metallic": 0.0,
+   "regions": [
+    "illuminated rocker"
+   ],
+   "baseColor": [
+    246,
+    168,
+    62,
+    255
+   ]
+  }
+ }
+}

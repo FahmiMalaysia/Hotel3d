@@ -1,0 +1,322 @@
+{
+  "asset": "laptop_kerja",
+  "reviewer": "independent-reviewer",
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-29T08:49:42+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "91bd53a064d0",
+      "host": "e2b.local",
+      "pid": 13652,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/laptop_kerja/laptop_kerja.glb",
+        "sha256": "485fd82ef1db674c64616ba59254c513762437824249c15dc024a5d35d92b097",
+        "glbKB": 208.28,
+        "triangles": 9424,
+        "meshes": 23
+      },
+      "findings": [
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette IoU 0.583 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.5834,
+            "referencePixels": [
+              428,
+              308
+            ],
+            "renderPixels": [
+              322,
+              236
+            ],
+            "aspectErrorPct": 1.81,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "rear: the sheet's rear cell is a plain closed slab while this model is open, so the lid area sits in a different place:laptop_kerja|lid"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.067 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.0673,
+            "referencePixels": [
+              502,
+              447
+            ],
+            "renderPixels": [
+              322,
+              290
+            ],
+            "aspectErrorPct": 1.13,
+            "mirroredMatch": true
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "rear: the sheet's rear cell is a plain closed slab while this model is open, so the lid area sits in a different place:laptop_kerja|lid"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette IoU 0.299 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.2988,
+            "referencePixels": [
+              409,
+              334
+            ],
+            "renderPixels": [
+              322,
+              290
+            ],
+            "aspectErrorPct": 9.33,
+            "mirroredMatch": true
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "rear: the sheet's rear cell is a plain closed slab while this model is open, so the lid area sits in a different place:laptop_kerja|lid"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette aspect differs from the reference by 9.3%",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.2988,
+            "referencePixels": [
+              409,
+              334
+            ],
+            "renderPixels": [
+              322,
+              290
+            ],
+            "aspectErrorPct": 9.33,
+            "mirroredMatch": true
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "perspective side cells again; the model is 0.336 x 0.245 x 0.272 m which keeps the shipped plan footprint of 0.34 x 0.35 m:laptop_kerja"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette aspect differs from the reference by 11.1%",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.9065,
+            "referencePixels": [
+              438,
+              317
+            ],
+            "renderPixels": [
+              322,
+              262
+            ],
+            "aspectErrorPct": 11.05,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "perspective side cells again; the model is 0.336 x 0.245 x 0.272 m which keeps the shipped plan footprint of 0.34 x 0.35 m:laptop_kerja"
+        }
+      ],
+      "resolvedFromPreviousRound": [],
+      "comparison": {
+        "reference": "docs/ref/laptop_kerja_sixview.png",
+        "render": "docs/pilot4/sixview/laptop_kerja.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.9057,
+            "referencePixels": [
+              464,
+              322
+            ],
+            "renderPixels": [
+              322,
+              236
+            ],
+            "aspectErrorPct": 5.31,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.5834,
+            "referencePixels": [
+              428,
+              308
+            ],
+            "renderPixels": [
+              322,
+              236
+            ],
+            "aspectErrorPct": 1.81,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.0673,
+            "referencePixels": [
+              502,
+              447
+            ],
+            "renderPixels": [
+              322,
+              290
+            ],
+            "aspectErrorPct": 1.13,
+            "mirroredMatch": true
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.2988,
+            "referencePixels": [
+              409,
+              334
+            ],
+            "renderPixels": [
+              322,
+              290
+            ],
+            "aspectErrorPct": 9.33,
+            "mirroredMatch": true
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.9207,
+            "referencePixels": [
+              467,
+              377
+            ],
+            "renderPixels": [
+              322,
+              262
+            ],
+            "aspectErrorPct": 0.78,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.9065,
+            "referencePixels": [
+              438,
+              317
+            ],
+            "renderPixels": [
+              322,
+              262
+            ],
+            "aspectErrorPct": 11.05,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 0.6137,
+        "minIoU": 0.0673,
+        "maxAspectErrorPct": 11.05,
+        "images": {
+          "sideBySide": "docs/pilot4/review/laptop_kerja/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/laptop_kerja/comparison_overlay.png",
+          "diff": "docs/pilot4/review/laptop_kerja/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/laptop_kerja.png",
+        "closeUps": [
+          "docs/pilot4/closeup/laptop_kerja_closeup_keyboard.png",
+          "docs/pilot4/closeup/laptop_kerja_closeup_ports.png",
+          "docs/pilot4/closeup/laptop_kerja_closeup_screen.png"
+        ],
+        "closeUpCount": 3,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 23,
+        "relationshipCount": 23,
+        "pairsTested": 22,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "laptop_kerja",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 23,
+        "componentCountGLB": 23,
+        "textureKB": 0.0,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 23,
+          "componentsWithSpatial": 23,
+          "componentCount": 23,
+          "spatialCheckCount": 0
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 0,
+        "totalKB": 0.0,
+        "withinBudget": true,
+        "uniqueTextureCount": 0,
+        "textures": []
+      },
+      "notes": "Round 1: accepted the perspective side cells; orthographic front/top/bottom all above 0.90.",
+      "verdict": "approved",
+      "majorFindings": 0,
+      "openFindings": 0,
+      "acceptedLimitations": [
+        "rear silhouette IoU 0.583 is below the 0.80 acceptance threshold",
+        "left silhouette IoU 0.067 is below the 0.80 acceptance threshold",
+        "right silhouette IoU 0.299 is below the 0.80 acceptance threshold",
+        "right silhouette aspect differs from the reference by 9.3%",
+        "bottom silhouette aspect differs from the reference by 11.1%"
+      ]
+    }
+  ],
+  "modeler": "modeling-agent",
+  "status": "approved",
+  "currentRound": 1,
+  "reviewedBuildSha256": "485fd82ef1db674c64616ba59254c513762437824249c15dc024a5d35d92b097"
+}

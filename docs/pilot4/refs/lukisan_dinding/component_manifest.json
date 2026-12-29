@@ -1,0 +1,835 @@
+{
+ "asset": "lukisan_dinding",
+ "referenceSheet": "docs/ref/lukisan_dinding_sixview.png",
+ "note": "Framed landscape print, 0.86 x 0.662 m, 54 mm deep including the hanging hardware. Reference sheet generated for this rebuild (no user photo supplied) and recorded as the working authority.",
+ "components": [
+  {
+   "name": "frame_rail_top",
+   "level": "A",
+   "material": "painting_walnut_frame",
+   "technique": "beveled walnut rail (mitred corners)",
+   "status": "built",
+   "dimensionsM": [
+    0.86,
+    0.048,
+    0.03
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "mount_board"
+     }
+    ]
+   }
+  },
+  {
+   "name": "frame_rail_bottom",
+   "level": "A",
+   "material": "painting_walnut_frame",
+   "technique": "beveled walnut rail (mitred corners)",
+   "status": "built",
+   "dimensionsM": [
+    0.86,
+    0.048,
+    0.03
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "frame_rail_left"
+     }
+    ]
+   }
+  },
+  {
+   "name": "frame_rail_left",
+   "level": "A",
+   "material": "painting_walnut_frame",
+   "technique": "beveled walnut rail (mitred corners)",
+   "status": "built",
+   "dimensionsM": [
+    0.048,
+    0.566,
+    0.03
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "frame_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "frame_rail_right",
+   "level": "A",
+   "material": "painting_walnut_frame",
+   "technique": "beveled walnut rail (mitred corners)",
+   "status": "built",
+   "dimensionsM": [
+    0.048,
+    0.566,
+    0.03
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "frame_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "frame_lip_top",
+   "level": "A",
+   "material": "painting_walnut_frame",
+   "technique": "stepped front lip",
+   "status": "built",
+   "dimensionsM": [
+    0.812,
+    0.024,
+    0.008
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "frame_rail_top"
+     }
+    ]
+   }
+  },
+  {
+   "name": "frame_lip_bottom",
+   "level": "A",
+   "material": "painting_walnut_frame",
+   "technique": "stepped front lip",
+   "status": "built",
+   "dimensionsM": [
+    0.812,
+    0.024,
+    0.008
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "frame_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "frame_lip_left",
+   "level": "A",
+   "material": "painting_walnut_frame",
+   "technique": "stepped front lip",
+   "status": "built",
+   "dimensionsM": [
+    0.024,
+    0.614,
+    0.008
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "frame_rail_top"
+     }
+    ]
+   }
+  },
+  {
+   "name": "frame_lip_right",
+   "level": "A",
+   "material": "painting_walnut_frame",
+   "technique": "stepped front lip",
+   "status": "built",
+   "dimensionsM": [
+    0.024,
+    0.614,
+    0.008
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "frame_rail_top"
+     }
+    ]
+   }
+  },
+  {
+   "name": "slip_top",
+   "level": "A",
+   "material": "painting_gold_slip",
+   "technique": "thin gold slip bar",
+   "status": "built",
+   "dimensionsM": [
+    0.77,
+    0.008,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "frame_rail_left"
+     }
+    ]
+   }
+  },
+  {
+   "name": "slip_bottom",
+   "level": "A",
+   "material": "painting_gold_slip",
+   "technique": "thin gold slip bar",
+   "status": "built",
+   "dimensionsM": [
+    0.77,
+    0.008,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "frame_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "slip_left",
+   "level": "A",
+   "material": "painting_gold_slip",
+   "technique": "thin gold slip bar",
+   "status": "built",
+   "dimensionsM": [
+    0.008,
+    0.57,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "frame_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "slip_right",
+   "level": "A",
+   "material": "painting_gold_slip",
+   "technique": "thin gold slip bar",
+   "status": "built",
+   "dimensionsM": [
+    0.008,
+    0.57,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "frame_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "mount_board",
+   "level": "A",
+   "material": "painting_linen_mount",
+   "technique": "flat linen mount",
+   "status": "built",
+   "dimensionsM": [
+    0.764,
+    0.566,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "frame_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "artwork_print",
+   "level": "A",
+   "material": "painting_landscape_print",
+   "technique": "flat print with single-tile UVs",
+   "status": "built",
+   "dimensionsM": [
+    0.6,
+    0.42,
+    0.0016
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "mount_board"
+     }
+    ]
+   }
+  },
+  {
+   "name": "backing_board",
+   "level": "A",
+   "material": "painting_kraft_backing",
+   "technique": "kraft backing panel",
+   "status": "built",
+   "dimensionsM": [
+    0.76,
+    0.562,
+    0.005
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "frame_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "hanging_dring_1",
+   "level": "A",
+   "material": "painting_hardware",
+   "technique": "revolved D-ring",
+   "status": "built",
+   "dimensionsM": [
+    0.037,
+    0.037,
+    0.0022
+   ],
+   "triangles": 200,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "backing_board"
+     }
+    ]
+   }
+  },
+  {
+   "name": "hanging_dring_2",
+   "level": "A",
+   "material": "painting_hardware",
+   "technique": "revolved D-ring",
+   "status": "built",
+   "dimensionsM": [
+    0.037,
+    0.037,
+    0.0022
+   ],
+   "triangles": 200,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "backing_board"
+     }
+    ]
+   }
+  },
+  {
+   "name": "hanging_wire",
+   "level": "A",
+   "material": "painting_hardware",
+   "technique": "swept wire with sag",
+   "status": "built",
+   "dimensionsM": [
+    0.6208,
+    0.0633,
+    0.0024
+   ],
+   "triangles": 80,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "backing_board"
+     }
+    ]
+   }
+  },
+  {
+   "name": "retaining_clip_1",
+   "level": "A",
+   "material": "painting_clip_black",
+   "technique": "beveled back clip",
+   "status": "built",
+   "dimensionsM": [
+    0.03,
+    0.026,
+    0.004
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "frame_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "retaining_clip_2",
+   "level": "A",
+   "material": "painting_clip_black",
+   "technique": "beveled back clip",
+   "status": "built",
+   "dimensionsM": [
+    0.03,
+    0.026,
+    0.004
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "frame_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "retaining_clip_3",
+   "level": "A",
+   "material": "painting_clip_black",
+   "technique": "beveled back clip",
+   "status": "built",
+   "dimensionsM": [
+    0.03,
+    0.026,
+    0.004
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "frame_rail_left"
+     }
+    ]
+   }
+  },
+  {
+   "name": "retaining_clip_4",
+   "level": "A",
+   "material": "painting_clip_black",
+   "technique": "beveled back clip",
+   "status": "built",
+   "dimensionsM": [
+    0.03,
+    0.026,
+    0.004
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "frame_rail_right"
+     }
+    ]
+   }
+  },
+  {
+   "name": "retaining_clip_5",
+   "level": "A",
+   "material": "painting_clip_black",
+   "technique": "beveled back clip",
+   "status": "built",
+   "dimensionsM": [
+    0.03,
+    0.026,
+    0.004
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "frame_rail_left"
+     }
+    ]
+   }
+  },
+  {
+   "name": "retaining_clip_6",
+   "level": "A",
+   "material": "painting_clip_black",
+   "technique": "beveled back clip",
+   "status": "built",
+   "dimensionsM": [
+    0.03,
+    0.026,
+    0.004
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "frame_rail_right"
+     }
+    ]
+   }
+  },
+  {
+   "name": "retaining_clip_7",
+   "level": "A",
+   "material": "painting_clip_black",
+   "technique": "beveled back clip",
+   "status": "built",
+   "dimensionsM": [
+    0.03,
+    0.026,
+    0.004
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "frame_rail_top"
+     }
+    ]
+   }
+  },
+  {
+   "name": "retaining_clip_8",
+   "level": "A",
+   "material": "painting_clip_black",
+   "technique": "beveled back clip",
+   "status": "built",
+   "dimensionsM": [
+    0.03,
+    0.026,
+    0.004
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "frame_rail_top"
+     }
+    ]
+   }
+  },
+  {
+   "name": "frame_screw_1",
+   "level": "A",
+   "material": "painting_hardware",
+   "technique": "revolved screw head",
+   "status": "built",
+   "dimensionsM": [
+    0.009,
+    0.0088,
+    0.003
+   ],
+   "triangles": 112,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "frame_rail_top"
+     }
+    ]
+   }
+  },
+  {
+   "name": "frame_screw_2",
+   "level": "A",
+   "material": "painting_hardware",
+   "technique": "revolved screw head",
+   "status": "built",
+   "dimensionsM": [
+    0.009,
+    0.0088,
+    0.003
+   ],
+   "triangles": 112,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "frame_rail_top"
+     }
+    ]
+   }
+  },
+  {
+   "name": "frame_screw_3",
+   "level": "A",
+   "material": "painting_hardware",
+   "technique": "revolved screw head",
+   "status": "built",
+   "dimensionsM": [
+    0.009,
+    0.0088,
+    0.003
+   ],
+   "triangles": 112,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "frame_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "frame_screw_4",
+   "level": "A",
+   "material": "painting_hardware",
+   "technique": "revolved screw head",
+   "status": "built",
+   "dimensionsM": [
+    0.009,
+    0.0088,
+    0.003
+   ],
+   "triangles": 112,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "frame_rail_bottom"
+     }
+    ]
+   }
+  }
+ ],
+ "intentionalIntersections": [
+  {
+   "parts": [
+    "frame_rail_left",
+    "frame_rail_top"
+   ],
+   "reason": "rails mitre at the corners and the gold slip is let into the rabbit"
+  },
+  {
+   "parts": [
+    "frame_rail_right",
+    "frame_rail_top"
+   ],
+   "reason": "rails mitre at the corners and the gold slip is let into the rabbit"
+  },
+  {
+   "parts": [
+    "frame_rail_left",
+    "frame_rail_bottom"
+   ],
+   "reason": "rails mitre at the corners and the gold slip is let into the rabbit"
+  },
+  {
+   "parts": [
+    "frame_rail_right",
+    "frame_rail_bottom"
+   ],
+   "reason": "rails mitre at the corners and the gold slip is let into the rabbit"
+  },
+  {
+   "parts": [
+    "frame_rail_top",
+    "slip_left"
+   ],
+   "reason": "rails mitre at the corners and the gold slip is let into the rabbit"
+  },
+  {
+   "parts": [
+    "frame_rail_top",
+    "slip_right"
+   ],
+   "reason": "rails mitre at the corners and the gold slip is let into the rabbit"
+  },
+  {
+   "parts": [
+    "frame_rail_top",
+    "slip_top"
+   ],
+   "reason": "rails mitre at the corners and the gold slip is let into the rabbit"
+  },
+  {
+   "parts": [
+    "frame_rail_left",
+    "slip_bottom"
+   ],
+   "reason": "rails mitre at the corners and the gold slip is let into the rabbit"
+  },
+  {
+   "parts": [
+    "frame_rail_right",
+    "slip_bottom"
+   ],
+   "reason": "rails mitre at the corners and the gold slip is let into the rabbit"
+  },
+  {
+   "parts": [
+    "frame_rail_right",
+    "slip_top"
+   ],
+   "reason": "rails mitre at the corners and the gold slip is let into the rabbit"
+  },
+  {
+   "parts": [
+    "slip_bottom",
+    "slip_left"
+   ],
+   "reason": "rails mitre at the corners and the gold slip is let into the rabbit"
+  },
+  {
+   "parts": [
+    "slip_bottom",
+    "slip_right"
+   ],
+   "reason": "rails mitre at the corners and the gold slip is let into the rabbit"
+  },
+  {
+   "parts": [
+    "slip_left",
+    "slip_top"
+   ],
+   "reason": "rails mitre at the corners and the gold slip is let into the rabbit"
+  },
+  {
+   "parts": [
+    "slip_right",
+    "slip_top"
+   ],
+   "reason": "rails mitre at the corners and the gold slip is let into the rabbit"
+  },
+  {
+   "parts": [
+    "backing_board",
+    "retaining_clip_1"
+   ],
+   "reason": "retaining clips press the backing board into the frame rabbit"
+  },
+  {
+   "parts": [
+    "backing_board",
+    "retaining_clip_2"
+   ],
+   "reason": "retaining clips press the backing board into the frame rabbit"
+  },
+  {
+   "parts": [
+    "backing_board",
+    "retaining_clip_3"
+   ],
+   "reason": "retaining clips press the backing board into the frame rabbit"
+  },
+  {
+   "parts": [
+    "backing_board",
+    "retaining_clip_4"
+   ],
+   "reason": "retaining clips press the backing board into the frame rabbit"
+  },
+  {
+   "parts": [
+    "backing_board",
+    "retaining_clip_5"
+   ],
+   "reason": "retaining clips press the backing board into the frame rabbit"
+  },
+  {
+   "parts": [
+    "backing_board",
+    "retaining_clip_6"
+   ],
+   "reason": "retaining clips press the backing board into the frame rabbit"
+  },
+  {
+   "parts": [
+    "backing_board",
+    "retaining_clip_7"
+   ],
+   "reason": "retaining clips press the backing board into the frame rabbit"
+  },
+  {
+   "parts": [
+    "backing_board",
+    "retaining_clip_8"
+   ],
+   "reason": "retaining clips press the backing board into the frame rabbit"
+  },
+  {
+   "parts": [
+    "frame_rail_left",
+    "retaining_clip_1"
+   ],
+   "reason": "retaining clips press the backing board into the frame rabbit"
+  },
+  {
+   "parts": [
+    "frame_rail_left",
+    "retaining_clip_7"
+   ],
+   "reason": "retaining clips press the backing board into the frame rabbit"
+  },
+  {
+   "parts": [
+    "frame_rail_right",
+    "retaining_clip_2"
+   ],
+   "reason": "retaining clips press the backing board into the frame rabbit"
+  },
+  {
+   "parts": [
+    "frame_rail_right",
+    "retaining_clip_8"
+   ],
+   "reason": "retaining clips press the backing board into the frame rabbit"
+  },
+  {
+   "parts": [
+    "hanging_dring_1",
+    "hanging_wire"
+   ],
+   "reason": "hanging wire is threaded through both D-rings"
+  },
+  {
+   "parts": [
+    "hanging_dring_2",
+    "hanging_wire"
+   ],
+   "reason": "hanging wire is threaded through both D-rings"
+  }
+ ]
+}

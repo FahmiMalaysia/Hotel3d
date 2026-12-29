@@ -1,0 +1,121 @@
+{
+ "asset": "laptop_kerja",
+ "textureBudgetKB": 600,
+ "materials": {
+  "laptop_aluminium": {
+   "preset": "metal",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.34,
+   "metallic": 0.62,
+   "regions": [
+    "chassis",
+    "keyboard well",
+    "trackpad",
+    "lid"
+   ],
+   "baseColor": [
+    206,
+    208,
+    210,
+    255
+   ]
+  },
+  "laptop_keycaps": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.6,
+   "metallic": 0.0,
+   "regions": [
+    "key grid",
+    "spacebar"
+   ],
+   "baseColor": [
+    44,
+    44,
+    48,
+    255
+   ]
+  },
+  "laptop_black_plastic": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.52,
+   "metallic": 0.0,
+   "regions": [
+    "screen bezel",
+    "camera dot",
+    "rear vents",
+    "underside vent",
+    "headphone jack",
+    "trackpad gap"
+   ],
+   "baseColor": [
+    28,
+    28,
+    30,
+    255
+   ]
+  },
+  "laptop_hinge_chrome": {
+   "preset": "metal",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.3,
+   "metallic": 0.9,
+   "regions": [
+    "hinge barrel",
+    "USB-C ports",
+    "HDMI port",
+    "USB-A port",
+    "deck brand"
+   ],
+   "baseColor": [
+    178,
+    180,
+    184,
+    255
+   ]
+  },
+  "laptop_display": {
+   "preset": "glass",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.06,
+   "metallic": 0.25,
+   "regions": [
+    "display"
+   ],
+   "baseColor": [
+    16,
+    18,
+    22,
+    255
+   ]
+  },
+  "laptop_rubber": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.85,
+   "metallic": 0.0,
+   "regions": [
+    "four feet"
+   ],
+   "baseColor": [
+    24,
+    24,
+    26,
+    255
+   ]
+  }
+ }
+}

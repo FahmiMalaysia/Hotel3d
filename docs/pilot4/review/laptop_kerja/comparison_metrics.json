@@ -1,0 +1,99 @@
+{
+  "reference": "docs/ref/laptop_kerja_sixview.png",
+  "render": "docs/pilot4/sixview/laptop_kerja.png",
+  "views": [
+    {
+      "view": "front",
+      "silhouetteIoU": 0.9057,
+      "referencePixels": [
+        464,
+        322
+      ],
+      "renderPixels": [
+        322,
+        236
+      ],
+      "aspectErrorPct": 5.31,
+      "mirroredMatch": false
+    },
+    {
+      "view": "rear",
+      "silhouetteIoU": 0.5834,
+      "referencePixels": [
+        428,
+        308
+      ],
+      "renderPixels": [
+        322,
+        236
+      ],
+      "aspectErrorPct": 1.81,
+      "mirroredMatch": false
+    },
+    {
+      "view": "left",
+      "silhouetteIoU": 0.0673,
+      "referencePixels": [
+        502,
+        447
+      ],
+      "renderPixels": [
+        322,
+        290
+      ],
+      "aspectErrorPct": 1.13,
+      "mirroredMatch": true
+    },
+    {
+      "view": "right",
+      "silhouetteIoU": 0.2988,
+      "referencePixels": [
+        409,
+        334
+      ],
+      "renderPixels": [
+        322,
+        290
+      ],
+      "aspectErrorPct": 9.33,
+      "mirroredMatch": true
+    },
+    {
+      "view": "top",
+      "silhouetteIoU": 0.9207,
+      "referencePixels": [
+        467,
+        377
+      ],
+      "renderPixels": [
+        322,
+        262
+      ],
+      "aspectErrorPct": 0.78,
+      "mirroredMatch": false
+    },
+    {
+      "view": "bottom",
+      "silhouetteIoU": 0.9065,
+      "referencePixels": [
+        438,
+        317
+      ],
+      "renderPixels": [
+        322,
+        262
+      ],
+      "aspectErrorPct": 11.05,
+      "mirroredMatch": false
+    }
+  ],
+  "meanIoU": 0.6137,
+  "minIoU": 0.0673,
+  "maxAspectErrorPct": 11.05,
+  "images": {
+    "sideBySide": "docs/pilot4/review/laptop_kerja/comparison_side_by_side.png",
+    "overlay": "docs/pilot4/review/laptop_kerja/comparison_overlay.png",
+    "diff": "docs/pilot4/review/laptop_kerja/comparison_diff.png"
+  },
+  "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+}

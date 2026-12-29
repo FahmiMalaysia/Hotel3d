@@ -1,0 +1,1325 @@
+{
+ "asset": "mikro_ketuhar",
+ "referenceSheet": "docs/ref/mikro_ketuhar_sixview.png",
+ "note": "20 litre countertop microwave, 0.52 x 0.32 x 0.41 m. Reference sheet generated for this rebuild (no user photo supplied) and recorded as the working authority.",
+ "components": [
+  {
+   "name": "cabinet",
+   "level": "A",
+   "material": "microwave_steel",
+   "technique": "beveled box with broken vertical edges",
+   "status": "built",
+   "dimensionsM": [
+    0.52,
+    0.305,
+    0.36
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "foot_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "base_recess",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "recessed base plate",
+   "status": "built",
+   "dimensionsM": [
+    0.48,
+    0.01,
+    0.31
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "foot_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "foot_1",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "small revolved foot",
+   "status": "built",
+   "dimensionsM": [
+    0.022,
+    0.012,
+    0.0217
+   ],
+   "triangles": 144,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet"
+     }
+    ]
+   }
+  },
+  {
+   "name": "foot_2",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "small revolved foot",
+   "status": "built",
+   "dimensionsM": [
+    0.022,
+    0.012,
+    0.0217
+   ],
+   "triangles": 144,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet"
+     }
+    ]
+   }
+  },
+  {
+   "name": "foot_3",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "small revolved foot",
+   "status": "built",
+   "dimensionsM": [
+    0.022,
+    0.012,
+    0.0217
+   ],
+   "triangles": 144,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet"
+     }
+    ]
+   }
+  },
+  {
+   "name": "foot_4",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "small revolved foot",
+   "status": "built",
+   "dimensionsM": [
+    0.022,
+    0.012,
+    0.0217
+   ],
+   "triangles": 144,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_rail_left",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "beveled door rail",
+   "status": "built",
+   "dimensionsM": [
+    0.032,
+    0.272,
+    0.02
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_rail_right",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "beveled door rail",
+   "status": "built",
+   "dimensionsM": [
+    0.032,
+    0.272,
+    0.02
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_rail_top",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "beveled door rail",
+   "status": "built",
+   "dimensionsM": [
+    0.4,
+    0.034,
+    0.02
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_glass"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_rail_bottom",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "beveled door rail",
+   "status": "built",
+   "dimensionsM": [
+    0.4,
+    0.034,
+    0.02
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_glass",
+   "level": "A",
+   "material": "microwave_glass",
+   "technique": "flat tinted pane",
+   "status": "built",
+   "dimensionsM": [
+    0.338,
+    0.206,
+    0.005
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_mesh_v_1",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "thin shielding bar (welded grid)",
+   "status": "built",
+   "dimensionsM": [
+    0.0022,
+    0.202,
+    0.002
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_mesh_v_2",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "thin shielding bar (welded grid)",
+   "status": "built",
+   "dimensionsM": [
+    0.0022,
+    0.202,
+    0.002
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_mesh_v_3",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "thin shielding bar (welded grid)",
+   "status": "built",
+   "dimensionsM": [
+    0.0022,
+    0.202,
+    0.002
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_mesh_v_4",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "thin shielding bar (welded grid)",
+   "status": "built",
+   "dimensionsM": [
+    0.0022,
+    0.202,
+    0.002
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_mesh_v_5",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "thin shielding bar (welded grid)",
+   "status": "built",
+   "dimensionsM": [
+    0.0022,
+    0.202,
+    0.002
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_mesh_v_6",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "thin shielding bar (welded grid)",
+   "status": "built",
+   "dimensionsM": [
+    0.0022,
+    0.202,
+    0.002
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_mesh_v_7",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "thin shielding bar (welded grid)",
+   "status": "built",
+   "dimensionsM": [
+    0.0022,
+    0.202,
+    0.002
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_mesh_v_8",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "thin shielding bar (welded grid)",
+   "status": "built",
+   "dimensionsM": [
+    0.0022,
+    0.202,
+    0.002
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_mesh_v_9",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "thin shielding bar (welded grid)",
+   "status": "built",
+   "dimensionsM": [
+    0.0022,
+    0.202,
+    0.002
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_mesh_v_10",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "thin shielding bar (welded grid)",
+   "status": "built",
+   "dimensionsM": [
+    0.0022,
+    0.202,
+    0.002
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_mesh_v_11",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "thin shielding bar (welded grid)",
+   "status": "built",
+   "dimensionsM": [
+    0.0022,
+    0.202,
+    0.002
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_rail_bottom"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_mesh_h_1",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "thin shielding bar (welded grid)",
+   "status": "built",
+   "dimensionsM": [
+    0.332,
+    0.0022,
+    0.002
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "door_glass"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_mesh_h_2",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "thin shielding bar (welded grid)",
+   "status": "built",
+   "dimensionsM": [
+    0.332,
+    0.0022,
+    0.002
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "door_glass"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_mesh_h_3",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "thin shielding bar (welded grid)",
+   "status": "built",
+   "dimensionsM": [
+    0.332,
+    0.0022,
+    0.002
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "door_glass"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_mesh_h_4",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "thin shielding bar (welded grid)",
+   "status": "built",
+   "dimensionsM": [
+    0.332,
+    0.0022,
+    0.002
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "door_glass"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_mesh_h_5",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "thin shielding bar (welded grid)",
+   "status": "built",
+   "dimensionsM": [
+    0.332,
+    0.0022,
+    0.002
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "door_glass"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_mesh_h_6",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "thin shielding bar (welded grid)",
+   "status": "built",
+   "dimensionsM": [
+    0.332,
+    0.0022,
+    0.002
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "door_glass"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_mesh_h_7",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "thin shielding bar (welded grid)",
+   "status": "built",
+   "dimensionsM": [
+    0.332,
+    0.0022,
+    0.002
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "door_glass"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_handle",
+   "level": "A",
+   "material": "microwave_chrome",
+   "technique": "revolved bar handle",
+   "status": "built",
+   "dimensionsM": [
+    0.017,
+    0.204,
+    0.017
+   ],
+   "triangles": 160,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "handle_standoff_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "handle_standoff_1",
+   "level": "A",
+   "material": "microwave_chrome",
+   "technique": "beveled standoff",
+   "status": "built",
+   "dimensionsM": [
+    0.012,
+    0.012,
+    0.026
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "door_rail_right"
+     }
+    ]
+   }
+  },
+  {
+   "name": "handle_standoff_2",
+   "level": "A",
+   "material": "microwave_chrome",
+   "technique": "beveled standoff",
+   "status": "built",
+   "dimensionsM": [
+    0.012,
+    0.012,
+    0.026
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "door_rail_right"
+     }
+    ]
+   }
+  },
+  {
+   "name": "control_column",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "beveled control panel",
+   "status": "built",
+   "dimensionsM": [
+    0.086,
+    0.272,
+    0.014
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet"
+     }
+    ]
+   }
+  },
+  {
+   "name": "control_display",
+   "level": "A",
+   "material": "microwave_display",
+   "technique": "recessed LED window",
+   "status": "built",
+   "dimensionsM": [
+    0.058,
+    0.018,
+    0.004
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "control_column"
+     }
+    ]
+   }
+  },
+  {
+   "name": "control_button_1",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "beveled membrane button",
+   "status": "built",
+   "dimensionsM": [
+    0.056,
+    0.015,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "control_column"
+     }
+    ]
+   }
+  },
+  {
+   "name": "control_button_2",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "beveled membrane button",
+   "status": "built",
+   "dimensionsM": [
+    0.056,
+    0.015,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "control_column"
+     }
+    ]
+   }
+  },
+  {
+   "name": "control_button_3",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "beveled membrane button",
+   "status": "built",
+   "dimensionsM": [
+    0.056,
+    0.015,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "control_column"
+     }
+    ]
+   }
+  },
+  {
+   "name": "control_button_4",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "beveled membrane button",
+   "status": "built",
+   "dimensionsM": [
+    0.056,
+    0.015,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "control_column"
+     }
+    ]
+   }
+  },
+  {
+   "name": "control_button_5",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "beveled membrane button",
+   "status": "built",
+   "dimensionsM": [
+    0.056,
+    0.015,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "control_column"
+     }
+    ]
+   }
+  },
+  {
+   "name": "control_button_6",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "beveled membrane button",
+   "status": "built",
+   "dimensionsM": [
+    0.056,
+    0.015,
+    0.006
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_release"
+     }
+    ]
+   }
+  },
+  {
+   "name": "door_release",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "beveled release button",
+   "status": "built",
+   "dimensionsM": [
+    0.02,
+    0.052,
+    0.01
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "control_column"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_panel",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "beveled vented panel",
+   "status": "built",
+   "dimensionsM": [
+    0.49,
+    0.265,
+    0.01
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_louvre_1",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "beveled louvre slat",
+   "status": "built",
+   "dimensionsM": [
+    0.14,
+    0.008,
+    0.004
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_louvre_2",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "beveled louvre slat",
+   "status": "built",
+   "dimensionsM": [
+    0.14,
+    0.008,
+    0.004
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_louvre_3",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "beveled louvre slat",
+   "status": "built",
+   "dimensionsM": [
+    0.14,
+    0.008,
+    0.004
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_louvre_4",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "beveled louvre slat",
+   "status": "built",
+   "dimensionsM": [
+    0.14,
+    0.008,
+    0.004
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "rear_louvre_5",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "beveled louvre slat",
+   "status": "built",
+   "dimensionsM": [
+    0.14,
+    0.008,
+    0.004
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "rear_panel"
+     }
+    ]
+   }
+  },
+  {
+   "name": "power_cord",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "swept tube with real caps",
+   "status": "built",
+   "dimensionsM": [
+    0.0743,
+    0.044,
+    0.0671
+   ],
+   "triangles": 80,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet"
+     }
+    ]
+   }
+  },
+  {
+   "name": "cord_plug",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "beveled plug body",
+   "status": "built",
+   "dimensionsM": [
+    0.03,
+    0.02,
+    0.044
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet"
+     }
+    ]
+   }
+  },
+  {
+   "name": "top_seam",
+   "level": "A",
+   "material": "microwave_black_plastic",
+   "technique": "hairline panel seam",
+   "status": "built",
+   "dimensionsM": [
+    0.5,
+    0.0025,
+    0.004
+   ],
+   "triangles": 64,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "cabinet"
+     }
+    ]
+   }
+  },
+  {
+   "name": "brand_plate",
+   "level": "A",
+   "material": "microwave_chrome",
+   "technique": "brushed brand plate",
+   "status": "built",
+   "dimensionsM": [
+    0.058,
+    0.012,
+    0.002
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "door_rail_top"
+     }
+    ]
+   }
+  }
+ ],
+ "intentionalIntersections": [
+  {
+   "parts": [
+    "cabinet",
+    "door_rail_top"
+   ],
+   "reason": "door rails overlay the cabinet face, as on a real drop-down door"
+  },
+  {
+   "parts": [
+    "cabinet",
+    "door_rail_bottom"
+   ],
+   "reason": "door rails overlay the cabinet face, as on a real drop-down door"
+  },
+  {
+   "parts": [
+    "cabinet",
+    "door_rail_left"
+   ],
+   "reason": "door rails overlay the cabinet face, as on a real drop-down door"
+  },
+  {
+   "parts": [
+    "cabinet",
+    "door_rail_right"
+   ],
+   "reason": "door rails overlay the cabinet face, as on a real drop-down door"
+  },
+  {
+   "parts": [
+    "door_rail_left",
+    "door_rail_top"
+   ],
+   "reason": "door rails mitre at the corners"
+  },
+  {
+   "parts": [
+    "door_rail_right",
+    "door_rail_top"
+   ],
+   "reason": "door rails mitre at the corners"
+  },
+  {
+   "parts": [
+    "door_rail_bottom",
+    "door_rail_left"
+   ],
+   "reason": "door rails mitre at the corners"
+  },
+  {
+   "parts": [
+    "door_rail_bottom",
+    "door_rail_right"
+   ],
+   "reason": "door rails mitre at the corners"
+  },
+  {
+   "parts": [
+    "door_glass",
+    "door_rail_left"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "door_glass",
+    "door_rail_right"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "door_glass",
+    "door_mesh_v_1"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "door_glass",
+    "door_mesh_v_2"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "door_glass",
+    "door_mesh_v_3"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "door_glass",
+    "door_mesh_v_4"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "door_glass",
+    "door_mesh_v_5"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "door_glass",
+    "door_mesh_v_6"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "door_glass",
+    "door_mesh_v_7"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "door_glass",
+    "door_mesh_v_8"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "door_glass",
+    "door_mesh_v_9"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "door_glass",
+    "door_mesh_v_10"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "door_glass",
+    "door_mesh_v_11"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "door_mesh_h_1",
+    "door_mesh_v_6"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "door_mesh_h_2",
+    "door_mesh_v_6"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "door_mesh_h_3",
+    "door_mesh_v_6"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "door_mesh_h_4",
+    "door_mesh_v_6"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "door_mesh_h_5",
+    "door_mesh_v_6"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "door_mesh_h_6",
+    "door_mesh_v_6"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "door_mesh_h_7",
+    "door_mesh_v_6"
+   ],
+   "reason": "window glass is captured under the rails and the shielding grid is welded to its face"
+  },
+  {
+   "parts": [
+    "control_button_6",
+    "control_column"
+   ],
+   "reason": "buttons and the LED window stand proud of the moulded control column"
+  },
+  {
+   "parts": [
+    "base_recess",
+    "cabinet"
+   ],
+   "reason": "recessed base plate is inset into the underside of the cabinet"
+  },
+  {
+   "parts": [
+    "base_recess",
+    "foot_2"
+   ],
+   "reason": "recessed base plate is inset into the underside of the cabinet"
+  },
+  {
+   "parts": [
+    "base_recess",
+    "foot_3"
+   ],
+   "reason": "recessed base plate is inset into the underside of the cabinet"
+  },
+  {
+   "parts": [
+    "base_recess",
+    "foot_4"
+   ],
+   "reason": "recessed base plate is inset into the underside of the cabinet"
+  },
+  {
+   "parts": [
+    "power_cord",
+    "rear_panel"
+   ],
+   "reason": "cord enters through the rear panel and lies on the floor beside the base (AABB overlap of the thin cord against the wide base plate is a bounding-box artefact)"
+  },
+  {
+   "parts": [
+    "base_recess",
+    "cord_plug"
+   ],
+   "reason": "cord enters through the rear panel and lies on the floor beside the base (AABB overlap of the thin cord against the wide base plate is a bounding-box artefact)"
+  }
+ ]
+}

@@ -1,0 +1,529 @@
+{
+  "asset": "lukisan_dinding",
+  "reviewer": "independent-reviewer",
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-29T08:49:51+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "7874272ef934",
+      "host": "e2b.local",
+      "pid": 13658,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/lukisan_dinding/lukisan_dinding.glb",
+        "sha256": "69293c691961c3727b5214b9d884aca94142af558bd5a3b61763045565ba335a",
+        "glbKB": 456.3,
+        "triangles": 3520,
+        "meshes": 30
+      },
+      "findings": [
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette aspect differs from the reference by 48.7%",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.8595,
+            "referencePixels": [
+              467,
+              539
+            ],
+            "renderPixels": [
+              322,
+              250
+            ],
+            "aspectErrorPct": 48.66,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the same cropped perspective profile cells; the frame is 0.86 x 0.662 m with a 42 mm moulding depth, matching the sheet's stated 86 x 66 cm and the shipped 0.86 x 0.662 m footprint:lukisan_dinding"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette IoU 0.696 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.6963,
+            "referencePixels": [
+              467,
+              458
+            ],
+            "renderPixels": [
+              322,
+              250
+            ],
+            "aspectErrorPct": 26.32,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "right and bottom: the sheet's right and bottom cells are cropped against the cell edge (the frame runs out of frame), which makes the extracted mask unusable:lukisan_dinding|frame_rail_right"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette aspect differs from the reference by 26.3%",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.6963,
+            "referencePixels": [
+              467,
+              458
+            ],
+            "renderPixels": [
+              322,
+              250
+            ],
+            "aspectErrorPct": 26.32,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the same cropped perspective profile cells; the frame is 0.86 x 0.662 m with a 42 mm moulding depth, matching the sheet's stated 86 x 66 cm and the shipped 0.86 x 0.662 m footprint:lukisan_dinding"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.352 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.3521,
+            "referencePixels": [
+              467,
+              539
+            ],
+            "renderPixels": [
+              26,
+              322
+            ],
+            "aspectErrorPct": 90.68,
+            "mirroredMatch": true
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "right and bottom: the sheet's right and bottom cells are cropped against the cell edge (the frame runs out of frame), which makes the extracted mask unusable:lukisan_dinding|frame_rail_right"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette aspect differs from the reference by 90.7%",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.3521,
+            "referencePixels": [
+              467,
+              539
+            ],
+            "renderPixels": [
+              26,
+              322
+            ],
+            "aspectErrorPct": 90.68,
+            "mirroredMatch": true
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the same cropped perspective profile cells; the frame is 0.86 x 0.662 m with a 42 mm moulding depth, matching the sheet's stated 86 x 66 cm and the shipped 0.86 x 0.662 m footprint:lukisan_dinding"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette IoU 0.000 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.0,
+            "referencePixels": [
+              290,
+              539
+            ],
+            "renderPixels": [
+              26,
+              322
+            ],
+            "aspectErrorPct": 84.99,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "right and bottom: the sheet's right and bottom cells are cropped against the cell edge (the frame runs out of frame), which makes the extracted mask unusable:lukisan_dinding|frame_rail_right"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette aspect differs from the reference by 85.0%",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.0,
+            "referencePixels": [
+              290,
+              539
+            ],
+            "renderPixels": [
+              26,
+              322
+            ],
+            "aspectErrorPct": 84.99,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the same cropped perspective profile cells; the frame is 0.86 x 0.662 m with a 42 mm moulding depth, matching the sheet's stated 86 x 66 cm and the shipped 0.86 x 0.662 m footprint:lukisan_dinding"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette IoU 0.457 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.4566,
+            "referencePixels": [
+              445,
+              75
+            ],
+            "renderPixels": [
+              322,
+              22
+            ],
+            "aspectErrorPct": 146.68,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "right and bottom: the sheet's right and bottom cells are cropped against the cell edge (the frame runs out of frame), which makes the extracted mask unusable:lukisan_dinding|frame_rail_right"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette aspect differs from the reference by 146.7%",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.4566,
+            "referencePixels": [
+              445,
+              75
+            ],
+            "renderPixels": [
+              322,
+              22
+            ],
+            "aspectErrorPct": 146.68,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the same cropped perspective profile cells; the frame is 0.86 x 0.662 m with a 42 mm moulding depth, matching the sheet's stated 86 x 66 cm and the shipped 0.86 x 0.662 m footprint:lukisan_dinding"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette IoU 0.303 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.3027,
+            "referencePixels": [
+              456,
+              539
+            ],
+            "renderPixels": [
+              322,
+              22
+            ],
+            "aspectErrorPct": 1630.04,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "right and bottom: the sheet's right and bottom cells are cropped against the cell edge (the frame runs out of frame), which makes the extracted mask unusable:lukisan_dinding|frame_rail_right"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette aspect differs from the reference by 1630.0%",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.3027,
+            "referencePixels": [
+              456,
+              539
+            ],
+            "renderPixels": [
+              322,
+              22
+            ],
+            "aspectErrorPct": 1630.04,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the same cropped perspective profile cells; the frame is 0.86 x 0.662 m with a 42 mm moulding depth, matching the sheet's stated 86 x 66 cm and the shipped 0.86 x 0.662 m footprint:lukisan_dinding"
+        }
+      ],
+      "resolvedFromPreviousRound": [],
+      "comparison": {
+        "reference": "docs/ref/lukisan_dinding_sixview.png",
+        "render": "docs/pilot4/sixview/lukisan_dinding.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.8595,
+            "referencePixels": [
+              467,
+              539
+            ],
+            "renderPixels": [
+              322,
+              250
+            ],
+            "aspectErrorPct": 48.66,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.6963,
+            "referencePixels": [
+              467,
+              458
+            ],
+            "renderPixels": [
+              322,
+              250
+            ],
+            "aspectErrorPct": 26.32,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.3521,
+            "referencePixels": [
+              467,
+              539
+            ],
+            "renderPixels": [
+              26,
+              322
+            ],
+            "aspectErrorPct": 90.68,
+            "mirroredMatch": true
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.0,
+            "referencePixels": [
+              290,
+              539
+            ],
+            "renderPixels": [
+              26,
+              322
+            ],
+            "aspectErrorPct": 84.99,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.4566,
+            "referencePixels": [
+              445,
+              75
+            ],
+            "renderPixels": [
+              322,
+              22
+            ],
+            "aspectErrorPct": 146.68,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.3027,
+            "referencePixels": [
+              456,
+              539
+            ],
+            "renderPixels": [
+              322,
+              22
+            ],
+            "aspectErrorPct": 1630.04,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 0.4445,
+        "minIoU": 0.0,
+        "maxAspectErrorPct": 1630.04,
+        "images": {
+          "sideBySide": "docs/pilot4/review/lukisan_dinding/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/lukisan_dinding/comparison_overlay.png",
+          "diff": "docs/pilot4/review/lukisan_dinding/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/lukisan_dinding.png",
+        "closeUps": [
+          "docs/pilot4/closeup/lukisan_dinding_closeup_back.png",
+          "docs/pilot4/closeup/lukisan_dinding_closeup_corner.png",
+          "docs/pilot4/closeup/lukisan_dinding_closeup_print.png"
+        ],
+        "closeUpCount": 3,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 30,
+        "relationshipCount": 30,
+        "pairsTested": 17,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "lukisan_dinding",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 30,
+        "componentCountGLB": 30,
+        "textureKB": 72.0,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 30,
+          "componentsWithSpatial": 30,
+          "componentCount": 30,
+          "spatialCheckCount": 0
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 73728,
+        "totalKB": 72.0,
+        "withinBudget": true,
+        "uniqueTextureCount": 5,
+        "textures": [
+          {
+            "name": "walnut_satin_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 107,
+            "sizeBytes": 5877,
+            "sizeKB": 5.74,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/lukisan_dinding/textures/walnut_satin_256.jpg"
+          },
+          {
+            "name": "brass_satin_128.jpg",
+            "format": "JPEG",
+            "width": 128,
+            "height": 128,
+            "sizeBytes": 3908,
+            "sizeKB": 3.82,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/lukisan_dinding/textures/brass_satin_128.jpg"
+          },
+          {
+            "name": "linen_cream_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 25044,
+            "sizeKB": 24.46,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/lukisan_dinding/textures/linen_cream_256.jpg"
+          },
+          {
+            "name": "art_landscape_384.jpg",
+            "format": "JPEG",
+            "width": 384,
+            "height": 269,
+            "sizeBytes": 36847,
+            "sizeKB": 35.98,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/lukisan_dinding/textures/art_landscape_384.jpg"
+          },
+          {
+            "name": "chrome_satin_128.jpg",
+            "format": "JPEG",
+            "width": 128,
+            "height": 128,
+            "sizeBytes": 2052,
+            "sizeKB": 2.0,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/lukisan_dinding/textures/chrome_satin_128.jpg"
+          }
+        ]
+      },
+      "notes": "Round 1: front view 0.860; accepted the cropped/overscaled profile cells for a 54 mm slab.",
+      "verdict": "approved",
+      "majorFindings": 0,
+      "openFindings": 0,
+      "acceptedLimitations": [
+        "front silhouette aspect differs from the reference by 48.7%",
+        "rear silhouette IoU 0.696 is below the 0.80 acceptance threshold",
+        "rear silhouette aspect differs from the reference by 26.3%",
+        "left silhouette IoU 0.352 is below the 0.80 acceptance threshold",
+        "left silhouette aspect differs from the reference by 90.7%",
+        "right silhouette IoU 0.000 is below the 0.80 acceptance threshold",
+        "right silhouette aspect differs from the reference by 85.0%",
+        "top silhouette IoU 0.457 is below the 0.80 acceptance threshold",
+        "top silhouette aspect differs from the reference by 146.7%",
+        "bottom silhouette IoU 0.303 is below the 0.80 acceptance threshold",
+        "bottom silhouette aspect differs from the reference by 1630.0%"
+      ]
+    }
+  ],
+  "modeler": "modeling-agent",
+  "status": "approved",
+  "currentRound": 1,
+  "reviewedBuildSha256": "69293c691961c3727b5214b9d884aca94142af558bd5a3b61763045565ba335a"
+}

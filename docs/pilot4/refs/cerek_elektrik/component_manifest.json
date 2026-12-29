@@ -1,0 +1,660 @@
+{
+ "asset": "cerek_elektrik",
+ "referenceSheet": "docs/ref/cerek_elektrik_sixview.png",
+ "note": "Cordless 1.7 litre electric kettle, 0.23 x 0.26 x 0.25 m. Reference sheet generated for this rebuild (no user photo supplied) and recorded as the working authority.",
+ "components": [
+  {
+   "name": "power_base",
+   "level": "A",
+   "material": "kettle_white_plastic",
+   "technique": "revolved base plate with rolled edge",
+   "status": "built",
+   "dimensionsM": [
+    0.185,
+    0.012,
+    0.185
+   ],
+   "triangles": 672,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "base_slot_1"
+     }
+    ]
+   }
+  },
+  {
+   "name": "base_connector",
+   "level": "A",
+   "material": "kettle_black_plastic",
+   "technique": "revolved connector puck",
+   "status": "built",
+   "dimensionsM": [
+    0.042,
+    0.01,
+    0.042
+   ],
+   "triangles": 224,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "power_base"
+     }
+    ]
+   }
+  },
+  {
+   "name": "base_slot_1",
+   "level": "A",
+   "material": "kettle_black_plastic",
+   "technique": "recessed locating slot",
+   "status": "built",
+   "dimensionsM": [
+    0.03,
+    0.003,
+    0.0227
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "power_base"
+     }
+    ]
+   }
+  },
+  {
+   "name": "base_slot_2",
+   "level": "A",
+   "material": "kettle_black_plastic",
+   "technique": "recessed locating slot",
+   "status": "built",
+   "dimensionsM": [
+    0.01,
+    0.003,
+    0.03
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "power_base"
+     }
+    ]
+   }
+  },
+  {
+   "name": "base_slot_3",
+   "level": "A",
+   "material": "kettle_black_plastic",
+   "technique": "recessed locating slot",
+   "status": "built",
+   "dimensionsM": [
+    0.03,
+    0.003,
+    0.0227
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "power_base"
+     }
+    ]
+   }
+  },
+  {
+   "name": "base_slot_4",
+   "level": "A",
+   "material": "kettle_black_plastic",
+   "technique": "recessed locating slot",
+   "status": "built",
+   "dimensionsM": [
+    0.03,
+    0.003,
+    0.0227
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "power_base"
+     }
+    ]
+   }
+  },
+  {
+   "name": "base_slot_5",
+   "level": "A",
+   "material": "kettle_black_plastic",
+   "technique": "recessed locating slot",
+   "status": "built",
+   "dimensionsM": [
+    0.01,
+    0.003,
+    0.03
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "power_base"
+     }
+    ]
+   }
+  },
+  {
+   "name": "base_slot_6",
+   "level": "A",
+   "material": "kettle_black_plastic",
+   "technique": "recessed locating slot",
+   "status": "built",
+   "dimensionsM": [
+    0.03,
+    0.003,
+    0.0227
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "power_base"
+     }
+    ]
+   }
+  },
+  {
+   "name": "power_cord",
+   "level": "A",
+   "material": "kettle_black_plastic",
+   "technique": "swept tube with real caps",
+   "status": "built",
+   "dimensionsM": [
+    0.0452,
+    0.0075,
+    0.083
+   ],
+   "triangles": 80,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "base_slot_5"
+     }
+    ]
+   }
+  },
+  {
+   "name": "lower_shell",
+   "level": "A",
+   "material": "kettle_white_plastic",
+   "technique": "revolved shell with rolled edge",
+   "status": "built",
+   "dimensionsM": [
+    0.155,
+    0.082,
+    0.155
+   ],
+   "triangles": 480,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "power_base"
+     }
+    ]
+   }
+  },
+  {
+   "name": "body",
+   "level": "A",
+   "material": "kettle_steel",
+   "technique": "revolved body with shoulder taper",
+   "status": "built",
+   "dimensionsM": [
+    0.1566,
+    0.144,
+    0.1566
+   ],
+   "triangles": 896,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "lower_shell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "body_rim",
+   "level": "A",
+   "material": "kettle_steel",
+   "technique": "revolved trim ring",
+   "status": "built",
+   "dimensionsM": [
+    0.131,
+    0.006,
+    0.131
+   ],
+   "triangles": 384,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "lid",
+   "level": "A",
+   "material": "kettle_steel",
+   "technique": "rounded-rect loft, tipped open by one transform",
+   "status": "built",
+   "dimensionsM": [
+    0.123,
+    0.022,
+    0.123
+   ],
+   "triangles": 480,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "lid_knob",
+   "level": "A",
+   "material": "kettle_black_plastic",
+   "technique": "revolved knob",
+   "status": "built",
+   "dimensionsM": [
+    0.03,
+    0.015,
+    0.03
+   ],
+   "triangles": 224,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "lid"
+     }
+    ]
+   }
+  },
+  {
+   "name": "lid_hinge",
+   "level": "A",
+   "material": "kettle_steel",
+   "technique": "beveled hinge block",
+   "status": "built",
+   "dimensionsM": [
+    0.03,
+    0.008,
+    0.012
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "spout",
+   "level": "A",
+   "material": "kettle_steel",
+   "technique": "swept tube with a tapering radius profile",
+   "status": "built",
+   "dimensionsM": [
+    0.0561,
+    0.0666,
+    0.052
+   ],
+   "triangles": 128,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "spout_lip",
+   "level": "A",
+   "material": "kettle_black_plastic",
+   "technique": "revolved lip",
+   "status": "built",
+   "dimensionsM": [
+    0.024,
+    0.007,
+    0.0236
+   ],
+   "triangles": 144,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "spout"
+     }
+    ]
+   }
+  },
+  {
+   "name": "handle",
+   "level": "A",
+   "material": "kettle_black_plastic",
+   "technique": "swept D-handle with a varying radius",
+   "status": "built",
+   "dimensionsM": [
+    0.0571,
+    0.1414,
+    0.026
+   ],
+   "triangles": 168,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "lower_shell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "handle_pad_1",
+   "level": "A",
+   "material": "kettle_black_plastic",
+   "technique": "beveled mounting pad",
+   "status": "built",
+   "dimensionsM": [
+    0.014,
+    0.024,
+    0.03
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "lower_shell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "handle_pad_2",
+   "level": "A",
+   "material": "kettle_black_plastic",
+   "technique": "beveled mounting pad",
+   "status": "built",
+   "dimensionsM": [
+    0.014,
+    0.024,
+    0.03
+   ],
+   "triangles": 192,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "level_mark_2"
+     }
+    ]
+   }
+  },
+  {
+   "name": "water_window",
+   "level": "A",
+   "material": "kettle_water_window",
+   "technique": "beveled translucent window",
+   "status": "built",
+   "dimensionsM": [
+    0.006,
+    0.062,
+    0.03
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "lower_shell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "level_mark_1",
+   "level": "A",
+   "material": "kettle_white_plastic",
+   "technique": "beveled level tick",
+   "status": "built",
+   "dimensionsM": [
+    0.004,
+    0.003,
+    0.02
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "rests_on",
+      "target": "lower_shell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "level_mark_2",
+   "level": "A",
+   "material": "kettle_white_plastic",
+   "technique": "beveled level tick",
+   "status": "built",
+   "dimensionsM": [
+    0.004,
+    0.003,
+    0.02
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  },
+  {
+   "name": "switch_body",
+   "level": "A",
+   "material": "kettle_black_plastic",
+   "technique": "beveled switch housing",
+   "status": "built",
+   "dimensionsM": [
+    0.014,
+    0.02,
+    0.012
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "lower_shell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "switch_rocker",
+   "level": "A",
+   "material": "kettle_switch_amber",
+   "technique": "beveled illuminated rocker",
+   "status": "built",
+   "dimensionsM": [
+    0.008,
+    0.01,
+    0.008
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "lower_shell"
+     }
+    ]
+   }
+  },
+  {
+   "name": "spout_filter",
+   "level": "A",
+   "material": "kettle_black_plastic",
+   "technique": "beveled filter plate",
+   "status": "built",
+   "dimensionsM": [
+    0.004,
+    0.03,
+    0.03
+   ],
+   "triangles": 96,
+   "spatial": {
+    "relationships": [
+     {
+      "kind": "attached_to",
+      "target": "body"
+     }
+    ]
+   }
+  }
+ ],
+ "intentionalIntersections": [
+  {
+   "parts": [
+    "body",
+    "handle"
+   ],
+   "reason": "handle is mortised into the body wall and its pads sit inside the handle roots"
+  },
+  {
+   "parts": [
+    "handle",
+    "handle_pad_1"
+   ],
+   "reason": "handle is mortised into the body wall and its pads sit inside the handle roots"
+  },
+  {
+   "parts": [
+    "handle",
+    "handle_pad_2"
+   ],
+   "reason": "handle is mortised into the body wall and its pads sit inside the handle roots"
+  },
+  {
+   "parts": [
+    "body",
+    "water_window"
+   ],
+   "reason": "water-level window is let into the body wall behind the handle"
+  },
+  {
+   "parts": [
+    "handle",
+    "water_window"
+   ],
+   "reason": "water-level window is let into the body wall behind the handle"
+  },
+  {
+   "parts": [
+    "handle_pad_2",
+    "water_window"
+   ],
+   "reason": "water-level window is let into the body wall behind the handle"
+  },
+  {
+   "parts": [
+    "handle_pad_2",
+    "body"
+   ],
+   "reason": "water-level window is let into the body wall behind the handle"
+  },
+  {
+   "parts": [
+    "level_mark_1",
+    "water_window"
+   ],
+   "reason": "level ticks are printed on the water window"
+  },
+  {
+   "parts": [
+    "level_mark_2",
+    "water_window"
+   ],
+   "reason": "level ticks are printed on the water window"
+  },
+  {
+   "parts": [
+    "handle",
+    "level_mark_2"
+   ],
+   "reason": "level ticks are printed on the water window"
+  },
+  {
+   "parts": [
+    "lid",
+    "lid_hinge"
+   ],
+   "reason": "lid hinge, lid and trim ring share the shoulder joint"
+  },
+  {
+   "parts": [
+    "body_rim",
+    "lid_hinge"
+   ],
+   "reason": "lid hinge, lid and trim ring share the shoulder joint"
+  },
+  {
+   "parts": [
+    "switch_body",
+    "switch_rocker"
+   ],
+   "reason": "switch housing is let into the shell and the rocker sits in the housing"
+  },
+  {
+   "parts": [
+    "spout",
+    "spout_filter"
+   ],
+   "reason": "filter plate is pressed into the spout mouth"
+  },
+  {
+   "parts": [
+    "power_base",
+    "power_cord"
+   ],
+   "reason": "cord leaves through the underside of the power base"
+  }
+ ]
+}

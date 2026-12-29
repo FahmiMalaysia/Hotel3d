@@ -1,0 +1,98 @@
+{
+ "asset": "lukisan_dinding",
+ "textureBudgetKB": 600,
+ "materials": {
+  "painting_walnut_frame": {
+   "preset": "wood",
+   "albedo": "textures/room/walnut_satin.png",
+   "maxDim": 256,
+   "jpegQuality": 86,
+   "roughness": 0.48,
+   "metallic": 0.0,
+   "regions": [
+    "frame rails",
+    "front lips"
+   ]
+  },
+  "painting_gold_slip": {
+   "preset": "metal",
+   "albedo": "textures/room/brass_satin.png",
+   "maxDim": 128,
+   "jpegQuality": 84,
+   "roughness": 0.36,
+   "metallic": 0.86,
+   "regions": [
+    "gold slip"
+   ]
+  },
+  "painting_linen_mount": {
+   "preset": "fabric",
+   "albedo": "textures/room/linen_cream.png",
+   "maxDim": 256,
+   "jpegQuality": 86,
+   "roughness": 0.94,
+   "metallic": 0.0,
+   "regions": [
+    "mount board"
+   ]
+  },
+  "painting_landscape_print": {
+   "preset": "paint",
+   "albedo": "textures/room/art_landscape.png",
+   "maxDim": 384,
+   "jpegQuality": 90,
+   "roughness": 0.62,
+   "metallic": 0.0,
+   "regions": [
+    "artwork print"
+   ]
+  },
+  "painting_kraft_backing": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.92,
+   "metallic": 0.0,
+   "regions": [
+    "backing board"
+   ],
+   "baseColor": [
+    176,
+    138,
+    96,
+    255
+   ]
+  },
+  "painting_hardware": {
+   "preset": "metal",
+   "albedo": "textures/room/chrome_satin.png",
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.34,
+   "metallic": 0.92,
+   "regions": [
+    "D-rings",
+    "hanging wire",
+    "frame screws"
+   ]
+  },
+  "painting_clip_black": {
+   "preset": "paint",
+   "albedo": null,
+   "maxDim": 128,
+   "jpegQuality": 80,
+   "roughness": 0.6,
+   "metallic": 0.0,
+   "regions": [
+    "retaining clips"
+   ],
+   "baseColor": [
+    28,
+    28,
+    30,
+    255
+   ]
+  }
+ }
+}
