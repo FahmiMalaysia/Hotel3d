@@ -1,0 +1,99 @@
+{
+  "reference": "docs/ref/sinki_sixview.png",
+  "render": "docs/pilot4/sixview/sink.png",
+  "views": [
+    {
+      "view": "front",
+      "silhouetteIoU": 0.8114,
+      "referencePixels": [
+        347,
+        471
+      ],
+      "renderPixels": [
+        196,
+        322
+      ],
+      "aspectErrorPct": 17.38,
+      "mirroredMatch": false
+    },
+    {
+      "view": "rear",
+      "silhouetteIoU": 0.8108,
+      "referencePixels": [
+        339,
+        468
+      ],
+      "renderPixels": [
+        196,
+        322
+      ],
+      "aspectErrorPct": 15.97,
+      "mirroredMatch": false
+    },
+    {
+      "view": "left",
+      "silhouetteIoU": 0.6967,
+      "referencePixels": [
+        279,
+        473
+      ],
+      "renderPixels": [
+        140,
+        322
+      ],
+      "aspectErrorPct": 26.29,
+      "mirroredMatch": false
+    },
+    {
+      "view": "right",
+      "silhouetteIoU": 0.6943,
+      "referencePixels": [
+        502,
+        502
+      ],
+      "renderPixels": [
+        140,
+        322
+      ],
+      "aspectErrorPct": 56.52,
+      "mirroredMatch": false
+    },
+    {
+      "view": "top",
+      "silhouetteIoU": 0.7915,
+      "referencePixels": [
+        393,
+        361
+      ],
+      "renderPixels": [
+        322,
+        228
+      ],
+      "aspectErrorPct": 29.73,
+      "mirroredMatch": false
+    },
+    {
+      "view": "bottom",
+      "silhouetteIoU": 0.9159,
+      "referencePixels": [
+        418,
+        334
+      ],
+      "renderPixels": [
+        322,
+        228
+      ],
+      "aspectErrorPct": 12.85,
+      "mirroredMatch": false
+    }
+  ],
+  "meanIoU": 0.7868,
+  "minIoU": 0.6943,
+  "maxAspectErrorPct": 56.52,
+  "images": {
+    "sideBySide": "docs/pilot4/review/sink/comparison_side_by_side.png",
+    "overlay": "docs/pilot4/review/sink/comparison_overlay.png",
+    "diff": "docs/pilot4/review/sink/comparison_diff.png"
+  },
+  "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+}

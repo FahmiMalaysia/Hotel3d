@@ -23,8 +23,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from foundry.builder import build_from_spec
 from foundry.inspector import inspect_scene
 from foundry.materials import TEXTURE_BUDGET_BYTES
+from foundry.compare import compare_sheets
+from foundry.manifest_validator import validate_against_manifests, validate_spatial_manifest
 from foundry.model_runner import run_python_model
 from foundry.renderer import render_all_views
+from foundry.review import render_sheet_for, run_review
+from foundry.spatial import analyse_glb
 
 
 def cmd_build(args: argparse.Namespace) -> int:
@@ -100,17 +104,106 @@ def cmd_verify(args: argparse.Namespace) -> int:
     return 0
 
 
+def _manifest_for(asset: str, explicit: str | None) -> Path | None:
+    if explicit:
+        return Path(explicit).resolve()
+    default = Path("docs/pilot4/refs") / asset / "component_manifest.json"
+    return default.resolve() if default.exists() else None
+
+
 def cmd_build_model(args: argparse.Namespace) -> int:
     script_path = Path(args.script).resolve()
     out_dir = Path(args.out).resolve() if args.out else script_path.parent.parent / "out" / script_path.stem
-    report = run_python_model(script_path, out_dir, render_views=not args.no_render)
+    manifest = _manifest_for(script_path.stem, args.manifest)
+    report = run_python_model(script_path, out_dir, render_views=not args.no_render, component_manifest=manifest)
     qa = report["qa"]
     tex = report["textures"]
     print(f"[PYMODEL] {script_path.stem}: glb {qa['glbSizeKB']} KB, tris {qa['totalTriangles']}, "
           f"meshes {qa['meshCount']}, UVs OK: {qa['allPartsHaveUV']}, grounded: {qa['groundedAtY0']}, "
-          f"tex {tex['totalKB']} KB / {tex['budgetKB']} KB")
+          f"tex {tex['totalKB']} KB / {tex['budgetKB']} KB (build {report['buildId']})")
+    spatial = report.get("spatial")
+    if spatial:
+        print(f"[SPATIAL] {spatial['parts']} parts, {spatial['relationshipCount']} relationships, "
+              f"{spatial['pairsTested']} pairs tested -> {'PASS' if spatial['passed'] else 'FAIL'} "
+              f"({spatial['majorFindings']} major)")
+        for f in spatial["findings"][:12]:
+            print(f"  ! {f['code']} [{f['defectClass']}] {f['message']}")
+    if manifest is None:
+        print("[SPATIAL] no component manifest found - spatial diagnostics skipped (pass --manifest)")
     print(f"[PYMODEL] report: {out_dir / (script_path.stem + '_report.json')}")
+    return 0 if (spatial is None or spatial["passed"]) else 3
+
+
+def cmd_spatial(args: argparse.Namespace) -> int:
+    report = analyse_glb(Path(args.glb), Path(args.manifest))
+    if args.json:
+        Path(args.json).write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(f"[SPATIAL] {report['asset']}: {report['parts']} parts, {report['relationshipCount']} relationships, "
+          f"{report['pairsTested']} pairs tested -> {'PASS' if report['passed'] else 'FAIL'} "
+          f"({report['majorFindings']} major)")
+    for f in report["findings"]:
+        print(f"  ! {f['code']} [{f['defectClass']}] {f['message']}")
+    return 0 if report["passed"] else 3
+
+
+def cmd_compare(args: argparse.Namespace) -> int:
+    summary = compare_sheets(Path(args.reference), Path(args.render), Path(args.out), prefix=args.prefix)
+    print(f"[COMPARE] mean IoU {summary['meanIoU']:.3f}, min {summary['minIoU']:.3f}, "
+          f"max aspect error {summary['maxAspectErrorPct']:.1f}%")
+    for v in summary["views"]:
+        print(f"  - {v['view']:7s} IoU {v['silhouetteIoU']:.3f}  aspect err {v['aspectErrorPct']:.1f}%")
+    for k, v in summary["images"].items():
+        print(f"  {k}: {v}")
     return 0
+
+
+def cmd_review_model(args: argparse.Namespace) -> int:
+    asset = args.asset.lower()
+    refs = Path("docs/pilot4/refs") / asset
+    comp = Path(args.component_manifest) if args.component_manifest else refs / "component_manifest.json"
+    mat = Path(args.material_manifest) if args.material_manifest else refs / "material_manifest.json"
+    reference = args.reference
+    if reference is None and comp.exists():
+        manifest = json.loads(comp.read_text(encoding="utf-8"))
+        candidate = manifest.get("referenceSheet")
+        if candidate:
+            reference = candidate
+    render_sheet = Path(args.render_sheet) if args.render_sheet else None
+    if args.new_render or render_sheet is None:
+        out_dir = Path("docs/pilot4/sixview")
+        render_sheet = render_sheet_for(Path(args.glb), asset, out_dir)
+    report = run_review(
+        asset=asset,
+        glb_path=Path(args.glb),
+        component_manifest=comp,
+        material_manifest=mat,
+        reference=Path(reference) if reference else None,
+        docs_root=Path(args.docs),
+        reviewer=args.reviewer,
+        modeler=args.modeler,
+        render_sheet=render_sheet,
+        build_report=Path(args.build_report) if args.build_report else None,
+        iou_accept=args.iou,
+        accept=args.accept,
+        notes=args.notes,
+    )
+    if args.json:
+        Path(args.json).write_text(json.dumps(report, indent=2), encoding="utf-8")
+    comp_summary = report.get("comparison") or {}
+    print(f"[REVIEW] round {report['round']} build {report['reviewedBuild']['sha256'][:12]} "
+          f"-> {report['verdict'].upper()}")
+    if comp_summary:
+        print(f"  visual: mean IoU {comp_summary['meanIoU']:.3f}, min {comp_summary['minIoU']:.3f}")
+    print(f"  findings: {report['openFindings']} open, {report['majorFindings']} major, "
+          f"{len(report['acceptedLimitations'])} accepted limitation(s)")
+    for f in report["findings"]:
+        tier = "ACCEPTED" if f["status"] == "accepted-limitation" else f["severity"].upper()
+        print(f"  ! [{tier}] {f['code']} [{f['defectClass']}] {f['message']}")
+    if report["resolvedFromPreviousRound"]:
+        for r in report["resolvedFromPreviousRound"]:
+            print(f"  + resolved: {r['key']}")
+    print(f"  review file: {report['reviewFile']}")
+    return 0 if report["verdict"] == "approved" else 4
 
 
 def main() -> int:
@@ -127,6 +220,7 @@ def main() -> int:
     pm.add_argument("script", help="Path to a models/<name>.py exposing build_model(registry)")
     pm.add_argument("--out", help="Output directory (default: out/<script_stem>)")
     pm.add_argument("--no-render", action="store_true", help="Skip headless preview rendering")
+    pm.add_argument("--manifest", help="Component manifest for spatial diagnostics (default: docs/pilot4/refs/<name>/)")
     pm.set_defaults(func=cmd_build_model)
 
     pi = sub.add_parser("inspect", help="Inspect geometry statistics of a GLB")
@@ -141,6 +235,37 @@ def main() -> int:
     pv = sub.add_parser("verify", help="Verify texture budget & QA checks")
     pv.add_argument("glb", help="Path to GLB file")
     pv.set_defaults(func=cmd_verify)
+
+    ps = sub.add_parser("spatial", help="Run spatial-integrity diagnostics against a component manifest")
+    ps.add_argument("glb", help="Path to GLB file")
+    ps.add_argument("--manifest", required=True, help="Path to component_manifest.json")
+    ps.add_argument("--json", help="Write the full report to this path")
+    ps.set_defaults(func=cmd_spatial)
+
+    pc = sub.add_parser("compare", help="Matched-camera reference vs exported-GLB comparison evidence")
+    pc.add_argument("reference", help="Original reference image")
+    pc.add_argument("render", help="Six-view render sheet of the exported GLB")
+    pc.add_argument("--out", required=True, help="Output directory for comparison images")
+    pc.add_argument("--prefix", default="comparison", help="File name prefix")
+    pc.set_defaults(func=cmd_compare)
+
+    pv2 = sub.add_parser("review-model", help="Independent review round (fresh audit of the exported GLB)")
+    pv2.add_argument("asset", help="Asset id, e.g. chair")
+    pv2.add_argument("--glb", required=True, help="Exported GLB to review")
+    pv2.add_argument("--component-manifest", help="Default: docs/pilot4/refs/<asset>/component_manifest.json")
+    pv2.add_argument("--material-manifest", help="Default: docs/pilot4/refs/<asset>/material_manifest.json")
+    pv2.add_argument("--reference", help="Original reference image (default: manifest referenceSheet)")
+    pv2.add_argument("--render-sheet", help="Six-view sheet of the GLB (default: docs/pilot4/sixview/<asset>.png)")
+    pv2.add_argument("--build-report", help="Build report JSON (for texture accounting)")
+    pv2.add_argument("--docs", default="docs", help="Docs root")
+    pv2.add_argument("--reviewer", default="independent-reviewer", help="Reviewer identity (must differ from modeler)")
+    pv2.add_argument("--modeler", default="modeling-agent", help="Modeling agent identity")
+    pv2.add_argument("--iou", type=float, default=0.90, help="Minimum silhouette IoU per view")
+    pv2.add_argument("--accept", action="append", default=[], help="Accept a finding as a limitation: CODE:reason")
+    pv2.add_argument("--notes", default="", help="Reviewer notes for this round")
+    pv2.add_argument("--new-render", action="store_true", help="Render the six-view sheet from the GLB before comparing")
+    pv2.add_argument("--json", help="Copy the review round JSON to this path")
+    pv2.set_defaults(func=cmd_review_model)
 
     args = p.parse_args()
     return int(args.func(args))

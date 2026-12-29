@@ -1,0 +1,1 @@
+{"asset": "review_fixture", "components": [{"name": "base", "level": "A", "material": "m", "technique": "box", "status": "built"}, {"name": "top", "level": "A", "material": "m", "technique": "box", "status": "built", "spatial": {"relationships": [{"kind": "rests_on", "target": "base"}]}}], "spatialChecks": [{"id": "floor", "type": "ground_contact", "parts": ["base"]}]}

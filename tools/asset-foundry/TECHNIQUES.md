@@ -30,3 +30,32 @@ Reference guide for `tools/asset-foundry/foundry/mesh_ops.py` and `tools/asset-f
 - **`remove_degenerate_faces(mesh)`** drops zero-area triangles while preserving UVs.
 - **`ensure_outward_normals(mesh, radial_axis=None, prefer_centroid=True)`** checks signed volume for watertight solids and area-weighted normal dot products for open meshes.
 - **Never** globally enable `DoubleSide` in materials or exporters.
+
+## Spatial Integrity, Comparison & Independent Review (`foundry/spatial.py`, `compare.py`, `review.py`)
+- **`analyse_spatial(scene, component_manifest)`** — verifies declared `rests_on` / `attached_to` /
+  `supported_by` / `connected_to` contacts, `embedded_in` containment, `clearance_from` distances,
+  `aligned_with` and `points_into` claims; detects floating parts, ground-contact errors, wrong
+  long-axis orientation and unintended intersections. Intersection depth uses an odd-parity ray test
+  (Möller–Trumbore over the target's triangles) because python-fcl/rtree are unavailable here.
+- **`analyse_glb(glb, component_manifest)`** — same on an exported file (`foundry.py spatial`).
+- **`compare_sheets(reference, render, out_dir)`** — matched-camera evidence: per-cell silhouette
+  segmentation (colour distance + Sobel edges + fill, with neutral drop shadows excluded),
+  side-by-side / overlay / difference sheets, per-view IoU and aspect error (`foundry.py compare`).
+- **`run_review(...)`** — one independent review round on the exported GLB: geometry + manifest +
+  spatial + visual findings, classified into the AGENTS.md defect vocabulary, appended to
+  `docs/pilot4/refs/<asset>/review.json` with the reviewed build hash, round-over-round resolution
+  and explicit accepted limitations (`foundry.py review-model`).
+- **`validate_spatial_manifest(comp_manifest)`** — schema/coverage check for the spatial blocks
+  (unknown kinds, self/unknown targets, unreasoned envelope, missing spatial documentation).
+
+## Gotchas (learned the hard way)
+- `curved_spout()` sweeps toward **+Z**; yaw it (`rotation_deg=(0, yaw, 0)`) so the outlet actually
+  hangs over the bowl, and verify with `outlet_over_opening` rather than trusting the render angle.
+- A reference sheet can place white porcelain/bright chrome on a near-white background, and it carries
+  a soft drop shadow: a naive colour threshold segments only the dark parts. Use the built-in
+  `compare.py` segmentation instead of writing a new one.
+- AI six-view sheets are often *internally inconsistent* (front and side cells implying different
+  proportions) and mix perspective with orthographic framing. Measure, record the conflict, and cite
+  it when accepting a limitation — do not silently pick one view.
+- Quote negative `--focus` values as `--focus="-0.21,0.09,0.19,0.13"`, otherwise argparse reads the
+  leading dash as an option.

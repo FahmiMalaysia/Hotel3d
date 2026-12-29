@@ -2,31 +2,35 @@
   "model": "chair",
   "script": "/home/user/Hotel3d/tools/asset-foundry/models/chair.py",
   "glb": "/home/user/Hotel3d/tools/asset-foundry/out/chair/chair.glb",
+  "buildId": "8025654b532d",
+  "glbSha256": "eddfe84bee243ab127c6f9afe1f42fc76b7cdd395b2ac2513ae011cfa1443b08",
+  "builtBy": "modeling-agent",
+  "componentManifest": "/home/user/Hotel3d/docs/pilot4/refs/chair/component_manifest.json",
   "qa": {
-    "meshCount": 32,
-    "totalVertices": 3865,
-    "totalTriangles": 7148,
+    "meshCount": 27,
+    "totalVertices": 3979,
+    "totalTriangles": 7404,
     "dimensionsM": [
-      0.442,
-      0.864,
-      0.4955
+      0.462,
+      0.813,
+      0.4998
     ],
     "boundingBoxMin": [
-      -0.221,
-      -0.0,
-      -0.28
+      -0.231,
+      0.0,
+      -0.286
     ],
     "boundingBoxMax": [
-      0.221,
-      0.864,
-      0.2155
+      0.231,
+      0.813,
+      0.2138
     ],
     "groundedAtY0": true,
     "allPartsHaveUV": true,
     "nonManifoldEdges": 0,
-    "openBoundaryEdges": 488,
+    "openBoundaryEdges": 464,
     "degenerateTriangles": 0,
-    "duplicateVerts": 70,
+    "duplicateVerts": 46,
     "invertedParts": [],
     "hasInvertedFaces": false,
     "doubleSidedParts": [],
@@ -34,27 +38,26 @@
       "walnut_wood",
       "brass_ferrule",
       "linen_upholstery",
-      "dust_cover_felt",
-      "glide_rubber"
+      "dust_cover_felt"
     ],
-    "glbSizeBytes": 779840,
-    "glbSizeKB": 761.56,
+    "glbSizeBytes": 777820,
+    "glbSizeKB": 759.59,
     "parts": [
       {
         "name": "leg_front_left_wood",
-        "vertices": 66,
-        "triangles": 128,
+        "vertices": 112,
+        "triangles": 220,
         "material": "walnut_wood",
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.041,
-          0.313,
-          0.041
+          0.0616,
+          0.342,
+          0.0553
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000427,
+        "signedVolume": 0.000173,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -65,22 +68,22 @@
       },
       {
         "name": "leg_front_left_ferrule",
-        "vertices": 74,
-        "triangles": 144,
+        "vertices": 150,
+        "triangles": 240,
         "material": "brass_ferrule",
         "hasUV": true,
-        "duplicateVerts": 0,
+        "duplicateVerts": 6,
         "dimensionsM": [
-          0.0446,
-          0.062,
-          0.0446
+          0.0264,
+          0.058,
+          0.0264
         ],
-        "watertight": true,
+        "watertight": false,
         "windingConsistent": true,
-        "signedVolume": 0.000108,
+        "signedVolume": null,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
-        "openBoundaryEdges": 0,
+        "openBoundaryEdges": 58,
         "frontFacingPct": 100.0,
         "inwardFacingPct": 0.0,
         "orientationStatus": "ok",
@@ -88,19 +91,19 @@
       },
       {
         "name": "leg_front_right_wood",
-        "vertices": 66,
-        "triangles": 128,
+        "vertices": 112,
+        "triangles": 220,
         "material": "walnut_wood",
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.041,
-          0.313,
-          0.041
+          0.0616,
+          0.342,
+          0.0553
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000427,
+        "signedVolume": 0.000173,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -111,22 +114,22 @@
       },
       {
         "name": "leg_front_right_ferrule",
-        "vertices": 74,
-        "triangles": 144,
+        "vertices": 150,
+        "triangles": 240,
         "material": "brass_ferrule",
         "hasUV": true,
-        "duplicateVerts": 0,
+        "duplicateVerts": 6,
         "dimensionsM": [
-          0.0446,
-          0.062,
-          0.0446
+          0.0264,
+          0.058,
+          0.0264
         ],
-        "watertight": true,
+        "watertight": false,
         "windingConsistent": true,
-        "signedVolume": 0.000108,
+        "signedVolume": null,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
-        "openBoundaryEdges": 0,
+        "openBoundaryEdges": 58,
         "frontFacingPct": 100.0,
         "inwardFacingPct": 0.0,
         "orientationStatus": "ok",
@@ -134,45 +137,45 @@
       },
       {
         "name": "leg_rear_left_wood",
-        "vertices": 98,
-        "triangles": 192,
+        "vertices": 266,
+        "triangles": 528,
         "material": "walnut_wood",
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.039,
-          0.753,
-          0.1004
+          0.0749,
+          0.7288,
+          0.079
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000856,
+        "signedVolume": 0.00041,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
-        "frontFacingPct": 100.0,
-        "inwardFacingPct": 0.0,
+        "frontFacingPct": 77.89,
+        "inwardFacingPct": 22.11,
         "orientationStatus": "ok",
         "doubleSided": false
       },
       {
         "name": "leg_rear_left_ferrule",
-        "vertices": 74,
-        "triangles": 144,
+        "vertices": 150,
+        "triangles": 240,
         "material": "brass_ferrule",
         "hasUV": true,
-        "duplicateVerts": 0,
+        "duplicateVerts": 6,
         "dimensionsM": [
-          0.0424,
-          0.062,
-          0.0467
+          0.0272,
+          0.058,
+          0.0272
         ],
-        "watertight": true,
+        "watertight": false,
         "windingConsistent": true,
-        "signedVolume": 9.7e-05,
+        "signedVolume": null,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
-        "openBoundaryEdges": 0,
+        "openBoundaryEdges": 58,
         "frontFacingPct": 100.0,
         "inwardFacingPct": 0.0,
         "orientationStatus": "ok",
@@ -180,45 +183,45 @@
       },
       {
         "name": "leg_rear_right_wood",
-        "vertices": 98,
-        "triangles": 192,
+        "vertices": 266,
+        "triangles": 528,
         "material": "walnut_wood",
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.039,
-          0.753,
-          0.1004
+          0.0749,
+          0.7288,
+          0.079
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000856,
+        "signedVolume": 0.00041,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
-        "frontFacingPct": 100.0,
-        "inwardFacingPct": 0.0,
+        "frontFacingPct": 77.89,
+        "inwardFacingPct": 22.11,
         "orientationStatus": "ok",
         "doubleSided": false
       },
       {
         "name": "leg_rear_right_ferrule",
-        "vertices": 74,
-        "triangles": 144,
+        "vertices": 150,
+        "triangles": 240,
         "material": "brass_ferrule",
         "hasUV": true,
-        "duplicateVerts": 0,
+        "duplicateVerts": 6,
         "dimensionsM": [
-          0.0424,
-          0.062,
-          0.0467
+          0.0272,
+          0.058,
+          0.0272
         ],
-        "watertight": true,
+        "watertight": false,
         "windingConsistent": true,
-        "signedVolume": 9.7e-05,
+        "signedVolume": null,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
-        "openBoundaryEdges": 0,
+        "openBoundaryEdges": 58,
         "frontFacingPct": 100.0,
         "inwardFacingPct": 0.0,
         "orientationStatus": "ok",
@@ -232,13 +235,13 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.378,
+          0.324,
           0.042,
-          0.026
+          0.024
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000406,
+        "signedVolume": 0.00032,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -255,13 +258,13 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.378,
+          0.324,
           0.042,
-          0.026
+          0.024
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000406,
+        "signedVolume": 0.00032,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -280,11 +283,11 @@
         "dimensionsM": [
           0.024,
           0.042,
-          0.389
+          0.32
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000385,
+        "signedVolume": 0.000316,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -303,60 +306,14 @@
         "dimensionsM": [
           0.024,
           0.042,
-          0.389
+          0.32
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000385,
+        "signedVolume": 0.000316,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
-        "frontFacingPct": 100.0,
-        "inwardFacingPct": 0.0,
-        "orientationStatus": "ok",
-        "doubleSided": false
-      },
-      {
-        "name": "stretcher_left",
-        "vertices": 86,
-        "triangles": 144,
-        "material": "walnut_wood",
-        "hasUV": true,
-        "duplicateVerts": 0,
-        "dimensionsM": [
-          0.0,
-          0.024,
-          0.3989
-        ],
-        "watertight": false,
-        "windingConsistent": true,
-        "signedVolume": null,
-        "degenerateTriangles": 0,
-        "nonManifoldEdges": 0,
-        "openBoundaryEdges": 28,
-        "frontFacingPct": 100.0,
-        "inwardFacingPct": 0.0,
-        "orientationStatus": "ok",
-        "doubleSided": false
-      },
-      {
-        "name": "stretcher_right",
-        "vertices": 86,
-        "triangles": 144,
-        "material": "walnut_wood",
-        "hasUV": true,
-        "duplicateVerts": 0,
-        "dimensionsM": [
-          0.0,
-          0.024,
-          0.3989
-        ],
-        "watertight": false,
-        "windingConsistent": true,
-        "signedVolume": null,
-        "degenerateTriangles": 0,
-        "nonManifoldEdges": 0,
-        "openBoundaryEdges": 28,
         "frontFacingPct": 100.0,
         "inwardFacingPct": 0.0,
         "orientationStatus": "ok",
@@ -370,13 +327,59 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.352,
-          0.014,
-          0.352
+          0.329,
+          0.01,
+          0.2524
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.001727,
+        "signedVolume": 0.000828,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "stretcher_left",
+        "vertices": 128,
+        "triangles": 252,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.021,
+          0.0205,
+          0.3326
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000111,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "stretcher_right",
+        "vertices": 128,
+        "triangles": 252,
+        "material": "walnut_wood",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.021,
+          0.0205,
+          0.3326
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000111,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -387,15 +390,15 @@
       },
       {
         "name": "seat_cushion",
-        "vertices": 493,
-        "triangles": 896,
+        "vertices": 465,
+        "triangles": 840,
         "material": "linen_upholstery",
         "hasUV": true,
-        "duplicateVerts": 30,
+        "duplicateVerts": 2,
         "dimensionsM": [
-          0.442,
-          0.088,
-          0.442
+          0.462,
+          0.08,
+          0.4236
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -409,43 +412,20 @@
         "doubleSided": false
       },
       {
-        "name": "seat_piping",
-        "vertices": 202,
-        "triangles": 384,
-        "material": "linen_upholstery",
-        "hasUV": true,
-        "duplicateVerts": 0,
-        "dimensionsM": [
-          0.4392,
-          0.0132,
-          0.4392
-        ],
-        "watertight": false,
-        "windingConsistent": true,
-        "signedVolume": null,
-        "degenerateTriangles": 0,
-        "nonManifoldEdges": 0,
-        "openBoundaryEdges": 24,
-        "frontFacingPct": 50.77,
-        "inwardFacingPct": 49.23,
-        "orientationStatus": "ok",
-        "doubleSided": false
-      },
-      {
         "name": "backrest_panel",
-        "vertices": 180,
-        "triangles": 356,
+        "vertices": 188,
+        "triangles": 372,
         "material": "linen_upholstery",
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.356,
-          0.3274,
-          0.0583
+          0.3,
+          0.3031,
+          0.0574
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.003365,
+        "signedVolume": 0.002288,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -456,24 +436,24 @@
       },
       {
         "name": "crest_rail",
-        "vertices": 822,
-        "triangles": 1640,
+        "vertices": 722,
+        "triangles": 1440,
         "material": "walnut_wood",
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.416,
-          0.08,
-          0.056
+          0.424,
+          0.056,
+          0.054
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000483,
+        "signedVolume": 0.000263,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
-        "frontFacingPct": 76.42,
-        "inwardFacingPct": 23.58,
+        "frontFacingPct": 67.55,
+        "inwardFacingPct": 32.45,
         "orientationStatus": "ok",
         "doubleSided": false
       },
@@ -485,13 +465,13 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.048,
-          0.007,
-          0.048
+          0.046,
+          0.006,
+          0.046
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 1.6e-05,
+        "signedVolume": 1.2e-05,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -508,9 +488,9 @@
         "hasUV": true,
         "duplicateVerts": 5,
         "dimensionsM": [
-          0.012,
-          0.004,
-          0.0117
+          0.0116,
+          0.0038,
+          0.0113
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -531,13 +511,13 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.048,
-          0.007,
-          0.048
+          0.046,
+          0.006,
+          0.046
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 1.6e-05,
+        "signedVolume": 1.2e-05,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -554,9 +534,9 @@
         "hasUV": true,
         "duplicateVerts": 5,
         "dimensionsM": [
-          0.012,
-          0.004,
-          0.0117
+          0.0116,
+          0.0038,
+          0.0113
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -577,13 +557,13 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.048,
-          0.007,
-          0.048
+          0.046,
+          0.006,
+          0.046
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 1.6e-05,
+        "signedVolume": 1.2e-05,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -600,9 +580,9 @@
         "hasUV": true,
         "duplicateVerts": 5,
         "dimensionsM": [
-          0.012,
-          0.004,
-          0.0117
+          0.0116,
+          0.0038,
+          0.0113
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -623,13 +603,13 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.048,
-          0.007,
-          0.048
+          0.046,
+          0.006,
+          0.046
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 1.6e-05,
+        "signedVolume": 1.2e-05,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -646,9 +626,9 @@
         "hasUV": true,
         "duplicateVerts": 5,
         "dimensionsM": [
-          0.012,
-          0.004,
-          0.0117
+          0.0116,
+          0.0038,
+          0.0113
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -669,108 +649,16 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.32,
+          0.319,
           0.004,
-          0.32
+          0.2424
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000407,
+        "signedVolume": 0.000308,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
-        "frontFacingPct": 100.0,
-        "inwardFacingPct": 0.0,
-        "orientationStatus": "ok",
-        "doubleSided": false
-      },
-      {
-        "name": "glide_front_left",
-        "vertices": 95,
-        "triangles": 144,
-        "material": "glide_rubber",
-        "hasUV": true,
-        "duplicateVerts": 5,
-        "dimensionsM": [
-          0.0264,
-          0.006,
-          0.026
-        ],
-        "watertight": false,
-        "windingConsistent": true,
-        "signedVolume": null,
-        "degenerateTriangles": 0,
-        "nonManifoldEdges": 0,
-        "openBoundaryEdges": 44,
-        "frontFacingPct": 100.0,
-        "inwardFacingPct": 0.0,
-        "orientationStatus": "ok",
-        "doubleSided": false
-      },
-      {
-        "name": "glide_front_right",
-        "vertices": 95,
-        "triangles": 144,
-        "material": "glide_rubber",
-        "hasUV": true,
-        "duplicateVerts": 5,
-        "dimensionsM": [
-          0.0264,
-          0.006,
-          0.026
-        ],
-        "watertight": false,
-        "windingConsistent": true,
-        "signedVolume": null,
-        "degenerateTriangles": 0,
-        "nonManifoldEdges": 0,
-        "openBoundaryEdges": 44,
-        "frontFacingPct": 100.0,
-        "inwardFacingPct": 0.0,
-        "orientationStatus": "ok",
-        "doubleSided": false
-      },
-      {
-        "name": "glide_rear_left",
-        "vertices": 95,
-        "triangles": 144,
-        "material": "glide_rubber",
-        "hasUV": true,
-        "duplicateVerts": 5,
-        "dimensionsM": [
-          0.0264,
-          0.006,
-          0.026
-        ],
-        "watertight": false,
-        "windingConsistent": true,
-        "signedVolume": null,
-        "degenerateTriangles": 0,
-        "nonManifoldEdges": 0,
-        "openBoundaryEdges": 44,
-        "frontFacingPct": 100.0,
-        "inwardFacingPct": 0.0,
-        "orientationStatus": "ok",
-        "doubleSided": false
-      },
-      {
-        "name": "glide_rear_right",
-        "vertices": 95,
-        "triangles": 144,
-        "material": "glide_rubber",
-        "hasUV": true,
-        "duplicateVerts": 5,
-        "dimensionsM": [
-          0.0264,
-          0.006,
-          0.026
-        ],
-        "watertight": false,
-        "windingConsistent": true,
-        "signedVolume": null,
-        "degenerateTriangles": 0,
-        "nonManifoldEdges": 0,
-        "openBoundaryEdges": 44,
         "frontFacingPct": 100.0,
         "inwardFacingPct": 0.0,
         "orientationStatus": "ok",
@@ -818,13 +706,568 @@
       }
     ]
   },
-  "renders": {
-    "perspective": "/home/user/Hotel3d/tools/asset-foundry/out/chair/renders/chair/perspective.png",
-    "front": "/home/user/Hotel3d/tools/asset-foundry/out/chair/renders/chair/front.png",
-    "side": "/home/user/Hotel3d/tools/asset-foundry/out/chair/renders/chair/side.png",
-    "rear": "/home/user/Hotel3d/tools/asset-foundry/out/chair/renders/chair/rear.png",
-    "top": "/home/user/Hotel3d/tools/asset-foundry/out/chair/renders/chair/top.png",
-    "wireframe": "/home/user/Hotel3d/tools/asset-foundry/out/chair/renders/chair/wireframe.png",
-    "orientation_debug": "/home/user/Hotel3d/tools/asset-foundry/out/chair/renders/chair/orientation_debug.png"
-  }
+  "spatial": {
+    "asset": "chair",
+    "parts": 27,
+    "relationshipCount": 46,
+    "declaredContacts": 34,
+    "declaredClearances": 0,
+    "allowedIntersections": 21,
+    "pairsTested": 9,
+    "suppressedIntersections": [],
+    "envelopes": [],
+    "findings": [],
+    "majorFindings": 0,
+    "byDefectClass": {},
+    "passed": true,
+    "tolerances": {
+      "contactM": 0.004,
+      "penetrationM": 0.0015,
+      "floatingM": 0.006,
+      "groundM": 0.002
+    },
+    "componentTable": [
+      {
+        "name": "apron_back",
+        "declared": true,
+        "min": [
+          -0.162,
+          0.358,
+          -0.1605
+        ],
+        "max": [
+          0.162,
+          0.4,
+          -0.1365
+        ],
+        "dimensionsM": [
+          0.324,
+          0.042,
+          0.024
+        ],
+        "grounded": false
+      },
+      {
+        "name": "apron_front",
+        "declared": true,
+        "min": [
+          -0.162,
+          0.358,
+          0.1165
+        ],
+        "max": [
+          0.162,
+          0.4,
+          0.1405
+        ],
+        "dimensionsM": [
+          0.324,
+          0.042,
+          0.024
+        ],
+        "grounded": false
+      },
+      {
+        "name": "apron_side_left",
+        "declared": true,
+        "min": [
+          -0.188,
+          0.358,
+          -0.17
+        ],
+        "max": [
+          -0.164,
+          0.4,
+          0.15
+        ],
+        "dimensionsM": [
+          0.024,
+          0.042,
+          0.32
+        ],
+        "grounded": false
+      },
+      {
+        "name": "apron_side_right",
+        "declared": true,
+        "min": [
+          0.164,
+          0.358,
+          -0.17
+        ],
+        "max": [
+          0.188,
+          0.4,
+          0.15
+        ],
+        "dimensionsM": [
+          0.024,
+          0.042,
+          0.32
+        ],
+        "grounded": false
+      },
+      {
+        "name": "backrest_panel",
+        "declared": true,
+        "min": [
+          -0.15,
+          0.4906,
+          -0.2405
+        ],
+        "max": [
+          0.15,
+          0.7937,
+          -0.1831
+        ],
+        "dimensionsM": [
+          0.3,
+          0.3031,
+          0.0574
+        ],
+        "grounded": false
+      },
+      {
+        "name": "corner_block_front_left",
+        "declared": true,
+        "min": [
+          -0.1575,
+          0.368,
+          0.0632
+        ],
+        "max": [
+          -0.1115,
+          0.374,
+          0.1092
+        ],
+        "dimensionsM": [
+          0.046,
+          0.006,
+          0.046
+        ],
+        "grounded": false
+      },
+      {
+        "name": "corner_block_front_right",
+        "declared": true,
+        "min": [
+          0.1115,
+          0.368,
+          0.0632
+        ],
+        "max": [
+          0.1575,
+          0.374,
+          0.1092
+        ],
+        "dimensionsM": [
+          0.046,
+          0.006,
+          0.046
+        ],
+        "grounded": false
+      },
+      {
+        "name": "corner_block_rear_left",
+        "declared": true,
+        "min": [
+          -0.1575,
+          0.368,
+          -0.1292
+        ],
+        "max": [
+          -0.1115,
+          0.374,
+          -0.0832
+        ],
+        "dimensionsM": [
+          0.046,
+          0.006,
+          0.046
+        ],
+        "grounded": false
+      },
+      {
+        "name": "corner_block_rear_right",
+        "declared": true,
+        "min": [
+          0.1115,
+          0.368,
+          -0.1292
+        ],
+        "max": [
+          0.1575,
+          0.374,
+          -0.0832
+        ],
+        "dimensionsM": [
+          0.046,
+          0.006,
+          0.046
+        ],
+        "grounded": false
+      },
+      {
+        "name": "corner_screw_front_left",
+        "declared": true,
+        "min": [
+          -0.1403,
+          0.3642,
+          0.0805
+        ],
+        "max": [
+          -0.1287,
+          0.368,
+          0.0919
+        ],
+        "dimensionsM": [
+          0.0116,
+          0.0038,
+          0.0113
+        ],
+        "grounded": false
+      },
+      {
+        "name": "corner_screw_front_right",
+        "declared": true,
+        "min": [
+          0.1287,
+          0.3642,
+          0.0805
+        ],
+        "max": [
+          0.1403,
+          0.368,
+          0.0919
+        ],
+        "dimensionsM": [
+          0.0116,
+          0.0038,
+          0.0113
+        ],
+        "grounded": false
+      },
+      {
+        "name": "corner_screw_rear_left",
+        "declared": true,
+        "min": [
+          -0.1403,
+          0.3642,
+          -0.1119
+        ],
+        "max": [
+          -0.1287,
+          0.368,
+          -0.1005
+        ],
+        "dimensionsM": [
+          0.0116,
+          0.0038,
+          0.0113
+        ],
+        "grounded": false
+      },
+      {
+        "name": "corner_screw_rear_right",
+        "declared": true,
+        "min": [
+          0.1287,
+          0.3642,
+          -0.1119
+        ],
+        "max": [
+          0.1403,
+          0.368,
+          -0.1005
+        ],
+        "dimensionsM": [
+          0.0116,
+          0.0038,
+          0.0113
+        ],
+        "grounded": false
+      },
+      {
+        "name": "crest_rail",
+        "declared": true,
+        "min": [
+          -0.212,
+          0.757,
+          -0.286
+        ],
+        "max": [
+          0.212,
+          0.813,
+          -0.232
+        ],
+        "dimensionsM": [
+          0.424,
+          0.056,
+          0.054
+        ],
+        "grounded": false
+      },
+      {
+        "name": "dust_cover",
+        "declared": true,
+        "min": [
+          -0.1595,
+          0.368,
+          -0.1312
+        ],
+        "max": [
+          0.1595,
+          0.372,
+          0.1112
+        ],
+        "dimensionsM": [
+          0.319,
+          0.004,
+          0.2424
+        ],
+        "grounded": false
+      },
+      {
+        "name": "leg_front_left_ferrule",
+        "declared": true,
+        "min": [
+          -0.2252,
+          0.0,
+          0.1668
+        ],
+        "max": [
+          -0.1988,
+          0.058,
+          0.1932
+        ],
+        "dimensionsM": [
+          0.0264,
+          0.058,
+          0.0264
+        ],
+        "grounded": true
+      },
+      {
+        "name": "leg_front_left_wood",
+        "declared": true,
+        "min": [
+          -0.2222,
+          0.058,
+          0.1348
+        ],
+        "max": [
+          -0.1606,
+          0.4,
+          0.1901
+        ],
+        "dimensionsM": [
+          0.0616,
+          0.342,
+          0.0553
+        ],
+        "grounded": false
+      },
+      {
+        "name": "leg_front_right_ferrule",
+        "declared": true,
+        "min": [
+          0.1988,
+          0.0,
+          0.1668
+        ],
+        "max": [
+          0.2252,
+          0.058,
+          0.1932
+        ],
+        "dimensionsM": [
+          0.0264,
+          0.058,
+          0.0264
+        ],
+        "grounded": true
+      },
+      {
+        "name": "leg_front_right_wood",
+        "declared": true,
+        "min": [
+          0.1606,
+          0.058,
+          0.1348
+        ],
+        "max": [
+          0.2222,
+          0.4,
+          0.1901
+        ],
+        "dimensionsM": [
+          0.0616,
+          0.342,
+          0.0553
+        ],
+        "grounded": false
+      },
+      {
+        "name": "leg_rear_left_ferrule",
+        "declared": true,
+        "min": [
+          -0.2256,
+          0.0,
+          -0.2136
+        ],
+        "max": [
+          -0.1984,
+          0.058,
+          -0.1864
+        ],
+        "dimensionsM": [
+          0.0272,
+          0.058,
+          0.0272
+        ],
+        "grounded": true
+      },
+      {
+        "name": "leg_rear_left_wood",
+        "declared": true,
+        "min": [
+          -0.2226,
+          0.058,
+          -0.2337
+        ],
+        "max": [
+          -0.1477,
+          0.7868,
+          -0.1548
+        ],
+        "dimensionsM": [
+          0.0749,
+          0.7288,
+          0.079
+        ],
+        "grounded": false
+      },
+      {
+        "name": "leg_rear_right_ferrule",
+        "declared": true,
+        "min": [
+          0.1984,
+          0.0,
+          -0.2136
+        ],
+        "max": [
+          0.2256,
+          0.058,
+          -0.1864
+        ],
+        "dimensionsM": [
+          0.0272,
+          0.058,
+          0.0272
+        ],
+        "grounded": true
+      },
+      {
+        "name": "leg_rear_right_wood",
+        "declared": true,
+        "min": [
+          0.1477,
+          0.058,
+          -0.2337
+        ],
+        "max": [
+          0.2226,
+          0.7868,
+          -0.1548
+        ],
+        "dimensionsM": [
+          0.0749,
+          0.7288,
+          0.079
+        ],
+        "grounded": false
+      },
+      {
+        "name": "seat_cushion",
+        "declared": true,
+        "min": [
+          -0.231,
+          0.4,
+          -0.2098
+        ],
+        "max": [
+          0.231,
+          0.48,
+          0.2138
+        ],
+        "dimensionsM": [
+          0.462,
+          0.08,
+          0.4236
+        ],
+        "grounded": false
+      },
+      {
+        "name": "seat_deck",
+        "declared": true,
+        "min": [
+          -0.1645,
+          0.374,
+          -0.1362
+        ],
+        "max": [
+          0.1645,
+          0.384,
+          0.1162
+        ],
+        "dimensionsM": [
+          0.329,
+          0.01,
+          0.2524
+        ],
+        "grounded": false
+      },
+      {
+        "name": "stretcher_left",
+        "declared": true,
+        "min": [
+          -0.1978,
+          0.1598,
+          -0.1763
+        ],
+        "max": [
+          -0.1768,
+          0.1802,
+          0.1563
+        ],
+        "dimensionsM": [
+          0.021,
+          0.0205,
+          0.3326
+        ],
+        "grounded": false
+      },
+      {
+        "name": "stretcher_right",
+        "declared": true,
+        "min": [
+          0.1768,
+          0.1598,
+          -0.1763
+        ],
+        "max": [
+          0.1978,
+          0.1802,
+          0.1563
+        ],
+        "dimensionsM": [
+          0.021,
+          0.0205,
+          0.3326
+        ],
+        "grounded": false
+      }
+    ]
+  },
+  "renders": {}
 }

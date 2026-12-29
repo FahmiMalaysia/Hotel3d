@@ -10,9 +10,9 @@
       "roughness": 0.42,
       "metallic": 0.0,
       "regions": [
-        "cabinet",
-        "drawer_fronts",
-        "plinth"
+        "case sides/back/top",
+        "drawer fronts",
+        "toe-kick boards"
       ]
     },
     "quartz_top": {
@@ -58,6 +58,35 @@
         "drain",
         "screws"
       ]
+    },
+    "brass_pull": {
+      "preset": "metal",
+      "albedo": "textures/room/brass_satin.png",
+      "maxDim": 256,
+      "jpegQuality": 84,
+      "roughness": 0.28,
+      "metallic": 0.92,
+      "regions": [
+        "drawer bar pulls",
+        "underside corner brackets",
+        "bracket screws"
+      ]
+    },
+    "plywood_bottom": {
+      "preset": "wood",
+      "albedo": null,
+      "baseColor": [
+        214,
+        190,
+        158,
+        255
+      ],
+      "roughness": 0.72,
+      "metallic": 0.0,
+      "regions": [
+        "case bottom board (reference underside view)"
+      ]
     }
-  }
+  },
+  "note": "v4: brass_pull + plywood_bottom added for the reference underside; chrome now limited to the faucet, drain and overflow"
 }

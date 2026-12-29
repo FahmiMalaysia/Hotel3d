@@ -1,0 +1,93 @@
+{
+  "reference": "docs/ref/kerusi_sixview.png",
+  "render": "docs/pilot4/sixview/chair.png",
+  "views": [
+    {
+      "view": "front",
+      "silhouetteIoU": 0.2854,
+      "referencePixels": [
+        512,
+        512
+      ],
+      "renderPixels": [
+        160,
+        314
+      ],
+      "aspectErrorPct": 49.04
+    },
+    {
+      "view": "rear",
+      "silhouetteIoU": 0.3116,
+      "referencePixels": [
+        512,
+        512
+      ],
+      "renderPixels": [
+        160,
+        314
+      ],
+      "aspectErrorPct": 49.04
+    },
+    {
+      "view": "left",
+      "silhouetteIoU": 0.1663,
+      "referencePixels": [
+        512,
+        512
+      ],
+      "renderPixels": [
+        180,
+        314
+      ],
+      "aspectErrorPct": 42.68
+    },
+    {
+      "view": "right",
+      "silhouetteIoU": 0.1753,
+      "referencePixels": [
+        498,
+        512
+      ],
+      "renderPixels": [
+        180,
+        314
+      ],
+      "aspectErrorPct": 41.06
+    },
+    {
+      "view": "top",
+      "silhouetteIoU": 0.5,
+      "referencePixels": [
+        512,
+        512
+      ],
+      "renderPixels": [
+        280,
+        314
+      ],
+      "aspectErrorPct": 10.83
+    },
+    {
+      "view": "bottom",
+      "silhouetteIoU": 0.4436,
+      "referencePixels": [
+        504,
+        512
+      ],
+      "renderPixels": [
+        280,
+        314
+      ],
+      "aspectErrorPct": 9.41
+    }
+  ],
+  "meanIoU": 0.3137,
+  "minIoU": 0.1663,
+  "maxAspectErrorPct": 49.04,
+  "images": {
+    "sideBySide": "docs/pilot4/review/chair/trial_side_by_side.png",
+    "overlay": "docs/pilot4/review/chair/trial_overlay.png",
+    "diff": "docs/pilot4/review/chair/trial_diff.png"
+  },
+  "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+}

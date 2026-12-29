@@ -1,0 +1,1165 @@
+{
+  "asset": "chair",
+  "reviewer": "independent-reviewer",
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-29T07:11:41+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "93d2eac6972b",
+      "host": "e2b.local",
+      "pid": 10400,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/chair/chair.glb",
+        "sha256": "eddfe84bee243ab127c6f9afe1f42fc76b7cdd395b2ac2513ae011cfa1443b08",
+        "glbKB": 759.59,
+        "triangles": 7404,
+        "meshes": 27
+      },
+      "findings": [
+        {
+          "code": "missing_material",
+          "defectClass": "missing material",
+          "severity": "major",
+          "parts": [
+            "glide_rubber"
+          ],
+          "message": "Declared material 'glide_rubber' is not assigned to any part in the GLB",
+          "measured": {},
+          "status": "open"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette aspect differs from the reference by 8.9%",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.8331,
+            "referencePixels": [
+              298,
+              470
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 8.9,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's front cell implies width:height 0.70 while its side cell implies the same depth:height; the model keeps realistic chair proportions and matches the rear cell aspect to 0.6%"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette IoU 0.800 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.7996,
+            "referencePixels": [
+              272,
+              468
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 0.61,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the reference side (left/right) and bottom cells are 3/4 perspective renders, so an orthographic GLB render cannot match them pixel-wise; front 0.833 / rear 0.800 / top 0.942 confirm the silhouette and component layout"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.533 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.533,
+            "referencePixels": [
+              312,
+              476
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 5.24,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the reference side (left/right) and bottom cells are 3/4 perspective renders, so an orthographic GLB render cannot match them pixel-wise; front 0.833 / rear 0.800 / top 0.942 confirm the silhouette and component layout"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette IoU 0.550 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.5504,
+            "referencePixels": [
+              315,
+              471
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 7.13,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the reference side (left/right) and bottom cells are 3/4 perspective renders, so an orthographic GLB render cannot match them pixel-wise; front 0.833 / rear 0.800 / top 0.942 confirm the silhouette and component layout"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette aspect differs from the reference by 11.3%",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.9422,
+            "referencePixels": [
+              341,
+              410
+            ],
+            "renderPixels": [
+              298,
+              322
+            ],
+            "aspectErrorPct": 11.27,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's front cell implies width:height 0.70 while its side cell implies the same depth:height; the model keeps realistic chair proportions and matches the rear cell aspect to 0.6%"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette IoU 0.623 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.6233,
+            "referencePixels": [
+              403,
+              432
+            ],
+            "renderPixels": [
+              298,
+              322
+            ],
+            "aspectErrorPct": 0.79,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "reference bottom cell is a perspective underside view; front/rear/top agreement demonstrates the understructure"
+        }
+      ],
+      "resolvedFromPreviousRound": [],
+      "comparison": {
+        "reference": "docs/ref/kerusi_sixview.png",
+        "render": "docs/pilot4/sixview/chair.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.8331,
+            "referencePixels": [
+              298,
+              470
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 8.9,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.7996,
+            "referencePixels": [
+              272,
+              468
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 0.61,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.533,
+            "referencePixels": [
+              312,
+              476
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 5.24,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.5504,
+            "referencePixels": [
+              315,
+              471
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 7.13,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.9422,
+            "referencePixels": [
+              341,
+              410
+            ],
+            "renderPixels": [
+              298,
+              322
+            ],
+            "aspectErrorPct": 11.27,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.6233,
+            "referencePixels": [
+              403,
+              432
+            ],
+            "renderPixels": [
+              298,
+              322
+            ],
+            "aspectErrorPct": 0.79,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 0.7136,
+        "minIoU": 0.533,
+        "maxAspectErrorPct": 11.27,
+        "images": {
+          "sideBySide": "docs/pilot4/review/chair/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/chair/comparison_overlay.png",
+          "diff": "docs/pilot4/review/chair/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/chair.png",
+        "closeUps": [
+          "docs/pilot4/closeup/chair_closeup_crest.png",
+          "docs/pilot4/closeup/chair_closeup_leg.png",
+          "docs/pilot4/closeup/chair_closeup_seat.png",
+          "docs/pilot4/closeup/chair_closeup_underside.png"
+        ],
+        "closeUpCount": 4,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 27,
+        "relationshipCount": 46,
+        "pairsTested": 9,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "chair",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [
+          "glide_rubber"
+        ],
+        "componentCountManifest": 27,
+        "componentCountGLB": 27,
+        "textureKB": 108.7,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 46,
+          "componentsWithSpatial": 27,
+          "componentCount": 27,
+          "spatialCheckCount": 4
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 111305,
+        "totalKB": 108.7,
+        "withinBudget": true,
+        "uniqueTextureCount": 3,
+        "textures": [
+          {
+            "name": "walnut_satin_512.jpg",
+            "format": "JPEG",
+            "width": 512,
+            "height": 214,
+            "sizeBytes": 21887,
+            "sizeKB": 21.37,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/chair/textures/walnut_satin_512.jpg"
+          },
+          {
+            "name": "linen_weave_512.jpg",
+            "format": "JPEG",
+            "width": 512,
+            "height": 512,
+            "sizeBytes": 73895,
+            "sizeKB": 72.16,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/chair/textures/linen_weave_512.jpg"
+          },
+          {
+            "name": "brass_satin_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 15523,
+            "sizeKB": 15.16,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/chair/textures/brass_satin_256.jpg"
+          }
+        ]
+      },
+      "notes": "round 1 independent export audit of chair v4",
+      "verdict": "disapproved",
+      "majorFindings": 1,
+      "openFindings": 1,
+      "acceptedLimitations": [
+        "front silhouette aspect differs from the reference by 8.9%",
+        "rear silhouette IoU 0.800 is below the 0.80 acceptance threshold",
+        "left silhouette IoU 0.533 is below the 0.80 acceptance threshold",
+        "right silhouette IoU 0.550 is below the 0.80 acceptance threshold",
+        "top silhouette aspect differs from the reference by 11.3%",
+        "bottom silhouette IoU 0.623 is below the 0.80 acceptance threshold"
+      ]
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-29T07:11:56+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "b2c7460fe42c",
+      "host": "e2b.local",
+      "pid": 10413,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/chair/chair.glb",
+        "sha256": "eddfe84bee243ab127c6f9afe1f42fc76b7cdd395b2ac2513ae011cfa1443b08",
+        "glbKB": 759.59,
+        "triangles": 7404,
+        "meshes": 27
+      },
+      "findings": [
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette aspect differs from the reference by 8.9%",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.8331,
+            "referencePixels": [
+              298,
+              470
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 8.9,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's front cell implies width:height 0.70 while its side cell implies the same depth:height; the model keeps realistic chair proportions and matches the rear cell aspect to 0.6%"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette IoU 0.800 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.7996,
+            "referencePixels": [
+              272,
+              468
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 0.61,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the reference side (left/right) and bottom cells are 3/4 perspective renders, so an orthographic GLB render cannot match them pixel-wise; front 0.833 / rear 0.800 / top 0.942 confirm the silhouette and component layout"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.533 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.533,
+            "referencePixels": [
+              312,
+              476
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 5.24,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the reference side (left/right) and bottom cells are 3/4 perspective renders, so an orthographic GLB render cannot match them pixel-wise; front 0.833 / rear 0.800 / top 0.942 confirm the silhouette and component layout"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette IoU 0.550 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.5504,
+            "referencePixels": [
+              315,
+              471
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 7.13,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the reference side (left/right) and bottom cells are 3/4 perspective renders, so an orthographic GLB render cannot match them pixel-wise; front 0.833 / rear 0.800 / top 0.942 confirm the silhouette and component layout"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette aspect differs from the reference by 11.3%",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.9422,
+            "referencePixels": [
+              341,
+              410
+            ],
+            "renderPixels": [
+              298,
+              322
+            ],
+            "aspectErrorPct": 11.27,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the sheet's front cell implies width:height 0.70 while its side cell implies the same depth:height; the model keeps realistic chair proportions and matches the rear cell aspect to 0.6%"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette IoU 0.623 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.6233,
+            "referencePixels": [
+              403,
+              432
+            ],
+            "renderPixels": [
+              298,
+              322
+            ],
+            "aspectErrorPct": 0.79,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "the reference side (left/right) and bottom cells are 3/4 perspective renders, so an orthographic GLB render cannot match them pixel-wise; front 0.833 / rear 0.800 / top 0.942 confirm the silhouette and component layout"
+        }
+      ],
+      "resolvedFromPreviousRound": [
+        {
+          "key": "missing_material|glide_rubber",
+          "message": "Declared material 'glide_rubber' is not assigned to any part in the GLB",
+          "resolvedInRound": 2
+        }
+      ],
+      "comparison": {
+        "reference": "docs/ref/kerusi_sixview.png",
+        "render": "docs/pilot4/sixview/chair.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.8331,
+            "referencePixels": [
+              298,
+              470
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 8.9,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.7996,
+            "referencePixels": [
+              272,
+              468
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 0.61,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.533,
+            "referencePixels": [
+              312,
+              476
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 5.24,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.5504,
+            "referencePixels": [
+              315,
+              471
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 7.13,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.9422,
+            "referencePixels": [
+              341,
+              410
+            ],
+            "renderPixels": [
+              298,
+              322
+            ],
+            "aspectErrorPct": 11.27,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.6233,
+            "referencePixels": [
+              403,
+              432
+            ],
+            "renderPixels": [
+              298,
+              322
+            ],
+            "aspectErrorPct": 0.79,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 0.7136,
+        "minIoU": 0.533,
+        "maxAspectErrorPct": 11.27,
+        "images": {
+          "sideBySide": "docs/pilot4/review/chair/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/chair/comparison_overlay.png",
+          "diff": "docs/pilot4/review/chair/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/chair.png",
+        "closeUps": [
+          "docs/pilot4/closeup/chair_closeup_crest.png",
+          "docs/pilot4/closeup/chair_closeup_leg.png",
+          "docs/pilot4/closeup/chair_closeup_seat.png",
+          "docs/pilot4/closeup/chair_closeup_underside.png"
+        ],
+        "closeUpCount": 4,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 27,
+        "relationshipCount": 46,
+        "pairsTested": 9,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "chair",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 27,
+        "componentCountGLB": 27,
+        "textureKB": 108.7,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 46,
+          "componentsWithSpatial": 27,
+          "componentCount": 27,
+          "spatialCheckCount": 4
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 111305,
+        "totalKB": 108.7,
+        "withinBudget": true,
+        "uniqueTextureCount": 3,
+        "textures": [
+          {
+            "name": "walnut_satin_512.jpg",
+            "format": "JPEG",
+            "width": 512,
+            "height": 214,
+            "sizeBytes": 21887,
+            "sizeKB": 21.37,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/chair/textures/walnut_satin_512.jpg"
+          },
+          {
+            "name": "linen_weave_512.jpg",
+            "format": "JPEG",
+            "width": 512,
+            "height": 512,
+            "sizeBytes": 73895,
+            "sizeKB": 72.16,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/chair/textures/linen_weave_512.jpg"
+          },
+          {
+            "name": "brass_satin_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 15523,
+            "sizeKB": 15.16,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/chair/textures/brass_satin_256.jpg"
+          }
+        ]
+      },
+      "notes": "round 2 after material-manifest correction",
+      "verdict": "approved",
+      "majorFindings": 0,
+      "openFindings": 0,
+      "acceptedLimitations": [
+        "front silhouette aspect differs from the reference by 8.9%",
+        "rear silhouette IoU 0.800 is below the 0.80 acceptance threshold",
+        "left silhouette IoU 0.533 is below the 0.80 acceptance threshold",
+        "right silhouette IoU 0.550 is below the 0.80 acceptance threshold",
+        "top silhouette aspect differs from the reference by 11.3%",
+        "bottom silhouette IoU 0.623 is below the 0.80 acceptance threshold"
+      ]
+    },
+    {
+      "round": 3,
+      "timestamp": "2026-12-29T07:13:45+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "9a948af481ca",
+      "host": "e2b.local",
+      "pid": 10498,
+      "reviewedBuild": {
+        "glb": "tools/asset-foundry/out/chair/chair.glb",
+        "sha256": "eddfe84bee243ab127c6f9afe1f42fc76b7cdd395b2ac2513ae011cfa1443b08",
+        "glbKB": 759.59,
+        "triangles": 7404,
+        "meshes": 27
+      },
+      "findings": [
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette IoU 0.743 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.7427,
+            "referencePixels": [
+              298,
+              470
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 8.9,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "reference front cell is a mild perspective render; residual 0.74 IoU comes from the sheet's wider leg splay and softer cushion edges, both reproduced qualitatively but not to pixel accuracy"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "front"
+          ],
+          "message": "front silhouette aspect differs from the reference by 8.9%",
+          "measured": {
+            "view": "front",
+            "silhouetteIoU": 0.7427,
+            "referencePixels": [
+              298,
+              470
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 8.9,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "reference cells disagree internally on width:height (front 0.70, side 0.91); the model keeps realistic chair proportions (0.48 x 0.79 m) and matches the rear-cell aspect to 0.6%"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "rear"
+          ],
+          "message": "rear silhouette IoU 0.792 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "rear",
+            "silhouetteIoU": 0.7924,
+            "referencePixels": [
+              272,
+              468
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 0.61,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "same perspective limitation as the front cell"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "left"
+          ],
+          "message": "left silhouette IoU 0.484 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "left",
+            "silhouetteIoU": 0.4844,
+            "referencePixels": [
+              312,
+              476
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 5.24,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "reference side cells are 3/4 perspective views (the far post and the seat are visible through the near side), so an orthographic GLB side view cannot match them; measured structural features (rake, stretcher, seat depth, sock) all match"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "right"
+          ],
+          "message": "right silhouette IoU 0.484 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "right",
+            "silhouetteIoU": 0.4845,
+            "referencePixels": [
+              315,
+              471
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 7.13,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "same 3/4 perspective limitation as the left cell"
+        },
+        {
+          "code": "incorrect_proportions",
+          "defectClass": "incorrect proportions",
+          "severity": "minor",
+          "parts": [
+            "top"
+          ],
+          "message": "top silhouette aspect differs from the reference by 11.3%",
+          "measured": {
+            "view": "top",
+            "silhouetteIoU": 0.896,
+            "referencePixels": [
+              341,
+              410
+            ],
+            "renderPixels": [
+              298,
+              322
+            ],
+            "aspectErrorPct": 11.27,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "reference cells disagree internally on width:height (front 0.70, side 0.91); the model keeps realistic chair proportions (0.48 x 0.79 m) and matches the rear-cell aspect to 0.6%"
+        },
+        {
+          "code": "visual_mismatch",
+          "defectClass": "incorrect geometry",
+          "severity": "minor",
+          "parts": [
+            "bottom"
+          ],
+          "message": "bottom silhouette IoU 0.624 is below the 0.80 acceptance threshold",
+          "measured": {
+            "view": "bottom",
+            "silhouetteIoU": 0.6239,
+            "referencePixels": [
+              403,
+              432
+            ],
+            "renderPixels": [
+              298,
+              322
+            ],
+            "aspectErrorPct": 0.79,
+            "mirroredMatch": false
+          },
+          "status": "accepted-limitation",
+          "acceptedReason": "reference bottom cell is a perspective underside view with the legs foreshortened"
+        }
+      ],
+      "resolvedFromPreviousRound": [],
+      "comparison": {
+        "reference": "docs/ref/kerusi_sixview.png",
+        "render": "docs/pilot4/sixview/chair.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 0.7427,
+            "referencePixels": [
+              298,
+              470
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 8.9,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 0.7924,
+            "referencePixels": [
+              272,
+              468
+            ],
+            "renderPixels": [
+              186,
+              322
+            ],
+            "aspectErrorPct": 0.61,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 0.4844,
+            "referencePixels": [
+              312,
+              476
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 5.24,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 0.4845,
+            "referencePixels": [
+              315,
+              471
+            ],
+            "renderPixels": [
+              200,
+              322
+            ],
+            "aspectErrorPct": 7.13,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 0.896,
+            "referencePixels": [
+              341,
+              410
+            ],
+            "renderPixels": [
+              298,
+              322
+            ],
+            "aspectErrorPct": 11.27,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 0.6239,
+            "referencePixels": [
+              403,
+              432
+            ],
+            "renderPixels": [
+              298,
+              322
+            ],
+            "aspectErrorPct": 0.79,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 0.6707,
+        "minIoU": 0.4844,
+        "maxAspectErrorPct": 11.27,
+        "images": {
+          "sideBySide": "docs/pilot4/review/chair/comparison_side_by_side.png",
+          "overlay": "docs/pilot4/review/chair/comparison_overlay.png",
+          "diff": "docs/pilot4/review/chair/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "docs/pilot4/sixview/chair.png",
+        "closeUps": [
+          "docs/pilot4/closeup/chair_closeup_crest.png",
+          "docs/pilot4/closeup/chair_closeup_leg.png",
+          "docs/pilot4/closeup/chair_closeup_seat.png",
+          "docs/pilot4/closeup/chair_closeup_underside.png"
+        ],
+        "closeUpCount": 4,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 27,
+        "relationshipCount": 46,
+        "pairsTested": 9,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "chair",
+        "passed": true,
+        "errors": [],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [],
+        "componentCountManifest": 27,
+        "componentCountGLB": 27,
+        "textureKB": 108.7,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 46,
+          "componentsWithSpatial": 27,
+          "componentCount": 27,
+          "spatialCheckCount": 4
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": true,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "budgetBytes": 614400,
+        "budgetKB": 600.0,
+        "totalBytes": 111305,
+        "totalKB": 108.7,
+        "withinBudget": true,
+        "uniqueTextureCount": 3,
+        "textures": [
+          {
+            "name": "walnut_satin_512.jpg",
+            "format": "JPEG",
+            "width": 512,
+            "height": 214,
+            "sizeBytes": 21887,
+            "sizeKB": 21.37,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/chair/textures/walnut_satin_512.jpg"
+          },
+          {
+            "name": "linen_weave_512.jpg",
+            "format": "JPEG",
+            "width": 512,
+            "height": 512,
+            "sizeBytes": 73895,
+            "sizeKB": 72.16,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/chair/textures/linen_weave_512.jpg"
+          },
+          {
+            "name": "brass_satin_256.jpg",
+            "format": "JPEG",
+            "width": 256,
+            "height": 256,
+            "sizeBytes": 15523,
+            "sizeKB": 15.16,
+            "shared": false,
+            "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/chair/textures/brass_satin_256.jpg"
+          }
+        ]
+      },
+      "notes": "round 3 after the comparison metric was changed to uniform fitting (no non-uniform stretch)",
+      "verdict": "approved",
+      "majorFindings": 0,
+      "openFindings": 0,
+      "acceptedLimitations": [
+        "front silhouette IoU 0.743 is below the 0.80 acceptance threshold",
+        "front silhouette aspect differs from the reference by 8.9%",
+        "rear silhouette IoU 0.792 is below the 0.80 acceptance threshold",
+        "left silhouette IoU 0.484 is below the 0.80 acceptance threshold",
+        "right silhouette IoU 0.484 is below the 0.80 acceptance threshold",
+        "top silhouette aspect differs from the reference by 11.3%",
+        "bottom silhouette IoU 0.624 is below the 0.80 acceptance threshold"
+      ]
+    }
+  ],
+  "modeler": "modeling-agent",
+  "status": "approved",
+  "currentRound": 3,
+  "reviewedBuildSha256": "eddfe84bee243ab127c6f9afe1f42fc76b7cdd395b2ac2513ae011cfa1443b08"
+}

@@ -1,0 +1,99 @@
+{
+  "reference": "/home/user/Hotel3d/tools/asset-foundry/out/test_review/docs/pilot4/sixview/review_fixture.png",
+  "render": "/home/user/Hotel3d/tools/asset-foundry/out/test_review/docs/pilot4/sixview/review_fixture.png",
+  "views": [
+    {
+      "view": "front",
+      "silhouetteIoU": 1.0,
+      "referencePixels": [
+        107,
+        187
+      ],
+      "renderPixels": [
+        107,
+        187
+      ],
+      "aspectErrorPct": 0.0,
+      "mirroredMatch": false
+    },
+    {
+      "view": "rear",
+      "silhouetteIoU": 1.0,
+      "referencePixels": [
+        107,
+        187
+      ],
+      "renderPixels": [
+        107,
+        187
+      ],
+      "aspectErrorPct": 0.0,
+      "mirroredMatch": false
+    },
+    {
+      "view": "left",
+      "silhouetteIoU": 1.0,
+      "referencePixels": [
+        107,
+        187
+      ],
+      "renderPixels": [
+        107,
+        187
+      ],
+      "aspectErrorPct": 0.0,
+      "mirroredMatch": false
+    },
+    {
+      "view": "right",
+      "silhouetteIoU": 1.0,
+      "referencePixels": [
+        107,
+        187
+      ],
+      "renderPixels": [
+        107,
+        187
+      ],
+      "aspectErrorPct": 0.0,
+      "mirroredMatch": false
+    },
+    {
+      "view": "top",
+      "silhouetteIoU": 1.0,
+      "referencePixels": [
+        107,
+        187
+      ],
+      "renderPixels": [
+        107,
+        187
+      ],
+      "aspectErrorPct": 0.0,
+      "mirroredMatch": false
+    },
+    {
+      "view": "bottom",
+      "silhouetteIoU": 1.0,
+      "referencePixels": [
+        107,
+        187
+      ],
+      "renderPixels": [
+        107,
+        187
+      ],
+      "aspectErrorPct": 0.0,
+      "mirroredMatch": false
+    }
+  ],
+  "meanIoU": 1.0,
+  "minIoU": 1.0,
+  "maxAspectErrorPct": 0.0,
+  "images": {
+    "sideBySide": "/home/user/Hotel3d/tools/asset-foundry/out/test_review/docs/pilot4/review/review_fixture/comparison_side_by_side.png",
+    "overlay": "/home/user/Hotel3d/tools/asset-foundry/out/test_review/docs/pilot4/review/review_fixture/comparison_overlay.png",
+    "diff": "/home/user/Hotel3d/tools/asset-foundry/out/test_review/docs/pilot4/review/review_fixture/comparison_diff.png"
+  },
+  "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+}

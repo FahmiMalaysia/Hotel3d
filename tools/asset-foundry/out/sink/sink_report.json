@@ -2,58 +2,64 @@
   "model": "sink",
   "script": "/home/user/Hotel3d/tools/asset-foundry/models/sink.py",
   "glb": "/home/user/Hotel3d/tools/asset-foundry/out/sink/sink.glb",
+  "buildId": "9cdc03a220de",
+  "glbSha256": "1a606689d4189c389f26b036328921b7d9357e28938daca6e5c95f5cc8821f3e",
+  "builtBy": "modeling-agent",
+  "componentManifest": "/home/user/Hotel3d/docs/pilot4/refs/sink/component_manifest.json",
   "qa": {
-    "meshCount": 30,
-    "totalVertices": 4073,
-    "totalTriangles": 7424,
+    "meshCount": 36,
+    "totalVertices": 4819,
+    "totalTriangles": 8716,
     "dimensionsM": [
-      0.72,
-      1.178,
-      0.5
+      0.674,
+      1.1173,
+      0.4735
     ],
     "boundingBoxMin": [
-      -0.36,
+      -0.337,
       0.0,
-      -0.25
+      -0.229
     ],
     "boundingBoxMax": [
-      0.36,
-      1.178,
-      0.25
+      0.337,
+      1.1173,
+      0.2445
     ],
     "groundedAtY0": true,
     "allPartsHaveUV": true,
     "nonManifoldEdges": 0,
-    "openBoundaryEdges": 612,
+    "openBoundaryEdges": 796,
     "degenerateTriangles": 0,
-    "duplicateVerts": 97,
+    "duplicateVerts": 109,
     "invertedParts": [],
     "hasInvertedFaces": false,
     "doubleSidedParts": [],
     "materials": [
       "walnut_wood_v",
-      "chrome_fitting",
+      "plywood_bottom",
+      "brass_pull",
       "quartz_top",
-      "ceramic_basin"
+      "ceramic_basin",
+      "chrome_fitting"
     ],
-    "glbSizeBytes": 716668,
-    "glbSizeKB": 699.87,
+    "glbSizeBytes": 823440,
+    "glbSizeKB": 804.14,
     "parts": [
       {
-        "name": "cabinet_carcass",
-        "vertices": 98,
-        "triangles": 192,
+        "name": "carcass_side_left",
+        "vertices": 50,
+        "triangles": 96,
         "material": "walnut_wood_v",
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.66,
-          0.7,
+          0.018,
+          0.725,
           0.44
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.203232,
+        "signedVolume": 0.005724,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -63,7 +69,7 @@
         "doubleSided": false
       },
       {
-        "name": "cabinet_side_left",
+        "name": "carcass_side_right",
         "vertices": 50,
         "triangles": 96,
         "material": "walnut_wood_v",
@@ -71,12 +77,12 @@
         "duplicateVerts": 0,
         "dimensionsM": [
           0.018,
-          0.694,
-          0.43
+          0.725,
+          0.44
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.005354,
+        "signedVolume": 0.005724,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -86,7 +92,99 @@
         "doubleSided": false
       },
       {
-        "name": "cabinet_side_right",
+        "name": "carcass_back",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood_v",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.624,
+          0.725,
+          0.018
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.008123,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "carcass_top",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood_v",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.624,
+          0.018,
+          0.44
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.004931,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "plinth_front",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood_v",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.62,
+          0.075,
+          0.018
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000829,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "plinth_back",
+        "vertices": 50,
+        "triangles": 96,
+        "material": "walnut_wood_v",
+        "hasUV": true,
+        "duplicateVerts": 0,
+        "dimensionsM": [
+          0.62,
+          0.075,
+          0.018
+        ],
+        "watertight": true,
+        "windingConsistent": true,
+        "signedVolume": 0.000829,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "plinth_side_left",
         "vertices": 50,
         "triangles": 96,
         "material": "walnut_wood_v",
@@ -94,12 +192,12 @@
         "duplicateVerts": 0,
         "dimensionsM": [
           0.018,
-          0.694,
-          0.43
+          0.075,
+          0.4
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.005354,
+        "signedVolume": 0.000534,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -109,20 +207,20 @@
         "doubleSided": false
       },
       {
-        "name": "back_panel",
+        "name": "plinth_side_right",
         "vertices": 50,
         "triangles": 96,
         "material": "walnut_wood_v",
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.64,
-          0.69,
-          0.016
+          0.018,
+          0.075,
+          0.4
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.007046,
+        "signedVolume": 0.000534,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -132,20 +230,20 @@
         "doubleSided": false
       },
       {
-        "name": "plinth",
+        "name": "bottom_panel",
         "vertices": 50,
         "triangles": 96,
-        "material": "walnut_wood_v",
+        "material": "plywood_bottom",
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.6,
-          0.1,
-          0.38
+          0.624,
+          0.012,
+          0.364
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.022779,
+        "signedVolume": 0.002721,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -155,20 +253,20 @@
         "doubleSided": false
       },
       {
-        "name": "face_frame_stile_left",
+        "name": "bottom_bracket_1",
         "vertices": 50,
         "triangles": 96,
-        "material": "walnut_wood_v",
+        "material": "brass_pull",
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.03,
-          0.696,
-          0.02
+          0.04,
+          0.01,
+          0.04
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000405,
+        "signedVolume": 1.6e-05,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -178,20 +276,43 @@
         "doubleSided": false
       },
       {
-        "name": "face_frame_stile_right",
+        "name": "bottom_bracket_screw_1",
+        "vertices": 75,
+        "triangles": 112,
+        "material": "brass_pull",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.0112,
+          0.0038,
+          0.0109
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 36,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "bottom_bracket_2",
         "vertices": 50,
         "triangles": 96,
-        "material": "walnut_wood_v",
+        "material": "brass_pull",
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.03,
-          0.696,
-          0.02
+          0.04,
+          0.01,
+          0.04
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000405,
+        "signedVolume": 1.6e-05,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -201,20 +322,43 @@
         "doubleSided": false
       },
       {
-        "name": "face_frame_rail_top",
+        "name": "bottom_bracket_screw_2",
+        "vertices": 75,
+        "triangles": 112,
+        "material": "brass_pull",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.0112,
+          0.0038,
+          0.0109
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 36,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "bottom_bracket_3",
         "vertices": 50,
         "triangles": 96,
-        "material": "walnut_wood_v",
+        "material": "brass_pull",
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.656,
-          0.03,
-          0.02
+          0.04,
+          0.01,
+          0.04
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000386,
+        "signedVolume": 1.6e-05,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -224,23 +368,69 @@
         "doubleSided": false
       },
       {
-        "name": "face_frame_rail_bottom",
+        "name": "bottom_bracket_screw_3",
+        "vertices": 75,
+        "triangles": 112,
+        "material": "brass_pull",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.0112,
+          0.0038,
+          0.0109
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 36,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "bottom_bracket_4",
         "vertices": 50,
         "triangles": 96,
-        "material": "walnut_wood_v",
+        "material": "brass_pull",
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.656,
-          0.03,
-          0.02
+          0.04,
+          0.01,
+          0.04
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000386,
+        "signedVolume": 1.6e-05,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
+        "frontFacingPct": 100.0,
+        "inwardFacingPct": 0.0,
+        "orientationStatus": "ok",
+        "doubleSided": false
+      },
+      {
+        "name": "bottom_bracket_screw_4",
+        "vertices": 75,
+        "triangles": 112,
+        "material": "brass_pull",
+        "hasUV": true,
+        "duplicateVerts": 5,
+        "dimensionsM": [
+          0.0112,
+          0.0038,
+          0.0109
+        ],
+        "watertight": false,
+        "windingConsistent": true,
+        "signedVolume": null,
+        "degenerateTriangles": 0,
+        "nonManifoldEdges": 0,
+        "openBoundaryEdges": 36,
         "frontFacingPct": 100.0,
         "inwardFacingPct": 0.0,
         "orientationStatus": "ok",
@@ -254,13 +444,13 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.59,
-          0.3115,
+          0.616,
+          0.3485,
           0.018
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.003299,
+        "signedVolume": 0.003855,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -273,13 +463,13 @@
         "name": "pull_top",
         "vertices": 218,
         "triangles": 360,
-        "material": "chrome_fitting",
+        "material": "brass_pull",
         "hasUV": true,
         "duplicateVerts": 8,
         "dimensionsM": [
-          0.33,
-          0.015,
-          0.0295
+          0.264,
+          0.012,
+          0.0255
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -287,8 +477,8 @@
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 68,
-        "frontFacingPct": 95.91,
-        "inwardFacingPct": 4.09,
+        "frontFacingPct": 94.66,
+        "inwardFacingPct": 5.34,
         "orientationStatus": "ok",
         "doubleSided": false
       },
@@ -300,13 +490,13 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.59,
-          0.3115,
+          0.616,
+          0.3485,
           0.018
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.003299,
+        "signedVolume": 0.003855,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -319,13 +509,13 @@
         "name": "pull_bottom",
         "vertices": 218,
         "triangles": 360,
-        "material": "chrome_fitting",
+        "material": "brass_pull",
         "hasUV": true,
         "duplicateVerts": 8,
         "dimensionsM": [
-          0.33,
-          0.015,
-          0.0295
+          0.264,
+          0.012,
+          0.0255
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -333,8 +523,8 @@
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 68,
-        "frontFacingPct": 95.91,
-        "inwardFacingPct": 4.09,
+        "frontFacingPct": 94.66,
+        "inwardFacingPct": 5.34,
         "orientationStatus": "ok",
         "doubleSided": false
       },
@@ -344,15 +534,15 @@
         "triangles": 320,
         "material": "quartz_top",
         "hasUV": true,
-        "duplicateVerts": 16,
+        "duplicateVerts": 8,
         "dimensionsM": [
-          0.72,
-          0.045,
-          0.5
+          0.674,
+          0.022,
+          0.47
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.01617,
+        "signedVolume": 0.006952,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -369,13 +559,13 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.72,
-          0.09,
+          0.674,
+          0.065,
           0.02
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.001288,
+        "signedVolume": 0.000869,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
@@ -386,38 +576,38 @@
       },
       {
         "name": "basin",
-        "vertices": 637,
-        "triangles": 1152,
+        "vertices": 741,
+        "triangles": 1344,
         "material": "ceramic_basin",
         "hasUV": true,
         "duplicateVerts": 13,
         "dimensionsM": [
-          0.3,
-          0.124,
-          0.3
+          0.33,
+          0.128,
+          0.33
         ],
         "watertight": false,
         "windingConsistent": true,
         "signedVolume": null,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
-        "openBoundaryEdges": 120,
-        "frontFacingPct": 45.87,
-        "inwardFacingPct": 54.13,
+        "openBoundaryEdges": 136,
+        "frontFacingPct": 46.02,
+        "inwardFacingPct": 53.98,
         "orientationStatus": "ok",
         "doubleSided": false
       },
       {
         "name": "basin_rim",
-        "vertices": 247,
-        "triangles": 480,
+        "vertices": 287,
+        "triangles": 560,
         "material": "ceramic_basin",
         "hasUV": true,
         "duplicateVerts": 6,
         "dimensionsM": [
-          0.3036,
+          0.337,
           0.011,
-          0.3036
+          0.337
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -425,22 +615,22 @@
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 12,
-        "frontFacingPct": 56.41,
-        "inwardFacingPct": 43.59,
+        "frontFacingPct": 56.68,
+        "inwardFacingPct": 43.32,
         "orientationStatus": "ok",
         "doubleSided": false
       },
       {
         "name": "drain_flange",
-        "vertices": 176,
-        "triangles": 336,
+        "vertices": 200,
+        "triangles": 384,
         "material": "chrome_fitting",
         "hasUV": true,
         "duplicateVerts": 7,
         "dimensionsM": [
-          0.052,
+          0.056,
           0.005,
-          0.052
+          0.056
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -448,8 +638,8 @@
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 14,
-        "frontFacingPct": 76.6,
-        "inwardFacingPct": 23.4,
+        "frontFacingPct": 77.36,
+        "inwardFacingPct": 22.64,
         "orientationStatus": "ok",
         "doubleSided": false
       },
@@ -461,7 +651,7 @@
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.03,
+          0.032,
           0.01,
           0.004
         ],
@@ -478,8 +668,8 @@
       },
       {
         "name": "faucet_flange",
-        "vertices": 174,
-        "triangles": 280,
+        "vertices": 198,
+        "triangles": 320,
         "material": "chrome_fitting",
         "hasUV": true,
         "duplicateVerts": 6,
@@ -493,7 +683,7 @@
         "signedVolume": null,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
-        "openBoundaryEdges": 66,
+        "openBoundaryEdges": 74,
         "frontFacingPct": 100.0,
         "inwardFacingPct": 0.0,
         "orientationStatus": "ok",
@@ -501,8 +691,8 @@
       },
       {
         "name": "faucet_riser",
-        "vertices": 125,
-        "triangles": 192,
+        "vertices": 145,
+        "triangles": 224,
         "material": "chrome_fitting",
         "hasUV": true,
         "duplicateVerts": 5,
@@ -516,7 +706,7 @@
         "signedVolume": null,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
-        "openBoundaryEdges": 56,
+        "openBoundaryEdges": 64,
         "frontFacingPct": 100.0,
         "inwardFacingPct": 0.0,
         "orientationStatus": "ok",
@@ -524,45 +714,45 @@
       },
       {
         "name": "faucet_spout",
-        "vertices": 652,
-        "triangles": 1300,
+        "vertices": 814,
+        "triangles": 1624,
         "material": "chrome_fitting",
         "hasUV": true,
         "duplicateVerts": 0,
         "dimensionsM": [
-          0.0268,
-          0.281,
-          0.232
+          0.157,
+          0.2454,
+          0.1177
         ],
         "watertight": true,
         "windingConsistent": true,
-        "signedVolume": 0.000287,
+        "signedVolume": 0.000223,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 0,
-        "frontFacingPct": 57.6,
-        "inwardFacingPct": 42.4,
+        "frontFacingPct": 61.3,
+        "inwardFacingPct": 38.7,
         "orientationStatus": "ok",
         "doubleSided": false
       },
       {
         "name": "faucet_lever_base",
-        "vertices": 125,
-        "triangles": 192,
+        "vertices": 145,
+        "triangles": 224,
         "material": "chrome_fitting",
         "hasUV": true,
         "duplicateVerts": 5,
         "dimensionsM": [
-          0.036,
-          0.036,
-          0.032
+          0.029,
+          0.029,
+          0.026
         ],
         "watertight": false,
         "windingConsistent": true,
         "signedVolume": null,
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
-        "openBoundaryEdges": 56,
+        "openBoundaryEdges": 64,
         "frontFacingPct": 100.0,
         "inwardFacingPct": 0.0,
         "orientationStatus": "ok",
@@ -576,9 +766,9 @@
         "hasUV": true,
         "duplicateVerts": 3,
         "dimensionsM": [
-          0.0772,
-          0.028,
-          0.0225
+          0.0665,
+          0.0252,
+          0.0195
         ],
         "watertight": false,
         "windingConsistent": true,
@@ -586,8 +776,8 @@
         "degenerateTriangles": 0,
         "nonManifoldEdges": 0,
         "openBoundaryEdges": 8,
-        "frontFacingPct": 89.4,
-        "inwardFacingPct": 10.6,
+        "frontFacingPct": 89.16,
+        "inwardFacingPct": 10.84,
         "orientationStatus": "ok",
         "doubleSided": false
       },
@@ -682,62 +872,16 @@
         "inwardFacingPct": 0.0,
         "orientationStatus": "ok",
         "doubleSided": false
-      },
-      {
-        "name": "mounting_block_1",
-        "vertices": 50,
-        "triangles": 96,
-        "material": "walnut_wood_v",
-        "hasUV": true,
-        "duplicateVerts": 0,
-        "dimensionsM": [
-          0.07,
-          0.045,
-          0.07
-        ],
-        "watertight": true,
-        "windingConsistent": true,
-        "signedVolume": 0.000217,
-        "degenerateTriangles": 0,
-        "nonManifoldEdges": 0,
-        "openBoundaryEdges": 0,
-        "frontFacingPct": 100.0,
-        "inwardFacingPct": 0.0,
-        "orientationStatus": "ok",
-        "doubleSided": false
-      },
-      {
-        "name": "mounting_block_2",
-        "vertices": 50,
-        "triangles": 96,
-        "material": "walnut_wood_v",
-        "hasUV": true,
-        "duplicateVerts": 0,
-        "dimensionsM": [
-          0.07,
-          0.045,
-          0.07
-        ],
-        "watertight": true,
-        "windingConsistent": true,
-        "signedVolume": 0.000217,
-        "degenerateTriangles": 0,
-        "nonManifoldEdges": 0,
-        "openBoundaryEdges": 0,
-        "frontFacingPct": 100.0,
-        "inwardFacingPct": 0.0,
-        "orientationStatus": "ok",
-        "doubleSided": false
       }
     ]
   },
   "textures": {
     "budgetBytes": 614400,
     "budgetKB": 600.0,
-    "totalBytes": 103188,
-    "totalKB": 100.77,
+    "totalBytes": 118711,
+    "totalKB": 115.93,
     "withinBudget": true,
-    "uniqueTextureCount": 4,
+    "uniqueTextureCount": 5,
     "textures": [
       {
         "name": "walnut_satin_vertical_512.jpg",
@@ -778,16 +922,761 @@
         "sizeKB": 9.14,
         "shared": false,
         "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/sink/textures/chrome_satin_256.jpg"
+      },
+      {
+        "name": "brass_satin_256.jpg",
+        "format": "JPEG",
+        "width": 256,
+        "height": 256,
+        "sizeBytes": 15523,
+        "sizeKB": 15.16,
+        "shared": false,
+        "outputPath": "/home/user/Hotel3d/tools/asset-foundry/out/sink/textures/brass_satin_256.jpg"
       }
     ]
   },
-  "renders": {
-    "perspective": "/home/user/Hotel3d/tools/asset-foundry/out/sink/renders/sink/perspective.png",
-    "front": "/home/user/Hotel3d/tools/asset-foundry/out/sink/renders/sink/front.png",
-    "side": "/home/user/Hotel3d/tools/asset-foundry/out/sink/renders/sink/side.png",
-    "rear": "/home/user/Hotel3d/tools/asset-foundry/out/sink/renders/sink/rear.png",
-    "top": "/home/user/Hotel3d/tools/asset-foundry/out/sink/renders/sink/top.png",
-    "wireframe": "/home/user/Hotel3d/tools/asset-foundry/out/sink/renders/sink/wireframe.png",
-    "orientation_debug": "/home/user/Hotel3d/tools/asset-foundry/out/sink/renders/sink/orientation_debug.png"
-  }
+  "spatial": {
+    "asset": "sink",
+    "parts": 36,
+    "relationshipCount": 47,
+    "declaredContacts": 41,
+    "declaredClearances": 0,
+    "allowedIntersections": 31,
+    "pairsTested": 9,
+    "suppressedIntersections": [],
+    "envelopes": [],
+    "findings": [],
+    "majorFindings": 0,
+    "byDefectClass": {},
+    "passed": true,
+    "tolerances": {
+      "contactM": 0.004,
+      "penetrationM": 0.0015,
+      "floatingM": 0.006,
+      "groundM": 0.002
+    },
+    "componentTable": [
+      {
+        "name": "basin",
+        "declared": true,
+        "min": [
+          -0.195,
+          0.822,
+          -0.155
+        ],
+        "max": [
+          0.135,
+          0.95,
+          0.175
+        ],
+        "dimensionsM": [
+          0.33,
+          0.128,
+          0.33
+        ],
+        "grounded": false
+      },
+      {
+        "name": "basin_rim",
+        "declared": true,
+        "min": [
+          -0.1985,
+          0.945,
+          -0.1585
+        ],
+        "max": [
+          0.1385,
+          0.956,
+          0.1785
+        ],
+        "dimensionsM": [
+          0.337,
+          0.011,
+          0.337
+        ],
+        "grounded": false
+      },
+      {
+        "name": "bottom_bracket_1",
+        "declared": true,
+        "min": [
+          -0.28,
+          0.071,
+          -0.18
+        ],
+        "max": [
+          -0.24,
+          0.081,
+          -0.14
+        ],
+        "dimensionsM": [
+          0.04,
+          0.01,
+          0.04
+        ],
+        "grounded": false
+      },
+      {
+        "name": "bottom_bracket_2",
+        "declared": true,
+        "min": [
+          0.24,
+          0.071,
+          -0.18
+        ],
+        "max": [
+          0.28,
+          0.081,
+          -0.14
+        ],
+        "dimensionsM": [
+          0.04,
+          0.01,
+          0.04
+        ],
+        "grounded": false
+      },
+      {
+        "name": "bottom_bracket_3",
+        "declared": true,
+        "min": [
+          -0.28,
+          0.071,
+          0.14
+        ],
+        "max": [
+          -0.24,
+          0.081,
+          0.18
+        ],
+        "dimensionsM": [
+          0.04,
+          0.01,
+          0.04
+        ],
+        "grounded": false
+      },
+      {
+        "name": "bottom_bracket_4",
+        "declared": true,
+        "min": [
+          0.24,
+          0.071,
+          0.14
+        ],
+        "max": [
+          0.28,
+          0.081,
+          0.18
+        ],
+        "dimensionsM": [
+          0.04,
+          0.01,
+          0.04
+        ],
+        "grounded": false
+      },
+      {
+        "name": "bottom_bracket_screw_1",
+        "declared": true,
+        "min": [
+          -0.2656,
+          0.0652,
+          -0.1655
+        ],
+        "max": [
+          -0.2544,
+          0.069,
+          -0.1545
+        ],
+        "dimensionsM": [
+          0.0112,
+          0.0038,
+          0.0109
+        ],
+        "grounded": false
+      },
+      {
+        "name": "bottom_bracket_screw_2",
+        "declared": true,
+        "min": [
+          0.2544,
+          0.0652,
+          -0.1655
+        ],
+        "max": [
+          0.2656,
+          0.069,
+          -0.1545
+        ],
+        "dimensionsM": [
+          0.0112,
+          0.0038,
+          0.0109
+        ],
+        "grounded": false
+      },
+      {
+        "name": "bottom_bracket_screw_3",
+        "declared": true,
+        "min": [
+          -0.2656,
+          0.0652,
+          0.1545
+        ],
+        "max": [
+          -0.2544,
+          0.069,
+          0.1655
+        ],
+        "dimensionsM": [
+          0.0112,
+          0.0038,
+          0.0109
+        ],
+        "grounded": false
+      },
+      {
+        "name": "bottom_bracket_screw_4",
+        "declared": true,
+        "min": [
+          0.2544,
+          0.0652,
+          0.1545
+        ],
+        "max": [
+          0.2656,
+          0.069,
+          0.1655
+        ],
+        "dimensionsM": [
+          0.0112,
+          0.0038,
+          0.0109
+        ],
+        "grounded": false
+      },
+      {
+        "name": "bottom_panel",
+        "declared": true,
+        "min": [
+          -0.312,
+          0.075,
+          -0.182
+        ],
+        "max": [
+          0.312,
+          0.087,
+          0.182
+        ],
+        "dimensionsM": [
+          0.624,
+          0.012,
+          0.364
+        ],
+        "grounded": false
+      },
+      {
+        "name": "carcass_back",
+        "declared": true,
+        "min": [
+          -0.312,
+          0.075,
+          -0.22
+        ],
+        "max": [
+          0.312,
+          0.8,
+          -0.202
+        ],
+        "dimensionsM": [
+          0.624,
+          0.725,
+          0.018
+        ],
+        "grounded": false
+      },
+      {
+        "name": "carcass_side_left",
+        "declared": true,
+        "min": [
+          -0.33,
+          0.075,
+          -0.22
+        ],
+        "max": [
+          -0.312,
+          0.8,
+          0.22
+        ],
+        "dimensionsM": [
+          0.018,
+          0.725,
+          0.44
+        ],
+        "grounded": false
+      },
+      {
+        "name": "carcass_side_right",
+        "declared": true,
+        "min": [
+          0.312,
+          0.075,
+          -0.22
+        ],
+        "max": [
+          0.33,
+          0.8,
+          0.22
+        ],
+        "dimensionsM": [
+          0.018,
+          0.725,
+          0.44
+        ],
+        "grounded": false
+      },
+      {
+        "name": "carcass_top",
+        "declared": true,
+        "min": [
+          -0.312,
+          0.782,
+          -0.22
+        ],
+        "max": [
+          0.312,
+          0.8,
+          0.22
+        ],
+        "dimensionsM": [
+          0.624,
+          0.018,
+          0.44
+        ],
+        "grounded": false
+      },
+      {
+        "name": "countertop",
+        "declared": true,
+        "min": [
+          -0.337,
+          0.8,
+          -0.229
+        ],
+        "max": [
+          0.337,
+          0.822,
+          0.241
+        ],
+        "dimensionsM": [
+          0.674,
+          0.022,
+          0.47
+        ],
+        "grounded": false
+      },
+      {
+        "name": "drain_flange",
+        "declared": true,
+        "min": [
+          -0.058,
+          0.829,
+          -0.018
+        ],
+        "max": [
+          -0.002,
+          0.834,
+          0.038
+        ],
+        "dimensionsM": [
+          0.056,
+          0.005,
+          0.056
+        ],
+        "grounded": false
+      },
+      {
+        "name": "drawer_bottom_front",
+        "declared": true,
+        "min": [
+          -0.308,
+          0.078,
+          0.203
+        ],
+        "max": [
+          0.308,
+          0.4265,
+          0.221
+        ],
+        "dimensionsM": [
+          0.616,
+          0.3485,
+          0.018
+        ],
+        "grounded": false
+      },
+      {
+        "name": "drawer_top_front",
+        "declared": true,
+        "min": [
+          -0.308,
+          0.4305,
+          0.203
+        ],
+        "max": [
+          0.308,
+          0.779,
+          0.221
+        ],
+        "dimensionsM": [
+          0.616,
+          0.3485,
+          0.018
+        ],
+        "grounded": false
+      },
+      {
+        "name": "faucet_flange",
+        "declared": true,
+        "min": [
+          0.151,
+          0.822,
+          -0.207
+        ],
+        "max": [
+          0.215,
+          0.838,
+          -0.143
+        ],
+        "dimensionsM": [
+          0.064,
+          0.016,
+          0.064
+        ],
+        "grounded": false
+      },
+      {
+        "name": "faucet_lever",
+        "declared": true,
+        "min": [
+          0.1855,
+          0.843,
+          -0.1807
+        ],
+        "max": [
+          0.252,
+          0.8682,
+          -0.1612
+        ],
+        "dimensionsM": [
+          0.0665,
+          0.0252,
+          0.0195
+        ],
+        "grounded": false
+      },
+      {
+        "name": "faucet_lever_base",
+        "declared": true,
+        "min": [
+          0.1685,
+          0.8305,
+          -0.175
+        ],
+        "max": [
+          0.1975,
+          0.8595,
+          -0.149
+        ],
+        "dimensionsM": [
+          0.029,
+          0.029,
+          0.026
+        ],
+        "grounded": false
+      },
+      {
+        "name": "faucet_riser",
+        "declared": true,
+        "min": [
+          0.168,
+          0.836,
+          -0.19
+        ],
+        "max": [
+          0.198,
+          0.894,
+          -0.16
+        ],
+        "dimensionsM": [
+          0.03,
+          0.058,
+          0.03
+        ],
+        "grounded": false
+      },
+      {
+        "name": "faucet_spout",
+        "declared": true,
+        "min": [
+          0.039,
+          0.872,
+          -0.188
+        ],
+        "max": [
+          0.196,
+          1.1173,
+          -0.0703
+        ],
+        "dimensionsM": [
+          0.157,
+          0.2454,
+          0.1177
+        ],
+        "grounded": false
+      },
+      {
+        "name": "overflow_slot",
+        "declared": true,
+        "min": [
+          -0.046,
+          0.913,
+          0.1487
+        ],
+        "max": [
+          -0.014,
+          0.923,
+          0.1527
+        ],
+        "dimensionsM": [
+          0.032,
+          0.01,
+          0.004
+        ],
+        "grounded": false
+      },
+      {
+        "name": "plinth_back",
+        "declared": true,
+        "min": [
+          -0.31,
+          0.0,
+          -0.2
+        ],
+        "max": [
+          0.31,
+          0.075,
+          -0.182
+        ],
+        "dimensionsM": [
+          0.62,
+          0.075,
+          0.018
+        ],
+        "grounded": true
+      },
+      {
+        "name": "plinth_front",
+        "declared": true,
+        "min": [
+          -0.31,
+          0.0,
+          0.182
+        ],
+        "max": [
+          0.31,
+          0.075,
+          0.2
+        ],
+        "dimensionsM": [
+          0.62,
+          0.075,
+          0.018
+        ],
+        "grounded": true
+      },
+      {
+        "name": "plinth_side_left",
+        "declared": true,
+        "min": [
+          -0.31,
+          0.0,
+          -0.2
+        ],
+        "max": [
+          -0.292,
+          0.075,
+          0.2
+        ],
+        "dimensionsM": [
+          0.018,
+          0.075,
+          0.4
+        ],
+        "grounded": true
+      },
+      {
+        "name": "plinth_side_right",
+        "declared": true,
+        "min": [
+          0.292,
+          0.0,
+          -0.2
+        ],
+        "max": [
+          0.31,
+          0.075,
+          0.2
+        ],
+        "dimensionsM": [
+          0.018,
+          0.075,
+          0.4
+        ],
+        "grounded": true
+      },
+      {
+        "name": "pull_bottom",
+        "declared": true,
+        "min": [
+          -0.132,
+          0.302,
+          0.219
+        ],
+        "max": [
+          0.132,
+          0.314,
+          0.2445
+        ],
+        "dimensionsM": [
+          0.264,
+          0.012,
+          0.0255
+        ],
+        "grounded": false
+      },
+      {
+        "name": "pull_top",
+        "declared": true,
+        "min": [
+          -0.132,
+          0.6545,
+          0.219
+        ],
+        "max": [
+          0.132,
+          0.6665,
+          0.2445
+        ],
+        "dimensionsM": [
+          0.264,
+          0.012,
+          0.0255
+        ],
+        "grounded": false
+      },
+      {
+        "name": "screw_back_1",
+        "declared": true,
+        "min": [
+          -0.2655,
+          0.66,
+          -0.2262
+        ],
+        "max": [
+          -0.2545,
+          0.6634,
+          -0.2154
+        ],
+        "dimensionsM": [
+          0.011,
+          0.0034,
+          0.0107
+        ],
+        "grounded": false
+      },
+      {
+        "name": "screw_back_2",
+        "declared": true,
+        "min": [
+          0.2545,
+          0.66,
+          -0.2262
+        ],
+        "max": [
+          0.2655,
+          0.6634,
+          -0.2154
+        ],
+        "dimensionsM": [
+          0.011,
+          0.0034,
+          0.0107
+        ],
+        "grounded": false
+      },
+      {
+        "name": "screw_back_3",
+        "declared": true,
+        "min": [
+          -0.2655,
+          0.24,
+          -0.2262
+        ],
+        "max": [
+          -0.2545,
+          0.2434,
+          -0.2154
+        ],
+        "dimensionsM": [
+          0.011,
+          0.0034,
+          0.0107
+        ],
+        "grounded": false
+      },
+      {
+        "name": "screw_back_4",
+        "declared": true,
+        "min": [
+          0.2545,
+          0.24,
+          -0.2262
+        ],
+        "max": [
+          0.2655,
+          0.2434,
+          -0.2154
+        ],
+        "dimensionsM": [
+          0.011,
+          0.0034,
+          0.0107
+        ],
+        "grounded": false
+      },
+      {
+        "name": "splash_upstand",
+        "declared": true,
+        "min": [
+          -0.337,
+          0.822,
+          -0.229
+        ],
+        "max": [
+          0.337,
+          0.887,
+          -0.209
+        ],
+        "dimensionsM": [
+          0.674,
+          0.065,
+          0.02
+        ],
+        "grounded": false
+      }
+    ]
+  },
+  "renders": {}
 }

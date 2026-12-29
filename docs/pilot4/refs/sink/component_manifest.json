@@ -1,217 +1,866 @@
 {
   "asset": "sink",
   "referenceSheet": "docs/ref/sinki_sixview.png",
-  "note": "v3 reference-fidelity rebuild: face frame with stiles/rails, inset drawer fronts with 7 mm reveals, 330 mm flat bar pulls on posts, vessel bowl at reference proportion, gooseneck + lever behind-right",
+  "note": "v4 rebuild after independent review: thin 22 mm quartz top, large centred vessel basin, faucet right of the bowl with a gooseneck whose outlet is machine-verified inside the basin opening, frameless drawer fronts with 4 mm reveals, plywood underside with brass brackets",
   "components": [
     {
-      "name": "cabinet_side_left",
+      "name": "carcass_side_left",
       "level": "A",
       "material": "walnut_wood_v",
-      "technique": "beveled_box",
-      "status": "built"
+      "technique": "18 mm board",
+      "status": "built",
+      "spatial": {
+        "orientation": {
+          "longAxis": "y"
+        },
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "plinth_side_left",
+            "reference": "case stands on the toe-kick"
+          },
+          {
+            "kind": "connected_to",
+            "target": "carcass_top",
+            "reference": "carcase joint"
+          }
+        ]
+      }
     },
     {
-      "name": "face_frame_stile_left",
-      "level": "B",
-      "material": "walnut_wood_v",
-      "technique": "beveled_box + planar_uv",
-      "status": "built"
-    },
-    {
-      "name": "cabinet_side_right",
+      "name": "carcass_side_right",
       "level": "A",
       "material": "walnut_wood_v",
-      "technique": "beveled_box",
-      "status": "built"
+      "technique": "18 mm board",
+      "status": "built",
+      "spatial": {
+        "orientation": {
+          "longAxis": "y"
+        },
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "plinth_side_right",
+            "reference": "case stands on the toe-kick"
+          },
+          {
+            "kind": "connected_to",
+            "target": "carcass_top",
+            "reference": "carcase joint"
+          }
+        ]
+      }
     },
     {
-      "name": "face_frame_stile_right",
+      "name": "carcass_top",
       "level": "B",
       "material": "walnut_wood_v",
-      "technique": "beveled_box + planar_uv",
-      "status": "built"
+      "technique": "18 mm board",
+      "status": "built",
+      "spatial": {
+        "orientation": {
+          "longAxis": "x"
+        },
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "carcass_side_left",
+            "reference": "carcase joint"
+          },
+          {
+            "kind": "connected_to",
+            "target": "carcass_side_right",
+            "reference": "carcase joint"
+          }
+        ]
+      }
     },
     {
-      "name": "cabinet_carcass",
-      "level": "A",
-      "material": "walnut_wood_v",
-      "technique": "beveled_box + planar_uv",
-      "status": "built"
-    },
-    {
-      "name": "back_panel",
-      "level": "A",
-      "material": "walnut_wood_v",
-      "technique": "beveled_box + planar_uv",
-      "status": "built"
-    },
-    {
-      "name": "face_frame_rail_top",
+      "name": "carcass_back",
       "level": "B",
       "material": "walnut_wood_v",
-      "technique": "beveled_box + planar_uv",
-      "status": "built"
+      "technique": "beveled box panel",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "carcass_side_left",
+            "reference": "back board fixed between the sides"
+          },
+          {
+            "kind": "connected_to",
+            "target": "carcass_side_right",
+            "reference": "back board fixed between the sides"
+          }
+        ]
+      }
     },
     {
-      "name": "face_frame_rail_bottom",
+      "name": "plinth_front",
       "level": "B",
       "material": "walnut_wood_v",
-      "technique": "beveled_box + planar_uv",
-      "status": "built"
+      "technique": "beveled box toe-kick board",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "bottom_panel",
+            "reference": "toe-kick board carries the case bottom"
+          }
+        ],
+        "orientation": {
+          "longAxis": "x"
+        }
+      }
     },
     {
-      "name": "plinth",
+      "name": "plinth_back",
+      "level": "C",
+      "material": "walnut_wood_v",
+      "technique": "beveled box toe-kick board",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "bottom_panel",
+            "reference": "toe-kick board carries the case bottom"
+          }
+        ],
+        "orientation": {
+          "longAxis": "x"
+        }
+      }
+    },
+    {
+      "name": "plinth_side_left",
       "level": "B",
       "material": "walnut_wood_v",
-      "technique": "beveled_box",
-      "status": "built"
+      "technique": "beveled box toe-kick board",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "bottom_panel",
+            "reference": "toe-kick side board"
+          }
+        ],
+        "orientation": {
+          "longAxis": "z"
+        }
+      }
+    },
+    {
+      "name": "plinth_side_right",
+      "level": "B",
+      "material": "walnut_wood_v",
+      "technique": "beveled box toe-kick board",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "bottom_panel",
+            "reference": "toe-kick side board"
+          }
+        ],
+        "orientation": {
+          "longAxis": "z"
+        }
+      }
+    },
+    {
+      "name": "bottom_panel",
+      "level": "C",
+      "material": "plywood_bottom",
+      "technique": "beveled box, light plywood",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "rests_on",
+            "target": "plinth_side_left",
+            "reference": "case bottom rests on the toe-kick frame"
+          },
+          {
+            "kind": "rests_on",
+            "target": "plinth_side_right",
+            "reference": "case bottom rests on the toe-kick frame"
+          },
+          {
+            "kind": "connected_to",
+            "target": "carcass_side_left",
+            "reference": "case bottom is fixed to the sides"
+          },
+          {
+            "kind": "connected_to",
+            "target": "carcass_side_right",
+            "reference": "case bottom is fixed to the sides"
+          },
+          {
+            "kind": "connected_to",
+            "target": "plinth_front",
+            "reference": "case bottom sits on the toe-kick board"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bottom_bracket_1",
+      "level": "C",
+      "material": "brass_pull",
+      "technique": "beveled brass corner bracket",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "bottom_panel",
+            "reference": "bracket screws onto the bottom board"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bottom_bracket_2",
+      "level": "C",
+      "material": "brass_pull",
+      "technique": "beveled brass corner bracket",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "bottom_panel",
+            "reference": "bracket screws onto the bottom board"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bottom_bracket_3",
+      "level": "C",
+      "material": "brass_pull",
+      "technique": "beveled brass corner bracket",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "bottom_panel",
+            "reference": "bracket screws onto the bottom board"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bottom_bracket_4",
+      "level": "C",
+      "material": "brass_pull",
+      "technique": "beveled brass corner bracket",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "bottom_panel",
+            "reference": "bracket screws onto the bottom board"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bottom_bracket_screw_1",
+      "level": "C",
+      "material": "brass_pull",
+      "technique": "revolved screw head",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "bottom_bracket_1",
+            "reference": "screw head sits in the bracket"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bottom_bracket_screw_2",
+      "level": "C",
+      "material": "brass_pull",
+      "technique": "revolved screw head",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "bottom_bracket_2",
+            "reference": "screw head sits in the bracket"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bottom_bracket_screw_3",
+      "level": "C",
+      "material": "brass_pull",
+      "technique": "revolved screw head",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "bottom_bracket_3",
+            "reference": "screw head sits in the bracket"
+          }
+        ]
+      }
+    },
+    {
+      "name": "bottom_bracket_screw_4",
+      "level": "C",
+      "material": "brass_pull",
+      "technique": "revolved screw head",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "bottom_bracket_4",
+            "reference": "screw head sits in the bracket"
+          }
+        ]
+      }
     },
     {
       "name": "drawer_top_front",
       "level": "A",
       "material": "walnut_wood_v",
-      "technique": "beveled_box + planar_uv (inset 6.5 mm)",
-      "status": "built"
+      "technique": "beveled box drawer front, inset 4 mm",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "attached_to",
+            "target": "carcass_side_left",
+            "reference": "drawer front runs on the case side",
+            "tolerance": 0.008
+          },
+          {
+            "kind": "attached_to",
+            "target": "carcass_side_right",
+            "reference": "drawer front runs on the case side",
+            "tolerance": 0.008
+          }
+        ],
+        "orientation": {
+          "longAxis": "x"
+        }
+      }
     },
     {
       "name": "drawer_bottom_front",
       "level": "A",
       "material": "walnut_wood_v",
-      "technique": "beveled_box + planar_uv (inset 6.5 mm)",
-      "status": "built"
+      "technique": "beveled box drawer front, inset 4 mm",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "attached_to",
+            "target": "carcass_side_left",
+            "reference": "drawer front runs on the case side",
+            "tolerance": 0.008
+          },
+          {
+            "kind": "attached_to",
+            "target": "carcass_side_right",
+            "reference": "drawer front runs on the case side",
+            "tolerance": 0.008
+          }
+        ],
+        "orientation": {
+          "longAxis": "x"
+        }
+      }
     },
     {
       "name": "pull_top",
       "level": "B",
-      "material": "chrome_fitting",
-      "technique": "flat bar + two posts",
-      "status": "built"
+      "material": "brass_pull",
+      "technique": "flat brass bar on two posts",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "attached_to",
+            "target": "drawer_top_front",
+            "reference": "pull posts are fixed to the drawer front"
+          }
+        ],
+        "orientation": {
+          "longAxis": "x"
+        }
+      }
     },
     {
       "name": "pull_bottom",
       "level": "B",
-      "material": "chrome_fitting",
-      "technique": "flat bar + two posts",
-      "status": "built"
+      "material": "brass_pull",
+      "technique": "flat brass bar on two posts",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "attached_to",
+            "target": "drawer_bottom_front",
+            "reference": "pull posts are fixed to the drawer front"
+          }
+        ],
+        "orientation": {
+          "longAxis": "x"
+        }
+      }
     },
     {
       "name": "countertop",
       "level": "A",
       "material": "quartz_top",
-      "technique": "beveled_box",
-      "status": "built"
+      "technique": "beveled box slab",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "rests_on",
+            "target": "carcass_top",
+            "reference": "countertop is bedded on the case top"
+          }
+        ]
+      }
     },
     {
       "name": "splash_upstand",
       "level": "B",
       "material": "quartz_top",
-      "technique": "beveled_box",
-      "status": "built"
+      "technique": "beveled box upstand",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "rests_on",
+            "target": "countertop",
+            "reference": "upstand stands on the countertop against the wall"
+          }
+        ],
+        "orientation": {
+          "longAxis": "x"
+        }
+      }
     },
     {
       "name": "basin",
       "level": "A",
       "material": "ceramic_basin",
-      "technique": "revolved_solid hollow vessel bowl",
-      "status": "built"
+      "technique": "revolved vessel bowl",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "rests_on",
+            "target": "countertop",
+            "reference": "bowl foot stands on the countertop"
+          }
+        ]
+      }
     },
     {
       "name": "basin_rim",
       "level": "B",
       "material": "ceramic_basin",
-      "technique": "revolved_solid rolled rim",
-      "status": "built"
+      "technique": "revolved rolled rim",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "basin",
+            "reference": "rim is rolled onto the bowl edge"
+          }
+        ]
+      }
     },
     {
       "name": "drain_flange",
       "level": "C",
       "material": "chrome_fitting",
       "technique": "drain_ring",
-      "status": "built"
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "basin",
+            "reference": "drain sits in the bowl bottom"
+          }
+        ]
+      }
     },
     {
       "name": "overflow_slot",
       "level": "C",
       "material": "chrome_fitting",
-      "technique": "beveled_box",
-      "status": "built"
+      "technique": "beveled slot",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "basin",
+            "reference": "overflow slot is cut into the bowl wall"
+          }
+        ],
+        "orientation": {
+          "longAxis": "x"
+        }
+      }
     },
     {
       "name": "faucet_flange",
-      "level": "C",
+      "level": "B",
       "material": "chrome_fitting",
-      "technique": "revolved_solid",
-      "status": "built"
+      "technique": "revolved flange",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "rests_on",
+            "target": "countertop",
+            "reference": "faucet base is bedded on the countertop"
+          }
+        ]
+      }
     },
     {
       "name": "faucet_riser",
       "level": "B",
       "material": "chrome_fitting",
-      "technique": "revolved_solid",
-      "status": "built"
+      "technique": "revolved riser",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "attached_to",
+            "target": "faucet_flange",
+            "reference": "riser stands on the flange"
+          }
+        ],
+        "orientation": {
+          "longAxis": "y"
+        }
+      }
     },
     {
       "name": "faucet_spout",
-      "level": "B",
+      "level": "A",
       "material": "chrome_fitting",
-      "technique": "curved_spout gooseneck",
-      "status": "built"
+      "technique": "swept gooseneck tube reaching toward -X",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "attached_to",
+            "target": "faucet_riser",
+            "reference": "spout is brazed to the riser top"
+          },
+          {
+            "kind": "points_into",
+            "target": "basin",
+            "reference": "outlet must hang inside the bowl opening",
+            "body": "faucet_riser",
+            "openingFrac": 0.94,
+            "minHeightAboveRim": 0.02
+          }
+        ],
+        "orientation": {
+          "longAxis": "y"
+        }
+      }
     },
     {
       "name": "faucet_lever_base",
       "level": "C",
       "material": "chrome_fitting",
-      "technique": "revolved_solid",
-      "status": "built"
+      "technique": "revolved lever housing",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "attached_to",
+            "target": "faucet_riser",
+            "reference": "lever housing clamps the riser"
+          }
+        ]
+      }
     },
     {
       "name": "faucet_lever",
       "level": "C",
       "material": "chrome_fitting",
       "technique": "lever_handle",
-      "status": "built"
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "attached_to",
+            "target": "faucet_lever_base",
+            "reference": "lever pivots in the housing"
+          }
+        ],
+        "orientation": {
+          "longAxis": "x"
+        }
+      }
     },
     {
       "name": "screw_back_1",
       "level": "C",
       "material": "chrome_fitting",
-      "technique": "revolved_solid",
-      "status": "built"
+      "technique": "revolved screw head",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "carcass_back",
+            "reference": "wall-fixing screw head"
+          }
+        ]
+      }
     },
     {
       "name": "screw_back_2",
       "level": "C",
       "material": "chrome_fitting",
-      "technique": "revolved_solid",
-      "status": "built"
+      "technique": "revolved screw head",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "carcass_back",
+            "reference": "wall-fixing screw head"
+          }
+        ]
+      }
     },
     {
       "name": "screw_back_3",
       "level": "C",
       "material": "chrome_fitting",
-      "technique": "revolved_solid",
-      "status": "built"
+      "technique": "revolved screw head",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "carcass_back",
+            "reference": "wall-fixing screw head"
+          }
+        ]
+      }
     },
     {
       "name": "screw_back_4",
       "level": "C",
       "material": "chrome_fitting",
-      "technique": "revolved_solid",
-      "status": "built"
+      "technique": "revolved screw head",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "carcass_back",
+            "reference": "wall-fixing screw head"
+          }
+        ]
+      }
+    }
+  ],
+  "intentionalIntersections": [
+    {
+      "parts": [
+        "basin_rim",
+        "basin"
+      ],
+      "reason": "rim is rolled over the bowl lip"
     },
     {
-      "name": "mounting_block_1",
-      "level": "C",
-      "material": "walnut_wood_v",
-      "technique": "beveled_box",
-      "status": "built"
+      "parts": [
+        "faucet_spout",
+        "faucet_riser"
+      ],
+      "reason": "spout is brazed into the riser, as on the real fitting"
     },
     {
-      "name": "mounting_block_2",
-      "level": "C",
-      "material": "walnut_wood_v",
-      "technique": "beveled_box",
-      "status": "built"
+      "parts": [
+        "carcass_back",
+        "bottom_panel"
+      ],
+      "reason": "back panel sits in a groove above the bottom board"
+    },
+    {
+      "parts": [
+        "bottom_bracket_screw_1",
+        "bottom_panel"
+      ],
+      "reason": "screw shank passes through the bracket into the bottom board"
+    },
+    {
+      "parts": [
+        "bottom_bracket_screw_2",
+        "bottom_panel"
+      ],
+      "reason": "screw shank passes through the bracket"
+    },
+    {
+      "parts": [
+        "bottom_bracket_screw_3",
+        "bottom_panel"
+      ],
+      "reason": "screw shank passes through the bracket"
+    },
+    {
+      "parts": [
+        "bottom_bracket_screw_4",
+        "bottom_panel"
+      ],
+      "reason": "screw shank passes through the bracket"
+    },
+    {
+      "parts": [
+        "plinth_front",
+        "plinth_side_left"
+      ],
+      "reason": "mitred toe-kick corner joint"
+    },
+    {
+      "parts": [
+        "plinth_front",
+        "plinth_side_right"
+      ],
+      "reason": "mitred toe-kick corner joint"
+    },
+    {
+      "parts": [
+        "plinth_back",
+        "plinth_side_left"
+      ],
+      "reason": "mitred toe-kick corner joint"
+    },
+    {
+      "parts": [
+        "plinth_back",
+        "plinth_side_right"
+      ],
+      "reason": "mitred toe-kick corner joint"
+    },
+    {
+      "parts": [
+        "carcass_side_left",
+        "plinth_side_left"
+      ],
+      "reason": "toe-kick board is fixed to the case side"
+    },
+    {
+      "parts": [
+        "carcass_side_right",
+        "plinth_side_right"
+      ],
+      "reason": "toe-kick board is fixed to the case side"
+    },
+    {
+      "parts": [
+        "carcass_top",
+        "carcass_side_left"
+      ],
+      "reason": "case joint"
+    },
+    {
+      "parts": [
+        "carcass_top",
+        "carcass_side_right"
+      ],
+      "reason": "case joint"
+    },
+    {
+      "parts": [
+        "carcass_back",
+        "carcass_top"
+      ],
+      "reason": "case joint"
+    },
+    {
+      "parts": [
+        "drawer_bottom_front",
+        "bottom_panel"
+      ],
+      "reason": "drawer front overlaps the case bottom by 1 mm at its lower edge"
+    }
+  ],
+  "spatialChecks": [
+    {
+      "id": "spout_outlet_over_basin",
+      "type": "outlet_over_opening",
+      "part": "faucet_spout",
+      "body": "faucet_riser",
+      "target": "basin",
+      "openingFrac": 0.94,
+      "minHeightAboveRim": 0.02,
+      "reference": "reference front + top views: the outlet hangs over the bowl interior, not the countertop"
+    },
+    {
+      "id": "basin_inside_top",
+      "type": "within_opening",
+      "part": "basin",
+      "target": "countertop",
+      "margin": 0.008,
+      "reference": "bowl stands fully on the countertop"
+    },
+    {
+      "id": "basin_on_top",
+      "type": "rests_on",
+      "part": "basin",
+      "target": "countertop",
+      "tolerance": 0.002,
+      "reference": "bowl foot stands on the countertop"
+    },
+    {
+      "id": "faucet_on_top",
+      "type": "rests_on",
+      "part": "faucet_flange",
+      "target": "countertop",
+      "tolerance": 0.002,
+      "reference": "faucet is bedded on the countertop"
+    },
+    {
+      "id": "plinth_on_floor",
+      "type": "ground_contact",
+      "parts": [
+        "plinth_front",
+        "plinth_back",
+        "plinth_side_left",
+        "plinth_side_right"
+      ],
+      "reference": "unit stands on its recessed plinth"
+    },
+    {
+      "id": "nothing_below_floor",
+      "type": "above_plane",
+      "planeY": 0.0
     }
   ]
 }

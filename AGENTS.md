@@ -104,3 +104,119 @@ A model is not complete merely because its GLB exports successfully, its silhoue
 recognizable, its materials load, or its main components exist. Every important
 reference-visible feature must be individually accounted for and visually verified. No
 unexplained missing or simplified components.
+
+## MANDATORY INDEPENDENT MODEL REVIEWER
+
+Every 3D modeling task has **two distinct responsibilities that must never be merged into one pass**.
+
+**Modeling Agent** — builds the model from the original reference, produces the GLB and the required
+evidence (six-view render, close-ups, manifests, spatial report). **It may not approve its own model.**
+
+**Independent Reviewer** — re-examines the original reference images, inspects the **actual exported
+GLB** from a fresh context, and reports missing components, simplified geometry, wrong proportions,
+wrong shapes and misplaced details. It must not assume the modeling agent implemented its own
+component manifest correctly. It produces its own discrepancy report.
+
+- Use a separate agent/model for the review whenever one is available.
+- With a single AI agent, the review is still a **separate audit stage with a fresh review context**:
+  it loads the exported GLB (never the modeling script) and re-reads the reference. Prior modeling
+  conclusions must not be reused.
+- **Correction loop:** the modeling agent fixes the findings, rebuilds the affected geometry and
+  exports a new GLB; the reviewer inspects the corrected result again. Repeat until every important
+  discrepancy is resolved **or explicitly recorded with a valid technical limitation**.
+- The reviewer must never approve a model because it is recognizable, because the GLB exports, or
+  because the manifest is complete.
+
+**Tooling (do not hand-roll this):**
+
+```bash
+python3 tools/asset-foundry/foundry.py build-model tools/asset-foundry/models/<asset>.py
+python3 tools/asset-foundry/foundry.py review-model <asset> --glb <glb> --build-report <report.json>
+```
+
+`review-model` refuses to run when the reviewer identity equals the modeler, audits the GLB by hash,
+runs geometry + manifest + spatial + matched-camera checks, appends one round to
+`docs/pilot4/refs/<asset>/review.json` (findings classified, resolved round-over-round) and exits
+non-zero while a major finding is open. Limitations are declared with `--accept "CODE:reason"` and
+are recorded in the file — never silently dropped.
+
+## NEAR-REFERENCE REPRODUCTION STANDARD
+
+The target is to reproduce the **specific object in the original reference**, not another object of
+the same category. Preserve its distinctive silhouette, garment-like profiles, proportions,
+curvature, component dimensions and placement, structural connections, small visible details,
+material distribution and surface appearance.
+
+- Do not arbitrarily simplify distinctive geometry, and do not replace curved, tapered or irregular
+  components with generic boxes, cylinders or flat surfaces when the real shape is visible.
+- Mobile optimization is allowed **only** where it preserves visual identity: decimate invisible or
+  visually insignificant geometry first, never distinctive structural features.
+- From corresponding camera angles the model must look as close to the reference as practically
+  achievable.
+
+**Quality acceptance** — a model is never approved on the basis of object recognition, a successful
+GLB export, texture loading, main-silhouette accuracy or a completed component manifest. Acceptance
+requires an independent visual comparison of the **actual exported model** against the **original
+reference**, including relevant close-ups, with remaining differences recorded honestly.
+
+## MANDATORY SPATIAL INTEGRITY, ORIENTATION & ASSEMBLY VALIDATION
+
+Correct components are not enough: every component must occupy the right position, orientation and
+relationship. Detect and fix floating/suspended parts, parts offset from their parent, wrong
+rotation or angle, parts pointing the wrong way, unintended intersections, unintended gaps,
+surfaces passed through, wrong attachment points, and wrong floor/wall contact.
+
+Every relevant component must declare an explicit spatial relationship in
+`component_manifest.json` using this vocabulary (never applied blindly — read the relationship off
+the reference): `rests_on`, `attached_to`, `supported_by`, `aligned_with`, `points_into`,
+`embedded_in`, `connected_to`, `clearance_from`.
+
+The validator **verifies these claims against the exported geometry**; a declared relationship is
+not evidence. Real construction overlaps (tenons, mitres, laminate, wrapping upholstery, a solid
+carcase proxy) must be declared in `intentionalIntersections` (or `embedded_in`) **with a reason
+taken from the reference**, so suppression can never be silent.
+
+**Critical example — sink faucet.** Geometry existing is not enough. Verify that the base is
+attached to the countertop, the body is upright, the spout points the correct way, the outlet is
+above the basin interior and its projection falls inside the basin opening, it never points at the
+stone, it does not intersect the basin, and its height/curvature/position match the reference. The
+same principle applies to every object (chair legs: correct splay and floor contact; rails: correct
+joint positions).
+
+Deterministic checks live in `foundry/spatial.py` and run automatically inside `build-model`,
+`spatial` and `review-model` (support, ground contact, attachment, intersection depth via an
+odd-parity ray test, gaps, relative positions, long-axis orientation, alignment). A model must not
+pass while a visible component floats, is mis-oriented or is misplaced relative to the reference.
+Intentional geometry must not be rejected: declare it with a reason.
+
+## MANDATORY REFERENCE-TO-RENDER VISUAL RECONSTRUCTION
+
+The final objective is to reconstruct the object shown in the original reference as closely as
+practically possible — not a generic interpretation, not merely something recognizable.
+
+Render the **actual exported GLB with its assigned materials** (never a separate illustration) from
+the viewpoints the reference shows, at matching projection, framing and object scale, and place
+reference and render side by side. Generate overlay/difference evidence where practical, inspect
+every major component and visible detail, record discrepancies, correct, render again.
+
+`foundry/compare.py` produces the evidence (`comparison_side_by_side.png`, `comparison_overlay.png`,
+`comparison_diff.png`, `comparison_metrics.json`) with per-view silhouette IoU and aspect error, and
+`review-model` folds those metrics into the verdict:
+
+```bash
+python3 tools/asset-foundry/foundry.py compare docs/ref/<asset>_sixview.png docs/pilot4/sixview/<asset>.png --out docs/pilot4/review/<asset>
+```
+
+**Screenshot acceptance question** the reviewer must answer explicitly: *"If the original reference
+and the exported GLB render were shown side by side from the same camera angle, would they depict
+essentially the same object design?"* If not — because of missing geometry, wrong shapes, floating
+components, wrong angles or misplaced details — the model must be corrected. One angle is never
+enough: all six views plus close-ups must be inspected.
+
+The original user-provided reference remains the final authority; an AI-generated reference sheet
+must never override visible information in the original image. (If a sheet is internally
+inconsistent — measured views that disagree with each other — record that as a limitation instead
+of silently choosing one view's proportions.)
+
+See `tools/asset-foundry/MODELING_STANDARD.md` for the canonical staged procedure and
+`MODEL_QUALITY_CHECKLIST.md` for the gate.

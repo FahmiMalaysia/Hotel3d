@@ -1,0 +1,99 @@
+{
+  "reference": "docs/ref/kerusi_sixview.png",
+  "render": "docs/pilot4/sixview/chair.png",
+  "views": [
+    {
+      "view": "front",
+      "silhouetteIoU": 0.7427,
+      "referencePixels": [
+        298,
+        470
+      ],
+      "renderPixels": [
+        186,
+        322
+      ],
+      "aspectErrorPct": 8.9,
+      "mirroredMatch": false
+    },
+    {
+      "view": "rear",
+      "silhouetteIoU": 0.7924,
+      "referencePixels": [
+        272,
+        468
+      ],
+      "renderPixels": [
+        186,
+        322
+      ],
+      "aspectErrorPct": 0.61,
+      "mirroredMatch": false
+    },
+    {
+      "view": "left",
+      "silhouetteIoU": 0.4844,
+      "referencePixels": [
+        312,
+        476
+      ],
+      "renderPixels": [
+        200,
+        322
+      ],
+      "aspectErrorPct": 5.24,
+      "mirroredMatch": false
+    },
+    {
+      "view": "right",
+      "silhouetteIoU": 0.4845,
+      "referencePixels": [
+        315,
+        471
+      ],
+      "renderPixels": [
+        200,
+        322
+      ],
+      "aspectErrorPct": 7.13,
+      "mirroredMatch": false
+    },
+    {
+      "view": "top",
+      "silhouetteIoU": 0.896,
+      "referencePixels": [
+        341,
+        410
+      ],
+      "renderPixels": [
+        298,
+        322
+      ],
+      "aspectErrorPct": 11.27,
+      "mirroredMatch": false
+    },
+    {
+      "view": "bottom",
+      "silhouetteIoU": 0.6239,
+      "referencePixels": [
+        403,
+        432
+      ],
+      "renderPixels": [
+        298,
+        322
+      ],
+      "aspectErrorPct": 0.79,
+      "mirroredMatch": false
+    }
+  ],
+  "meanIoU": 0.6707,
+  "minIoU": 0.4844,
+  "maxAspectErrorPct": 11.27,
+  "images": {
+    "sideBySide": "docs/pilot4/review/chair/comparison_side_by_side.png",
+    "overlay": "docs/pilot4/review/chair/comparison_overlay.png",
+    "diff": "docs/pilot4/review/chair/comparison_diff.png"
+  },
+  "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+}

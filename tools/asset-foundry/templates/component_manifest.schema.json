@@ -2,26 +2,241 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Hotel3D Component Manifest",
   "type": "object",
-  "required": ["asset", "components"],
+  "required": [
+    "asset",
+    "components"
+  ],
   "properties": {
-    "asset": { "type": "string" },
-    "referenceSheet": { "type": "string" },
+    "asset": {
+      "type": "string"
+    },
+    "referenceSheet": {
+      "type": "string"
+    },
     "components": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["name", "level", "material", "technique", "status"],
+        "required": [
+          "name",
+          "level",
+          "material",
+          "technique",
+          "status"
+        ],
         "properties": {
-          "name": { "type": "string" },
-          "level": { "type": "string", "enum": ["A", "B", "C"] },
-          "views": { "type": "array", "items": { "type": "string" } },
-          "approxPosition": { "type": "string" },
-          "relativeSize": { "type": "string" },
-          "shape": { "type": "string" },
-          "material": { "type": "string" },
-          "technique": { "type": "string" },
-          "status": { "type": "string", "enum": ["implemented", "verified", "not_implemented"] },
-          "notes": { "type": "string" }
+          "name": {
+            "type": "string"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "A",
+              "B",
+              "C"
+            ]
+          },
+          "views": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "approxPosition": {
+            "type": "string"
+          },
+          "relativeSize": {
+            "type": "string"
+          },
+          "shape": {
+            "type": "string"
+          },
+          "material": {
+            "type": "string"
+          },
+          "technique": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "implemented",
+              "built",
+              "verified",
+              "not_implemented"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          },
+          "spatial": {
+            "type": "object",
+            "properties": {
+              "relationships": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "kind",
+                    "target"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "type": "string",
+                      "enum": [
+                        "rests_on",
+                        "attached_to",
+                        "supported_by",
+                        "aligned_with",
+                        "points_into",
+                        "embedded_in",
+                        "connected_to",
+                        "clearance_from"
+                      ]
+                    },
+                    "target": {
+                      "type": "string"
+                    },
+                    "tolerance": {
+                      "type": "number"
+                    },
+                    "minDistance": {
+                      "type": "number"
+                    },
+                    "maxAngleDeg": {
+                      "type": "number"
+                    },
+                    "body": {
+                      "type": "string"
+                    },
+                    "openingFrac": {
+                      "type": "number"
+                    },
+                    "minHeightAboveRim": {
+                      "type": "number"
+                    },
+                    "reference": {
+                      "type": "string"
+                    }
+                  }
+                }
+              },
+              "orientation": {
+                "type": "object",
+                "properties": {
+                  "longAxis": {
+                    "type": "string",
+                    "enum": [
+                      "x",
+                      "y",
+                      "z"
+                    ]
+                  }
+                }
+              },
+              "freeStanding": {
+                "type": "boolean"
+              },
+              "envelope": {
+                "type": "boolean"
+              },
+              "envelopeReason": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "intentionalIntersections": {
+      "type": "array",
+      "description": "Deliberate construction overlaps that the spatial validator must not flag",
+      "items": {
+        "type": "object",
+        "required": [
+          "parts",
+          "reason"
+        ],
+        "properties": {
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "spatialChecks": {
+      "type": "array",
+      "description": "Semantic assembly assertions evaluated against the exported GLB",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "type"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "outlet_over_opening",
+              "within_opening",
+              "rests_on",
+              "supported_by",
+              "ground_contact",
+              "above_plane",
+              "clearance",
+              "axis_aligned"
+            ]
+          },
+          "part": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "openingFrac": {
+            "type": "number"
+          },
+          "minHeightAboveRim": {
+            "type": "number"
+          },
+          "margin": {
+            "type": "number"
+          },
+          "minDistance": {
+            "type": "number"
+          },
+          "maxAngleDeg": {
+            "type": "number"
+          },
+          "planeY": {
+            "type": "number"
+          },
+          "tolerance": {
+            "type": "number"
+          },
+          "reference": {
+            "type": "string"
+          }
         }
       }
     }

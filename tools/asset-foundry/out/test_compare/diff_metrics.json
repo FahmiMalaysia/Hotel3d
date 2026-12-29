@@ -1,0 +1,99 @@
+{
+  "reference": "/home/user/Hotel3d/tools/asset-foundry/out/test_compare/ref.png",
+  "render": "/home/user/Hotel3d/tools/asset-foundry/out/test_compare/other.png",
+  "views": [
+    {
+      "view": "front",
+      "silhouetteIoU": 0.2763,
+      "referencePixels": [
+        127,
+        267
+      ],
+      "renderPixels": [
+        247,
+        127
+      ],
+      "aspectErrorPct": 308.88,
+      "mirroredMatch": false
+    },
+    {
+      "view": "rear",
+      "silhouetteIoU": 0.2763,
+      "referencePixels": [
+        127,
+        267
+      ],
+      "renderPixels": [
+        247,
+        127
+      ],
+      "aspectErrorPct": 308.88,
+      "mirroredMatch": false
+    },
+    {
+      "view": "left",
+      "silhouetteIoU": 0.2763,
+      "referencePixels": [
+        127,
+        267
+      ],
+      "renderPixels": [
+        247,
+        127
+      ],
+      "aspectErrorPct": 308.88,
+      "mirroredMatch": false
+    },
+    {
+      "view": "right",
+      "silhouetteIoU": 0.2763,
+      "referencePixels": [
+        127,
+        267
+      ],
+      "renderPixels": [
+        247,
+        127
+      ],
+      "aspectErrorPct": 308.88,
+      "mirroredMatch": false
+    },
+    {
+      "view": "top",
+      "silhouetteIoU": 0.2763,
+      "referencePixels": [
+        127,
+        267
+      ],
+      "renderPixels": [
+        247,
+        127
+      ],
+      "aspectErrorPct": 308.88,
+      "mirroredMatch": false
+    },
+    {
+      "view": "bottom",
+      "silhouetteIoU": 0.2763,
+      "referencePixels": [
+        127,
+        267
+      ],
+      "renderPixels": [
+        247,
+        127
+      ],
+      "aspectErrorPct": 308.88,
+      "mirroredMatch": false
+    }
+  ],
+  "meanIoU": 0.2763,
+  "minIoU": 0.2763,
+  "maxAspectErrorPct": 308.88,
+  "images": {
+    "sideBySide": "/home/user/Hotel3d/tools/asset-foundry/out/test_compare/diff_side_by_side.png",
+    "overlay": "/home/user/Hotel3d/tools/asset-foundry/out/test_compare/diff_overlay.png",
+    "diff": "/home/user/Hotel3d/tools/asset-foundry/out/test_compare/diff_diff.png"
+  },
+  "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+}

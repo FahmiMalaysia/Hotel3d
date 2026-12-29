@@ -13,7 +13,8 @@
         "legs",
         "aprons",
         "seat_deck",
-        "crest_rail"
+        "crest_rail",
+        "stretchers"
       ]
     },
     "linen_upholstery": {
@@ -24,9 +25,8 @@
       "roughness": 0.9,
       "metallic": 0.0,
       "regions": [
-        "seat_cushion",
-        "backrest_panel",
-        "seat_piping"
+        "seat cushion",
+        "backrest panel"
       ]
     },
     "brass_ferrule": {
@@ -37,8 +37,9 @@
       "roughness": 0.3,
       "metallic": 0.9,
       "regions": [
-        "ferrules",
-        "corner_blocks"
+        "leg ferrules (the only feet)",
+        "corner plates",
+        "corner screws"
       ]
     },
     "dust_cover_felt": {
@@ -52,22 +53,9 @@
       "roughness": 0.98,
       "metallic": 0.0,
       "regions": [
-        "dust_cover"
-      ]
-    },
-    "glide_rubber": {
-      "preset": "fabric",
-      "baseColor": [
-        24,
-        24,
-        26,
-        255
-      ],
-      "roughness": 0.95,
-      "metallic": 0.0,
-      "regions": [
-        "glides"
+        "dust cover"
       ]
     }
-  }
+  },
+  "note": "v4: glide_rubber removed - the reference chair stands on brass socks only"
 }

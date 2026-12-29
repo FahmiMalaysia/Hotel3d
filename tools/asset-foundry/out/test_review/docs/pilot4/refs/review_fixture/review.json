@@ -1,0 +1,334 @@
+{
+  "asset": "review_fixture",
+  "reviewer": "independent-reviewer",
+  "rounds": [
+    {
+      "round": 1,
+      "timestamp": "2026-12-29T07:13:22+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "d5c0abdd5469",
+      "host": "e2b.local",
+      "pid": 10483,
+      "reviewedBuild": {
+        "glb": "/home/user/Hotel3d/tools/asset-foundry/out/test_review/review_fixture.glb",
+        "sha256": "09d1b800ed28e19038a99c50aa0550215cc883aa0cc7a66c1c60f603aa985aad",
+        "glbKB": 1.47,
+        "triangles": 24,
+        "meshes": 2
+      },
+      "findings": [
+        {
+          "code": "missing_material",
+          "defectClass": "missing material",
+          "severity": "major",
+          "parts": [
+            "m"
+          ],
+          "message": "Declared material 'm' is not assigned to any part in the GLB",
+          "measured": {},
+          "status": "open"
+        },
+        {
+          "code": "incorrect_texture",
+          "defectClass": "incorrect texture",
+          "severity": "major",
+          "parts": [],
+          "message": "One or more parts have no UV coordinates",
+          "measured": {},
+          "status": "open"
+        },
+        {
+          "code": "visual_evidence_missing",
+          "defectClass": "incorrect geometry",
+          "severity": "major",
+          "parts": [],
+          "message": "No matched-camera comparison was produced: reference image or six-view render is missing",
+          "measured": {},
+          "status": "open"
+        }
+      ],
+      "resolvedFromPreviousRound": [],
+      "comparison": null,
+      "evidence": {
+        "sixView": "/home/user/Hotel3d/tools/asset-foundry/out/test_review/docs/pilot4/sixview/review_fixture.png",
+        "closeUps": [
+          "/home/user/Hotel3d/tools/asset-foundry/out/test_review/docs/pilot4/closeup/review_fixture_closeup_a.png",
+          "/home/user/Hotel3d/tools/asset-foundry/out/test_review/docs/pilot4/closeup/review_fixture_closeup_b.png"
+        ],
+        "closeUpCount": 2,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 2,
+        "relationshipCount": 1,
+        "pairsTested": 0,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "review_fixture",
+        "passed": false,
+        "errors": [
+          "One or more parts are missing UV coordinates"
+        ],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [
+          "m"
+        ],
+        "componentCountManifest": 2,
+        "componentCountGLB": 2,
+        "textureKB": 0.0,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 1,
+          "componentsWithSpatial": 1,
+          "componentCount": 2,
+          "spatialCheckCount": 1
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": false,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "totalBytes": 0,
+        "totalKB": 0.0,
+        "budgetKB": 600.0,
+        "withinBudget": true
+      },
+      "notes": "",
+      "verdict": "disapproved",
+      "majorFindings": 3,
+      "openFindings": 3,
+      "acceptedLimitations": []
+    },
+    {
+      "round": 2,
+      "timestamp": "2026-12-29T07:13:23+00:00",
+      "reviewer": "independent-reviewer",
+      "modeler": "modeling-agent",
+      "reviewMode": "independent-export-audit",
+      "reviewId": "6c44dcba8583",
+      "host": "e2b.local",
+      "pid": 10483,
+      "reviewedBuild": {
+        "glb": "/home/user/Hotel3d/tools/asset-foundry/out/test_review/review_fixture.glb",
+        "sha256": "09d1b800ed28e19038a99c50aa0550215cc883aa0cc7a66c1c60f603aa985aad",
+        "glbKB": 1.47,
+        "triangles": 24,
+        "meshes": 2
+      },
+      "findings": [
+        {
+          "code": "missing_material",
+          "defectClass": "missing material",
+          "severity": "minor",
+          "parts": [
+            "m"
+          ],
+          "message": "Declared material 'm' is not assigned to any part in the GLB",
+          "measured": {},
+          "status": "accepted-limitation",
+          "acceptedReason": "fixture boxes carry no material by construction"
+        },
+        {
+          "code": "incorrect_texture",
+          "defectClass": "incorrect texture",
+          "severity": "minor",
+          "parts": [],
+          "message": "One or more parts have no UV coordinates",
+          "measured": {},
+          "status": "accepted-limitation",
+          "acceptedReason": "fixture boxes carry no UVs by construction"
+        }
+      ],
+      "resolvedFromPreviousRound": [
+        {
+          "key": "visual_evidence_missing|",
+          "message": "No matched-camera comparison was produced: reference image or six-view render is missing",
+          "resolvedInRound": 2
+        }
+      ],
+      "comparison": {
+        "reference": "/home/user/Hotel3d/tools/asset-foundry/out/test_review/docs/pilot4/sixview/review_fixture.png",
+        "render": "/home/user/Hotel3d/tools/asset-foundry/out/test_review/docs/pilot4/sixview/review_fixture.png",
+        "views": [
+          {
+            "view": "front",
+            "silhouetteIoU": 1.0,
+            "referencePixels": [
+              107,
+              187
+            ],
+            "renderPixels": [
+              107,
+              187
+            ],
+            "aspectErrorPct": 0.0,
+            "mirroredMatch": false
+          },
+          {
+            "view": "rear",
+            "silhouetteIoU": 1.0,
+            "referencePixels": [
+              107,
+              187
+            ],
+            "renderPixels": [
+              107,
+              187
+            ],
+            "aspectErrorPct": 0.0,
+            "mirroredMatch": false
+          },
+          {
+            "view": "left",
+            "silhouetteIoU": 1.0,
+            "referencePixels": [
+              107,
+              187
+            ],
+            "renderPixels": [
+              107,
+              187
+            ],
+            "aspectErrorPct": 0.0,
+            "mirroredMatch": false
+          },
+          {
+            "view": "right",
+            "silhouetteIoU": 1.0,
+            "referencePixels": [
+              107,
+              187
+            ],
+            "renderPixels": [
+              107,
+              187
+            ],
+            "aspectErrorPct": 0.0,
+            "mirroredMatch": false
+          },
+          {
+            "view": "top",
+            "silhouetteIoU": 1.0,
+            "referencePixels": [
+              107,
+              187
+            ],
+            "renderPixels": [
+              107,
+              187
+            ],
+            "aspectErrorPct": 0.0,
+            "mirroredMatch": false
+          },
+          {
+            "view": "bottom",
+            "silhouetteIoU": 1.0,
+            "referencePixels": [
+              107,
+              187
+            ],
+            "renderPixels": [
+              107,
+              187
+            ],
+            "aspectErrorPct": 0.0,
+            "mirroredMatch": false
+          }
+        ],
+        "meanIoU": 1.0,
+        "minIoU": 1.0,
+        "maxAspectErrorPct": 0.0,
+        "images": {
+          "sideBySide": "/home/user/Hotel3d/tools/asset-foundry/out/test_review/docs/pilot4/review/review_fixture/comparison_side_by_side.png",
+          "overlay": "/home/user/Hotel3d/tools/asset-foundry/out/test_review/docs/pilot4/review/review_fixture/comparison_overlay.png",
+          "diff": "/home/user/Hotel3d/tools/asset-foundry/out/test_review/docs/pilot4/review/review_fixture/comparison_diff.png"
+        },
+        "normalisation": "per-view silhouette crop, render scaled to the reference silhouette box"
+      },
+      "evidence": {
+        "sixView": "/home/user/Hotel3d/tools/asset-foundry/out/test_review/docs/pilot4/sixview/review_fixture.png",
+        "closeUps": [
+          "/home/user/Hotel3d/tools/asset-foundry/out/test_review/docs/pilot4/closeup/review_fixture_closeup_a.png",
+          "/home/user/Hotel3d/tools/asset-foundry/out/test_review/docs/pilot4/closeup/review_fixture_closeup_b.png"
+        ],
+        "closeUpCount": 2,
+        "complete": true,
+        "minimumCloseUps": 2
+      },
+      "spatial": {
+        "parts": 2,
+        "relationshipCount": 1,
+        "pairsTested": 0,
+        "passed": true,
+        "byDefectClass": {}
+      },
+      "validation": {
+        "asset": "review_fixture",
+        "passed": false,
+        "errors": [
+          "One or more parts are missing UV coordinates"
+        ],
+        "missingComponents": [],
+        "unimplementedComponents": [],
+        "unusedMaterials": [
+          "m"
+        ],
+        "componentCountManifest": 2,
+        "componentCountGLB": 2,
+        "textureKB": 0.0,
+        "budgetKB": 600.0,
+        "spatial": {
+          "passed": true,
+          "errors": [],
+          "warnings": [],
+          "relationshipCount": 1,
+          "componentsWithSpatial": 1,
+          "componentCount": 2,
+          "spatialCheckCount": 1
+        },
+        "spatialErrors": [],
+        "spatialWarnings": []
+      },
+      "qa": {
+        "groundedAtY0": true,
+        "allPartsHaveUV": false,
+        "invertedParts": [],
+        "nonManifoldEdges": 0,
+        "degenerateTriangles": 0
+      },
+      "textures": {
+        "totalBytes": 0,
+        "totalKB": 0.0,
+        "budgetKB": 600.0,
+        "withinBudget": true
+      },
+      "notes": "",
+      "verdict": "approved",
+      "majorFindings": 0,
+      "openFindings": 0,
+      "acceptedLimitations": [
+        "Declared material 'm' is not assigned to any part in the GLB",
+        "One or more parts have no UV coordinates"
+      ]
+    }
+  ],
+  "modeler": "modeling-agent",
+  "status": "approved",
+  "currentRound": 2,
+  "reviewedBuildSha256": "09d1b800ed28e19038a99c50aa0550215cc883aa0cc7a66c1c60f603aa985aad"
+}

@@ -1,231 +1,715 @@
 {
   "asset": "chair",
   "referenceSheet": "docs/ref/kerusi_sixview.png",
-  "note": "v3 reference-fidelity rebuild: square tapered members (loft), raked continuous rear member, arched+plan-bowed crest rail, side stretchers, brass socks, corner plates + screws",
+  "note": "v4 rebuild after independent review: round straight-tapered legs/posts with compound splay, continuous raked rear member, rear-bowed crest rail protruding past the posts, plain upholstered seat slab, framed back panel, brass sock feet and brass corner plates",
   "components": [
     {
       "name": "leg_front_left_wood",
       "level": "A",
       "material": "walnut_wood",
-      "technique": "loft through rounded-rect rings (square taper)",
-      "status": "built"
+      "technique": "circular loft, splayed outboard+forward",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "apron_front",
+            "reference": "leg tops butt into the seat frame"
+          },
+          {
+            "kind": "connected_to",
+            "target": "apron_side_left",
+            "reference": "leg tops butt into the seat frame"
+          }
+        ],
+        "orientation": {
+          "longAxis": "y"
+        }
+      }
     },
     {
       "name": "leg_front_left_ferrule",
       "level": "B",
       "material": "brass_ferrule",
-      "technique": "loft brass sock",
-      "status": "built"
-    },
-    {
-      "name": "leg_rear_left_wood",
-      "level": "A",
-      "material": "walnut_wood",
-      "technique": "loft, single raked leg+post member (5 deg)",
-      "status": "built"
-    },
-    {
-      "name": "leg_rear_left_ferrule",
-      "level": "B",
-      "material": "brass_ferrule",
-      "technique": "loft brass sock",
-      "status": "built"
-    },
-    {
-      "name": "stretcher_left",
-      "level": "B",
-      "material": "walnut_wood",
-      "technique": "loft plank front leg -> raked rear leg",
-      "status": "built"
+      "technique": "revolved cylinder sock (the only foot)",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "attached_to",
+            "target": "leg_front_left_wood",
+            "reference": "brass sock wraps the leg bottom"
+          }
+        ],
+        "orientation": {
+          "longAxis": "y"
+        }
+      }
     },
     {
       "name": "leg_front_right_wood",
       "level": "A",
       "material": "walnut_wood",
-      "technique": "loft through rounded-rect rings (square taper)",
-      "status": "built"
+      "technique": "circular loft, splayed outboard+forward",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "apron_front",
+            "reference": "leg tops butt into the seat frame"
+          },
+          {
+            "kind": "connected_to",
+            "target": "apron_side_right",
+            "reference": "leg tops butt into the seat frame"
+          }
+        ],
+        "orientation": {
+          "longAxis": "y"
+        }
+      }
     },
     {
       "name": "leg_front_right_ferrule",
       "level": "B",
       "material": "brass_ferrule",
-      "technique": "loft brass sock",
-      "status": "built"
+      "technique": "revolved cylinder sock (the only foot)",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "attached_to",
+            "target": "leg_front_right_wood",
+            "reference": "brass sock wraps the leg bottom"
+          }
+        ],
+        "orientation": {
+          "longAxis": "y"
+        }
+      }
+    },
+    {
+      "name": "leg_rear_left_wood",
+      "level": "A",
+      "material": "walnut_wood",
+      "technique": "circular loft, leg continues into the raked back post",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "apron_back",
+            "reference": "rear leg passes through the seat frame corner"
+          },
+          {
+            "kind": "connected_to",
+            "target": "apron_side_left",
+            "reference": "rear leg passes through the seat frame corner"
+          },
+          {
+            "kind": "connected_to",
+            "target": "backrest_panel",
+            "reference": "panel butts into the post"
+          },
+          {
+            "kind": "connected_to",
+            "target": "crest_rail",
+            "reference": "rail crosses the post top"
+          }
+        ],
+        "orientation": {
+          "longAxis": "y"
+        }
+      }
+    },
+    {
+      "name": "leg_rear_left_ferrule",
+      "level": "B",
+      "material": "brass_ferrule",
+      "technique": "revolved cylinder sock (the only foot)",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "attached_to",
+            "target": "leg_rear_left_wood",
+            "reference": "brass sock wraps the leg bottom"
+          }
+        ],
+        "orientation": {
+          "longAxis": "y"
+        }
+      }
     },
     {
       "name": "leg_rear_right_wood",
       "level": "A",
       "material": "walnut_wood",
-      "technique": "loft, single raked leg+post member (5 deg)",
-      "status": "built"
+      "technique": "circular loft, leg continues into the raked back post",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "apron_back",
+            "reference": "rear leg passes through the seat frame corner"
+          },
+          {
+            "kind": "connected_to",
+            "target": "apron_side_right",
+            "reference": "rear leg passes through the seat frame corner"
+          },
+          {
+            "kind": "connected_to",
+            "target": "backrest_panel",
+            "reference": "panel butts into the post"
+          },
+          {
+            "kind": "connected_to",
+            "target": "crest_rail",
+            "reference": "rail crosses the post top"
+          }
+        ],
+        "orientation": {
+          "longAxis": "y"
+        }
+      }
     },
     {
       "name": "leg_rear_right_ferrule",
       "level": "B",
       "material": "brass_ferrule",
-      "technique": "loft brass sock",
-      "status": "built"
-    },
-    {
-      "name": "stretcher_right",
-      "level": "B",
-      "material": "walnut_wood",
-      "technique": "loft plank front leg -> raked rear leg",
-      "status": "built"
+      "technique": "revolved cylinder sock (the only foot)",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "attached_to",
+            "target": "leg_rear_right_wood",
+            "reference": "brass sock wraps the leg bottom"
+          }
+        ],
+        "orientation": {
+          "longAxis": "y"
+        }
+      }
     },
     {
       "name": "apron_front",
-      "level": "A",
+      "level": "B",
       "material": "walnut_wood",
-      "technique": "beveled_box",
-      "status": "built"
+      "technique": "beveled box rail",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "leg_front_left_wood",
+            "reference": "rail tenons into the leg"
+          },
+          {
+            "kind": "connected_to",
+            "target": "leg_front_right_wood",
+            "reference": "rail tenons into the leg"
+          }
+        ],
+        "orientation": {
+          "longAxis": "x"
+        }
+      }
     },
     {
       "name": "apron_back",
-      "level": "A",
+      "level": "B",
       "material": "walnut_wood",
-      "technique": "beveled_box",
-      "status": "built"
+      "technique": "beveled box rail",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "leg_rear_left_wood",
+            "reference": "rail tenons into the leg"
+          },
+          {
+            "kind": "connected_to",
+            "target": "leg_rear_right_wood",
+            "reference": "rail tenons into the leg"
+          }
+        ],
+        "orientation": {
+          "longAxis": "x"
+        }
+      }
     },
     {
       "name": "apron_side_left",
-      "level": "A",
+      "level": "B",
       "material": "walnut_wood",
-      "technique": "beveled_box",
-      "status": "built"
+      "technique": "beveled box rail",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "leg_front_left_wood",
+            "reference": "rail tenons into the leg"
+          },
+          {
+            "kind": "connected_to",
+            "target": "leg_rear_left_wood",
+            "reference": "rail tenons into the leg"
+          }
+        ],
+        "orientation": {
+          "longAxis": "z"
+        }
+      }
     },
     {
       "name": "apron_side_right",
-      "level": "A",
+      "level": "B",
       "material": "walnut_wood",
-      "technique": "beveled_box",
-      "status": "built"
+      "technique": "beveled box rail",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "leg_front_right_wood",
+            "reference": "rail tenons into the leg"
+          },
+          {
+            "kind": "connected_to",
+            "target": "leg_rear_right_wood",
+            "reference": "rail tenons into the leg"
+          }
+        ],
+        "orientation": {
+          "longAxis": "z"
+        }
+      }
     },
     {
       "name": "seat_deck",
       "level": "B",
       "material": "walnut_wood",
-      "technique": "beveled_box",
-      "status": "built"
+      "technique": "beveled box, fills the frame",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "apron_side_left",
+            "reference": "deck sits in the frame groove"
+          },
+          {
+            "kind": "connected_to",
+            "target": "apron_side_right",
+            "reference": "deck sits in the frame groove"
+          },
+          {
+            "kind": "connected_to",
+            "target": "apron_front",
+            "reference": "deck sits in the frame groove"
+          },
+          {
+            "kind": "connected_to",
+            "target": "apron_back",
+            "reference": "deck sits in the frame groove"
+          }
+        ],
+        "orientation": {
+          "longAxis": "x"
+        }
+      }
+    },
+    {
+      "name": "stretcher_left",
+      "level": "B",
+      "material": "walnut_wood",
+      "technique": "swept round rail front leg -> rear leg",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "leg_front_left_wood",
+            "reference": "stretcher butts the front leg"
+          },
+          {
+            "kind": "connected_to",
+            "target": "leg_rear_left_wood",
+            "reference": "stretcher butts the rear leg"
+          }
+        ],
+        "orientation": {
+          "longAxis": "z"
+        }
+      }
+    },
+    {
+      "name": "stretcher_right",
+      "level": "B",
+      "material": "walnut_wood",
+      "technique": "swept round rail front leg -> rear leg",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "leg_front_right_wood",
+            "reference": "stretcher butts the front leg"
+          },
+          {
+            "kind": "connected_to",
+            "target": "leg_rear_right_wood",
+            "reference": "stretcher butts the rear leg"
+          }
+        ],
+        "orientation": {
+          "longAxis": "z"
+        }
+      }
     },
     {
       "name": "seat_cushion",
       "level": "A",
       "material": "linen_upholstery",
-      "technique": "sculpted_cushion",
-      "status": "built"
-    },
-    {
-      "name": "seat_piping",
-      "level": "C",
-      "material": "linen_upholstery",
-      "technique": "piping_loop",
-      "status": "built"
+      "technique": "sculpted_cushion, plain slab with shallow welt",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "rests_on",
+            "target": "apron_front",
+            "reference": "cushion sits on the seat frame"
+          }
+        ],
+        "orientation": {
+          "longAxis": "x"
+        }
+      }
     },
     {
       "name": "backrest_panel",
-      "level": "A",
+      "level": "B",
       "material": "linen_upholstery",
-      "technique": "curved_headboard + planar_uv",
-      "status": "built"
+      "technique": "curved_headboard panel, arched top",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "leg_rear_left_wood",
+            "reference": "panel butts the post"
+          },
+          {
+            "kind": "connected_to",
+            "target": "leg_rear_right_wood",
+            "reference": "panel butts the post"
+          }
+        ]
+      }
     },
     {
       "name": "crest_rail",
-      "level": "B",
+      "level": "A",
       "material": "walnut_wood",
-      "technique": "loft rounded-rect sweep, arched + plan bow",
-      "status": "built"
+      "technique": "lofted oval section along an arc bowed backwards in plan",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "connected_to",
+            "target": "leg_rear_left_wood",
+            "reference": "rail crosses the post"
+          },
+          {
+            "kind": "connected_to",
+            "target": "leg_rear_right_wood",
+            "reference": "rail crosses the post"
+          }
+        ],
+        "orientation": {
+          "longAxis": "x"
+        }
+      }
     },
     {
       "name": "corner_block_front_left",
       "level": "C",
       "material": "brass_ferrule",
-      "technique": "beveled_box plate",
-      "status": "built"
-    },
-    {
-      "name": "corner_screw_front_left",
-      "level": "C",
-      "material": "brass_ferrule",
-      "technique": "revolved_solid",
-      "status": "built"
-    },
-    {
-      "name": "corner_block_rear_left",
-      "level": "C",
-      "material": "brass_ferrule",
-      "technique": "beveled_box plate",
-      "status": "built"
-    },
-    {
-      "name": "corner_screw_rear_left",
-      "level": "C",
-      "material": "brass_ferrule",
-      "technique": "revolved_solid",
-      "status": "built"
+      "technique": "beveled brass plate",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "dust_cover",
+            "reference": "plate is screwed through the dust cover"
+          }
+        ]
+      }
     },
     {
       "name": "corner_block_front_right",
       "level": "C",
       "material": "brass_ferrule",
-      "technique": "beveled_box plate",
-      "status": "built"
+      "technique": "beveled brass plate",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "dust_cover",
+            "reference": "plate is screwed through the dust cover"
+          }
+        ]
+      }
     },
     {
-      "name": "corner_screw_front_right",
+      "name": "corner_block_rear_left",
       "level": "C",
       "material": "brass_ferrule",
-      "technique": "revolved_solid",
-      "status": "built"
+      "technique": "beveled brass plate",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "dust_cover",
+            "reference": "plate is screwed through the dust cover"
+          }
+        ]
+      }
     },
     {
       "name": "corner_block_rear_right",
       "level": "C",
       "material": "brass_ferrule",
-      "technique": "beveled_box plate",
-      "status": "built"
+      "technique": "beveled brass plate",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "dust_cover",
+            "reference": "plate is screwed through the dust cover"
+          }
+        ]
+      }
+    },
+    {
+      "name": "corner_screw_front_left",
+      "level": "C",
+      "material": "brass_ferrule",
+      "technique": "revolved screw head",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "corner_block_front_left",
+            "reference": "screw head sits in the plate"
+          }
+        ]
+      }
+    },
+    {
+      "name": "corner_screw_front_right",
+      "level": "C",
+      "material": "brass_ferrule",
+      "technique": "revolved screw head",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "corner_block_front_right",
+            "reference": "screw head sits in the plate"
+          }
+        ]
+      }
+    },
+    {
+      "name": "corner_screw_rear_left",
+      "level": "C",
+      "material": "brass_ferrule",
+      "technique": "revolved screw head",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "corner_block_rear_left",
+            "reference": "screw head sits in the plate"
+          }
+        ]
+      }
     },
     {
       "name": "corner_screw_rear_right",
       "level": "C",
       "material": "brass_ferrule",
-      "technique": "revolved_solid",
-      "status": "built"
+      "technique": "revolved screw head",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "embedded_in",
+            "target": "corner_block_rear_right",
+            "reference": "screw head sits in the plate"
+          }
+        ]
+      }
     },
     {
       "name": "dust_cover",
       "level": "C",
       "material": "dust_cover_felt",
-      "technique": "beveled_box",
-      "status": "built"
+      "technique": "beveled box, dark felt",
+      "status": "built",
+      "spatial": {
+        "relationships": [
+          {
+            "kind": "attached_to",
+            "target": "seat_deck",
+            "reference": "dust cover tacked to the seat deck underside"
+          }
+        ],
+        "orientation": {
+          "longAxis": "x"
+        }
+      }
+    }
+  ],
+  "intentionalIntersections": [
+    {
+      "parts": [
+        "leg_rear_left_wood",
+        "apron_back"
+      ],
+      "reason": "mortise-and-tenon joint: the apron tenon enters the leg (reference shows a flush joint)"
     },
     {
-      "name": "glide_front_left",
-      "level": "C",
-      "material": "glide_rubber",
-      "technique": "revolved_solid",
-      "status": "built"
+      "parts": [
+        "leg_rear_right_wood",
+        "apron_back"
+      ],
+      "reason": "mortise-and-tenon joint"
     },
     {
-      "name": "glide_front_right",
-      "level": "C",
-      "material": "glide_rubber",
-      "technique": "revolved_solid",
-      "status": "built"
+      "parts": [
+        "leg_rear_left_wood",
+        "apron_side_left"
+      ],
+      "reason": "leg passes through the frame corner"
     },
     {
-      "name": "glide_rear_left",
-      "level": "C",
-      "material": "glide_rubber",
-      "technique": "revolved_solid",
-      "status": "built"
+      "parts": [
+        "leg_rear_right_wood",
+        "apron_side_right"
+      ],
+      "reason": "leg passes through the frame corner"
     },
     {
-      "name": "glide_rear_right",
-      "level": "C",
-      "material": "glide_rubber",
-      "technique": "revolved_solid",
-      "status": "built"
+      "parts": [
+        "leg_front_left_wood",
+        "apron_front"
+      ],
+      "reason": "mortise-and-tenon joint"
+    },
+    {
+      "parts": [
+        "leg_front_right_wood",
+        "apron_front"
+      ],
+      "reason": "mortise-and-tenon joint"
+    },
+    {
+      "parts": [
+        "seat_cushion",
+        "apron_front"
+      ],
+      "reason": "upholstery is stapled down over the frame; a 2 mm interference keeps the seam closed"
+    },
+    {
+      "parts": [
+        "backrest_panel",
+        "leg_rear_left_wood"
+      ],
+      "reason": "panel rebated into the post"
+    },
+    {
+      "parts": [
+        "backrest_panel",
+        "leg_rear_right_wood"
+      ],
+      "reason": "panel rebated into the post"
+    },
+    {
+      "parts": [
+        "crest_rail",
+        "leg_rear_left_wood"
+      ],
+      "reason": "rail socketed over the post top"
+    },
+    {
+      "parts": [
+        "crest_rail",
+        "leg_rear_right_wood"
+      ],
+      "reason": "rail socketed over the post top"
+    },
+    {
+      "parts": [
+        "seat_cushion",
+        "leg_rear_left_wood"
+      ],
+      "reason": "the reference upholstery is notched around the rear posts, which emerge through the seat sides"
+    },
+    {
+      "parts": [
+        "seat_cushion",
+        "leg_rear_right_wood"
+      ],
+      "reason": "the reference upholstery is notched around the rear posts"
+    }
+  ],
+  "spatialChecks": [
+    {
+      "id": "feet_on_floor",
+      "type": "ground_contact",
+      "parts": [
+        "leg_front_left_ferrule",
+        "leg_front_right_ferrule",
+        "leg_rear_left_ferrule",
+        "leg_rear_right_ferrule"
+      ],
+      "reference": "all four brass socks stand on the floor"
+    },
+    {
+      "id": "nothing_below_floor",
+      "type": "above_plane",
+      "planeY": 0.0
+    },
+    {
+      "id": "cushion_on_frame",
+      "type": "rests_on",
+      "part": "seat_cushion",
+      "target": "apron_front",
+      "tolerance": 0.002,
+      "reference": "seat slab sits on the seat frame"
+    },
+    {
+      "id": "rail_above_panel",
+      "type": "clearance",
+      "part": "crest_rail",
+      "target": "seat_cushion",
+      "minDistance": 0.2,
+      "reference": "crest rail is well above the seat"
     }
   ]
 }
