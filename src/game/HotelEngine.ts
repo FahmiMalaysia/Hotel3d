@@ -138,7 +138,7 @@ export class HotelEngine {
   private counterPcGroup = new THREE.Group();
   private counterLegacyPc: THREE.Object3D | null = null;
   private humanDummyGroup = new THREE.Group();
-  private readonly showInspectionDummy = true;
+  private readonly showInspectionDummy = false;
 
   // ---- Myth NPC ("Bunian Kecil"): skinned + animated wanderer ----------
   private npcGroup = new THREE.Group();
@@ -159,18 +159,52 @@ export class HotelEngine {
   private npcLastError = '';
   private npcMixerTime = -1;
   private npcWarpDone = false;
-  // Loop: greet at the counter -> stroll to the hallway -> push through the
-  // Bilik 1 door -> rest inside -> come back out and start again.
-  private readonly npcPath: Array<{ x: number; z: number; pause?: number; clip?: string }> = [
-    { x: -4.35, z: 0.95, pause: 2.4, clip: 'wave' },
-    { x: -3.60, z: -1.60 },
-    { x: -5.10, z: -3.05 },
-    { x: -6.10, z: -4.55 },
-    { x: -6.35, z: -5.85, pause: 0.5, clip: 'enter' },
-    { x: -6.55, z: -7.60, pause: 2.2, clip: 'idle' },
-    { x: -6.35, z: -5.85, pause: 0.4, clip: 'enter' },
-    { x: -5.60, z: -4.20 },
-    { x: -4.10, z: -2.00 },
+  // Full reception journey, matched to the floor plan:
+  //   street -> entrance door -> lobby counter -> (long check-in) -> hallway
+  //   -> Bilik 1 door -> inside the room -> door closes -> rest -> door opens
+  //   -> back out -> lobby -> entrance -> street -> loop.
+  // Waypoints can drive doors (`door` + `doorAction`) and hold a pose for a
+  // few seconds (`pause` + `clip`), so the check-in reads like a real one
+  // instead of a two-second flick.
+  private readonly npcPath: Array<{
+    x: number;
+    z: number;
+    pause?: number;
+    clip?: string;
+    door?: string;
+    doorAction?: 'open' | 'close';
+  }> = [
+    // --- arriving from the street -------------------------------------
+    { x: -7.2, z: 14.2 },
+    { x: -7.2, z: 12.35, door: 'door_entrance', doorAction: 'open', pause: 1.1, clip: 'enter' },
+    { x: -7.2, z: 11.0, door: 'door_entrance', doorAction: 'close', pause: 0.9, clip: 'idle' },
+    { x: -6.1, z: 8.4 },
+    { x: -4.9, z: 5.2 },
+    { x: -4.35, z: 2.2 },
+    // --- at the counter: greet, hand over IC, sign, collect the key ----
+    { x: -4.35, z: 1.30, pause: 3.2, clip: 'wave' },
+    { x: -4.35, z: 1.30, pause: 5.0, clip: 'idle' },
+    { x: -4.35, z: 1.30, pause: 3.0, clip: 'wave' },
+    { x: -4.35, z: 1.30, pause: 3.4, clip: 'idle' },
+    { x: -4.35, z: 1.30, pause: 1.6, clip: 'wave' },
+    // --- walking to Bilik 1 -------------------------------------------
+    { x: -5.15, z: -0.9 },
+    { x: -5.75, z: -3.1 },
+    { x: -6.30, z: -5.15, door: 'door_bilik_1', doorAction: 'open', pause: 1.2, clip: 'idle' },
+    { x: -6.50, z: -7.05, door: 'door_bilik_1', doorAction: 'close', pause: 1.0, clip: 'idle' },
+    // --- in the room ---------------------------------------------------
+    { x: -7.45, z: -8.60, pause: 1.4, clip: 'idle' },
+    { x: -8.10, z: -9.90, pause: 7.0, clip: 'idle' },
+    { x: -7.60, z: -8.40, pause: 1.2, clip: 'idle' },
+    // --- leaving the room ---------------------------------------------
+    { x: -6.60, z: -6.60, door: 'door_bilik_1', doorAction: 'open', pause: 1.1, clip: 'idle' },
+    { x: -6.30, z: -5.10, door: 'door_bilik_1', doorAction: 'close', pause: 0.9, clip: 'idle' },
+    { x: -5.60, z: -2.60 },
+    { x: -4.80, z: 0.60 },
+    { x: -5.60, z: 4.20 },
+    { x: -6.60, z: 8.60 },
+    { x: -7.2, z: 11.0, door: 'door_entrance', doorAction: 'open', pause: 1.0, clip: 'idle' },
+    { x: -7.2, z: 14.0, door: 'door_entrance', doorAction: 'close', pause: 2.4, clip: 'idle' },
   ];
 
   // Visual QA mode state (?qa=1&target=<id>&view=<view>)
@@ -2502,6 +2536,16 @@ export class HotelEngine {
   }
 
   /** Waypoint walker: walk -> pause/greet -> push through the door -> rest inside. */
+  /** Drive a hinged door from the guest journey (same motion the player gets). */
+  private setGuestDoor(id: string, open: boolean): void {
+    const door = this.doors.find((d) => d.def.id === id);
+    if (!door) return;
+    if (door.open === open) return;
+    door.open = open;
+    door.targetAngle = open ? door.def.swingDir * (Math.PI / 2 - 0.14) : 0;
+    soundEngine.boxPickup();
+  }
+
   private updateNpc(dt: number): void {
     this.npcUpdateCalls += 1;
     if (!this.npcReady || !this.npcMixer) return;
@@ -2559,9 +2603,17 @@ export class HotelEngine {
     const dz = target.z - this.npcGroup.position.z;
     const dist = Math.hypot(dx, dz);
     const step = speed * dt;
+    // Swing the door open as the guest reaches for the handle, not on the frame
+    // they finally stand on.
+    if (target.door && target.doorAction === 'open' && dist <= Math.max(step, 1.45)) {
+      this.setGuestDoor(target.door, true);
+    }
     if (dist <= Math.max(step, 0.06)) {
       this.npcGroup.position.x = target.x;
       this.npcGroup.position.z = target.z;
+      if (target.door && target.doorAction) {
+        this.setGuestDoor(target.door, target.doorAction === 'open');
+      }
       if (target.pause && target.pause > 0) {
         this.npcPauseTimer = target.pause;
         this.npcPauseClip = target.clip || 'idle';
